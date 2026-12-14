@@ -57,15 +57,11 @@
       return canonical(negative, whole, fraction);
     }
 
-    function display(value, editable) {
+    function display(value) {
       const [whole, fraction = ''] = value.split('.');
       const negative = whole.startsWith('-');
       const absolute = whole.replace('-', '');
       const localizedFraction = Array.from(fraction, digit => local[Number(digit)]).join('');
-      if (editable) {
-        const sign = negative ? minus : '';
-        return sign + plain.format(BigInt(absolute)) + (precision ? decimal + localizedFraction : '');
-      }
       const zero = negative && absolute === '0';
       const number = BigInt(zero ? '-1' : whole);
       return formatted.formatToParts(number).map(part => {
@@ -98,14 +94,13 @@
       if (error.textContent !== message) error.textContent = message;
       value.disabled = input.matches(':disabled');
       if (canonical && mode) {
-        presentation = display(canonical, mode === 'editable');
+        presentation = display(canonical);
         input.value = presentation;
       } else presentation = undefined;
     }
     const observer = new MutationObserver(() => { value.disabled = input.matches(':disabled'); });
     observer.observe(input, { attributes: true, attributeFilter: ['disabled'] });
     update('formatted', true);
-    listen(input, 'focus', () => update('editable'));
     listen(input, 'input', event => { if (!event.isComposing) update(); });
     listen(input, 'compositionend', () => update());
     listen(input, 'blur', () => update('formatted'));

@@ -33,7 +33,7 @@
     "keyboard": "Native keyboard editing, paste and decimal input mode.",
     "focus": "The default SiteKit ring highlights the amount field.",
     "notes": [
-      "The formatter switches between editable and display strings across focus changes."
+      "Currency formatting on blur leaves native focus and selection behavior intact."
     ]
   },
   "examples": [
