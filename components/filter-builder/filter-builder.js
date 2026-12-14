@@ -185,7 +185,7 @@
         return { kind: 'rule', field: fieldId, operator, value };
       });
       if (Number(groupElement.dataset.filterGroup) && !children.length) {
-        errorControl ??= groupElement.querySelector('[data-filter-action="add-rule"]');
+        errorControl ??= groupElement.querySelector(':scope > .sk-filter-builder__actions > [data-filter-action="remove"]');
       }
       return { kind: 'group', combinator: direct(groupElement, 'data-filter-combinator').value, children };
     }
@@ -193,10 +193,10 @@
     function synchronize(announce = false) {
       errorControl = null;
       const current = read(editor.firstElementChild);
-      const capacity = editor.querySelectorAll('[data-filter-rule], [data-filter-group]').length - 1 < maxItems;
+      const remaining = maxItems + 1 - editor.querySelectorAll('[data-filter-rule], [data-filter-group]').length;
       for (const add of editor.querySelectorAll('[data-filter-action="add-rule"], [data-filter-action="add-group"]')) {
         const nesting = Number(add.closest('[data-filter-group]').dataset.filterGroup);
-        add.disabled = !capacity || (add.dataset.filterAction === 'add-group' && nesting >= maxDepth);
+        add.disabled = remaining <= 0 || (add.dataset.filterAction === 'add-group' && (nesting >= maxDepth || remaining < 2));
       }
       const valid = !errorControl;
       hidden.disabled = !valid;

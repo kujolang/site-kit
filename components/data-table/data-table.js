@@ -69,9 +69,8 @@
     }
     const checkbox = (row) => row.querySelector('[data-sk-table-select-row]');
     const cellText = (cell) => cell?.dataset.sortValue ?? cell?.textContent.trim() ?? '';
-    function matches(row) {
-      const term = query.trim().toLocaleLowerCase();
-      return !term || Array.from(row.cells).some((cell) => cell.hasAttribute('data-sk-table-column')
+    function matches(row, term) {
+      return Array.from(row.cells).some((cell) => cell.hasAttribute('data-sk-table-column')
         && cell.textContent.toLocaleLowerCase().includes(term));
     }
     function compareRows(left, right) {
@@ -99,11 +98,12 @@
       };
     }
 
-    function render() {
+    function render(reorder = false) {
       const loaded = rows();
-      const ordered = !external && sorting ? [...loaded].sort(compareRows) : loaded;
+      const ordered = !external && sorting && reorder ? [...loaded].sort(compareRows) : loaded;
       if (ordered.some((row, index) => row !== loaded[index])) for (const row of ordered) body.append(row);
-      const matching = external ? ordered : ordered.filter(matches);
+      const term = query.trim().toLocaleLowerCase();
+      const matching = external || !term ? ordered : ordered.filter((row) => matches(row, term));
       if (!external) total = matching.length;
       page = Math.min(page, pageCount());
       visible = external ? matching : matching.slice((page - 1) * pageSize, page * pageSize);
@@ -150,7 +150,7 @@
     }
 
     function changed(reason) {
-      render();
+      render(reason === 'sort');
       root.dispatchEvent(new CustomEvent('sk:data-table:change', { bubbles: true, detail: { reason, state: state() } }));
     }
 
@@ -257,7 +257,7 @@
         control.hidden = false;
       }
       for (const element of original.keys()) if (!root.contains(element)) original.delete(element);
-      render();
+      render(true);
     };
     instances.set(root, dispose);
     render();
