@@ -1,0 +1,13 @@
+[
+  {
+    "id": "range-slider-default",
+    "name": "Duration range",
+    "htmlFile": "example.html",
+    "props": {
+      "label": "Report duration",
+      "minimum": 0,
+      "maximum": 120,
+      "step": 5
+    }
+  }
+]

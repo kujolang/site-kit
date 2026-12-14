@@ -1,0 +1,150 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "category": "Forms",
+  "classification": "progressively-enhanced",
+  "responsive": {
+    "strategy": "Form fields, labels and instructions fit narrow parent widths by wrapping.",
+    "breakpoints": []
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.2",
+    "border.default",
+    "border.heavy",
+    "focus.offset",
+    "focus.ring",
+    "focus.width",
+    "size.control.lg",
+    "size.control.sm",
+    "space.2",
+    "space.3",
+    "space.4",
+    "surface.card",
+    "text.link",
+    "text.primary"
+  ],
+  "name": "Range Slider",
+  "description": "Two linked native range handles and numeric fields for a bounded interval.",
+  "accessibility": {
+    "semantics": "Native range controls and equivalent labeled number fields inside a named fieldset.",
+    "keyboard": "Interactive handles use Tab and native arrow controls. Each number field can edit its bound directly.",
+    "focus": "A token-based focus ring identifies the focused handle.",
+    "notes": [
+      "Expose units and the order constraint in readable instructions."
+    ]
+  },
+  "variantContracts": {
+    "default": {
+      "kind": "composition",
+      "binding": null,
+      "example": "range-slider-default"
+    }
+  },
+  "guidance": {
+    "use": "Select both ends of an allowed numeric interval.",
+    "avoid": "Use Slider when there is only one selected numeric value."
+  },
+  "examples": [
+    {
+      "id": "range-slider-default",
+      "name": "Duration range",
+      "htmlFile": "example.html",
+      "props": {
+        "label": "Report duration",
+        "minimum": 0,
+        "maximum": 120,
+        "step": 5
+      }
+    }
+  ],
+  "props": {
+    "label": "string required",
+    "minimum": "number",
+    "maximum": "number",
+    "step": "number"
+  },
+  "variants": [
+    "default"
+  ],
+  "requiredFields": [
+    "label"
+  ],
+  "slots": [
+    "legend",
+    "handles",
+    "numbers",
+    "error"
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": "legend",
+        "html": "Name the interval fieldset."
+      },
+      "stateOwner": "consumer",
+      "example": "Report duration"
+    },
+    "minimum": {
+      "type": "number",
+      "required": false,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": "[data-range-number]",
+        "html": "Set both number inputs to the same min."
+      },
+      "stateOwner": "consumer",
+      "example": 0
+    },
+    "maximum": {
+      "type": "number",
+      "required": false,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": "[data-range-number]",
+        "html": "Set both number inputs to the same max."
+      },
+      "stateOwner": "consumer",
+      "example": 120
+    },
+    "step": {
+      "type": "number",
+      "required": false,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": "[data-range-number]",
+        "html": "Set both number inputs to the same step."
+      },
+      "stateOwner": "consumer",
+      "example": 5
+    }
+  },
+  "slotContracts": {
+    "legend": {
+      "owner": "consumer",
+      "content": "Visible name for the measurement interval.",
+      "example": "example.html"
+    },
+    "handles": {
+      "owner": "consumer",
+      "content": "Two named optional native sliders.",
+      "example": "example.html"
+    },
+    "numbers": {
+      "owner": "consumer",
+      "content": "Two labeled number fields with distinct form names.",
+      "example": "example.html"
+    },
+    "error": {
+      "owner": "consumer",
+      "content": "Visible order error in a named status node.",
+      "example": "example.html"
+    }
+  }
+}

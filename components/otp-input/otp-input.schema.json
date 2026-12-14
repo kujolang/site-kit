@@ -1,0 +1,143 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "category": "Forms",
+  "classification": "progressively-enhanced",
+  "responsive": {
+    "strategy": "Form fields, labels and instructions fit narrow parent widths by wrapping.",
+    "breakpoints": []
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "font.mono",
+    "size.control.lg",
+    "size.control.sm",
+    "space.2",
+    "surface.card",
+    "text.primary"
+  ],
+  "name": "OTP Input",
+  "description": "A single native verification-code field with optional paste normalization.",
+  "accessibility": {
+    "semantics": "A single native text input retains form and screen reader semantics.",
+    "keyboard": "Use native typing, caret navigation, selection, editing and paste.",
+    "focus": "The native field uses the global token-based focus ring.",
+    "notes": [
+      "Keep the code length and required character set visible."
+    ]
+  },
+  "variantContracts": {
+    "numeric": {
+      "kind": "composition",
+      "binding": null,
+      "example": "otp-input-numeric"
+    },
+    "alphanumeric": {
+      "kind": "implemented",
+      "binding": ".sk-otp-input[data-mode=\"alphanumeric\"]",
+      "example": "otp-input-alphanumeric"
+    }
+  },
+  "guidance": {
+    "use": "Enter one numeric or alphanumeric verification code.",
+    "avoid": "Use Text Input for a general string."
+  },
+  "examples": [
+    {
+      "id": "otp-input-numeric",
+      "name": "Six digits",
+      "htmlFile": "example.html",
+      "props": {
+        "label": "Verification code",
+        "mode": "numeric",
+        "length": 6
+      }
+    },
+    {
+      "id": "otp-input-alphanumeric",
+      "name": "Eight letters or digits",
+      "htmlFile": "example-alphanumeric.html",
+      "props": {
+        "label": "Verification code",
+        "mode": "alphanumeric",
+        "length": 8
+      }
+    }
+  ],
+  "props": {
+    "label": "string required",
+    "mode": "numeric|alphanumeric",
+    "length": "number"
+  },
+  "variants": [
+    "numeric",
+    "alphanumeric"
+  ],
+  "requiredFields": [
+    "label",
+    "length"
+  ],
+  "slots": [
+    "label",
+    "value",
+    "instructions"
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": "label",
+        "html": "Visible label associated with the single input."
+      },
+      "stateOwner": "consumer",
+      "example": "Verification code"
+    },
+    "mode": {
+      "type": "string",
+      "required": false,
+      "default": "numeric",
+      "allowedValues": [
+        "numeric",
+        "alphanumeric"
+      ],
+      "binding": {
+        "selector": ".sk-otp-input",
+        "html": "Set data-mode alongside the matching inputmode and pattern."
+      },
+      "stateOwner": "consumer",
+      "example": "numeric"
+    },
+    "length": {
+      "type": "number",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": "input[type=text]",
+        "html": "Set matching minlength, maxlength and pattern for the intended code length."
+      },
+      "stateOwner": "consumer",
+      "example": 6
+    }
+  },
+  "slotContracts": {
+    "label": {
+      "owner": "consumer",
+      "content": "Visible code label.",
+      "example": "example.html"
+    },
+    "value": {
+      "owner": "consumer",
+      "content": "Single named native input with one-time-code autocomplete.",
+      "example": "example.html"
+    },
+    "instructions": {
+      "owner": "consumer",
+      "content": "Visible length and character criteria referenced using aria-describedby.",
+      "example": "example.html"
+    }
+  }
+}

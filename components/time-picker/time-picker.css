@@ -1,0 +1,19 @@
+@layer components {
+  .sk-time-picker {
+    display: grid;
+    gap: var(--sk-space-2);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .sk-time-picker input {
+    inline-size: min(100%, calc(5 * var(--sk-size-control-sm)));
+    min-block-size: var(--sk-size-control-lg);
+    padding: var(--sk-space-2);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    background: var(--sk-surface-card);
+    color: var(--sk-text-primary);
+  }
+
+  .sk-time-picker output { font-family: var(--sk-font-mono); }
+}

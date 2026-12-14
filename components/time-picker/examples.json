@@ -1,0 +1,22 @@
+[
+  {
+    "id": "time-picker-twenty-four",
+    "name": "24-hour visit time",
+    "htmlFile": "example.html",
+    "props": {
+      "label": "Visit time",
+      "format": "24",
+      "step": 900
+    }
+  },
+  {
+    "id": "time-picker-twelve",
+    "name": "12-hour office time",
+    "htmlFile": "example-twelve.html",
+    "props": {
+      "label": "Office hour",
+      "format": "12",
+      "step": 900
+    }
+  }
+]

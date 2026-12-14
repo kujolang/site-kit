@@ -1,0 +1,12 @@
+[
+  {
+    "id": "password-input-default",
+    "name": "Create a password",
+    "htmlFile": "example.html",
+    "props": {
+      "label": "New password",
+      "autocomplete": "new-password",
+      "minimum": 12
+    }
+  }
+]

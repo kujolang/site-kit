@@ -1,0 +1,13 @@
+<div class="sk-password-input">
+  <label for="password-new">New password</label>
+  <div class="sk-password-input__field">
+    <input id="password-new" aria-describedby="password-requirements" name="password" type="password" minlength="12" autocomplete="new-password" required>
+    <button class="sk-button" data-variant="secondary" type="button" data-password-toggle aria-controls="password-new" aria-pressed="false" hidden>Show password</button>
+  </div>
+  <p id="password-requirements">Use at least 12 characters.</p>
+  <div data-password-feedback hidden>
+    <label for="password-meter">Estimated strength</label>
+    <meter id="password-meter" min="0" max="4" value="0"></meter>
+    <output data-password-score aria-live="off">No estimate</output>
+  </div>
+</div>

@@ -1,0 +1,142 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "category": "Forms",
+  "classification": "progressively-enhanced",
+  "responsive": {
+    "strategy": "Form fields, labels and instructions fit narrow parent widths by wrapping.",
+    "breakpoints": []
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "font.mono",
+    "size.control.lg",
+    "size.control.sm",
+    "space.2",
+    "surface.card",
+    "text.primary"
+  ],
+  "name": "Time Picker",
+  "description": "A native local time field with optional localized 12-hour or 24-hour display.",
+  "accessibility": {
+    "semantics": "Use a labeled native time input.",
+    "keyboard": "Time entry follows native browser editing and input semantics.",
+    "focus": "Browser and token-based focus states are maintained.",
+    "notes": [
+      "Keep the native field as the editing and submission surface."
+    ]
+  },
+  "variantContracts": {
+    "12": {
+      "kind": "composition",
+      "binding": null,
+      "example": "time-picker-twelve"
+    },
+    "24": {
+      "kind": "composition",
+      "binding": null,
+      "example": "time-picker-twenty-four"
+    }
+  },
+  "guidance": {
+    "use": "Request a local time with native min, max and step validation.",
+    "avoid": "Compose calendar and time-zone controls for a scheduled moment."
+  },
+  "examples": [
+    {
+      "id": "time-picker-twenty-four",
+      "name": "24-hour visit time",
+      "htmlFile": "example.html",
+      "props": {
+        "label": "Visit time",
+        "format": "24",
+        "step": 900
+      }
+    },
+    {
+      "id": "time-picker-twelve",
+      "name": "12-hour office time",
+      "htmlFile": "example-twelve.html",
+      "props": {
+        "label": "Office hour",
+        "format": "12",
+        "step": 900
+      }
+    }
+  ],
+  "props": {
+    "label": "string required",
+    "format": "24|12",
+    "step": "number"
+  },
+  "variants": [
+    "12",
+    "24"
+  ],
+  "requiredFields": [
+    "label"
+  ],
+  "slots": [
+    "label",
+    "input",
+    "display"
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": "label",
+        "html": "Visible label for the time input."
+      },
+      "stateOwner": "consumer",
+      "example": "Visit time"
+    },
+    "format": {
+      "type": "string",
+      "required": false,
+      "default": "24",
+      "allowedValues": [
+        "24",
+        "12"
+      ],
+      "binding": {
+        "selector": ".sk-time-picker",
+        "html": "Set data-format to choose the adjacent display hour cycle."
+      },
+      "stateOwner": "consumer",
+      "example": "24"
+    },
+    "step": {
+      "type": "number",
+      "required": false,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": "input[type=time]",
+        "html": "Set native step in seconds; min and max use native time values."
+      },
+      "stateOwner": "consumer",
+      "example": 900
+    }
+  },
+  "slotContracts": {
+    "label": {
+      "owner": "consumer",
+      "content": "Visible time label.",
+      "example": "example.html"
+    },
+    "input": {
+      "owner": "consumer",
+      "content": "Native named time field.",
+      "example": "example.html"
+    },
+    "display": {
+      "owner": "consumer",
+      "content": "Optional output for localized display.",
+      "example": "example.html"
+    }
+  }
+}

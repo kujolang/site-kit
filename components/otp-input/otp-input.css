@@ -1,0 +1,21 @@
+@layer components {
+  .sk-otp-input {
+    display: grid;
+    gap: var(--sk-space-2);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .sk-otp-input input {
+    inline-size: min(100%, calc(5 * var(--sk-size-control-sm)));
+    min-block-size: var(--sk-size-control-lg);
+    padding: var(--sk-space-2);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    background: var(--sk-surface-card);
+    color: var(--sk-text-primary);
+    font-family: var(--sk-font-mono);
+  }
+
+  .sk-otp-input[data-mode="alphanumeric"] input { inline-size: min(100%, calc(7 * var(--sk-size-control-sm))); }
+  .sk-otp-input p { margin: 0; }
+}

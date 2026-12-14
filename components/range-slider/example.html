@@ -1,0 +1,16 @@
+<fieldset class="sk-range-slider">
+  <legend>Report duration</legend>
+  <p id="range-hint">Choose a minimum and maximum duration in minutes. The minimum cannot exceed the maximum.</p>
+  <div class="sk-range-slider__track" data-range-track hidden>
+    <div class="sk-range-slider__indicator" aria-hidden="true"></div>
+    <input type="range" data-range-handle="minimum" aria-label="Minimum duration" aria-describedby="range-hint">
+    <input type="range" data-range-handle="maximum" aria-label="Maximum duration" aria-describedby="range-hint">
+  </div>
+  <div class="sk-range-slider__numbers">
+    <label for="range-minimum">Minimum duration (minutes)</label>
+    <input id="range-minimum" data-range-number="minimum" name="minimum" type="number" aria-describedby="range-hint range-error" min="0" max="120" step="5" value="20" required>
+    <label for="range-maximum">Maximum duration (minutes)</label>
+    <input id="range-maximum" data-range-number="maximum" name="maximum" type="number" aria-describedby="range-hint range-error" min="0" max="120" step="5" value="60" required>
+  </div>
+  <p id="range-error" data-range-error role="status" hidden></p>
+</fieldset>

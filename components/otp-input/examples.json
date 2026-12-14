@@ -1,0 +1,22 @@
+[
+  {
+    "id": "otp-input-numeric",
+    "name": "Six digits",
+    "htmlFile": "example.html",
+    "props": {
+      "label": "Verification code",
+      "mode": "numeric",
+      "length": 6
+    }
+  },
+  {
+    "id": "otp-input-alphanumeric",
+    "name": "Eight letters or digits",
+    "htmlFile": "example-alphanumeric.html",
+    "props": {
+      "label": "Verification code",
+      "mode": "alphanumeric",
+      "length": 8
+    }
+  }
+]
