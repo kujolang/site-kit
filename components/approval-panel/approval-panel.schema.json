@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Approval Panel",
+  "category": "Tools",
+  "classification": "stateful-widget",
+  "description": "Pending review of a specific proposed action, its affected scope and decision evidence.",
+  "props": {
+    "label": "string"
+  },
+  "requiredFields": [
+    "label"
+  ],
+  "variants": [],
+  "slots": [
+    "heading",
+    "content",
+    "actions"
+  ],
+  "tokenDependencies": [
+    "space.2",
+    "space.3",
+    "space.4",
+    "space.5",
+    "border.1",
+    "border.default",
+    "surface.card",
+    "type.weight.bold",
+    "text.success",
+    "text.danger"
+  ],
+  "accessibility": {
+    "semantics": "Named section with a description list, evidence disclosures and native form actions.",
+    "keyboard": "Tab reaches evidence, reason and both decisions. Native validation identifies required reasons.",
+    "focus": "Preserve visible focus on interactive descendants.",
+    "notes": [
+      "Keep externally supplied outcomes distinct from local presentation state."
+    ]
+  },
+  "responsive": {
+    "strategy": "Content wraps and the header reflows without changing source order.",
+    "breakpoints": [
+      "md"
+    ]
+  },
+  "examples": [
+    {
+      "id": "approval-panel-default",
+      "name": "Local workspace reference",
+      "props": {
+        "label": "Review the documentation rename"
+      },
+      "htmlFile": "example.html"
+    }
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-approval-panel",
+        "html": "Visible section heading associated by aria-labelledby"
+      },
+      "stateOwner": "consumer",
+      "example": "Review the documentation rename"
+    }
+  },
+  "variantContracts": {},
+  "slotContracts": {
+    "heading": {
+      "owner": "consumer",
+      "content": "Named record and optional text status.",
+      "example": "example.html"
+    },
+    "content": {
+      "owner": "consumer",
+      "content": "Structured visible details and supporting evidence.",
+      "example": "example.html"
+    },
+    "actions": {
+      "owner": "consumer",
+      "content": "Optional application-owned navigation or decision controls.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Give an authorized reviewer the context and explicit actions needed to approve or reject a proposal.",
+    "avoid": "Use an Alert for a notification that needs no decision."
+  }
+}

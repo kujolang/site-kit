@@ -1,0 +1,10 @@
+[
+  {
+    "id": "payment-method-default",
+    "name": "Reference",
+    "props": {
+      "title": "Saved payment methods"
+    },
+    "htmlFile": "example.html"
+  }
+]

@@ -1,0 +1,20 @@
+@layer components {
+  .sk-location-card {
+    display: grid;
+    min-inline-size: 0;
+    gap: var(--sk-space-4);
+    padding: var(--sk-component-card-padding);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    background: var(--sk-surface-card);
+    overflow-wrap: anywhere;
+  }
+  .sk-location-card :is(h2, h3, p, figure) { margin: 0; }
+  .sk-location-card :is(h2, h3) + p { margin-block-start: var(--sk-space-2); }
+  .sk-location-card address { font-style: normal; }
+  .sk-location-card__access {
+    padding-block: var(--sk-space-3);
+    border-block: var(--sk-border-1) solid var(--sk-border-subtle);
+  }
+  .sk-location-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sk-space-3); }
+  .sk-location-card img { display: block; max-inline-size: 100%; block-size: auto; }
+}

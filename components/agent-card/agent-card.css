@@ -1,0 +1,34 @@
+@layer components {
+  .sk-agent-card {
+    display: grid;
+    gap: var(--sk-space-3);
+    min-inline-size: 0;
+    padding: var(--sk-space-4);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    background: var(--sk-surface-card);
+    overflow-wrap: anywhere;
+  }
+
+  .sk-agent-card header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--sk-space-3);
+  }
+
+  .sk-agent-card :is(h2, h3, p, dl, dd) { margin: 0; }
+  .sk-agent-card dt { font-weight: var(--sk-type-weight-bold); }
+  .sk-agent-card dl { display: grid; gap: var(--sk-space-3); }
+}
+
+@layer components {
+  .sk-agent-card__capabilities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sk-space-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+}

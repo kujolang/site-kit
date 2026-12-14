@@ -177,7 +177,8 @@
       const record = byTrigger.get(item);
       if (record) {
         event.preventDefault();
-        if (record.branch.open) close(record);
+        if (record.branch.open && tops.includes(record)) closeAll(true);
+        else if (record.branch.open) close(record);
         else open(record, 1);
       } else if (byMenu.has(item.closest('[role=menu]'))) {
         if (item.hasAttribute('data-sk-menu-action')) root.dispatchEvent(new CustomEvent('sk:menu-action', {
@@ -201,7 +202,7 @@
       const key = event.key;
       if (key === 'Tab') {
         const activeTop = tops.find(({ branch }) => branch.open);
-        if (activeTop) (isMenubar ? activeTop.trigger : invoker || activeTop.trigger).focus();
+        if (activeTop) (event.shiftKey && !isMenubar ? target : activeTop.trigger).focus();
         closeAll();
         return;
       }

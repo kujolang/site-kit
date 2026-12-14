@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Order History",
+  "category": "Commerce",
+  "classification": "static-composition",
+  "description": "Display past orders, dates, prices, statuses and invoices in a semantic table.",
+  "props": {
+    "title": "string"
+  },
+  "requiredFields": [
+    "title"
+  ],
+  "variants": [],
+  "slots": [
+    "content",
+    "actions"
+  ],
+  "tokenDependencies": [
+    "space.2",
+    "space.3",
+    "space.4",
+    "space.5",
+    "space.12",
+    "border.1",
+    "border.default",
+    "surface.card",
+    "text.secondary",
+    "type.weight.bold"
+  ],
+  "accessibility": {
+    "semantics": "Use native sections, headings and form, list or table markup for its content.",
+    "keyboard": "Native links, disclosures and fields operate in normal Tab order.",
+    "focus": "Preserve visible focus on interactive descendants.",
+    "notes": [
+      "Application data determines commercial outcomes and labels."
+    ]
+  },
+  "responsive": {
+    "strategy": "Use wrapped native relationships and labeled scrollable regions for wide records.",
+    "breakpoints": [
+      "md"
+    ]
+  },
+  "examples": [
+    {
+      "id": "order-history-default",
+      "name": "Reference",
+      "props": {
+        "title": "Purchases"
+      },
+      "htmlFile": "example.html"
+    }
+  ],
+  "propertyContracts": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-order-history",
+        "html": "Visible component name or value"
+      },
+      "stateOwner": "consumer",
+      "example": "Purchases"
+    }
+  },
+  "variantContracts": {},
+  "slotContracts": {
+    "content": {
+      "owner": "consumer",
+      "content": "Visible commercial information.",
+      "example": "example.html"
+    },
+    "actions": {
+      "owner": "consumer",
+      "content": "Optional native links or form controls for consumer-owned actions.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Use Order History for multiple purchases and Order Tracking for a single shipment.",
+    "avoid": "Use a simpler pattern when its commercial semantics already match the page."
+  }
+}

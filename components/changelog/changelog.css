@@ -1,0 +1,19 @@
+@layer components {
+  .sk-changelog,
+  .sk-changelog__entries,
+  .sk-changelog__entries article {
+    display: grid;
+    min-inline-size: 0;
+    gap: var(--sk-space-4);
+    overflow-wrap: anywhere;
+  }
+  .sk-changelog[data-layout="compact"] .sk-changelog__entries article { gap: var(--sk-space-2); }
+  .sk-changelog :is(h2, h3, h4, p, ol, ul) { margin: 0; }
+  .sk-changelog__entries { padding-inline-start: var(--sk-space-5); }
+  .sk-changelog__entries article {
+    border-block-start: var(--sk-border-1) solid var(--sk-border-default);
+    padding-block-start: var(--sk-space-3);
+  }
+  .sk-changelog__entries article > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sk-space-2) var(--sk-space-4); }
+  .sk-changelog h4 { margin-block-end: var(--sk-space-2); }
+}

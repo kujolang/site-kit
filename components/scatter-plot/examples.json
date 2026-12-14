@@ -1,0 +1,10 @@
+[
+  {
+    "id": "scatter-plot-default",
+    "name": "Review duration and scope",
+    "props": {
+      "title": "Review duration and scope"
+    },
+    "htmlFile": "example.html"
+  }
+]

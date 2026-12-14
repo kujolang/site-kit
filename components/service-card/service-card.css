@@ -1,0 +1,22 @@
+@layer components {
+  .sk-service-card {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    min-inline-size: 0;
+    gap: var(--sk-space-4);
+    padding: var(--sk-component-card-padding);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    background: var(--sk-surface-card);
+    overflow-wrap: anywhere;
+  }
+  .sk-service-card :is(h2, h3, p, ul) { margin: 0; }
+  .sk-service-card :is(h2, h3) + p { margin-block-start: var(--sk-space-2); }
+  .sk-service-card__benefits { padding-inline-start: var(--sk-space-5); }
+  .sk-service-card__benefits li + li { margin-block-start: var(--sk-space-2); }
+  .sk-service-card__price {
+    padding-block-start: var(--sk-space-2);
+    border-block-start: var(--sk-border-1) solid var(--sk-border-default);
+  }
+  .sk-service-card > img { display: block; max-inline-size: 100%; block-size: auto; }
+}

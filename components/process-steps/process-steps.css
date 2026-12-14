@@ -1,0 +1,23 @@
+@layer components {
+  .sk-process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr));
+    gap: var(--sk-space-4);
+    min-inline-size: 0;
+    margin: 0;
+    padding-inline-start: var(--sk-space-6);
+  }
+  .sk-process-steps[data-layout="vertical"] { grid-template-columns: minmax(0, 1fr); }
+  .sk-process-steps > li {
+    padding: var(--sk-space-3);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    background: var(--sk-surface-card);
+    overflow-wrap: anywhere;
+  }
+  .sk-process-steps > li::marker {
+    font-family: var(--sk-font-mono);
+    font-weight: var(--sk-type-weight-bold);
+  }
+  .sk-process-steps :is(h2, h3, p) { margin: 0 0 var(--sk-space-2); }
+  .sk-process-steps p:last-child { margin-block-end: 0; }
+}

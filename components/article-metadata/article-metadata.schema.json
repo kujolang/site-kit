@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Article Metadata",
+  "description": "A structured group of publication facts with machine-readable dates and optional editorial status.",
+  "category": "Content",
+  "classification": "static-composition",
+  "props": {
+    "layout": "inline|compact"
+  },
+  "variants": [
+    "inline",
+    "compact"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use authored native elements and preserve relationships between headings, descriptions, links and data.",
+    "keyboard": "Links and controls follow native focus and activation order.",
+    "focus": "Preserve SiteKit focus styling on native controls and fragment targets.",
+    "notes": [
+      "Use valid date or duration values in datetime and localize the visible date. Only render an update date or a reading estimate when the host supplies it. Editorial approval must come from the publishing workflow."
+    ]
+  },
+  "tokenDependencies": [
+    "font.mono",
+    "space.2",
+    "space.3",
+    "space.5",
+    "type.size.xs"
+  ],
+  "responsive": {
+    "strategy": "Use intrinsic layout, wrapped controls and content inside the available inline dimension.",
+    "breakpoints": []
+  },
+  "slots": [
+    "facts",
+    "status"
+  ],
+  "examples": [
+    {
+      "id": "article-metadata-default",
+      "name": "Default example",
+      "props": {
+        "layout": "inline"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "article-metadata-compact",
+      "name": "compact",
+      "props": {
+        "layout": "compact"
+      },
+      "htmlFile": "example-compact.html"
+    }
+  ],
+  "propertyContracts": {
+    "layout": {
+      "type": "string",
+      "required": false,
+      "default": "inline",
+      "allowedValues": [
+        "inline",
+        "compact"
+      ],
+      "binding": {
+        "selector": ".sk-article-metadata",
+        "html": "data-layout"
+      },
+      "stateOwner": "consumer",
+      "example": "compact"
+    }
+  },
+  "variantContracts": {
+    "inline": {
+      "kind": "alias",
+      "binding": null,
+      "aliasOf": "base",
+      "example": "article-metadata-default",
+      "notes": "Canonical authored example."
+    },
+    "compact": {
+      "kind": "implemented",
+      "binding": ".sk-article-metadata[data-layout=\"compact\"]",
+      "aliasOf": null,
+      "example": "article-metadata-compact"
+    }
+  },
+  "slotContracts": {
+    "facts": {
+      "owner": "consumer",
+      "content": "Named authored values in a description list.",
+      "example": "example.html"
+    },
+    "status": {
+      "owner": "consumer",
+      "content": "Optional editorial state written in text.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Show publication and update times, contributors, categories and reading estimates on an article.",
+    "avoid": "Use Author Bio for a full biography and Metadata Panel for generic operational records."
+  }
+}

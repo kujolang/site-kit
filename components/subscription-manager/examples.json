@@ -1,0 +1,10 @@
+[
+  {
+    "id": "subscription-manager-default",
+    "name": "Reference",
+    "props": {
+      "title": "Studio plan"
+    },
+    "htmlFile": "example.html"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "order-tracking-default",
+    "name": "Reference",
+    "props": {
+      "title": "Order J-1024"
+    },
+    "htmlFile": "example.html"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "changelog-default",
+    "name": "Default example",
+    "props": {
+      "layout": "default"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "changelog-compact",
+    "name": "compact",
+    "props": {
+      "layout": "compact"
+    },
+    "htmlFile": "example-compact.html"
+  }
+]

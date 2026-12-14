@@ -1,0 +1,10 @@
+[
+  {
+    "id": "order-history-default",
+    "name": "Reference",
+    "props": {
+      "title": "Purchases"
+    },
+    "htmlFile": "example.html"
+  }
+]

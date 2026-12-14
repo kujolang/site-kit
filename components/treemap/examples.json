@@ -1,0 +1,10 @@
+[
+  {
+    "id": "treemap-default",
+    "name": "Asset sizes by category",
+    "props": {
+      "title": "Asset sizes by category"
+    },
+    "htmlFile": "example.html"
+  }
+]

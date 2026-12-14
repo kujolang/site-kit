@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Comparison Matrix",
+  "description": "A captioned semantic feature matrix with named column and row groups.",
+  "category": "Data Display",
+  "classification": "static-composition",
+  "props": {},
+  "variants": [
+    "default",
+    "detailed"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use a named scrolling region and a captioned table with scoped row, row group, and column headers.",
+    "keyboard": "Tab reaches the named scrolling region. Native arrow keys scroll the region where needed.",
+    "focus": "Preserve SiteKit focus styling on native controls and fragment targets.",
+    "notes": [
+      "Use explicit values such as Included, Add-on, Unavailable or Unknown. A scrollable table preserves two-dimensional comparison at narrow widths. For especially complex header relationships, use explicit headers and unique IDs in addition to testing keyboard and assistive technology."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "border.subtle",
+    "focus.offset",
+    "focus.ring",
+    "focus.width",
+    "font.mono",
+    "space.3",
+    "surface.card",
+    "surface.subtle",
+    "type.weight.bold"
+  ],
+  "responsive": {
+    "strategy": "Keep two-dimensional comparisons inside a bounded local scrolling region.",
+    "breakpoints": []
+  },
+  "slots": [
+    "table",
+    "region"
+  ],
+  "examples": [
+    {
+      "id": "comparison-matrix-default",
+      "name": "Default example",
+      "props": {},
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "comparison-matrix-detailed",
+      "name": "detailed",
+      "props": {},
+      "htmlFile": "example-detailed.html"
+    }
+  ],
+  "propertyContracts": {},
+  "variantContracts": {
+    "default": {
+      "kind": "alias",
+      "binding": null,
+      "aliasOf": "base",
+      "example": "comparison-matrix-default",
+      "notes": "Canonical authored example."
+    },
+    "detailed": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "comparison-matrix-detailed",
+      "notes": "Use the concrete markup in the second example."
+    }
+  },
+  "slotContracts": {
+    "table": {
+      "owner": "consumer",
+      "content": "A captioned table with scoped column and row headers, one or more row groups, and explicit capability values.",
+      "example": "example.html"
+    },
+    "region": {
+      "owner": "consumer",
+      "content": "A named keyboard-reachable scrolling container for compact layouts.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Compare products, service tiers, or providers across the same features and dimensions.",
+    "avoid": "Use Pricing Table for a sales-first plan comparison or Table for tabular data that is not organized as a matrix."
+  }
+}

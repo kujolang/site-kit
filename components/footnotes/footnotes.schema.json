@@ -1,0 +1,86 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Footnotes",
+  "description": "Numbered citations, linked explanatory notes, and explicit return destinations.",
+  "category": "Content",
+  "classification": "static-composition",
+  "props": {},
+  "variants": [
+    "default",
+    "repeated-reference"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use authored native elements and preserve relationships between headings, descriptions, links and data.",
+    "keyboard": "Links and controls follow native focus and activation order.",
+    "focus": "Preserve SiteKit focus styling on native controls and fragment targets.",
+    "notes": [
+      "Assign a different reference ID to every citation occurrence. For repeated references, provide distinct return links and labels. The browser handles fragment navigation. Static documentation generators can add DPub-ARIA roles after testing their supported assistive technologies."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "space.1",
+    "space.2",
+    "space.3",
+    "space.4",
+    "space.5",
+    "surface.subtle"
+  ],
+  "responsive": {
+    "strategy": "Use intrinsic layout, wrapped controls and content inside the available inline dimension.",
+    "breakpoints": []
+  },
+  "slots": [
+    "references",
+    "notes"
+  ],
+  "examples": [
+    {
+      "id": "footnotes-default",
+      "name": "Default example",
+      "props": {},
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "footnotes-repeated-reference",
+      "name": "repeated reference",
+      "props": {},
+      "htmlFile": "example-repeated-reference.html"
+    }
+  ],
+  "propertyContracts": {},
+  "variantContracts": {
+    "default": {
+      "kind": "alias",
+      "binding": null,
+      "aliasOf": "base",
+      "example": "footnotes-default",
+      "notes": "Canonical authored example."
+    },
+    "repeated-reference": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "footnotes-repeated-reference",
+      "notes": "Use the concrete markup in the second example."
+    }
+  },
+  "slotContracts": {
+    "references": {
+      "owner": "consumer",
+      "content": "Native fragment links with unique reference IDs and meaningful names.",
+      "example": "example.html"
+    },
+    "notes": {
+      "owner": "consumer",
+      "content": "An ordered set of notes with matching IDs and optional return links.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Carry source information or parenthetical explanations outside the main reading flow.",
+    "avoid": "Use ordinary inline links for references that do not need a numbered explanatory note."
+  }
+}

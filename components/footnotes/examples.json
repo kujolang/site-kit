@@ -1,0 +1,14 @@
+[
+  {
+    "id": "footnotes-default",
+    "name": "Default example",
+    "props": {},
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "footnotes-repeated-reference",
+    "name": "repeated reference",
+    "props": {},
+    "htmlFile": "example-repeated-reference.html"
+  }
+]

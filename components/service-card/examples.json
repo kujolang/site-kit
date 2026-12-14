@@ -1,0 +1,14 @@
+[
+  {
+    "id": "service-card-default",
+    "name": "Default example",
+    "props": {},
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "service-card-with-icon",
+    "name": "with icon",
+    "props": {},
+    "htmlFile": "example-with-icon.html"
+  }
+]

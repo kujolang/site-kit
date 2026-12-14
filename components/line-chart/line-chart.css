@@ -1,0 +1,54 @@
+@layer components {
+  .sk-chart {
+    --sitekit-series-first: var(--sk-text-primary);
+    --sitekit-series-second: var(--sk-text-secondary);
+    --sitekit-series-third: var(--sk-text-success);
+    --sitekit-series-fourth: var(--sk-text-danger);
+    display: grid;
+    gap: var(--sk-space-3);
+    min-inline-size: 0;
+    margin: 0;
+    color: var(--sk-text-primary);
+    overflow-wrap: anywhere;
+  }
+
+  .sk-chart__plot > svg {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    max-block-size: 28rem;
+    overflow: hidden;
+    background: var(--sk-surface-card);
+  }
+
+  .sk-chart__grid { stroke: var(--sk-border-default); stroke-width: 1; opacity: .45; }
+  .sk-chart__zero { stroke: var(--sk-text-secondary); stroke-width: 1.5; }
+  .sk-chart__label { fill: var(--sk-text-primary); font-size: var(--sk-type-size-sm); }
+  .sk-chart__mark { fill: var(--sitekit-series, var(--sitekit-series-first)); stroke: var(--sk-surface-card); stroke-width: 1; }
+  .sk-chart__line { fill: none; stroke: var(--sitekit-series, var(--sitekit-series-first)); stroke-width: 3; }
+  .sk-chart__area { fill: var(--sitekit-series, var(--sitekit-series-first)); opacity: .22; }
+  .sk-chart__segment { fill: none; stroke: var(--sitekit-series, var(--sitekit-series-first)); }
+  .sk-chart__track { stroke: var(--sk-border-default); opacity: .35; }
+
+  .sk-chart [data-series="0"] { --sitekit-series: var(--sitekit-series-first); }
+  .sk-chart [data-series="1"] { --sitekit-series: var(--sitekit-series-second); stroke-dasharray: 7 3; }
+  .sk-chart [data-series="2"] { --sitekit-series: var(--sitekit-series-third); stroke-dasharray: 2 4; }
+  .sk-chart [data-series="3"] { --sitekit-series: var(--sitekit-series-fourth); stroke-dasharray: 10 4 2 4; }
+
+  .sk-chart__segment[data-series] { stroke-dasharray: var(--sitekit-dash, none); }
+  .sk-chart [data-chart-selected] { stroke: var(--sk-focus-ring); stroke-width: 3; }
+
+  .sk-chart__data { max-inline-size: 100%; overflow-x: auto; }
+  .sk-chart__data table { border-collapse: collapse; inline-size: 100%; }
+  .sk-chart__data :is(th, td) { padding: var(--sk-space-2); text-align: start; border-block-end: var(--sk-border-1) solid var(--sk-border-default); }
+  .sk-chart__data:focus-visible { outline: var(--sk-focus-width) solid var(--sk-focus-ring); outline-offset: var(--sk-focus-offset); }
+  .sk-chart__inspector { display: grid; gap: var(--sk-space-2); }
+  .sk-chart__inspector[hidden] { display: none; }
+
+  @media (forced-colors: active) {
+    .sk-chart__mark { fill: CanvasText; stroke: Canvas; }
+    .sk-chart__line, .sk-chart__segment, .sk-chart__zero, .sk-chart__grid { stroke: CanvasText; }
+    .sk-chart__area, .sk-chart__label { fill: CanvasText; }
+    .sk-chart [data-chart-selected] { stroke: Highlight; }
+  }
+}

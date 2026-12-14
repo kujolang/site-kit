@@ -1,0 +1,24 @@
+@layer components {
+  .sk-case-study-card {
+    display: grid;
+    min-inline-size: 0;
+    gap: var(--sk-space-4);
+    padding: var(--sk-component-card-padding);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    background: var(--sk-surface-card);
+    overflow-wrap: anywhere;
+  }
+  .sk-case-study-card :is(h2, h3, p, dl, dd, figure) { margin: 0; }
+  .sk-case-study-card__context { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sk-space-2); }
+  .sk-case-study-card__context + :is(h2, h3) { margin-block-start: var(--sk-space-2); }
+  .sk-case-study-card__body { display: grid; gap: var(--sk-space-2); }
+  .sk-case-study-card__results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13em), 1fr));
+    gap: var(--sk-space-3);
+    padding-block-start: var(--sk-space-3);
+    border-block-start: var(--sk-border-1) solid var(--sk-border-default);
+  }
+  .sk-case-study-card__results dd { font-weight: var(--sk-type-weight-bold); }
+  .sk-case-study-card img { display: block; max-inline-size: 100%; block-size: auto; }
+}

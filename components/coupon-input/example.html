@@ -1,0 +1,12 @@
+<form class="sk-coupon-input sk-form" method="post">
+  <fieldset data-sk-coupon-controls disabled>
+  <label for="coupon-code">Discount code</label>
+  <div class="sk-coupon-input__actions">
+    <input class="sk-text-input" type="text" id="coupon-code" name="coupon" maxlength="80" autocomplete="off" aria-describedby="coupon-help">
+    <button class="sk-button" name="action" value="apply">Apply</button>
+    <button class="sk-button" name="action" value="remove" data-variant="secondary">Remove</button>
+  </div>
+  </fieldset>
+  <p id="coupon-help">The checkout application supplies the result and applies any discount.</p>
+  <p role="status" data-sk-coupon-result></p>
+</form>

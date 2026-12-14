@@ -1,0 +1,10 @@
+[
+  {
+    "id": "agent-card-default",
+    "name": "Local workspace reference",
+    "props": {
+      "label": "Document reviewer"
+    },
+    "htmlFile": "example.html"
+  }
+]

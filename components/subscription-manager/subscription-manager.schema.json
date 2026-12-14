@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Subscription Manager",
+  "category": "Commerce",
+  "classification": "static-composition",
+  "description": "Present billing, renewal, usage and cancellation state.",
+  "props": {
+    "title": "string"
+  },
+  "requiredFields": [
+    "title"
+  ],
+  "variants": [],
+  "slots": [
+    "content",
+    "actions"
+  ],
+  "tokenDependencies": [
+    "space.2",
+    "space.3",
+    "space.4",
+    "space.5",
+    "space.12",
+    "border.1",
+    "border.default",
+    "surface.card",
+    "text.secondary",
+    "type.weight.bold"
+  ],
+  "accessibility": {
+    "semantics": "Use native sections, headings and form, list or table markup for its content.",
+    "keyboard": "Native links, disclosures and fields operate in normal Tab order.",
+    "focus": "Preserve visible focus on interactive descendants.",
+    "notes": [
+      "Application data determines commercial outcomes and labels."
+    ]
+  },
+  "responsive": {
+    "strategy": "Use wrapped native relationships and labeled scrollable regions for wide records.",
+    "breakpoints": [
+      "md"
+    ]
+  },
+  "examples": [
+    {
+      "id": "subscription-manager-default",
+      "name": "Reference",
+      "props": {
+        "title": "Studio plan"
+      },
+      "htmlFile": "example.html"
+    }
+  ],
+  "propertyContracts": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-subscription-manager",
+        "html": "Visible component name or value"
+      },
+      "stateOwner": "consumer",
+      "example": "Studio plan"
+    }
+  },
+  "variantContracts": {},
+  "slotContracts": {
+    "content": {
+      "owner": "consumer",
+      "content": "Visible commercial information.",
+      "example": "example.html"
+    },
+    "actions": {
+      "owner": "consumer",
+      "content": "Optional native links or form controls for consumer-owned actions.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Use Subscription Manager for a current customer plan and Pricing Table to compare new plans.",
+    "avoid": "Use a simpler pattern when its commercial semantics already match the page."
+  }
+}

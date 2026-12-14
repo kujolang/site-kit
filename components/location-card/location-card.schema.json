@@ -1,0 +1,98 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Location Card",
+  "description": "A branch or office summary with contact details, directions, and accessibility information.",
+  "category": "Content",
+  "classification": "static-composition",
+  "props": {},
+  "variants": [
+    "default",
+    "map-preview"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use authored native elements and preserve relationships between headings, descriptions, links and data.",
+    "keyboard": "Links and controls follow native focus and activation order.",
+    "focus": "Preserve SiteKit focus styling on native controls and fragment targets.",
+    "notes": [
+      "Use actual location-specific access information. A map preview is optional and never the only directions. Avoid embedding tracking services. If you link to a mapping site, preserve a plain text address and usable contact information."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "border.subtle",
+    "component.card.padding",
+    "space.2",
+    "space.3",
+    "space.4",
+    "surface.card"
+  ],
+  "responsive": {
+    "strategy": "Use intrinsic layout, wrapped controls and content inside the available inline dimension.",
+    "breakpoints": []
+  },
+  "slots": [
+    "identity",
+    "address",
+    "access",
+    "actions"
+  ],
+  "examples": [
+    {
+      "id": "location-card-default",
+      "name": "Default example",
+      "props": {},
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "location-card-map-preview",
+      "name": "map preview",
+      "props": {},
+      "htmlFile": "example-map-preview.html"
+    }
+  ],
+  "propertyContracts": {},
+  "variantContracts": {
+    "default": {
+      "kind": "alias",
+      "binding": null,
+      "aliasOf": "base",
+      "example": "location-card-default",
+      "notes": "Canonical authored example."
+    },
+    "map-preview": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "location-card-map-preview",
+      "notes": "Use the concrete markup in the second example."
+    }
+  },
+  "slotContracts": {
+    "identity": {
+      "owner": "consumer",
+      "content": "Location name and optional local image or map preview.",
+      "example": "example.html"
+    },
+    "address": {
+      "owner": "consumer",
+      "content": "Contact details for the represented business location.",
+      "example": "example.html"
+    },
+    "access": {
+      "owner": "consumer",
+      "content": "Text directions and accessibility notes.",
+      "example": "example.html"
+    },
+    "actions": {
+      "owner": "consumer",
+      "content": "Ordinary links to directions and contact.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Help a visitor identify a physical location and plan how to get there.",
+    "avoid": "Use Business Hours alone for an opening-hours schedule or a general Card for a location with no visit information."
+  }
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "approval-panel-default",
+    "name": "Local workspace reference",
+    "props": {
+      "label": "Review the documentation rename"
+    },
+    "htmlFile": "example.html"
+  }
+]

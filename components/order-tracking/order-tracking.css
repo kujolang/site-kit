@@ -1,0 +1,7 @@
+@layer components {
+  .sk-order-tracking { display: grid; gap: var(--sk-space-3); overflow-wrap: anywhere; }
+  .sk-order-tracking :is(h2, p) { margin: 0; }
+  .sk-order-tracking header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sk-space-3); }
+  .sk-order-tracking__milestones { padding-inline-start: var(--sk-space-5); }
+  .sk-order-tracking [aria-current="step"] { font-weight: var(--sk-type-weight-bold); }
+}

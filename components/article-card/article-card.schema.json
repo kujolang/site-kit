@@ -1,0 +1,98 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Article Card",
+  "description": "An article teaser with a headline, excerpt, image, and editorial metadata.",
+  "category": "Content",
+  "classification": "static-composition",
+  "props": {},
+  "variants": [
+    "default",
+    "featured"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use authored native elements and preserve relationships between headings, descriptions, links and data.",
+    "keyboard": "Links and controls follow native focus and activation order.",
+    "focus": "Preserve SiteKit focus styling on native controls and fragment targets.",
+    "notes": [
+      "Keep the heading link clear even when images fail to load. Supply alternative text appropriate to the story. Do not wrap the whole card in an anchor when author, category, or related controls also have destinations."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "component.card.padding",
+    "font.mono",
+    "space.2",
+    "space.3",
+    "surface.card",
+    "type.size.xs"
+  ],
+  "responsive": {
+    "strategy": "Use intrinsic layout, wrapped controls and content inside the available inline dimension.",
+    "breakpoints": []
+  },
+  "slots": [
+    "media",
+    "headline",
+    "excerpt",
+    "metadata"
+  ],
+  "examples": [
+    {
+      "id": "article-card-default",
+      "name": "Default example",
+      "props": {},
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "article-card-featured",
+      "name": "featured",
+      "props": {},
+      "htmlFile": "example-featured.html"
+    }
+  ],
+  "propertyContracts": {},
+  "variantContracts": {
+    "default": {
+      "kind": "alias",
+      "binding": null,
+      "aliasOf": "base",
+      "example": "article-card-default",
+      "notes": "Canonical authored example."
+    },
+    "featured": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "article-card-featured",
+      "notes": "Use the concrete markup in the second example."
+    }
+  },
+  "slotContracts": {
+    "media": {
+      "owner": "consumer",
+      "content": "Optional informative or decorative lead image with intrinsic dimensions.",
+      "example": "example.html"
+    },
+    "headline": {
+      "owner": "consumer",
+      "content": "A meaningful heading link to the article.",
+      "example": "example.html"
+    },
+    "excerpt": {
+      "owner": "consumer",
+      "content": "An editorial summary that stands without the destination.",
+      "example": "example.html"
+    },
+    "metadata": {
+      "owner": "consumer",
+      "content": "Category, author, publication date, and reading time as applicable.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Preview a single article in a publication, featured story list, or results page.",
+    "avoid": "Use Recent Posts for a ready-made list or Card for generic application summaries."
+  }
+}

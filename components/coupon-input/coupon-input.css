@@ -1,0 +1,7 @@
+@layer components {
+  .sk-coupon-input { min-inline-size: 0; }
+  .sk-coupon-input fieldset { padding: 0; border: 0; min-inline-size: 0; }
+  .sk-coupon-input__actions { display: flex; flex-wrap: wrap; gap: var(--sk-space-2); }
+  .sk-coupon-input__actions input { max-inline-size: 100%; }
+  .sk-coupon-input [data-sk-coupon-result]:empty { display: none; }
+}

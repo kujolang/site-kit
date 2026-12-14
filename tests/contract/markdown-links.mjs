@@ -30,8 +30,25 @@ function markdownFiles() {
 const markdown = markdownFiles();
 const broken = [];
 
+function withoutCode(source) {
+  let open = null;
+  const lines = source.split('\n').map((line) => {
+    const fence = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+    if (open) {
+      if (fence && fence[1][0] === open[0] && fence[1].length >= open.length && !fence[2].trim()) open = null;
+      return '';
+    }
+    if (fence) {
+      open = fence[1];
+      return '';
+    }
+    return line;
+  });
+  return lines.join('\n').replace(/(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g, '');
+}
+
 for (const file of markdown) {
-  const source = fs.readFileSync(path.join(root, file), 'utf8');
+  const source = withoutCode(fs.readFileSync(path.join(root, file), 'utf8'));
   for (const match of source.matchAll(/!?\[[^\]]*\]\(([^)]+)\)/g)) {
     let target = match[1].trim().replace(/^<|>$/g, '').split(/\s+["']/)[0];
     if (!target || target.startsWith('#') || /^(https?:|mailto:|tel:|data:)/i.test(target)) continue;

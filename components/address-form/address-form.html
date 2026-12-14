@@ -1,0 +1,18 @@
+<fieldset class="sk-address-form sk-fieldset">
+  <legend>Delivery address</legend>
+  <label for="address-country">Country or territory</label>
+  <select class="sk-select" name="country" id="address-country" autocomplete="shipping country" data-sk-address-country required>
+    <option value="">Select a country</option><option value="CA">Canada</option><option value="GB">United Kingdom</option><option value="US">United States</option>
+  </select>
+  <label for="address-name">Recipient name</label>
+  <input class="sk-text-input" type="text" name="name" id="address-name" autocomplete="shipping name" required>
+  <label for="address-street">Street address</label>
+  <textarea class="sk-textarea" name="street" id="address-street" autocomplete="shipping street-address" rows="2" required></textarea>
+  <label for="address-city">City or locality</label>
+  <input class="sk-text-input" type="text" name="city" id="address-city" autocomplete="shipping address-level2" required>
+  <div data-sk-address-row="region"><label for="address-region">State, province or region</label>
+    <input class="sk-text-input" type="text" name="region" id="address-region" autocomplete="shipping address-level1"></div>
+  <div data-sk-address-row="postal"><label for="address-postal">Postal code</label>
+    <input class="sk-text-input" type="text" name="postal" id="address-postal" autocomplete="shipping postal-code"></div>
+  <p role="status" data-sk-address-status></p>
+</fieldset>

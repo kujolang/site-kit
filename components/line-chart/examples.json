@@ -1,0 +1,10 @@
+[
+  {
+    "id": "line-chart-default",
+    "name": "Monthly net change",
+    "props": {
+      "title": "Monthly net change"
+    },
+    "htmlFile": "example.html"
+  }
+]

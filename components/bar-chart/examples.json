@@ -1,0 +1,55 @@
+[
+  {
+    "id": "bar-chart-default",
+    "name": "Work by department",
+    "props": {
+      "title": "Work by department"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "bar-chart-horizontal",
+    "name": "horizontal Bar Chart",
+    "props": {
+      "title": "Work by department",
+      "variant": "horizontal"
+    },
+    "htmlFile": "example-horizontal.html"
+  },
+  {
+    "id": "bar-chart-stacked",
+    "name": "stacked Bar Chart",
+    "props": {
+      "title": "Work by department",
+      "variant": "stacked"
+    },
+    "htmlFile": "example-stacked.html"
+  },
+  {
+    "id": "bar-chart-proportional",
+    "name": "proportional Bar Chart",
+    "props": {
+      "title": "Work by department",
+      "variant": "proportional"
+    },
+    "htmlFile": "example-proportional.html"
+  },
+  {
+    "id": "bar-chart-horizontalstacked",
+    "name": "horizontal-stacked Bar Chart",
+    "props": {
+      "title": "Work by department",
+      "variant": "horizontal-stacked"
+    },
+    "htmlFile": "example-horizontalstacked.html"
+  },
+  {
+    "id": "bar-chart-horizontalproportional",
+    "name": "horizontal-proportional Bar Chart",
+    "props": {
+      "title": "Work by department",
+      "variant": "horizontal-proportional"
+    },
+    "htmlFile": "example-horizontalproportional.html"
+  }
+]

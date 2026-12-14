@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Verification Gate",
+  "category": "Tools",
+  "classification": "progressively-enhanced",
+  "description": "A set of required verification checks and a conservative derived overall status.",
+  "props": {
+    "label": "string"
+  },
+  "requiredFields": [
+    "label"
+  ],
+  "variants": [],
+  "slots": [
+    "heading",
+    "content",
+    "actions"
+  ],
+  "tokenDependencies": [
+    "space.2",
+    "space.3",
+    "space.4",
+    "space.5",
+    "border.1",
+    "border.default",
+    "surface.card",
+    "type.weight.bold",
+    "text.success",
+    "text.danger"
+  ],
+  "accessibility": {
+    "semantics": "Named section with a list of checks and a polite overall status.",
+    "keyboard": "Tab reaches individual evidence links while the overall status is announced when it changes.",
+    "focus": "Preserve visible focus on interactive descendants.",
+    "notes": [
+      "Keep externally supplied outcomes distinct from local presentation state."
+    ]
+  },
+  "responsive": {
+    "strategy": "Content wraps and the header reflows without changing source order.",
+    "breakpoints": [
+      "md"
+    ]
+  },
+  "examples": [
+    {
+      "id": "verification-gate-default",
+      "name": "Local workspace reference",
+      "props": {
+        "label": "Documentation release gate"
+      },
+      "htmlFile": "example.html"
+    }
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-verification-gate",
+        "html": "Visible section heading associated by aria-labelledby"
+      },
+      "stateOwner": "consumer",
+      "example": "Documentation release gate"
+    }
+  },
+  "variantContracts": {},
+  "slotContracts": {
+    "heading": {
+      "owner": "consumer",
+      "content": "Named record and optional text status.",
+      "example": "example.html"
+    },
+    "content": {
+      "owner": "consumer",
+      "content": "Structured visible details and supporting evidence.",
+      "example": "example.html"
+    },
+    "actions": {
+      "owner": "consumer",
+      "content": "Optional application-owned navigation or decision controls.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Show which verification checks are ready, unresolved or failed and link to their supporting evidence.",
+    "avoid": "Use Evidence Receipt for a single artifact and Approval Panel for a human decision."
+  }
+}

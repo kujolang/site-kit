@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Changelog",
+  "description": "A dated release history grouped by version and change category.",
+  "category": "Content",
+  "classification": "static-composition",
+  "props": {
+    "layout": "default|compact"
+  },
+  "variants": [
+    "default",
+    "compact"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use authored native elements and preserve relationships between headings, descriptions, links and data.",
+    "keyboard": "Links and controls follow native focus and activation order.",
+    "focus": "Preserve SiteKit focus styling on native controls and fragment targets.",
+    "notes": [
+      "Publish only real release history with stable entry IDs. Keep source links local or explicitly trusted. Apps can filter category groups using the authored data-change-category values, preserving heading order and making the unfiltered history available."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "space.2",
+    "space.3",
+    "space.4",
+    "space.5"
+  ],
+  "responsive": {
+    "strategy": "Use intrinsic layout, wrapped controls and content inside the available inline dimension.",
+    "breakpoints": []
+  },
+  "slots": [
+    "entries",
+    "categories",
+    "references"
+  ],
+  "examples": [
+    {
+      "id": "changelog-default",
+      "name": "Default example",
+      "props": {
+        "layout": "default"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "changelog-compact",
+      "name": "compact",
+      "props": {
+        "layout": "compact"
+      },
+      "htmlFile": "example-compact.html"
+    }
+  ],
+  "propertyContracts": {
+    "layout": {
+      "type": "string",
+      "required": false,
+      "default": "default",
+      "allowedValues": [
+        "default",
+        "compact"
+      ],
+      "binding": {
+        "selector": ".sk-changelog",
+        "html": "data-layout"
+      },
+      "stateOwner": "consumer",
+      "example": "compact"
+    }
+  },
+  "variantContracts": {
+    "default": {
+      "kind": "alias",
+      "binding": null,
+      "aliasOf": "base",
+      "example": "changelog-default",
+      "notes": "Canonical authored example."
+    },
+    "compact": {
+      "kind": "implemented",
+      "binding": ".sk-changelog[data-layout=\"compact\"]",
+      "aliasOf": null,
+      "example": "changelog-compact"
+    }
+  },
+  "slotContracts": {
+    "entries": {
+      "owner": "consumer",
+      "content": "Ordered release entries with version headings, dates and anchored IDs.",
+      "example": "example.html"
+    },
+    "categories": {
+      "owner": "consumer",
+      "content": "Named groups such as Added, Changed or Fixed with semantic lists.",
+      "example": "example.html"
+    },
+    "references": {
+      "owner": "consumer",
+      "content": "Optional source, migration or release-note links.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Publish chronological software, product or operational release changes.",
+    "avoid": "Use Roadmap for planned work and Timeline for general event history."
+  }
+}

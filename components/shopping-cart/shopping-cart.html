@@ -1,0 +1,22 @@
+<section class="sk-shopping-cart" aria-labelledby="cart-title">
+  <header><h2 id="cart-title">Your cart</h2><p role="status" data-sk-cart-status>2 items</p></header>
+  <form class="sk-form" method="get" action="#cart-summary">
+    <ul class="sk-shopping-cart__lines" role="list">
+      <li data-sk-cart-line data-unit-minor="2400">
+        <h3>Field notes journal</h3><p>$24.00 USD each</p>
+        <label for="cart-journal">Journal quantity</label><input class="sk-text-input" id="cart-journal" name="journal" type="number" value="1" min="1" max="20" data-sk-cart-quantity required>
+        <p>Line total <output data-sk-cart-line-total>$24.00</output></p>
+        <button class="sk-button" data-variant="secondary" type="submit" name="remove" value="journal" data-sk-cart-remove>Remove journal</button>
+      </li>
+      <li data-sk-cart-line data-unit-minor="650">
+        <h3>Refill card set</h3><p>$6.50 USD each</p>
+        <label for="cart-refill">Refill quantity</label><input class="sk-text-input" id="cart-refill" name="refill" type="number" value="1" min="1" max="20" data-sk-cart-quantity required>
+        <p>Line total <output data-sk-cart-line-total>$6.50</output></p>
+        <button class="sk-button" data-variant="secondary" type="submit" name="remove" value="refill" data-sk-cart-remove>Remove refill set</button>
+      </li>
+    </ul>
+    <p data-sk-cart-empty hidden>Your cart is empty.</p>
+    <div id="cart-summary"><p>Discount <output data-sk-cart-discount>$0.00</output></p><p>Estimated subtotal <output data-sk-cart-total>$30.50</output></p>
+      <p>Final charges and availability are confirmed at checkout.</p><button class="sk-button" data-sk-cart-checkout>Review order</button></div>
+  </form>
+</section>

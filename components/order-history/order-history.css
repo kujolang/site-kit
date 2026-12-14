@@ -1,0 +1,5 @@
+@layer components {
+  .sk-order-history { display: grid; gap: var(--sk-space-3); min-inline-size: 0; }
+  .sk-order-history__table { overflow-x: auto; }
+  .sk-order-history__table td { overflow-wrap: anywhere; }
+}

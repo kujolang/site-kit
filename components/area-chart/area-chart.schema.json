@@ -1,0 +1,137 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Area Chart",
+  "category": "Data Display",
+  "classification": "advanced-optional-module",
+  "optionalModuleOwner": "line-chart",
+  "description": "Show series against a shared baseline; use the stacked example for contributions.",
+  "props": {
+    "title": "string",
+    "variant": "stacked"
+  },
+  "requiredFields": [
+    "title"
+  ],
+  "variants": [
+    "default",
+    "stacked"
+  ],
+  "slots": [
+    "caption",
+    "plot",
+    "inspector",
+    "data"
+  ],
+  "tokenDependencies": [
+    "text.primary",
+    "text.secondary",
+    "text.success",
+    "text.danger",
+    "surface.card",
+    "border.default",
+    "space.2",
+    "space.3",
+    "type.size.sm",
+    "focus.ring",
+    "focus.width",
+    "focus.offset"
+  ],
+  "accessibility": {
+    "semantics": "Named figure with an SVG visual and a native data table carrying equivalent values in reading order.",
+    "keyboard": "Use normal table-reading commands or focus the optional native range control and move through plotted values with arrow keys.",
+    "focus": "Preserve visible focus on interactive descendants.",
+    "notes": [
+      "Always maintain matching values between the visual and table. Empty or missing readings use a dash, which is omitted from the rendered marks."
+    ]
+  },
+  "responsive": {
+    "strategy": "A scalable SVG fits its container. The underlying table scrolls in a labeled keyboard-accessible region when necessary.",
+    "breakpoints": [
+      "md"
+    ]
+  },
+  "examples": [
+    {
+      "id": "area-chart-default",
+      "name": "Hours saved",
+      "props": {
+        "title": "Hours saved"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "area-chart-stacked",
+      "name": "stacked Area Chart",
+      "props": {
+        "title": "Hours saved",
+        "variant": "stacked"
+      },
+      "htmlFile": "example-stacked.html"
+    }
+  ],
+  "propertyContracts": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-area-chart figcaption",
+        "html": "Visible figure title"
+      },
+      "stateOwner": "consumer",
+      "example": "Hours saved"
+    },
+    "variant": {
+      "type": "string",
+      "required": false,
+      "default": null,
+      "allowedValues": [
+        "stacked"
+      ],
+      "binding": {
+        "selector": ".sk-area-chart",
+        "html": "data-variant"
+      },
+      "stateOwner": "consumer",
+      "example": "stacked"
+    }
+  },
+  "variantContracts": {
+    "default": {
+      "kind": "alias",
+      "aliasOf": "base",
+      "binding": null
+    },
+    "stacked": {
+      "kind": "composition",
+      "example": "area-chart-stacked"
+    }
+  },
+  "slotContracts": {
+    "caption": {
+      "owner": "consumer",
+      "content": "Visible figure caption and series names.",
+      "example": "example.html"
+    },
+    "plot": {
+      "owner": "consumer",
+      "content": "SVG visualization or a static rendering of the same values.",
+      "example": "example.html"
+    },
+    "inspector": {
+      "owner": "consumer",
+      "content": "Optional native range and text output.",
+      "example": "example.html"
+    },
+    "data": {
+      "owner": "consumer",
+      "content": "Keyboard-accessible table with row and column headings.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Show series against a shared baseline; use the stacked example for contributions.",
+    "avoid": "Use Line Chart when fills would obscure close series values."
+  }
+}

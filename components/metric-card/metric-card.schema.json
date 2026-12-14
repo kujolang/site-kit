@@ -1,0 +1,153 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Metric Card",
+  "category": "Data Display",
+  "classification": "static-composition",
+  "description": "A measured KPI with units, explanatory context and direction-independent comparison outcomes.",
+  "props": {
+    "title": "string",
+    "value": "number",
+    "outcome": "neutral|positive|negative"
+  },
+  "requiredFields": [
+    "title",
+    "value"
+  ],
+  "variants": [
+    "positive",
+    "negative",
+    "neutral"
+  ],
+  "slots": [
+    "heading",
+    "comparison",
+    "trend"
+  ],
+  "tokenDependencies": [
+    "space.3",
+    "space.4",
+    "border.1",
+    "border.default",
+    "surface.card",
+    "type.size.2xl",
+    "type.weight.bold",
+    "text.success",
+    "text.danger"
+  ],
+  "accessibility": {
+    "semantics": "Named article, semantic data value and plain-language comparison.",
+    "keyboard": "Text follows DOM order. A composed Sparkline retains its own native data region.",
+    "focus": "Preserve visible focus on interactive descendants.",
+    "notes": [
+      "A directional change and an application-defined outcome are separate fields."
+    ]
+  },
+  "responsive": {
+    "strategy": "Card fits its container and wraps long values and comparison text.",
+    "breakpoints": [
+      "md"
+    ]
+  },
+  "examples": [
+    {
+      "id": "metric-card-default",
+      "name": "Latency improvement",
+      "props": {
+        "title": "Median response time",
+        "value": 18,
+        "outcome": "positive"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "metric-card-trend",
+      "name": "KPI with static trend",
+      "props": {
+        "title": "Completed transfers",
+        "value": 127,
+        "outcome": "neutral"
+      },
+      "htmlFile": "example-trend.html"
+    }
+  ],
+  "propertyContracts": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-metric-card h2",
+        "html": "Named metric heading"
+      },
+      "stateOwner": "consumer",
+      "example": "Median response time"
+    },
+    "value": {
+      "type": "number",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-metric-card__value data",
+        "html": "Raw value attribute and formatted text"
+      },
+      "stateOwner": "consumer",
+      "example": 18
+    },
+    "outcome": {
+      "type": "string",
+      "required": false,
+      "default": "neutral",
+      "allowedValues": [
+        "neutral",
+        "positive",
+        "negative"
+      ],
+      "binding": {
+        "selector": ".sk-metric-card__comparison",
+        "html": "data-outcome"
+      },
+      "stateOwner": "consumer",
+      "example": "positive"
+    }
+  },
+  "variantContracts": {
+    "positive": {
+      "kind": "implemented",
+      "binding": ".sk-metric-card__comparison[data-outcome=\"positive\"]",
+      "example": "metric-card-default"
+    },
+    "negative": {
+      "kind": "implemented",
+      "binding": ".sk-metric-card__comparison[data-outcome=\"negative\"]"
+    },
+    "neutral": {
+      "kind": "alias",
+      "aliasOf": "base",
+      "binding": null,
+      "example": "metric-card-trend"
+    }
+  },
+  "slotContracts": {
+    "heading": {
+      "owner": "consumer",
+      "content": "Named heading and measurement context.",
+      "example": "example.html"
+    },
+    "comparison": {
+      "owner": "consumer",
+      "content": "Period, direction and human-readable status.",
+      "example": "example.html"
+    },
+    "trend": {
+      "owner": "consumer",
+      "content": "Optional Sparkline visual and accessible data.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Show one KPI with a comparison interval and explicit outcome.",
+    "avoid": "Use Stats Bar for compact multi-metric snapshots or charts for detailed data."
+  }
+}

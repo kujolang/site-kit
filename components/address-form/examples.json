@@ -1,0 +1,10 @@
+[
+  {
+    "id": "address-form-default",
+    "name": "Reference",
+    "props": {
+      "title": "Delivery address"
+    },
+    "htmlFile": "example.html"
+  }
+]

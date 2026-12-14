@@ -1,0 +1,23 @@
+@layer components {
+  .sk-evidence-receipt {
+    display: grid;
+    gap: var(--sk-space-3);
+    min-inline-size: 0;
+    padding: var(--sk-space-4);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    background: var(--sk-surface-card);
+    overflow-wrap: anywhere;
+  }
+
+  .sk-evidence-receipt header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--sk-space-3);
+  }
+
+  .sk-evidence-receipt :is(h2, h3, p, dl, dd) { margin: 0; }
+  .sk-evidence-receipt dt { font-weight: var(--sk-type-weight-bold); }
+  .sk-evidence-receipt dl { display: grid; gap: var(--sk-space-3); }
+}

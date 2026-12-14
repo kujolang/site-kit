@@ -1,0 +1,15 @@
+@layer components {
+  .sk-footnotes {
+    display: grid;
+    gap: var(--sk-space-3);
+    min-inline-size: 0;
+    padding-block-start: var(--sk-space-4);
+    border-block-start: var(--sk-border-1) solid var(--sk-border-default);
+    overflow-wrap: anywhere;
+  }
+  .sk-footnotes :is(h2, h3, ol, p) { margin: 0; }
+  .sk-footnotes ol { padding-inline-start: var(--sk-space-5); }
+  .sk-footnotes li + li, .sk-footnotes li p + a { margin-block-start: var(--sk-space-2); }
+  .sk-footnotes__ref { padding-inline: var(--sk-space-1); }
+  .sk-footnotes li:target { background: var(--sk-surface-subtle); }
+}

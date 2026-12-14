@@ -1,0 +1,29 @@
+@layer components {
+  .sk-approval-panel {
+    display: grid;
+    gap: var(--sk-space-3);
+    min-inline-size: 0;
+    padding: var(--sk-space-4);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    background: var(--sk-surface-card);
+    overflow-wrap: anywhere;
+  }
+
+  .sk-approval-panel header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--sk-space-3);
+  }
+
+  .sk-approval-panel :is(h2, h3, p, dl, dd) { margin: 0; }
+  .sk-approval-panel dt { font-weight: var(--sk-type-weight-bold); }
+  .sk-approval-panel dl { display: grid; gap: var(--sk-space-3); }
+}
+
+@layer components {
+  .sk-approval-panel__actions { display: flex; flex-wrap: wrap; gap: var(--sk-space-2); }
+  .sk-approval-panel textarea { display: block; inline-size: 100%; }
+  .sk-approval-panel [aria-busy="true"] button { cursor: progress; }
+}

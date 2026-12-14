@@ -1,0 +1,14 @@
+[
+  {
+    "id": "author-bio-default",
+    "name": "Default example",
+    "props": {},
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "author-bio-short",
+    "name": "short",
+    "props": {},
+    "htmlFile": "example-short.html"
+  }
+]

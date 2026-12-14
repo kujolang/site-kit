@@ -1,0 +1,7 @@
+@layer components {
+  .sk-sparkline { min-inline-size: 0; }
+}
+
+@layer components {
+  .sk-sparkline .sk-chart__plot > svg { max-block-size: 8rem; }
+}

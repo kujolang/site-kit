@@ -1,0 +1,20 @@
+[
+  {
+    "id": "gauge-chart-default",
+    "name": "Queue capacity",
+    "props": {
+      "title": "Queue capacity",
+      "maximum": 100
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "gauge-chart-critical",
+    "name": "critical Gauge Chart",
+    "props": {
+      "title": "Queue capacity",
+      "maximum": 80
+    },
+    "htmlFile": "example-critical.html"
+  }
+]

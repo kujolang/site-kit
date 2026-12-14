@@ -1,0 +1,96 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Author Bio",
+  "description": "An author profile with identity, credentials, biography, and authored profile links.",
+  "category": "Content",
+  "classification": "static-composition",
+  "props": {},
+  "variants": [
+    "default",
+    "short"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use authored native elements and preserve relationships between headings, descriptions, links and data.",
+    "keyboard": "Links and controls follow native focus and activation order.",
+    "focus": "Preserve SiteKit focus styling on native controls and fragment targets.",
+    "notes": [
+      "Hide a decorative avatar when the same name is adjacent. If a portrait carries meaning beyond identifying the named author, provide meaningful alternative text. Label links with the destination or professional context."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "component.card.padding",
+    "space.3",
+    "surface.card",
+    "type.weight.bold"
+  ],
+  "responsive": {
+    "strategy": "Use intrinsic layout, wrapped controls and content inside the available inline dimension.",
+    "breakpoints": []
+  },
+  "slots": [
+    "avatar",
+    "identity",
+    "description",
+    "links"
+  ],
+  "examples": [
+    {
+      "id": "author-bio-default",
+      "name": "Default example",
+      "props": {},
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "author-bio-short",
+      "name": "short",
+      "props": {},
+      "htmlFile": "example-short.html"
+    }
+  ],
+  "propertyContracts": {},
+  "variantContracts": {
+    "default": {
+      "kind": "alias",
+      "binding": null,
+      "aliasOf": "base",
+      "example": "author-bio-default",
+      "notes": "Canonical authored example."
+    },
+    "short": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "author-bio-short",
+      "notes": "Use the concrete markup in the second example."
+    }
+  },
+  "slotContracts": {
+    "avatar": {
+      "owner": "consumer",
+      "content": "Optional author portrait or initials alongside the author's name.",
+      "example": "example.html"
+    },
+    "identity": {
+      "owner": "consumer",
+      "content": "Author name and optional role.",
+      "example": "example.html"
+    },
+    "description": {
+      "owner": "consumer",
+      "content": "Biography and credentials.",
+      "example": "example.html"
+    },
+    "links": {
+      "owner": "consumer",
+      "content": "Ordinary links to a website, author archive, or public profile.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Provide the identity and editorial background of an individual author.",
+    "avoid": "Use Avatar for a compact identity marker or Team Grid for a roster."
+  }
+}

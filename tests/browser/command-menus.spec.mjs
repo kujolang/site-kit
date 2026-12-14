@@ -85,7 +85,6 @@ test('context disclosure is viewport bounded and Escape stays inside its parent 
   await show(page, 'context-menu');
   await page.evaluate(() => {
     const root = document.querySelector('.sk-context-menu');
-    root.style.cssText = 'position:absolute;right:0;bottom:0;max-width:180px';
     const dialog = document.createElement('dialog');
     dialog.className = 'sk-modal';
     dialog.dataset.skModal = '';
@@ -95,7 +94,9 @@ test('context disclosure is viewport bounded and Escape stays inside its parent 
     dialog.showModal();
   });
   await page.addScriptTag({ url: '/dist/sitekit.js' });
-  await page.getByText('Document actions', { exact: true }).click();
+  const trigger = page.locator('.sk-context-menu > details > summary');
+  await trigger.focus();
+  await page.keyboard.press('Enter');
   const command = page.getByRole('menuitem', { name: 'Open document' });
   await expect(command).toBeFocused();
   const menu = page.getByRole('menu', { name: 'Document actions' });

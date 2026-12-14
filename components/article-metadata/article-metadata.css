@@ -1,0 +1,17 @@
+@layer components {
+  .sk-article-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    min-inline-size: 0;
+    gap: var(--sk-space-3) var(--sk-space-5);
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .sk-article-metadata[data-layout="compact"] { gap: var(--sk-space-2) var(--sk-space-3); }
+  .sk-article-metadata > div { min-inline-size: 0; }
+  .sk-article-metadata dt {
+    font-family: var(--sk-font-mono);
+    font-size: var(--sk-type-size-xs);
+  }
+  .sk-article-metadata dd { margin: 0; }
+}

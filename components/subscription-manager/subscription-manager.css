@@ -1,0 +1,7 @@
+@layer components {
+  .sk-subscription-manager { display: grid; gap: var(--sk-space-4); overflow-wrap: anywhere; }
+  .sk-subscription-manager header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sk-space-3); }
+  .sk-subscription-manager :is(h2, dl, dd) { margin: 0; }
+  .sk-subscription-manager dl { display: grid; gap: var(--sk-space-3); padding-block: var(--sk-space-3); border-block: var(--sk-border-1) solid var(--sk-border-default); }
+  .sk-subscription-manager dt { font-weight: var(--sk-type-weight-bold); }
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "heatmap-default",
+    "name": "Requests by weekday and shift",
+    "props": {
+      "title": "Requests by weekday and shift"
+    },
+    "htmlFile": "example.html"
+  }
+]

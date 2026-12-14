@@ -1,0 +1,10 @@
+[
+  {
+    "id": "shopping-cart-default",
+    "name": "Reference",
+    "props": {
+      "title": "Your cart"
+    },
+    "htmlFile": "example.html"
+  }
+]

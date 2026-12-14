@@ -1,0 +1,19 @@
+[
+  {
+    "id": "area-chart-default",
+    "name": "Hours saved",
+    "props": {
+      "title": "Hours saved"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "area-chart-stacked",
+    "name": "stacked Area Chart",
+    "props": {
+      "title": "Hours saved",
+      "variant": "stacked"
+    },
+    "htmlFile": "example-stacked.html"
+  }
+]

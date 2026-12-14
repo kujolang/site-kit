@@ -1,0 +1,18 @@
+[
+  {
+    "id": "article-metadata-default",
+    "name": "Default example",
+    "props": {
+      "layout": "inline"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "article-metadata-compact",
+    "name": "compact",
+    "props": {
+      "layout": "compact"
+    },
+    "htmlFile": "example-compact.html"
+  }
+]

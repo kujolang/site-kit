@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Heatmap",
+  "category": "Data Display",
+  "classification": "advanced-optional-module",
+  "optionalModuleOwner": "line-chart",
+  "description": "Compare activity density across two categorical axes.",
+  "props": {
+    "title": "string"
+  },
+  "requiredFields": [
+    "title"
+  ],
+  "variants": [],
+  "slots": [
+    "caption",
+    "plot",
+    "inspector",
+    "data"
+  ],
+  "tokenDependencies": [
+    "text.primary",
+    "text.secondary",
+    "text.success",
+    "text.danger",
+    "surface.card",
+    "border.default",
+    "space.2",
+    "space.3",
+    "type.size.sm",
+    "focus.ring",
+    "focus.width",
+    "focus.offset"
+  ],
+  "accessibility": {
+    "semantics": "Named figure with an SVG visual and a native data table carrying equivalent values in reading order.",
+    "keyboard": "Use normal table-reading commands or focus the optional native range control and move through plotted values with arrow keys.",
+    "focus": "Preserve visible focus on interactive descendants.",
+    "notes": [
+      "Always maintain matching values between the visual and table. Empty or missing readings use a dash, which is omitted from the rendered marks."
+    ]
+  },
+  "responsive": {
+    "strategy": "A scalable SVG fits its container. The underlying table scrolls in a labeled keyboard-accessible region when necessary.",
+    "breakpoints": [
+      "md"
+    ]
+  },
+  "examples": [
+    {
+      "id": "heatmap-default",
+      "name": "Requests by weekday and shift",
+      "props": {
+        "title": "Requests by weekday and shift"
+      },
+      "htmlFile": "example.html"
+    }
+  ],
+  "propertyContracts": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-heatmap figcaption",
+        "html": "Visible figure title"
+      },
+      "stateOwner": "consumer",
+      "example": "Requests by weekday and shift"
+    }
+  },
+  "variantContracts": {},
+  "slotContracts": {
+    "caption": {
+      "owner": "consumer",
+      "content": "Visible figure caption and series names.",
+      "example": "example.html"
+    },
+    "plot": {
+      "owner": "consumer",
+      "content": "SVG visualization or a static rendering of the same values.",
+      "example": "example.html"
+    },
+    "inspector": {
+      "owner": "consumer",
+      "content": "Optional native range and text output.",
+      "example": "example.html"
+    },
+    "data": {
+      "owner": "consumer",
+      "content": "Keyboard-accessible table with row and column headings.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Compare activity density across two categorical axes.",
+    "avoid": "Use Table for precise value comparisons and Bar Chart for single-axis data."
+  }
+}

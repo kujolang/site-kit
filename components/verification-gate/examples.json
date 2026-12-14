@@ -1,0 +1,10 @@
+[
+  {
+    "id": "verification-gate-default",
+    "name": "Local workspace reference",
+    "props": {
+      "label": "Documentation release gate"
+    },
+    "htmlFile": "example.html"
+  }
+]

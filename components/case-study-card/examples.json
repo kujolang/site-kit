@@ -1,0 +1,14 @@
+[
+  {
+    "id": "case-study-card-default",
+    "name": "Default example",
+    "props": {},
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "case-study-card-with-image",
+    "name": "with image",
+    "props": {},
+    "htmlFile": "example-with-image.html"
+  }
+]

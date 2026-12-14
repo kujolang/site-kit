@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Agent Card",
+  "category": "Tools",
+  "classification": "static-composition",
+  "description": "Agent identity, assigned work, capabilities and application-reported metrics.",
+  "props": {
+    "label": "string"
+  },
+  "requiredFields": [
+    "label"
+  ],
+  "variants": [],
+  "slots": [
+    "heading",
+    "content",
+    "actions"
+  ],
+  "tokenDependencies": [
+    "space.2",
+    "space.3",
+    "space.4",
+    "space.5",
+    "border.1",
+    "border.default",
+    "surface.card",
+    "type.weight.bold",
+    "text.success",
+    "text.danger"
+  ],
+  "accessibility": {
+    "semantics": "Article with a named heading, labeled metric pairs and a capabilities list.",
+    "keyboard": "Tab reaches native links and disclosure controls.",
+    "focus": "Preserve visible focus on interactive descendants.",
+    "notes": [
+      "Keep externally supplied outcomes distinct from local presentation state."
+    ]
+  },
+  "responsive": {
+    "strategy": "Content wraps and the header reflows without changing source order.",
+    "breakpoints": [
+      "md"
+    ]
+  },
+  "examples": [
+    {
+      "id": "agent-card-default",
+      "name": "Local workspace reference",
+      "props": {
+        "label": "Document reviewer"
+      },
+      "htmlFile": "example.html"
+    }
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-agent-card",
+        "html": "Visible section heading associated by aria-labelledby"
+      },
+      "stateOwner": "consumer",
+      "example": "Document reviewer"
+    }
+  },
+  "variantContracts": {},
+  "slotContracts": {
+    "heading": {
+      "owner": "consumer",
+      "content": "Named record and optional text status.",
+      "example": "example.html"
+    },
+    "content": {
+      "owner": "consumer",
+      "content": "Structured visible details and supporting evidence.",
+      "example": "example.html"
+    },
+    "actions": {
+      "owner": "consumer",
+      "content": "Optional application-owned navigation or decision controls.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Present an agent in a directory, operational workspace or review queue.",
+    "avoid": "Use Status Bar for environment indicators and Execution Trace for individual runs."
+  }
+}

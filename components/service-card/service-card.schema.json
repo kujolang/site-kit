@@ -1,0 +1,97 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Service Card",
+  "description": "A service offer with scope, included benefits, optional price, and a conversion action.",
+  "category": "Content",
+  "classification": "static-composition",
+  "props": {},
+  "variants": [
+    "default",
+    "with-icon"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use authored native elements and preserve relationships between headings, descriptions, links and data.",
+    "keyboard": "Links and controls follow native focus and activation order.",
+    "focus": "Preserve SiteKit focus styling on native controls and fragment targets.",
+    "notes": [
+      "Name the service and the conversion action in plain language. Show a currency, unit and any material pricing conditions. Use adjacent text to carry the meaning when an icon is decorative."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "component.card.padding",
+    "space.2",
+    "space.4",
+    "space.5",
+    "surface.card"
+  ],
+  "responsive": {
+    "strategy": "Use intrinsic layout, wrapped controls and content inside the available inline dimension.",
+    "breakpoints": []
+  },
+  "slots": [
+    "title",
+    "benefits",
+    "price",
+    "action"
+  ],
+  "examples": [
+    {
+      "id": "service-card-default",
+      "name": "Default example",
+      "props": {},
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "service-card-with-icon",
+      "name": "with icon",
+      "props": {},
+      "htmlFile": "example-with-icon.html"
+    }
+  ],
+  "propertyContracts": {},
+  "variantContracts": {
+    "default": {
+      "kind": "alias",
+      "binding": null,
+      "aliasOf": "base",
+      "example": "service-card-default",
+      "notes": "Canonical authored example."
+    },
+    "with-icon": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "service-card-with-icon",
+      "notes": "Use the concrete markup in the second example."
+    }
+  },
+  "slotContracts": {
+    "title": {
+      "owner": "consumer",
+      "content": "Service name with optional icon and description.",
+      "example": "example.html"
+    },
+    "benefits": {
+      "owner": "consumer",
+      "content": "A list of included work or deliverables.",
+      "example": "example.html"
+    },
+    "price": {
+      "owner": "consumer",
+      "content": "Optional indicative price and its billing unit.",
+      "example": "example.html"
+    },
+    "action": {
+      "owner": "consumer",
+      "content": "A link or button with a specific conversion purpose.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Help prospective customers understand one service and choose their next step.",
+    "avoid": "Use Pricing Table for comparing plans or Product Card for a stocked item with purchase options."
+  }
+}

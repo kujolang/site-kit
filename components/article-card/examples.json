@@ -1,0 +1,14 @@
+[
+  {
+    "id": "article-card-default",
+    "name": "Default example",
+    "props": {},
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "article-card-featured",
+    "name": "featured",
+    "props": {},
+    "htmlFile": "example-featured.html"
+  }
+]

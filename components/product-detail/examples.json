@@ -1,0 +1,10 @@
+[
+  {
+    "id": "product-detail-default",
+    "name": "Reference",
+    "props": {
+      "title": "Field notes journal"
+    },
+    "htmlFile": "example.html"
+  }
+]

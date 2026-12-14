@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Evidence Receipt",
+  "category": "Tools",
+  "classification": "static-composition",
+  "description": "Content-addressed receipt presentation with explicit provenance and an externally supplied verification result.",
+  "props": {
+    "label": "string"
+  },
+  "requiredFields": [
+    "label"
+  ],
+  "variants": [],
+  "slots": [
+    "heading",
+    "content",
+    "actions"
+  ],
+  "tokenDependencies": [
+    "space.2",
+    "space.3",
+    "space.4",
+    "space.5",
+    "border.1",
+    "border.default",
+    "surface.card",
+    "type.weight.bold",
+    "text.success",
+    "text.danger"
+  ],
+  "accessibility": {
+    "semantics": "Named article with native description pairs and a semantic timestamp.",
+    "keyboard": "Tab reaches artifact details and application export links.",
+    "focus": "Preserve visible focus on interactive descendants.",
+    "notes": [
+      "Keep externally supplied outcomes distinct from local presentation state."
+    ]
+  },
+  "responsive": {
+    "strategy": "Content wraps and the header reflows without changing source order.",
+    "breakpoints": [
+      "md"
+    ]
+  },
+  "examples": [
+    {
+      "id": "evidence-receipt-default",
+      "name": "Local workspace reference",
+      "props": {
+        "label": "Evidence receipt R-308"
+      },
+      "htmlFile": "example.html"
+    }
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-evidence-receipt",
+        "html": "Visible section heading associated by aria-labelledby"
+      },
+      "stateOwner": "consumer",
+      "example": "Evidence receipt R-308"
+    }
+  },
+  "variantContracts": {},
+  "slotContracts": {
+    "heading": {
+      "owner": "consumer",
+      "content": "Named record and optional text status.",
+      "example": "example.html"
+    },
+    "content": {
+      "owner": "consumer",
+      "content": "Structured visible details and supporting evidence.",
+      "example": "example.html"
+    },
+    "actions": {
+      "owner": "consumer",
+      "content": "Optional application-owned navigation or decision controls.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Present an artifact reference, supplied hash, timestamp and known integrity metadata together.",
+    "avoid": "Use Code Block for raw logs and Verification Gate for a check set."
+  }
+}

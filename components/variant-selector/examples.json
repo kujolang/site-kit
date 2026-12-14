@@ -1,0 +1,10 @@
+[
+  {
+    "id": "variant-selector-default",
+    "name": "Reference",
+    "props": {
+      "title": "Choose a journal version"
+    },
+    "htmlFile": "example.html"
+  }
+]

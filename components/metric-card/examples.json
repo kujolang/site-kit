@@ -1,0 +1,22 @@
+[
+  {
+    "id": "metric-card-default",
+    "name": "Latency improvement",
+    "props": {
+      "title": "Median response time",
+      "value": 18,
+      "outcome": "positive"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "metric-card-trend",
+    "name": "KPI with static trend",
+    "props": {
+      "title": "Completed transfers",
+      "value": 127,
+      "outcome": "neutral"
+    },
+    "htmlFile": "example-trend.html"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "coupon-input-default",
+    "name": "Reference",
+    "props": {
+      "title": "Discount code"
+    },
+    "htmlFile": "example.html"
+  }
+]

@@ -1,0 +1,6 @@
+@layer components {
+  .sk-address-form { display: grid; gap: var(--sk-space-2); min-inline-size: 0; }
+  .sk-address-form [data-sk-address-row] > :is(label, input) { display: block; }
+  .sk-address-form :is(input, textarea, select) { inline-size: 100%; }
+  .sk-address-form [data-sk-address-status]:empty { display: none; }
+}

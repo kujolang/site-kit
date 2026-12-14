@@ -1,0 +1,18 @@
+[
+  {
+    "id": "price-display-default",
+    "name": "Reference",
+    "props": {
+      "title": "Sale price"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "price-display-unit",
+    "name": "Unit range",
+    "props": {
+      "title": "Unit range"
+    },
+    "htmlFile": "example-unit.html"
+  }
+]

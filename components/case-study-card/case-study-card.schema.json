@@ -1,0 +1,98 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Case Study Card",
+  "description": "A concise customer project summary with a challenge, intervention, and documented outcome.",
+  "category": "Content",
+  "classification": "static-composition",
+  "props": {},
+  "variants": [
+    "default",
+    "with-image"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use authored native elements and preserve relationships between headings, descriptions, links and data.",
+    "keyboard": "Links and controls follow native focus and activation order.",
+    "focus": "Preserve SiteKit focus styling on native controls and fragment targets.",
+    "notes": [
+      "Give metrics a unit, comparison basis or observation period. Treat examples as synthetic. A customer endorsement, causality claim or public result requires approval and evidence from your own project."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "component.card.padding",
+    "space.2",
+    "space.3",
+    "space.4",
+    "surface.card",
+    "type.weight.bold"
+  ],
+  "responsive": {
+    "strategy": "Use intrinsic layout, wrapped controls and content inside the available inline dimension.",
+    "breakpoints": []
+  },
+  "slots": [
+    "context",
+    "narrative",
+    "outcomes",
+    "action"
+  ],
+  "examples": [
+    {
+      "id": "case-study-card-default",
+      "name": "Default example",
+      "props": {},
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "case-study-card-with-image",
+      "name": "with image",
+      "props": {},
+      "htmlFile": "example-with-image.html"
+    }
+  ],
+  "propertyContracts": {},
+  "variantContracts": {
+    "default": {
+      "kind": "alias",
+      "binding": null,
+      "aliasOf": "base",
+      "example": "case-study-card-default",
+      "notes": "Canonical authored example."
+    },
+    "with-image": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "case-study-card-with-image",
+      "notes": "Use the concrete markup in the second example."
+    }
+  },
+  "slotContracts": {
+    "context": {
+      "owner": "consumer",
+      "content": "Client, industry, and optional project image.",
+      "example": "example.html"
+    },
+    "narrative": {
+      "owner": "consumer",
+      "content": "Short challenge and solution facts.",
+      "example": "example.html"
+    },
+    "outcomes": {
+      "owner": "consumer",
+      "content": "A definition list of measured results.",
+      "example": "example.html"
+    },
+    "action": {
+      "owner": "consumer",
+      "content": "An ordinary link to more detail.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Summarize a referenceable project and lead readers to its case study.",
+    "avoid": "Use a general Card for a single summary with no case-study evidence."
+  }
+}

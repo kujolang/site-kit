@@ -1,0 +1,19 @@
+[
+  {
+    "id": "donut-chart-default",
+    "name": "Support requests by channel",
+    "props": {
+      "title": "Support requests by channel"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "donut-chart-pie",
+    "name": "pie Donut Chart",
+    "props": {
+      "title": "Support requests by channel",
+      "variant": "pie"
+    },
+    "htmlFile": "example-pie.html"
+  }
+]

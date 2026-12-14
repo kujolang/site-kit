@@ -1,0 +1,14 @@
+[
+  {
+    "id": "location-card-default",
+    "name": "Default example",
+    "props": {},
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "location-card-map-preview",
+    "name": "map preview",
+    "props": {},
+    "htmlFile": "example-map-preview.html"
+  }
+]

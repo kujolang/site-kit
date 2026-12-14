@@ -1,0 +1,5 @@
+@layer components {
+  .sk-price-display { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sk-space-2); overflow-wrap: anywhere; }
+  .sk-price-display__current { font-weight: var(--sk-type-weight-bold); font-variant-numeric: tabular-nums; }
+  .sk-price-display__previous { color: var(--sk-text-secondary); }
+}

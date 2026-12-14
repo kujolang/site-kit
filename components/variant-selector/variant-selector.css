@@ -1,0 +1,5 @@
+@layer components {
+  .sk-variant-selector { display: grid; gap: var(--sk-space-3); min-inline-size: 0; }
+  .sk-variant-selector__option { display: grid; gap: var(--sk-space-2); }
+  .sk-variant-selector [data-sk-variant-status]:empty { display: none; }
+}

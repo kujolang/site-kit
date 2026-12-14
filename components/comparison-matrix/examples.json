@@ -1,0 +1,14 @@
+[
+  {
+    "id": "comparison-matrix-default",
+    "name": "Default example",
+    "props": {},
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "comparison-matrix-detailed",
+    "name": "detailed",
+    "props": {},
+    "htmlFile": "example-detailed.html"
+  }
+]

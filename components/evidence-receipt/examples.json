@@ -1,0 +1,10 @@
+[
+  {
+    "id": "evidence-receipt-default",
+    "name": "Local workspace reference",
+    "props": {
+      "label": "Evidence receipt R-308"
+    },
+    "htmlFile": "example.html"
+  }
+]

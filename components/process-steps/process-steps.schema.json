@@ -1,0 +1,102 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Process Steps",
+  "description": "An ordered explanation of a customer journey or repeatable process.",
+  "category": "Content",
+  "classification": "static-composition",
+  "props": {
+    "layout": "horizontal|vertical"
+  },
+  "variants": [
+    "horizontal",
+    "vertical"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use authored native elements and preserve relationships between headings, descriptions, links and data.",
+    "keyboard": "Links and controls follow native focus and activation order.",
+    "focus": "Preserve SiteKit focus styling on native controls and fragment targets.",
+    "notes": [
+      "Keep the steps in meaningful DOM order and use a visible heading at the right document level. Decorative icons are compatible with native numbering when kept separate. Do not label process instructions as completed or pending unless operational state really exists."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "font.mono",
+    "space.2",
+    "space.3",
+    "space.4",
+    "space.6",
+    "surface.card",
+    "type.weight.bold"
+  ],
+  "responsive": {
+    "strategy": "Use intrinsic layout, wrapped controls and content inside the available inline dimension.",
+    "breakpoints": []
+  },
+  "slots": [
+    "steps"
+  ],
+  "examples": [
+    {
+      "id": "process-steps-default",
+      "name": "Default example",
+      "props": {
+        "layout": "horizontal"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "process-steps-vertical",
+      "name": "vertical",
+      "props": {
+        "layout": "vertical"
+      },
+      "htmlFile": "example-vertical.html"
+    }
+  ],
+  "propertyContracts": {
+    "layout": {
+      "type": "string",
+      "required": false,
+      "default": "horizontal",
+      "allowedValues": [
+        "horizontal",
+        "vertical"
+      ],
+      "binding": {
+        "selector": ".sk-process-steps",
+        "html": "data-layout"
+      },
+      "stateOwner": "consumer",
+      "example": "vertical"
+    }
+  },
+  "variantContracts": {
+    "horizontal": {
+      "kind": "alias",
+      "binding": null,
+      "aliasOf": "base",
+      "example": "process-steps-default",
+      "notes": "Canonical authored example."
+    },
+    "vertical": {
+      "kind": "implemented",
+      "binding": ".sk-process-steps[data-layout=\"vertical\"]",
+      "aliasOf": null,
+      "example": "process-steps-vertical"
+    }
+  },
+  "slotContracts": {
+    "steps": {
+      "owner": "consumer",
+      "content": "Ordered steps with concise headings, explanations, and optional next-step links.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Explain in which order a service, onboarding sequence, or workflow takes place.",
+    "avoid": "Use Progress Indicator for the current step of a live workflow, or Timeline for completed events."
+  }
+}

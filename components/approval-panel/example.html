@@ -1,0 +1,22 @@
+<section class="sk-approval-panel" aria-labelledby="approval-heading" data-state="pending">
+  <header><h2 id="approval-heading">Review the documentation rename</h2><span class="sk-badge" data-variant="neutral">Awaiting decision</span></header>
+  <dl>
+    <div><dt>Requested action</dt><dd>Rename two locally drafted pages.</dd></div>
+    <div><dt>Scope</dt><dd>Onboarding documentation in the preview workspace.</dd></div>
+    <div><dt>Expected effect</dt><dd>Existing links need updates before any production change.</dd></div>
+  </dl>
+  <details class="sk-collapsible"><summary>Supporting evidence</summary><div class="sk-collapsible__content"><p>The run identified two stale page titles and their incoming links.</p></div></details>
+  <form class="sk-form" method="post">
+    <fieldset class="sk-fieldset" data-sk-approval-controls disabled>
+      <legend>Decision preview</legend>
+      <label for="approval-reason">Reason</label>
+      <textarea id="approval-reason" name="reason" rows="2" required></textarea>
+      <div class="sk-approval-panel__actions">
+        <button class="sk-button" name="decision" value="approve">Preview approval</button>
+        <button class="sk-button" data-variant="secondary" name="decision" value="reject">Preview rejection</button>
+      </div>
+    </fieldset>
+  </form>
+  <p id="approval-preview" role="status" data-sk-approval-status>Awaiting an application decision handler.</p>
+  <details class="sk-collapsible"><summary>Decision history</summary><div class="sk-collapsible__content"><ol><li><time datetime="2026-06-12T09:00:00Z">June 12, 09:00 UTC</time> · Request created.</li></ol></div></details>
+</section>

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "sparkline-default",
+    "name": "Seven-day response trend",
+    "props": {
+      "title": "Seven-day response trend"
+    },
+    "htmlFile": "example.html"
+  }
+]
