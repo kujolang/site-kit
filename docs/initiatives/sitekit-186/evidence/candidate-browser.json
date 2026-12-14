@@ -1,0 +1,30 @@
+{
+  "source": "f081a0f59bc3e9fd2926292f0bfee23a94c23d72",
+  "environment": "Darwin x86_64, Node 24.22.3, Playwright 1.62.1",
+  "specs": [
+    "app-shell-collapsible.spec.mjs",
+    "documentation-workspace.spec.mjs",
+    "sidebar-mega-menu.spec.mjs",
+    "toolbar.spec.mjs",
+    "workspace-static.spec.mjs"
+  ],
+  "stats": {
+    "startTime": "2026-12-14T15:28:49.798Z",
+    "duration": 172743.985,
+    "expected": 81,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "projects": {
+    "chromium": {
+      "expected": 27
+    },
+    "firefox": {
+      "expected": 27
+    },
+    "webkit": {
+      "expected": 27
+    }
+  }
+}
