@@ -31,6 +31,8 @@
   .sk-button-group > .sk-button,
   .sk-button-group > .sk-button-group__split { position: relative; }
 
+  .sk-button-group__split[open] > summary > .sk-glyph { transform: rotate(180deg); }
+
   .sk-button-group__split > ul {
     margin: 0;
     padding: var(--sk-space-3) var(--sk-space-5);
