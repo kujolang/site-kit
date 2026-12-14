@@ -60,6 +60,9 @@
     }
   },
   "font": {
+    "ui": {
+      "value": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    },
     "sans": {
       "value": "\"SFMono-Regular\", \"Cascadia Code\", \"Roboto Mono\", \"Liberation Mono\", Menlo, Consolas, monospace"
     },

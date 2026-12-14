@@ -5092,6 +5092,7 @@
     --sk-panel-field-line: color-mix(in srgb, var(--sk-border-default) 53%, var(--sk-surface-card));
     min-inline-size: 0;
     color: var(--sk-text-primary);
+    font-family: var(--sk-font-ui);
     background-color: var(--sk-surface-card);
     border: var(--sk-border-1) solid var(--sk-panel-line);
     border-radius: var(--sk-radius-2);
@@ -5147,7 +5148,7 @@
     .sk-agent-card, .sk-approval-panel, .sk-evidence-receipt, .sk-verification-gate
   ) > header :is(h1, h2, h3) {
     margin-block-end: var(--sk-space-2);
-    font-family: var(--sk-font-sans);
+    font-family: var(--sk-font-ui);
     font-size: var(--sk-type-size-xl);
     font-weight: var(--sk-type-weight-bold);
     line-height: var(--sk-type-line-tight);
@@ -5176,6 +5177,7 @@
     .sk-message-composer, .sk-mention-picker, .sk-approval-panel, .sk-block-editor
   ) label {
     color: var(--sk-text-primary);
+    font-family: var(--sk-font-ui);
     font-size: var(--sk-type-size-sm);
     font-weight: var(--sk-type-weight-medium);
   }
@@ -5201,7 +5203,7 @@
     border-radius: var(--sk-radius-2);
     background-color: var(--sk-surface-raised);
     color: var(--sk-text-primary);
-    font-family: var(--sk-font-sans);
+    font-family: var(--sk-font-ui);
     font-size: var(--sk-type-size-md);
     line-height: var(--sk-type-line-normal);
   }
@@ -5214,7 +5216,7 @@
     .sk-calendar, .sk-appointment-scheduler, .sk-comment-thread, .sk-notification-center,
     .sk-message-composer, .sk-log-viewer, .sk-approval-panel
   ) .sk-button {
-    font-family: var(--sk-font-sans);
+    font-family: var(--sk-font-ui);
     font-size: var(--sk-type-size-sm);
     font-weight: var(--sk-type-weight-medium);
     text-transform: none;
@@ -5252,6 +5254,7 @@
 
   :is(.sk-otp-input, .sk-password-input, .sk-time-picker, .sk-masked-input, .sk-currency-input) {
     gap: var(--sk-space-2);
+    font-family: var(--sk-font-ui);
   }
 
   .sk-before-after img,

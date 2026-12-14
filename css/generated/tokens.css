@@ -15,6 +15,7 @@
     --sk-color-yellow-500: #765000;
     --sk-color-red-600: #a31515;
     --sk-color-cyan-600: #075d6c;
+    --sk-font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --sk-font-sans: "SFMono-Regular", "Cascadia Code", "Roboto Mono", "Liberation Mono", Menlo, Consolas, monospace;
     --sk-font-mono: "Departure Mono", "SFMono-Regular", "Cascadia Code", "Roboto Mono", "Liberation Mono", Menlo, Consolas, monospace;
     --sk-type-size-xs: 0.75rem;
