@@ -20,7 +20,7 @@ Copy the markup from the [basic example](example.html) or the [advanced example]
 
 ## Slots
 
-- **actions**. Direct Button children. A Dropdown Menu root can wrap the secondary button in a split composition.
+- **actions**. Direct Button children. A native details element with class sk-button-group__split can wrap the secondary disclosure in a split composition.
 
 ## States and events
 
@@ -30,9 +30,9 @@ The component defines no custom events. Use native DOM events and the documented
 
 ## Accessibility and keyboard use
 
-Use role="group" with a descriptive accessible name. Use native buttons for commands, native disabled for unavailable commands.
+Use role="group" with a descriptive accessible name. Use native buttons for commands, links for navigation and downloads, and native disabled for unavailable controls.
 
-Tab follows the order of enabled native actions. Enter or Space activates buttons. A composed Dropdown Menu uses its own keyboard contract.
+Tab follows the order of enabled native actions. Enter or Space activates buttons. Enter or Space opens the native summary and Tab reaches its links.
 
 ## Responsive and theme behavior
 
@@ -42,13 +42,13 @@ Appearance uses SiteKit’s active theme tokens and native focus styling.
 
 ## JavaScript and fallback
 
-The default standalone component uses CSS only. Load sitekit.js when showing the advanced split composition with Dropdown Menu.
+The component requires only the core stylesheet.
 
-Grouping and native actions work without scripts. For a split action, add a direct fallback link as shown in the advanced example. Use the sk-button-group__overflow class for the menu and sk-button-group__fallback for the corresponding ordinary link. The link stays visible until the menu initializes.
+Grouping and native actions work without scripts. The split action uses an independent native disclosure, which remains operable when SiteKit enhancements are unavailable or disposed.
 
 ## Dependencies
 
-[button](../button/button.md), [dropdown-menu](../dropdown-menu/dropdown-menu.md), [segmented-control](../segmented-control/segmented-control.md).
+[button](../button/button.md), [segmented-control](../segmented-control/segmented-control.md).
 
 ## Limitations
 

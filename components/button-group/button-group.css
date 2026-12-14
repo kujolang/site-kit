@@ -10,31 +10,34 @@
   .sk-button-group[data-orientation="vertical"] { flex-direction: column; }
 
   .sk-button-group > *,
-  .sk-button-group > .sk-dropdown-menu > .sk-button {
+  .sk-button-group > .sk-button-group__split > .sk-button {
     min-inline-size: 0;
     max-inline-size: 100%;
     overflow-wrap: anywhere;
   }
 
-  .sk-button-group[data-orientation="vertical"] > .sk-dropdown-menu > .sk-button {
+  .sk-button-group[data-orientation="vertical"] > .sk-button-group__split > .sk-button {
     inline-size: 100%;
   }
 
-  .sk-button-group:not([data-orientation="vertical"]) > :is(.sk-button, .sk-dropdown-menu) + :is(.sk-button, .sk-dropdown-menu) {
+  .sk-button-group:not([data-orientation="vertical"]) > :is(.sk-button, .sk-button-group__split) + :is(.sk-button, .sk-button-group__split) {
     margin-inline-start: calc(-1 * var(--sk-border-1));
   }
 
-  .sk-button-group[data-orientation="vertical"] > :is(.sk-button, .sk-dropdown-menu) + :is(.sk-button, .sk-dropdown-menu) {
+  .sk-button-group[data-orientation="vertical"] > :is(.sk-button, .sk-button-group__split) + :is(.sk-button, .sk-button-group__split) {
     margin-block-start: calc(-1 * var(--sk-border-1));
   }
 
   .sk-button-group > .sk-button,
-  .sk-button-group > .sk-dropdown-menu { position: relative; }
+  .sk-button-group > .sk-button-group__split { position: relative; }
 
-  /* Dropdown Menu sets aria-controls at initialization. Keep the ordinary link usable before that. */
-  .sk-button-group__overflow:not(:has(> [aria-controls])) { display: none; }
-  .sk-button-group:has(> .sk-button-group__overflow > [aria-controls]) > .sk-button-group__fallback { display: none; }
+  .sk-button-group__split > ul {
+    margin: 0;
+    padding: var(--sk-space-3) var(--sk-space-5);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    background: var(--sk-surface-card);
+  }
 
   .sk-button-group > .sk-button:focus-visible,
-  .sk-button-group > .sk-dropdown-menu:focus-within { z-index: 1; }
+  .sk-button-group > .sk-button-group__split:focus-within { z-index: 1; }
 }

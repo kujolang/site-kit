@@ -61,6 +61,11 @@ test.describe('static application foundations', () => {
     await expect(name).toHaveValue('Draft');
     await expect(page.getByRole('button', { name: 'Publish' })).toBeDisabled();
 
+    const group = page.locator('.sk-avatar-group');
+    await group.evaluate(element => element.removeAttribute('data-layout'));
+    const avatars = await group.locator('.sk-avatar').evaluateAll(elements =>
+      elements.map(element => element.getBoundingClientRect().toJSON()));
+    expect(avatars[1].x).toBeLessThan(avatars[0].right);
     const more = page.locator('.sk-avatar-group__overflow summary');
     await more.focus();
     await page.keyboard.press('Enter');
@@ -75,16 +80,19 @@ test.describe('static application foundations', () => {
   test('advanced examples coexist with existing behavior and contain meaningful state', async ({ page }) => {
     await page.setViewportSize(viewports[0]);
     await render(page, components.map(slug => example(slug, 'example-advanced.html')).join('') + example('kbd', 'example-sequence.html'));
-    const fallback = page.getByRole('link', { name: 'Export JSON' });
-    await expect(fallback).toBeVisible();
-    await page.addScriptTag({ url: '/dist/sitekit.js' });
-    await expect(fallback).toBeHidden();
-    const dropdown = page.getByRole('button', { name: 'Other formats' });
-    await dropdown.focus();
+    const jsonLink = page.getByRole('link', { name: 'Export JSON' });
+    const split = page.locator('.sk-button-group__split summary');
+    await expect(jsonLink).toBeHidden();
+    await split.focus();
     await page.keyboard.press('Enter');
-    await expect(page.getByRole('menuitem', { name: 'Export JSON' })).toBeFocused();
-    await page.keyboard.press('Escape');
-    await expect(dropdown).toBeFocused();
+    await expect(jsonLink).toBeVisible();
+    await page.addScriptTag({ url: '/dist/sitekit.js' });
+    await page.locator('.sk-button-group').evaluate(element => window.SiteKit.dispose(element));
+    await split.focus();
+    await page.keyboard.press('Enter');
+    await expect(jsonLink).toBeHidden();
+    await page.keyboard.press('Enter');
+    await expect(jsonLink).toBeVisible();
     await expect(page.getByRole('progressbar', { name: 'Records imported' })).toHaveAttribute('value', '40');
     await expect(page.locator('kbd kbd')).toHaveText(['Ctrl', 'S', 'Command', 'S']);
     await expect(page.getByText('Waiting for connection')).toBeVisible();

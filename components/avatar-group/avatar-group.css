@@ -25,7 +25,7 @@
     list-style: none;
   }
 
-  .sk-avatar-group[data-layout="overlap"] .sk-avatar-group__members > li:not(:last-child) {
+  .sk-avatar-group:not([data-layout="stacked"]) .sk-avatar-group__members > li:not(:last-child) {
     margin-inline-end: calc(-1 * var(--sk-space-2));
   }
 
