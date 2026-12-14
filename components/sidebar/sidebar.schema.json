@@ -1,0 +1,145 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Application Sidebar",
+  "description": "A workspace navigation sidebar with nested groups, current links, optional counters and a compact icon rail.",
+  "category": "Navigation",
+  "classification": "progressively-enhanced",
+  "accessibility": {
+    "semantics": "Use a named nav with list groups and ordinary links. Set aria-current=page on the actual current destination.",
+    "keyboard": "Interactive controls use normal Tab order. Space toggles the compact checkbox; Enter or Space toggle a native summary.",
+    "focus": "Keep the compact checkbox and all links visibly focusable. Compact item names remain available to assistive technology.",
+    "notes": [
+      "The icon rail hides only labels paired with decorative icons. Maintain meaningful icon choices and visible group headings.",
+      "Prefix any fragment IDs when repeating examples."
+    ]
+  },
+  "responsive": {
+    "strategy": "Semantic navigation wraps inside its parent. Use document flow at narrow widths or an opt-in Drawer and retain reachable fallback links.",
+    "breakpoints": []
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "focus.ring",
+    "focus.width",
+    "size.control.lg",
+    "space.2",
+    "space.3",
+    "surface.card",
+    "surface.subtle",
+    "text.primary",
+    "type.size.sm",
+    "type.weight.bold"
+  ],
+  "variantContracts": {
+    "expanded": {
+      "kind": "composition",
+      "binding": null,
+      "example": "sidebar-expanded"
+    },
+    "rail": {
+      "kind": "implemented",
+      "binding": "[data-variant=\"rail\"]",
+      "example": "sidebar-rail"
+    }
+  },
+  "guidance": {
+    "use": "Organize persistent application destinations with optional nested groups and a compact rail.",
+    "avoid": "Use Navigation for a short set of top-level site links."
+  },
+  "examples": [
+    {
+      "id": "sidebar-expanded",
+      "name": "Expanded sidebar with compact toggle",
+      "props": {
+        "label": "Project",
+        "variant": "expanded"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "sidebar-rail",
+      "name": "Persistent icon rail",
+      "props": {
+        "label": "Compact project",
+        "variant": "rail"
+      },
+      "htmlFile": "example-rail.html"
+    }
+  ],
+  "props": {
+    "label": "string required",
+    "variant": "expanded|rail optional"
+  },
+  "variants": [
+    "expanded",
+    "rail"
+  ],
+  "requiredFields": [
+    "label"
+  ],
+  "slots": [
+    "header",
+    "group",
+    "link",
+    "footer"
+  ],
+  "allowedChildren": [
+    "header",
+    "group",
+    "link",
+    "footer"
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": "nav.sk-sidebar",
+        "html": "Use a unique aria-label or an aria-labelledby reference to a visible heading."
+      },
+      "stateOwner": "consumer",
+      "example": "Project"
+    },
+    "variant": {
+      "type": "string",
+      "required": false,
+      "default": "expanded",
+      "allowedValues": [
+        "expanded",
+        "rail"
+      ],
+      "binding": {
+        "selector": "nav.sk-sidebar",
+        "html": "Set data-variant=rail for a permanently compact sidebar. Omit it for a full-width sidebar with an optional native compact checkbox."
+      },
+      "stateOwner": "consumer",
+      "example": "expanded"
+    }
+  },
+  "slotContracts": {
+    "header": {
+      "owner": "consumer",
+      "content": "Optional header for workspace identity and a visibly labeled compact checkbox.",
+      "example": "example.html"
+    },
+    "group": {
+      "owner": "consumer",
+      "content": "Optional heading plus a nested list, with native summary/details if users can collapse it.",
+      "example": "example.html"
+    },
+    "link": {
+      "owner": "consumer",
+      "content": "Required navigation item. Use visible text and an optional decorative icon plus meaningful count text.",
+      "example": "example.html"
+    },
+    "footer": {
+      "owner": "consumer",
+      "content": "Optional final group for help or other utility links.",
+      "example": "example.html"
+    }
+  },
+  "historicalSources": []
+}

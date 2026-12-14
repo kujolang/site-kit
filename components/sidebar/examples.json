@@ -1,0 +1,20 @@
+[
+  {
+    "id": "sidebar-expanded",
+    "name": "Expanded sidebar with compact toggle",
+    "props": {
+      "label": "Project",
+      "variant": "expanded"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "sidebar-rail",
+    "name": "Persistent icon rail",
+    "props": {
+      "label": "Compact project",
+      "variant": "rail"
+    },
+    "htmlFile": "example-rail.html"
+  }
+]

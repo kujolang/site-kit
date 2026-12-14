@@ -1,0 +1,129 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Mega Menu",
+  "description": "Responsive site navigation with disclosure panels that organize related links, descriptions and featured content.",
+  "category": "Navigation",
+  "classification": "progressively-enhanced",
+  "accessibility": {
+    "semantics": "Use normal site-navigation links inside native details/summary. Name the nav and give visibly grouped links their own headings.",
+    "keyboard": "Interactive summaries use Enter and Space to open and close panels; Tab reaches visible links in order.",
+    "focus": "The summary and visible links retain their native sequence and visible focus. Panels appear in document flow.",
+    "notes": [
+      "Present critical top-level destinations as direct links.",
+      "Use aria-describedby when a visible description meaningfully distinguishes a link destination."
+    ]
+  },
+  "responsive": {
+    "strategy": "Panel columns grow from one to several as the component gains width. Content remains in flow.",
+    "breakpoints": []
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "breakpoint.sm",
+    "focus.offset",
+    "focus.ring",
+    "focus.width",
+    "size.control.lg",
+    "size.control.sm",
+    "space.2",
+    "space.3",
+    "space.4",
+    "surface.card",
+    "surface.subtle",
+    "type.weight.bold"
+  ],
+  "variantContracts": {
+    "default": {
+      "kind": "composition",
+      "binding": null,
+      "example": "mega-menu-default"
+    }
+  },
+  "guidance": {
+    "use": "Group related site destinations with contextual descriptions and optional featured content.",
+    "avoid": "Use Navigation when links need no grouping, or Menubar for desktop-style application commands."
+  },
+  "examples": [
+    {
+      "id": "mega-menu-default",
+      "name": "Grouped catalog navigation",
+      "props": {
+        "label": "Products",
+        "open": true
+      },
+      "htmlFile": "example.html"
+    }
+  ],
+  "props": {
+    "label": "string required",
+    "open": "boolean optional"
+  },
+  "variants": [
+    "default"
+  ],
+  "requiredFields": [
+    "label"
+  ],
+  "slots": [
+    "direct",
+    "label",
+    "group",
+    "featured"
+  ],
+  "allowedChildren": [
+    "direct",
+    "label",
+    "group",
+    "featured"
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": "nav.sk-mega-menu",
+        "html": "Use a unique aria-label or an aria-labelledby reference to a visible heading."
+      },
+      "stateOwner": "consumer",
+      "example": "Products"
+    },
+    "open": {
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "allowedValues": null,
+      "binding": {
+        "selector": "details.sk-mega-menu__item",
+        "html": "Use open for an initially expanded group. Set the native open property for an external update."
+      },
+      "stateOwner": "native",
+      "example": true
+    }
+  },
+  "slotContracts": {
+    "direct": {
+      "owner": "consumer",
+      "content": "Optional ordinary link to a top-level destination.",
+      "example": "example.html"
+    },
+    "label": {
+      "owner": "consumer",
+      "content": "Required visible summary for each disclosure panel.",
+      "example": "example.html"
+    },
+    "group": {
+      "owner": "consumer",
+      "content": "One or more titled sections with a list of ordinary links and optional descriptions.",
+      "example": "example.html"
+    },
+    "featured": {
+      "owner": "consumer",
+      "content": "Optional titled feature region and normal navigation action inside the disclosure.",
+      "example": "example.html"
+    }
+  },
+  "historicalSources": []
+}

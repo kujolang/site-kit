@@ -1,0 +1,99 @@
+@layer components {
+  .sk-sidebar {
+    min-inline-size: 0;
+    background: var(--sk-surface-card);
+    color: var(--sk-text-primary);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    overflow-wrap: anywhere;
+  }
+
+  .sk-sidebar__header,
+  .sk-sidebar__body,
+  .sk-sidebar__footer {
+    padding: var(--sk-space-3);
+  }
+
+  .sk-sidebar__header + .sk-sidebar__body,
+  .sk-sidebar__footer {
+    border-block-start: var(--sk-border-1) solid var(--sk-border-default);
+  }
+
+  .sk-sidebar__mode {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sk-space-2);
+    min-block-size: var(--sk-size-control-lg);
+    cursor: pointer;
+  }
+
+  .sk-sidebar__heading {
+    margin-block: 0 var(--sk-space-2);
+    font-size: var(--sk-type-size-sm);
+  }
+
+  .sk-sidebar__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sk-sidebar__list .sk-sidebar__list {
+    padding-inline-start: var(--sk-space-3);
+  }
+
+  .sk-sidebar__item,
+  .sk-sidebar summary {
+    min-block-size: var(--sk-size-control-lg);
+    padding: var(--sk-space-2);
+  }
+
+  .sk-sidebar__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sk-space-2);
+    color: var(--sk-text-primary);
+    text-decoration: none;
+  }
+
+  .sk-sidebar__item > .sk-icon {
+    flex: none;
+  }
+
+  .sk-sidebar__item[aria-current="page"] {
+    background: var(--sk-surface-subtle);
+    font-weight: var(--sk-type-weight-bold);
+    text-decoration: underline;
+  }
+
+  .sk-sidebar summary {
+    cursor: pointer;
+  }
+
+  .sk-sidebar__item:hover,
+  .sk-sidebar summary:hover {
+    background: var(--sk-surface-subtle);
+    text-decoration: underline;
+  }
+
+  .sk-sidebar :focus-visible {
+    outline: var(--sk-focus-width) solid var(--sk-focus-ring);
+    outline-offset: calc(-1 * var(--sk-focus-width));
+  }
+
+  .sk-sidebar:is([data-variant="rail"], :has(> .sk-sidebar__header .sk-sidebar__mode input:checked)) {
+    inline-size: fit-content;
+    max-inline-size: 100%;
+  }
+
+  .sk-sidebar:is([data-variant="rail"], :has(> .sk-sidebar__header .sk-sidebar__mode input:checked))
+    .sk-sidebar__item:has(> .sk-icon) .sk-sidebar__label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

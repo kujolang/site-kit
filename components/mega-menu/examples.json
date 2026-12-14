@@ -1,0 +1,11 @@
+[
+  {
+    "id": "mega-menu-default",
+    "name": "Grouped catalog navigation",
+    "props": {
+      "label": "Products",
+      "open": true
+    },
+    "htmlFile": "example.html"
+  }
+]
