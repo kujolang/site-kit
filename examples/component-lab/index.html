@@ -89,6 +89,9 @@
     const previewStage = document.querySelector('#preview-stage');
     const copyMarkup = document.querySelector('[data-copy-markup]');
     let activeMarkup = '';
+    let disposers = [];
+    let generation = 0;
+    const loadedModules = new Map();
 
     const renderBadges = (variants) => variants.map((variant) => `<span class="sk-badge" data-variant="outline">${variant}</span>`).join('');
     const categoryOrder = [
@@ -118,6 +121,32 @@
       window.SiteKit.prefixIds(previewStage, 'preview');
       window.SiteKit.enhance(previewStage);
     };
+    function loadOptionalModule(component) {
+      const path = component.optionalModule;
+      if (!/^modules\/[a-z][a-z0-9-]*\.js$/.test(path)) return Promise.resolve();
+      if (!loadedModules.has(path)) {
+        loadedModules.set(path, new Promise((resolve) => {
+          const script = document.createElement('script');
+          script.src = `../../dist/${path}`;
+          script.addEventListener('load', resolve, { once: true });
+          script.addEventListener('error', () => {
+            loadedModules.delete(path);
+            script.remove();
+            resolve();
+          }, { once: true });
+          document.head.append(script);
+        }));
+      }
+      return loadedModules.get(path).then(() => window.SiteKitModules?.[component.slug]);
+    }
+    modal.addEventListener('close', () => {
+      generation++;
+      disposePreviewModules();
+    });
+    function disposePreviewModules() {
+      for (const dispose of disposers) dispose();
+      disposers = [];
+    }
 
     const renderCard = (component) => `
       <section class="sk-card lab-card" id="${component.slug}">
@@ -148,12 +177,21 @@
       previewTitle.textContent = component.name;
       previewStage.dataset.previewKind = previewKind(component);
       window.SiteKit.dispose(previewStage);
+      disposePreviewModules();
+      const request = ++generation;
       previewStage.innerHTML = markup;
       preparePreview();
       activeMarkup = markup;
       copyMarkup.textContent = 'Copy';
       modal.showModal();
       modal.focus({ preventScroll: true });
+      if (component.optionalModule) {
+        loadOptionalModule(component).then((initialize) => {
+          if (request !== generation || !modal.open || typeof initialize !== 'function') return;
+          disposers = Array.from(previewStage.querySelectorAll(`.sk-${component.slug}`), (root) => initialize(root))
+            .filter((dispose) => typeof dispose === 'function');
+        });
+      }
     });
 
     copyMarkup.addEventListener('click', async () => {

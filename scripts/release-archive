@@ -12,9 +12,17 @@ const releaseRoot = `sitekit-v${pkg.version}`;
 const outputDir = path.join(root, 'artifacts', 'release');
 const archivePath = path.join(outputDir, `${releaseRoot}.tar.gz`);
 const checksumPath = `${archivePath}.sha256`;
+const modulesDirectory = path.join(root, 'dist/modules');
+const modules = fs.readdirSync(path.dirname(modulesDirectory)).includes(path.basename(modulesDirectory))
+  ? fs.readdirSync(modulesDirectory).sort().map((file) => {
+    if (!/^[a-z][a-z0-9-]*\.js$/.test(file) || !fs.lstatSync(path.join(modulesDirectory, file)).isFile()) throw new Error(`Invalid optional module: ${file}`);
+    return `dist/modules/${file}`;
+  })
+  : [];
 const payload = [
   'LICENSE',
   ...require('./recipe-files.cjs').map(file => `dist/recipes/${file}`),
+  ...modules,
   'dist/LICENSE',
   'dist/compat/bzby.css',
   'dist/icons/tabler.svg',
@@ -66,6 +74,15 @@ for (const file of payload) {
 
 // Hash and archive the same invocation-local bytes, without rereading payloads.
 const contents = new Map(payload.map((file) => [file, fs.readFileSync(path.join(root, file))]));
+const distribution = JSON.parse(contents.get('dist/sitekit-manifest.json')).files;
+const listed = Object.keys(distribution)
+  .filter((file) => file.startsWith('modules/')).sort().map((file) => `dist/${file}`);
+if (listed.length !== modules.length || listed.some((file, index) => file !== modules[index])) {
+  throw new Error('Optional archive files differ from the distribution manifest');
+}
+for (const file of modules) {
+  if (sha256(contents.get(file)) !== distribution[file.slice(5)]) throw new Error(`Optional module integrity mismatch: ${file}`);
+}
 const releaseManifest = {
   schemaVersion: 1,
   product: 'SiteKit',

@@ -35,6 +35,14 @@ assert.equal(
 for (const [file, expected] of Object.entries(manifest.files)) {
   assert.equal(hash(`dist/${file}`), expected, `distribution hash mismatch: ${file}`);
 }
+const optionalModules = json('dist/component-manifest.json').components.filter((component) => component.optionalModule);
+assert.equal(manifest.entrypoints.modules, optionalModules.length ? 'modules/' : undefined);
+assert.deepEqual(Object.keys(manifest.files).filter((file) => file.startsWith('modules/')).sort(), [...new Set(optionalModules.map((component) => component.optionalModule))].sort());
+for (const component of optionalModules) {
+  assert.equal(component.optionalModule, `modules/${path.basename(component.source.behavior)}`);
+  assert.equal(manifest.files[component.optionalModule], hash(component.source.behavior));
+  assert.equal(component.sourceHashes[component.source.behavior], manifest.files[component.optionalModule]);
+}
 
 const css = read('dist/sitekit.css');
 const layers = ['@layer reset', '@layer tokens', '@layer base', '@layer components', '@layer utilities'];

@@ -37,6 +37,9 @@ const expectedArchiveEntries = [
   `${prefix}/dist/fonts/DepartureMono-Regular.woff`,
   `${prefix}/dist/fonts/DepartureMono-Regular.woff2`,
   `${prefix}/release-manifest.json`,
+  ...Object.keys(JSON.parse(fs.readFileSync(path.join(root, 'dist/sitekit-manifest.json'))).files)
+    .filter((file) => /^modules\/[a-z][a-z0-9-]*\.js$/.test(file))
+    .map((file) => `${prefix}/dist/${file}`),
 ];
 const entries = execFileSync('tar', ['-tzf', archive], { encoding: 'utf8' }).trim().split('\n').sort();
 assert.deepEqual(entries, expectedArchiveEntries.sort(), 'release archive contains unexpected or missing files');

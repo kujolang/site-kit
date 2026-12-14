@@ -95,9 +95,23 @@ The optional \`compat/bzby.css\` palette requires an explicit consumer opt-in. S
     },
     files: Object.fromEntries(files.map((file) => [file, hash(fs.readFileSync(path.join(dist, file)))])),
   };
-  fs.copyFileSync(path.join(root, 'docs/sitekit-gap-closure/component-manifest.json'), path.join(dist, 'component-manifest.json'));
+  const registry = 'docs/sitekit-gap-closure/component-manifest.json';
+  fs.copyFileSync(path.join(root, registry), path.join(dist, 'component-manifest.json'));
   manifest.entrypoints.components = 'component-manifest.json';
   manifest.files['component-manifest.json'] = hash(fs.readFileSync(path.join(dist, 'component-manifest.json')));
+  const modules = read(registry).components.filter((component) => component.optionalModule);
+  if (modules.length) {
+    manifest.entrypoints.modules = 'modules/';
+    fs.mkdirSync(path.join(dist, 'modules'));
+    for (const { optionalModule, source, sourceHashes } of modules) {
+      if (Object.hasOwn(manifest.files, optionalModule)) continue;
+      const bytes = fs.readFileSync(path.join(root, source.behavior));
+      const digest = hash(bytes);
+      if (digest !== sourceHashes[source.behavior]) throw new Error(`Component module changed during generation: ${source.behavior}`);
+      fs.writeFileSync(path.join(dist, optionalModule), bytes);
+      manifest.files[optionalModule] = digest;
+    }
+  }
   fs.writeFileSync(path.join(dist, 'sitekit-manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
   console.log('generated dist/sitekit.css and dist/sitekit.js');
 }

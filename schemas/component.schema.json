@@ -20,6 +20,11 @@
     "category"
   ],
   "properties": {
+    "optionalModuleOwner": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "Canonical component that supplies a shared optional classic script."
+    },
     "name": {
       "type": "string",
       "minLength": 1

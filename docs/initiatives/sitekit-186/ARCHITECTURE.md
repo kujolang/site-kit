@@ -28,3 +28,9 @@ The proposed chart family shares data bounds, a semantic data table or equivalen
 | [Flowbite mega menu](https://flowbite.com/docs/components/mega-menu/) | The reference was unavailable through the research tool. Evaluate structured navigation using SiteKit existing patterns and the APG disclosure guidance. |
 
 These references inform interaction decisions. Initiative code and fixture markup are original. The existing licensed assets remain governed by their bundled notices.
+
+## Optional browser modules
+
+An independent classic script at `components/<id>/<id>.js` ships as `dist/modules/<id>.js`. A component stores its own optional state and exposes its initializer under the component identifier on `window.SiteKitModules`. The initializer returns a cleanup callback. Consumers load only the scripts for the widgets they use, then initialize real roots after those roots and scripts have loaded. Repeat calls on a live instance must share one owner and cleanup must permit reinitialization. Core SiteKit does not load or initialize these scripts.
+
+The generated component registry exposes `optionalModule` and the source integrity hash when the corresponding script exists. The distribution manifest and archive include the same digests. The component lab loads the selected module on demand and disposes it when the preview closes. Direct consumers can use a normal script element with the sibling distribution path over local HTTP or from a file on disk. Old distributions lack module records and continue to work with core only.

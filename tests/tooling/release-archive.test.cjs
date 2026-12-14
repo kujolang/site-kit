@@ -41,6 +41,17 @@ test('release hashes the exact payload buffers, reads once, and fails before pub
       assert.equal(crypto.createHash('sha256').update(data).digest('hex'), expected, file);
       assert.deepEqual(data, fs.readFileSync(path.join(temporary, file)), file);
     }
+    const optional = expectedNames.find((file) => file.startsWith('dist/modules/'));
+    if (optional) {
+      const module = path.join(temporary, optional);
+      const original = fs.readFileSync(module);
+      fs.appendFileSync(module, '\n// edited fixture\n');
+      const corrupt = spawnSync(process.execPath, ['scripts/release-archive'], { cwd: temporary, encoding: 'utf8' });
+      assert.notEqual(corrupt.status, 0);
+      assert.match(corrupt.stderr, /Optional module integrity mismatch/);
+      assert.deepEqual(fs.readFileSync(archive), before);
+      fs.writeFileSync(module, original);
+    }
     fs.unlinkSync(path.join(temporary, 'dist/sitekit.js'));
     const failure = spawnSync(process.execPath, ['scripts/release-archive'], { cwd: temporary, encoding: 'utf8' });
     assert.notEqual(failure.status, 0);
