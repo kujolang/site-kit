@@ -13,6 +13,35 @@ window.SiteKitCatalog = [
     "sample": "<section class=\"sk-accordion\" aria-label=\"Accordion\"><details open><summary>What is included?</summary><p>Accessible disclosure behavior with tokenized SiteKit styling.</p></details><details><summary>Can I compose it?</summary><p>Use each item for a single question or grouped detail.</p></details></section>\n"
   },
   {
+    "slug": "activity-feed",
+    "name": "Activity Feed",
+    "category": "Data Display",
+    "description": "Actor, action and object updates with chronological groups and an optional native category filter.",
+    "variants": [],
+    "keyboard": "Activate and change the native filter select with ordinary keyboard shortcuts.",
+    "optionalModule": "modules/activity-feed.js",
+    "sample": "<section class=\"sk-activity-feed\" aria-labelledby=\"activity-title\">\n  <h2 id=\"activity-title\">Project activity</h2>\n  <label data-sk-activity-controls hidden>Activity type\n    <select class=\"sk-select\">\n      <option value=\"\">All activity</option>\n      <option value=\"comment\">Comments</option>\n      <option value=\"review\">Reviews</option>\n      <option value=\"delivery\">Deliveries</option>\n    </select>\n  </label>\n  <p role=\"status\" data-sk-activity-status aria-live=\"polite\"></p>\n  <section data-sk-activity-group>\n    <h3>June 12</h3>\n    <ol role=\"list\">\n      <li data-sk-activity=\"comment\">\n        <p><strong>Avery Morgan</strong> commented on <a href=\"#activity-checklist\">the launch checklist</a>.</p>\n        <time datetime=\"2026-06-12T14:30:00Z\">14:30 UTC</time>\n      </li>\n      <li data-sk-activity=\"review\">\n        <p><strong>Jordan Reed</strong> reviewed <a href=\"#activity-checklist\">the release notes</a>.</p>\n        <time datetime=\"2026-06-12T11:15:00Z\">11:15 UTC</time>\n      </li>\n    </ol>\n  </section>\n  <p data-sk-activity-empty hidden>No activity matches this filter.</p>\n  <p id=\"activity-checklist\">The launch checklist is visible to all workspace members.</p>\n</section>\n"
+  },
+  {
+    "slug": "address-form",
+    "name": "Address Form",
+    "category": "Commerce",
+    "description": "Collect configurable address fields with native browser autocomplete.",
+    "variants": [],
+    "keyboard": "Native links, disclosures and fields operate in normal Tab order.",
+    "optionalModule": "modules/address-form.js",
+    "sample": "<fieldset class=\"sk-address-form sk-fieldset\">\n  <legend>Delivery address</legend>\n  <label for=\"address-country\">Country or territory</label>\n  <select class=\"sk-select\" name=\"country\" id=\"address-country\" autocomplete=\"shipping country\" data-sk-address-country required>\n    <option value=\"\">Select a country</option><option value=\"CA\">Canada</option><option value=\"GB\">United Kingdom</option><option value=\"US\">United States</option>\n  </select>\n  <label for=\"address-name\">Recipient name</label>\n  <input class=\"sk-text-input\" type=\"text\" name=\"name\" id=\"address-name\" autocomplete=\"shipping name\" required>\n  <label for=\"address-street\">Street address</label>\n  <textarea class=\"sk-textarea\" name=\"street\" id=\"address-street\" autocomplete=\"shipping street-address\" rows=\"2\" required></textarea>\n  <label for=\"address-city\">City or locality</label>\n  <input class=\"sk-text-input\" type=\"text\" name=\"city\" id=\"address-city\" autocomplete=\"shipping address-level2\" required>\n  <div data-sk-address-row=\"region\"><label for=\"address-region\">State, province or region</label>\n    <input class=\"sk-text-input\" type=\"text\" name=\"region\" id=\"address-region\" autocomplete=\"shipping address-level1\"></div>\n  <div data-sk-address-row=\"postal\"><label for=\"address-postal\">Postal code</label>\n    <input class=\"sk-text-input\" type=\"text\" name=\"postal\" id=\"address-postal\" autocomplete=\"shipping postal-code\"></div>\n  <p role=\"status\" data-sk-address-status></p>\n</fieldset>\n"
+  },
+  {
+    "slug": "agent-card",
+    "name": "Agent Card",
+    "category": "Tools",
+    "description": "Agent identity, assigned work, capabilities and application-reported metrics.",
+    "variants": [],
+    "keyboard": "Tab reaches native links and disclosure controls.",
+    "sample": "<article class=\"sk-agent-card\" aria-labelledby=\"agent-title\">\n  <header>\n    <div class=\"sk-avatar\" data-size=\"md\" aria-hidden=\"true\"><span class=\"sk-avatar__fallback\">DR</span></div>\n    <div><h2 id=\"agent-title\">Document reviewer</h2><p>Quality review</p></div>\n    <span class=\"sk-badge\" data-variant=\"neutral\">Ready</span>\n  </header>\n  <dl>\n    <div><dt>Provider</dt><dd>Local runtime</dd></div>\n    <div><dt>Model</dt><dd>Document review model</dd></div>\n    <div><dt>Assigned work</dt><dd><a href=\"#agent-work\">Quarterly documentation revision</a></dd></div>\n    <div><dt>Completed checks</dt><dd>18</dd></div>\n    <div><dt>Median review</dt><dd>24 seconds</dd></div>\n  </dl>\n  <h3>Capabilities</h3>\n  <ul class=\"sk-agent-card__capabilities\" role=\"list\"><li class=\"sk-badge\" data-variant=\"neutral\">Compare revisions</li><li class=\"sk-badge\" data-variant=\"neutral\">Flag missing citations</li></ul>\n  <details class=\"sk-collapsible\" id=\"agent-work\"><summary>Assigned work details</summary><div class=\"sk-collapsible__content\"><p>Review the revised onboarding documentation for unsupported release claims.</p></div></details>\n</article>\n"
+  },
+  {
     "slug": "alert",
     "name": "Alert",
     "category": "Feedback",
@@ -40,6 +69,65 @@ window.SiteKitCatalog = [
     "sample": "<div class=\"sk-app-shell\" data-variant=\"flow\">\n  <a class=\"sk-skip-link\" href=\"#workspace-content\">Skip to workspace content</a>\n  <header class=\"sk-app-shell__header sk-header\">\n    <div class=\"sk-header__inner\">\n      <a href=\"#workspace-content\">Fieldwork</a>\n      <nav aria-label=\"Application\"><a href=\"#workspace-status\">System status</a></nav>\n    </div>\n  </header>\n  <div class=\"sk-app-shell__workspace\">\n    <nav class=\"sk-app-shell__primary sk-navigation\" aria-label=\"Reports\">\n      <a href=\"#workspace-content\" aria-current=\"page\">Overview</a>\n      <a href=\"#workspace-context\">Reporting period</a>\n    </nav>\n    <section class=\"sk-app-shell__content\" id=\"workspace-content\" tabindex=\"-1\" aria-labelledby=\"workspace-title\">\n      <h3 id=\"workspace-title\">Reports overview</h3>\n      <p>The June field report is ready for review. It contains 14 site visits.</p>\n    </section>\n    <section class=\"sk-app-shell__context\" id=\"workspace-context\" aria-labelledby=\"workspace-context-title\">\n      <h3 id=\"workspace-context-title\">Reporting period</h3>\n      <p>June 1 to June 30</p>\n    </section>\n  </div>\n  <footer class=\"sk-app-shell__footer\">\n    <span>Reporting workspace</span>\n    <div class=\"sk-app-shell__status\" id=\"workspace-status\"><span role=\"status\">Reports up to date</span></div>\n  </footer>\n</div>\n"
   },
   {
+    "slug": "appointment-scheduler",
+    "name": "Appointment Scheduler",
+    "category": "Forms",
+    "description": "A native form to choose a supplied appointment slot and request a booking.",
+    "variants": [
+      "default"
+    ],
+    "keyboard": "Tab reaches the timezone, radio group and request button; arrow keys operate the native radio group.",
+    "optionalModule": "modules/appointment-scheduler.js",
+    "sample": "<form class=\"sk-appointment-scheduler sk-form\" aria-label=\"Schedule a site measurement\" data-locale=\"en-US\" action=\"#appointment-request\">\n  <p>Site measurement · 30 minutes</p>\n  <label for=\"appointment-timezone\">Time zone</label>\n  <select id=\"appointment-timezone\" name=\"timezone\" data-appointment-timezone>\n    <option value=\"America/Detroit\">America/Detroit</option>\n    <option value=\"Europe/Paris\">Europe/Paris</option>\n  </select>\n  <fieldset>\n    <legend>Available times</legend>\n    <label><input type=\"radio\" name=\"appointment\" value=\"measurement-a\" data-appointment-slot data-duration=\"30\" required>\n      <time datetime=\"2027-05-21T13:00:00Z\">May 21, 9:00 AM (Detroit)</time>\n    </label>\n    <label><input type=\"radio\" name=\"appointment\" value=\"measurement-b\" data-appointment-slot data-duration=\"30\" required>\n      <time datetime=\"2027-05-21T17:30:00Z\">May 21, 1:30 PM (Detroit)</time>\n    </label>\n    <label><input type=\"radio\" name=\"appointment\" value=\"measurement-c\" data-appointment-slot data-duration=\"30\" disabled>\n      <time datetime=\"2027-05-21T19:00:00Z\">May 21, 3:00 PM (Detroit)</time> Unavailable\n    </label>\n  </fieldset>\n  <p data-appointment-empty hidden>No appointment times are currently available.</p>\n  <output data-appointment-summary aria-live=\"off\" hidden></output>\n  <button class=\"sk-button\" type=\"submit\">Request appointment</button>\n  <p data-appointment-status role=\"status\"></p>\n</form>\n"
+  },
+  {
+    "slug": "approval-panel",
+    "name": "Approval Panel",
+    "category": "Tools",
+    "description": "Pending review of a specific proposed action, its affected scope and decision evidence.",
+    "variants": [],
+    "keyboard": "Tab reaches evidence, reason and both decisions. Native validation identifies required reasons.",
+    "optionalModule": "modules/approval-panel.js",
+    "sample": "<section class=\"sk-approval-panel\" aria-labelledby=\"approval-heading\" data-state=\"pending\">\n  <header><h2 id=\"approval-heading\">Review the documentation rename</h2><span class=\"sk-badge\" data-variant=\"neutral\">Awaiting decision</span></header>\n  <dl>\n    <div><dt>Requested action</dt><dd>Rename two locally drafted pages.</dd></div>\n    <div><dt>Scope</dt><dd>Onboarding documentation in the preview workspace.</dd></div>\n    <div><dt>Expected effect</dt><dd>Existing links need updates before any production change.</dd></div>\n  </dl>\n  <details class=\"sk-collapsible\"><summary>Supporting evidence</summary><div class=\"sk-collapsible__content\"><p>The run identified two stale page titles and their incoming links.</p></div></details>\n  <form class=\"sk-form\" method=\"post\">\n    <fieldset class=\"sk-fieldset\" data-sk-approval-controls disabled>\n      <legend>Decision preview</legend>\n      <label for=\"approval-reason\">Reason</label>\n      <textarea id=\"approval-reason\" name=\"reason\" rows=\"2\" required></textarea>\n      <div class=\"sk-approval-panel__actions\">\n        <button class=\"sk-button\" name=\"decision\" value=\"approve\">Preview approval</button>\n        <button class=\"sk-button\" data-variant=\"secondary\" name=\"decision\" value=\"reject\">Preview rejection</button>\n      </div>\n    </fieldset>\n  </form>\n  <p id=\"approval-preview\" role=\"status\" data-sk-approval-status>Awaiting an application decision handler.</p>\n  <details class=\"sk-collapsible\"><summary>Decision history</summary><div class=\"sk-collapsible__content\"><ol><li><time datetime=\"2026-06-12T09:00:00Z\">June 12, 09:00 UTC</time> · Request created.</li></ol></div></details>\n</section>\n"
+  },
+  {
+    "slug": "area-chart",
+    "name": "Area Chart",
+    "category": "Data Display",
+    "description": "Show series against a shared baseline; use the stacked example for contributions.",
+    "variants": [
+      "default",
+      "stacked"
+    ],
+    "keyboard": "Use normal table-reading commands or focus the optional native range control and move through plotted values with arrow keys.",
+    "optionalModule": "modules/line-chart.js",
+    "sample": "<figure class=\"sk-chart sk-area-chart\" data-sk-chart=\"area-chart\" data-x-label=\"Month\" data-y-label=\"Hours\">\n  <figcaption><strong>Hours saved</strong><span> · Intake · Review</span></figcaption>\n  <div class=\"sk-chart__plot\" data-sk-chart-plot><svg viewBox=\"0 0 640 300\" aria-hidden=\"true\" focusable=\"false\"><text x=\"320\" y=\"291\" text-anchor=\"middle\" class=\"sk-chart__label\">Month</text><text x=\"60\" y=\"15\" text-anchor=\"start\" class=\"sk-chart__label\">Hours</text><line x1=\"52\" x2=\"616\" y1=\"248\" y2=\"248\" class=\"sk-chart__grid\"></line><text x=\"46\" y=\"253\" text-anchor=\"end\" class=\"sk-chart__label\">0</text><line x1=\"52\" x2=\"616\" y1=\"190.5\" y2=\"190.5\" class=\"sk-chart__grid\"></line><text x=\"46\" y=\"195.5\" text-anchor=\"end\" class=\"sk-chart__label\">8.25</text><line x1=\"52\" x2=\"616\" y1=\"133\" y2=\"133\" class=\"sk-chart__grid\"></line><text x=\"46\" y=\"138\" text-anchor=\"end\" class=\"sk-chart__label\">16.5</text><line x1=\"52\" x2=\"616\" y1=\"75.5\" y2=\"75.5\" class=\"sk-chart__grid\"></line><text x=\"46\" y=\"80.5\" text-anchor=\"end\" class=\"sk-chart__label\">24.75</text><line x1=\"52\" x2=\"616\" y1=\"18\" y2=\"18\" class=\"sk-chart__grid\"></line><text x=\"46\" y=\"23\" text-anchor=\"end\" class=\"sk-chart__label\">33</text><text x=\"52\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">Jan</text><text x=\"193\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">Feb</text><text x=\"334\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">Mar</text><text x=\"475\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">Apr</text><text x=\"616\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">May</text><polygon points=\"52,164.36363636363637 193,129.5151515151515 334,94.66666666666666 475,80.72727272727272 616,18 616,248 475,248 334,248 193,248 52,248\" class=\"sk-chart__area\" data-series=\"0\"></polygon><polyline points=\"52,164.36363636363637 193,129.5151515151515 334,94.66666666666666 475,80.72727272727272 616,18\" class=\"sk-chart__line\" data-series=\"0\"></polyline><circle class=\"sk-chart__mark\" cx=\"52\" cy=\"164.36363636363637\" r=\"4\" data-series=\"0\"><title>Intake, Jan: 12</title></circle><circle class=\"sk-chart__mark\" cx=\"193\" cy=\"129.5151515151515\" r=\"4\" data-series=\"0\"><title>Intake, Feb: 17</title></circle><circle class=\"sk-chart__mark\" cx=\"334\" cy=\"94.66666666666666\" r=\"4\" data-series=\"0\"><title>Intake, Mar: 22</title></circle><circle class=\"sk-chart__mark\" cx=\"475\" cy=\"80.72727272727272\" r=\"4\" data-series=\"0\"><title>Intake, Apr: 24</title></circle><circle class=\"sk-chart__mark\" cx=\"616\" cy=\"18\" r=\"4\" data-series=\"0\"><title>Intake, May: 33</title></circle><polygon points=\"52,192.24242424242425 193,185.27272727272728 334,178.3030303030303 475,157.39393939393938 616,143.45454545454544 616,248 475,248 334,248 193,248 52,248\" class=\"sk-chart__area\" data-series=\"1\"></polygon><polyline points=\"52,192.24242424242425 193,185.27272727272728 334,178.3030303030303 475,157.39393939393938 616,143.45454545454544\" class=\"sk-chart__line\" data-series=\"1\"></polyline><circle class=\"sk-chart__mark\" cx=\"52\" cy=\"192.24242424242425\" r=\"4\" data-series=\"1\"><title>Review, Jan: 8</title></circle><circle class=\"sk-chart__mark\" cx=\"193\" cy=\"185.27272727272728\" r=\"4\" data-series=\"1\"><title>Review, Feb: 9</title></circle><circle class=\"sk-chart__mark\" cx=\"334\" cy=\"178.3030303030303\" r=\"4\" data-series=\"1\"><title>Review, Mar: 10</title></circle><circle class=\"sk-chart__mark\" cx=\"475\" cy=\"157.39393939393938\" r=\"4\" data-series=\"1\"><title>Review, Apr: 13</title></circle><circle class=\"sk-chart__mark\" cx=\"616\" cy=\"143.45454545454544\" r=\"4\" data-series=\"1\"><title>Review, May: 15</title></circle></svg></div>\n  <div class=\"sk-chart__inspector\" data-sk-chart-inspector hidden>\n    <label>Inspect plotted values <input type=\"range\" min=\"0\" max=\"0\" value=\"0\"></label>\n    <output aria-live=\"polite\"></output>\n  </div>\n  <div class=\"sk-chart__data\" data-sk-chart-data tabindex=\"0\" role=\"region\" aria-label=\"Hours saved data\">\n    <table>\n      <caption>Hours saved values</caption>\n      <thead><tr><th scope=\"col\">Month</th><th scope=\"col\">Intake</th><th scope=\"col\">Review</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\" data-value=\"Jan\">Jan</th><td>12</td><td>8</td></tr>\n        <tr><th scope=\"row\" data-value=\"Feb\">Feb</th><td>17</td><td>9</td></tr>\n        <tr><th scope=\"row\" data-value=\"Mar\">Mar</th><td>22</td><td>10</td></tr>\n        <tr><th scope=\"row\" data-value=\"Apr\">Apr</th><td>24</td><td>13</td></tr>\n        <tr><th scope=\"row\" data-value=\"May\">May</th><td>33</td><td>15</td></tr>\n      </tbody>\n    </table>\n  </div>\n</figure>\n"
+  },
+  {
+    "slug": "article-card",
+    "name": "Article Card",
+    "category": "Content",
+    "description": "An article teaser with a headline, excerpt, image, and editorial metadata.",
+    "variants": [
+      "default",
+      "featured"
+    ],
+    "keyboard": "Links and controls follow native focus and activation order.",
+    "sample": "<article class=\"sk-article-card\" aria-labelledby=\"article-card-title\">\n  <header><p class=\"sk-article-card__category\"><span class=\"sk-badge\" data-variant=\"neutral\">Field guides</span></p>\n    <h2 id=\"article-card-title\"><a class=\"sk-link\" href=\"#whole-survey-article\">What a site survey can tell you</a></h2>\n  </header>\n  <p>A practical guide to documenting access, route changes and repair priorities.</p>\n  <p class=\"sk-article-card__metadata\">By Avery Morgan · <time datetime=\"2026-10-04\">October 4, 2026</time> · 6 minute read</p>\n</article>\n<section id=\"whole-survey-article\" tabindex=\"-1\"><h2>What a site survey can tell you</h2><p>Begin by photographing each entrance and taking a measurement at the narrowest point.</p></section>\n"
+  },
+  {
+    "slug": "article-metadata",
+    "name": "Article Metadata",
+    "category": "Content",
+    "description": "A structured group of publication facts with machine-readable dates and optional editorial status.",
+    "variants": [
+      "inline",
+      "compact"
+    ],
+    "keyboard": "Links and controls follow native focus and activation order.",
+    "sample": "<dl class=\"sk-article-metadata\" aria-label=\"Publication details\">\n  <div><dt>Published</dt><dd><time datetime=\"2026-10-04\">October 4, 2026</time></dd></div>\n  <div><dt>Updated</dt><dd><time datetime=\"2026-12-02\">December 2, 2026</time></dd></div>\n  <div><dt>Author</dt><dd>Avery Morgan</dd></div>\n  <div><dt>Category</dt><dd>Field guides</dd></div>\n  <div><dt>Reading time</dt><dd><time datetime=\"PT6M\">6 minutes</time></dd></div>\n  <div><dt>Status</dt><dd><span class=\"sk-badge\" data-variant=\"neutral\">Reviewed</span></dd></div>\n</dl>\n"
+  },
+  {
     "slug": "aspect-ratio",
     "name": "Aspect Ratio",
     "category": "Foundations",
@@ -52,6 +140,31 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Tab reaches native media controls and interactive embeds in document order.",
     "sample": "<figure>\n  <div class=\"sk-aspect-ratio\" data-ratio=\"wide\">\n    <img width=\"480\" height=\"270\" alt=\"Three trail junctions connected in a loop\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 270'%3E%3Crect width='480' height='270' fill='%23eee'/%3E%3Cpath d='M80 200L240 55L400 200Z' fill='none' stroke='%23222' stroke-width='8'/%3E%3Ccircle cx='80' cy='200' r='12'/%3E%3Ccircle cx='240' cy='55' r='12'/%3E%3Ccircle cx='400' cy='200' r='12'/%3E%3C/svg%3E\">\n  </div>\n  <figcaption>Ridge Loop trail junctions</figcaption>\n</figure>\n"
+  },
+  {
+    "slug": "audio-player",
+    "name": "Audio Player",
+    "category": "Data Display",
+    "description": "A native audio element with optional playback speed, duration, and transcript.",
+    "variants": [
+      "default",
+      "inline-transcript"
+    ],
+    "keyboard": "The browser supplies play, pause, seek and volume where supported. The module synchronizes a native speed select and reports duration and load errors. Playback requires a user action.",
+    "optionalModule": "modules/audio-player.js",
+    "sample": "<figure class=\"sk-audio-player\">\n  <figcaption>Route check-in tones</figcaption>\n  <audio controls preload=\"metadata\" aria-label=\"Three route check-in tones\" src=\"data:audio/wav;base64,UklGRqQlAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YYAlAACAhouQlJeXl5WRjIaAenRva2loaGpucnh+hIqPk5aXl5WSjYiCfHZwbGloaGltcXZ8g4mOkpaXl5aTj4mDfXdybWpoaGlscHV7gYeNkpWXl5aUkIuFf3hzbmpoaGhrb3R6gIaMkJSXl5eUkYyGgHp0b2tpaGhqbnJ4foSKj5OWl5eVko2Ignt1cGxpaGhqbXF3fYOJjpOWl5eWk46Jg313cW1qaGhpbHB1e4GHjZKVl5eWlJCKhX54c25qaGhpa290eoCGjJGUl5iXlJGMhoB6dG9raWhoam5zeH6FipCUlpeXlZKNh4F7dXBsaWhoam1xd32DiY6TlpeXlpOOiYN9d3FtamhoaWxwdXuCiI2SlZeXlpOPioR+eHJuamhoaWtvdHqAhoyRlJeXl5SQjIaAenRva2hoaGpuc3h/hYuQlJaXl5WSjYeBe3VwbGloaGptcnd9g4mPk5aXl5aSjomDfHZxbWloaGlscHZ8goiNkpWXl5aTj4qEfnhybmpoaGlrb3R6gIaMkZWXl5eUkIuGgHl0b2toaGhqbnN5f4WLkJSWl5eVkY2HgXt1cGxpaGhqbXJ3fYOJj5OWl5eWko6Jg3x2cW1paGhpbHB2fIKIjZKVl5eWk4+KhH54cm1qaGhpa290eoCHjJGVl5eXlJCLhX95c29raGhoa25zeX+Fi5CUlpeXlZGNh4F7dXBsaWhoam1yd32Eio+TlpeXlZKOiIJ8dnFsaWhoaWxxdnyCiI6SlZeXlpOPioR+eHJtamhoaWtvdXqBh4yRlZeXlpSQi4V/eXNua2hoaGtuc3l/hYuQlJaXl5WRjIeBenVva2loaGptcnh+hIqPk5aXl5WSjoiCfHZxbGloaGlscXZ8goiOkpWXl5aTj4qEfXdybWpoaGlscHV7gYeNkZWXl5aUkIuFf3lzbmtoaGhrb3N5f4WLkJSXl5eVkYyHgHp0b2tpaGhqbXJ4foSKj5OWl5eVko2Ignx2cGxpaGhpbXF2fIOJjpKWl5eWk4+Jg313cm1qaGhpbHB1e4GHjZGVl5eWlJCLhX95c25qaGhoa290eX+Gi5CUl5eXlZGMhoB6dG9raWhoam5yeH6Eio+TlpeXlZKNiIJ8dnBsaWhoaW1xdnyDiY6SlpeXlpOPiYN9d3JtamhoaWxwdXuBh42SlZeXlpSQi4V/eHNuamhoaGtvdHqAhoyQlJeXl5SRjIaAenRva2loaGpucnh+hIqPk5aXl5WSjYiCe3VwbGloaGptcXd9g4mOk5aXl5aTjomDfXdxbWpoaGlscHV7gYeNkpWXl5aUkIqFfnhzbmpoaGlrb3R6gIaMkZSXmJeUkYyGgHp0b2tpaGhqbnN4foWKkJSWl5eVko2HgXt1cGxpaGhqbXF3fYOJjpOWl5eWk46Jg313cW1qaGhpbHB1e4KIjZKVl5eWk4+KhH54cm5qaGhpa290eoCGjJGUl5eXlJCMhoB6dG9raGhoam5zeH+Fi5CUlpeXlZKNh4F7dXBsaWhoam1yd32DiY+TlpeXlpKOiYN8dnFtaWhoaWxwdnyCiI2SlZeXlpOPioR+eHJuamhoaWtvdHqAhoyRlZeXl5SQi4aAeXRva2hoaGpuc3l/hYuQlJaXl5WRjYeBe3VwbGloaGptcnd9g4mPk5aXl5aSjomDfHZxbWloaGlscHZ8goiNkpWXl5aTj4qEfnhybWpoaGlrb3R6gIeMkZWXl5eUkIuFf3lzb2toaGhrbnN5f4WLkJSWl5eVkY2HgXt1cGxpaGhqbXJ3fYSKj5OWl5eVko6Ignx2cWxpaGhpbHF2fIKIjpKVl5eWk4+KhH54cm1qaGhpa291eoGHjJGVl5eWlJCLhX95c25raGhoa25zeX+Fi5CUlpeXlZGMh4F6dW9raWhoam1yeH6Eio+TlpeXlZKOiIJ8dnFsaWhoaWxxdnyCiI6SlZeXlpOPioR9d3JtamhoaWxwdXuBh42RlZeXlpSQi4V/eXNua2hoaGtvc3l/hYuQlJeXl5WRjIeAenRva2loaGptcnh+hIqPk5aXl5WSjYiCfHZwbGloaGltcXZ8g4mOkpaXl5aTj4mDfXdybWpoaGlscHV7gYeNkZWXl5aUkIuFf3lzbmpoaGhrb3R5f4aLkJSXl5eVkYyGgHp0b2tpaGhqbnJ4foSKj5OWl5eVko2Ignx2cGxpaGhpbXF2fIOJjpKWl5eWk4+Jg313cm1qaGhpbHB1e4GHjZKVl5eWlJCLhX94c25qaGhoa290eoCGjJCUl5eXlJGMhoB6dG9raWhoam5yeH6Eio+TlpeXlZKNiIJ7dXBsaWhoam1xd32DiY6TlpeXlpOOiYN9d3FtamhoaWxwdXuBh42SlZeXlpSQioV+eHNuamhoaWtvdHqAhoyRlJeYl5SRjIaAenRva2loaGpuc3h+hYqQlJaXl5WSjYeBe3VwbGloaGptcXd9g4mOk5aXl5aTjomDfXdxbWpoaGlscHV7goiNkpWXl5aTj4qEfnhybmpoaGlrb3R6gIaMkZSXl5eUkIyGgHp0b2toaGhqbnN4f4WLkJSWl5eVko2HgXt1cGxpaGhqbXJ3fYOJj5OWl5eWko6Jg3x2cW1paGhpbHB2fIKIjZKVl5eWk4+KhH54cm5qaGhpa290eoCGjJGVl5eXlJCLhoB5dG9raGhoam5zeX+Fi5CUlpeXlZGNh4F7dXBsaWhoam1yd32DiY+TlpeXlpKOiYN8dnFtaWhoaWxwdnyCiI2SlZeXlpOPioR+eHJtamhoaWtvdHqAh4yRlZeXl5SQi4V/eXNva2hoaGtuc3l/hYuQlJaXl5WRjYeBe3VwbGloaGptcnd9hIqPk5aXl5WSjoiCfHZxbGloaGlscXZ8goiOkpWXl5aTj4qEfnhybWpoaGlrb3V6gYeMkZWXl5aUkIuFf3lzbmtogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICIj5SXl5WPiIB4cWtoaGpvdn6GjpOXl5WQioJ6cmxoaGludXyFjJKWl5aSi4N7c21paGltc3uDi5KWl5aSjIV8dW5paGhscnqCipCVl5eTjoZ+dm9qaGhrcXiAiI+Vl5eUj4h/d3BraGhqcHd/h46Ul5eVkImBeXFsaGhqb3V9hY2Tl5eWkYqDenNtaWhpbXR8hIySlpiWkoyEfHRtaWhpbXN6g4qRlpeXk42FfXVvamhobHF5gYmQlZeXlI6Hf3dwamhoa3B3gIiPlJeXlY+IgHhxa2hoam92foaOk5eXlZCKgnpybGhoaW51fIWMkpaXlpKLg3tzbWloaW1ze4OLkpaXlpKMhXx1bmloaGxyeoKKkJWXl5OOhn52b2poaGtxeICIj5WXl5SPiIB3cGtoaGpwd3+HjpSXl5WQiYF5cWxoaGpvdX2FjZOXl5aRioN6c21paGltdHyEjJKWmJaSjIR8dG1paGltc3qDipGWl5eTjYV9dW9qaGhscXmBiZCVl5eUjod/d3BqaGhrcHeAiI+Ul5eVj4iAeHFraGhqb3Z+ho6Tl5eVkIqCenJsaGhpbnV8hYySlpeWkouDe3NtaWhpbXN7g4uSlpeWkoyFfHVuaWhobHJ6goqQlZeXk46GfnZvamhoa3F4gIiPlZeXlI+If3dwa2hoanB3f4eOlJeXlZCJgXlxbGhoam91fYWNk5eXlpGKg3pzbWloaW10fISMkpaYlpKMhHx0bWloaW1zeoOKkZaXl5ONhX11b2poaGxxeYGJkJWXl5SOh393cGpoaGtwd4CIj5SXl5WPiIB4cWtoaGpvdn6GjpOXl5WQioJ6cmxoaGludXyFjJKWl5aSi4N7c21paGltc3uDi5KWl5aSjIV8dW5paGhscnqCipCVl5eTjoZ+dm9qaGhrcXiAiI+Vl5eUj4h/d3BraGhqcHd/h46Ul5eVkImBeXFsaGhqb3V9hY2Tl5eWkYqDenNtaWhpbXR8hIySlpiWkoyEfHRtaWhpbXN6g4qRlpeXk42FfXVvamhobHF5gYmQlZeXlI6Hf3dwamhoa3B3gIiPlJeXlY+IgHhxa2hoam92foaOk5eXlZCKgnpybGhoaW51fIWMkpaXlpKLg3tzbWloaW1ze4OLkpaXlpKMhXx1bmloaGxyeoKKkJWXl5OOhn52b2poaGtxeICIj5WXl5SPiH93cGtoaGpwd3+HjpSXl5WQiYF5cWxoaGpvdX2FjZOXl5aRioN6c21paGltdHyEjJKWmJaSjIR8dG1paGltc3qDipGWl5eTjYV9dW9qaGhscXmBiZCVl5eUjod/d3BqaGhrcHeAiI+Ul5eVj4iAeHFraGhqb3Z+ho6Tl5eVkIqCenJsaGhpbnV8hYySlpeWkouDe3NtaWhpbXN7g4uSlpeWkoyFfHVuaWhobHJ6goqQlZeXk46GfnZvamhoa3F4gIiPlZeXlI+If3dwa2hoanB3f4eOlJeXlZCJgXlxbGhoam91fYWNk5eXlpGKg3pzbWloaW10fISMkpaYlpKMhHx0bWloaW1zeoOKkZaXl5ONhX11b2poaGxxeYGJkJWXl5SOh393cGpoaGtwd4CIj5SXl5WPiIB4cWtoaGpvdn6GjpOXl5WQioJ6cmxoaGludXyFjJKWl5aSi4N7c21paGltc3uDi5KWl5aSjIV8dW5paGhscnqCipCVl5eTjoZ+dm9qaGhrcXiAiI+Vl5eUj4h/d3BraGhqcHd/h46Ul5eVkImBeXFsaGhqb3V9hY2Tl5eWkYqDenNtaWhpbXR8hIySlpiWkoyEfHRtaWhpbXN6g4qRlpeXk42FfXVvamhobHF5gYmQlZeXlI6Hf3dwamhoa3B3gIiPlJeXlY+IgHhxa2hoam92foaOk5eXlZCKgnpybGhoaW51fIWMkpaXlpKLg3tzbWloaW1ze4OLkpaXlpKMhXx1bmloaGxyeoKKkJWXl5OOhn52b2poaGtxeICIj5WXl5SPiIB3cGtoaGpwd3+HjpSXl5WQiYF5cWxoaGpvdX2FjZOXl5aRioN6c21paGltdHyEjJKWmJaSjIR8dG1paGltc3qDipGWl5eTjYV9dW9qaGhscXmBiZCVl5eUjod/d3BqaGhrcHd/iI+Ul5eVj4iAeHFraGhqb3Z+ho6Tl5eVkIqCenJsaGhpbnV8hYySlpeWkouDe3NtaWhpbXN7g4uSlpeWkoyFfHVuaWhobHJ6goqQlZeXk46GfnZvamhoa3F4gIiPlZeXlI+IgHdwa2hoanB3f4eOlJeXlZCJgXlxbGhoam91fYWNk5eXlpGKg3pzbWloaW10fISMkpaYlpKMhHx0bWloaW1zeoOKkZaXl5ONhX11b2poaGxxeYGJkJWXl5SOh393cGpoaGtwd4CIj5SXl5WPiIB4cWtoaGpvdn6GjpOXl5WQioJ6cmxoaGludXyFjJKWl5aSi4N7c21paGltc3uDi5KWl5aSjIV8dW5paGhscnqCipCVl5eTjoZ+dm9qaGhrcXiAiI+Vl5eUj4iAd3BraGhqcHd/h46Ul5eVkImBeXFsaGhqb3V9hY2Tl5eWkYqDenNtaWhpbXR8hIySlpiWkoyEfHRtaWhpbXN6g4qRlpeXk42FfXVvamhobHF5gYmQlZeXlI6Hf3dwamhoa3B3f4iPlJeXlY+IgHhxa2hoam92foaOk5eXlZCKgnpybGhoaW51fIWMkpaXlpKLg3tzbWloaW1ze4OLkpaXlpKMhXx1bmloaGxyeoKKkJWXl5OOhn52b2poaGtxeICIj5WXl5SPiIB3cGtoaGpwd3+HjpSXl5WQiYF5cWxoaGpvdX2FjZOXl5aRioN6c21paGltdHyEjJKWmJaSjIR8dG1paGltc3qDipGWl5eTjYV9dW9qaGhscXmBiZCVl5eUjod/d3BqaGhrcHeAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIqSl5eTjIJ4b2loanF6hI6Ul5aQiH50bGhobXV/iZGWl5SNg3lwamhqcHmDjZSXlpGJf3VtaGhsdH6IkJaXlI6EenFqaGlveIKMk5eXkoqAdW1oaGxzfYeQlpeVjoV7cWtoaW93gYuTl5eSioB2bmloa3J8ho+VmJWPhnxya2hpbnaAipKXl5OLgXdvaWhrcXuFjpWXlpCHfXNsaGhtdX+KkpeXk4yCeG9paGpxeoSOlJeWkIh+dGxoaG11f4mRlpeUjYN5cGpoanB5g42Ul5aRiX91bWhobHR+iJCWl5SOhHpxamhpb3iCjJOXl5KKf3VtaGhsc32HkJaXlY6Fe3FraGlvd4GLk5eXkoqAdm5paGtyfIaPlZiVj4Z8cmtoaW52gIqSl5eTi4F3b2loa3F7hY6Vl5aQh31zbGhobXWAipKXl5OMgnhvaWhqcXqEjpSXlpCIfnRsaGhtdX+JkZaXlI2DeXBqaGpweYONlJeWkYl/dW1oaGx0foiQlpeUjoR6cWpoaW94goyTl5eSin91bWhobHN9h5CWl5WOhXtxa2hpb3eBi5OXl5KKgHZuaWhrcnyGj5WYlY+GfHJraGludoCKkpeXk4uBd29paGtxe4WOlZeWkId9c2xoaG11gIqSl5eTjIJ4b2loanF6hI6Ul5aQiH50bGhobXV/iZGWl5SNg3lwamhqcHmDjZSXlpGJf3VtaGhsdH6IkJaXlI6EenFqaGlveIKMk5eXkop/dW1oaGxzfYeQlpeVjoV7cWtoaW93gYuTl5eSioB2bmloa3J8ho+VmJWPhnxya2hpbnaAipKXl5OLgXdvaWhrcXuFjpWXlpCHfXNsaGhtdYCKkpeXk4yCeG9paGpxeoSOlJeWkIh+dGxoaG11f4mRlpeUjYN5cGpoanB5g42Ul5aRiX91bWhobHR+iJCWl5SOhHpxamhpb3iCjJOXl5KKf3VtaGhsc32HkJaXlY6Fe3FraGlvd4GLk5eXkoqAdm5paGtyfIaPlZiVj4Z8cmtoaW52gIqSl5eTi4F3b2loa3F7hY6Vl5aQh31zbGhobXWAipKXl5OMgnhvaWhqcXqEjpSXlpCIfnRsaGhtdX+JkZaXlI2DeXBqaGpweYONlJeWkYl/dW1oaGx0foiQlpeUjoR6cWpoaW94goyTl5eSioB1bWhobHN9h5CWl5WOhXtxa2hpb3eBi5OXl5KKgHZuaWhrcnyGj5WYlY+GfHJraGludoCKkpeXk4uBd29paGtxe4WOlZeWkId9c2xoaG11gIqSl5eTjIJ4b2loanF6hI6Ul5aQiH50bGhobXV/iZGWl5SNg3lwamhqcHmDjZSXlpGJf3VtaGhsdH6IkJaXlI6EenFqaGlveIKMk5eXkoqAdW1oaGxzfYeQlpeVjoV7cWtoaW93gYuTl5eSioB2bmloa3J8ho+VmJWPhnxya2hpbnaAipKXl5OLgXdvaWhrcXuFjpWXlpCHfXNsaGhtdX+KkpeXk4yCeG9paGpxeoSOlJeWkIh+dGxoaG11f4mRlpeUjYN5cGpoanB5g42Ul5aRiX91bWhobHR+iJCWl5SOhHpxamhpb3iCjJOXl5KKgHVtaGhsc32HkJaXlY6Fe3FraGlvd4GLk5eXkoqAdm5paGtyfIaPlZiVj4Z8cmtoaW52gIqSl5eTi4F3b2loa3F7hY6Vl5aQh31zbGhobXV/ipKXl5OMgnhvaWhqcXqEjpSXlpCIfnRsaGhtdX+JkZaXlI2DeXBqaGpweYONlJeWkYl/dW1oaGx0foiQlpeUjoR6cWpoaW94goyTl5eSioB1bWhobHN9h5CWl5WOhXtxa2hpb3eBi5OXl5KKgHZuaWhrcnyGj5WYlY+GfHJraGludoCKkpeXk4uBd29paGtxe4WOlZeWkId9c2xoaG11f4qSl5eTjIJ4b2loanF6hI6Ul5aQiH50bGhobXV/iZGWl5SNg3lwamhqcHmDjZSXlpGJf3VtaGhsdH6IkJaXlI6EenFqaGlveIKMk5eXkoqAdW1oaGxzfYeQlpeVjoV7cWtoaW93gYuTl5eSioB2bmloa3J8ho+VmJWPhnxya2hpbnaAipKXl5OLgXdvaWhrcXuFjpWXlpCHfXNsaGhtdX+KkpeXk4yCeG9paGpxeoSOlJeWkIh+dGxoaG11f4mRlpeUjYN5cGpoanB5g42Ul5aRiX91bWhobHR+iJCWl5SOhHpxamhpb3iCjJOXl5KKgHVtaGhsc32HkJaXlY6Fe3FraGlvd4GLk5eXkoqAdm5paGtyfIaPlZiVj4Z8cmtoaW52gIqSl5eTi4F3b2loa3F7hY6Vl5aQh31zbGhobXV/ipKXl5OMgnhvaWhqcXqEjpSXlpCIfnRsaGhtdX+JkZaXlI2DeXBqaGpweYONlJeWkYl/dW1oaGx0foiQlpeUjoR6cWpoaW94goyTl5eSioB1bWhobHN9h5CWl5WOhXtxa2hpb3eBi5OXl5KKgHZuaWhrcnyGj5WYlY+GfHJraGludoCKkpeXk4uBd29paGtxe4WOlZeWkId9c2xoaG11f4qSl5eTjIJ4b2loanF6hI6Ul5aQiH50bGhobXV/iZGWl5SNg3lwamhqcHmDjZSXlpGJf3VtaGhsdH6IkJaXlI6EenFqaGlveIKMk5eXkoqAdW1oaGxzfYeQlpeVjoV7cWtoaW93gYuTl5eSioB2bmloa3J8ho+VmJWPhnxya2hpbnaAipKXl5OLgXdvaWhrcXuFjpWXlpCHfXNsaGhtdX+KkpeXk4yCeG9paGpxeoSOlJeWkIh+dGxoaG11f4mRlpeUjYN5cGpoanB5g42Ul5aRiX91bWhobHR+iJCWl5SOhHpxamhpb3iCjJOXl5KKgHVtaGhsc32HkJaXlY6Fe3FraGlvd4GLk5eXkoqAdm5paGtyfIaPlYCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA=\">This browser cannot play the audio. Read the transcript below.</audio>\n  <div class=\"sk-audio-player__tools\" data-sk-audio-tools hidden>\n    <label class=\"sk-select\">Playback speed <select data-sk-audio-speed><option value=\"0.75\">0.75×</option><option value=\"1\" selected>1×</option><option value=\"1.25\">1.25×</option><option value=\"1.5\">1.5×</option><option value=\"2\">2×</option></select></label>\n    <p>Duration <span data-sk-audio-duration></span></p><p role=\"status\" data-sk-audio-status></p>\n  </div>\n  <details><summary>Transcript</summary><p>Three short tones of ascending pitch, separated by pauses. No speech.</p></details>\n</figure>\n"
+  },
+  {
+    "slug": "author-bio",
+    "name": "Author Bio",
+    "category": "Content",
+    "description": "An author profile with identity, credentials, biography, and authored profile links.",
+    "variants": [
+      "default",
+      "short"
+    ],
+    "keyboard": "Links and controls follow native focus and activation order.",
+    "sample": "<section class=\"sk-author-bio\" aria-labelledby=\"author-bio-name\">\n  <header class=\"sk-author-bio__identity\">\n    <span class=\"sk-avatar\" aria-hidden=\"true\">AM</span>\n    <div><h2 id=\"author-bio-name\">Avery Morgan</h2><p>Field editor</p></div>\n  </header>\n  <p>Avery documents public spaces and edits guides for community survey teams.</p>\n  <dl><div><dt>Areas of practice</dt><dd>Site documentation and accessible route surveys</dd></div></dl>\n  <ul class=\"sk-author-bio__links\" role=\"list\"><li><a class=\"sk-link\" href=\"#avery-article-archive\">Article archive</a></li></ul>\n</section>\n<section id=\"avery-article-archive\" tabindex=\"-1\"><h2>Avery’s article archive</h2><p>Guides on field documentation and reviewing survey records.</p></section>\n"
   },
   {
     "slug": "avatar",
@@ -94,6 +207,36 @@ window.SiteKitCatalog = [
     "sample": "<span class=\"sk-badge\" data-variant=\"neutral\">Badge</span>\n"
   },
   {
+    "slug": "bar-chart",
+    "name": "Bar Chart",
+    "category": "Data Display",
+    "description": "Compare discrete categories using grouped, stacked and proportional lengths.",
+    "variants": [
+      "default",
+      "horizontal",
+      "stacked",
+      "proportional",
+      "horizontal-stacked",
+      "horizontal-proportional"
+    ],
+    "keyboard": "Use normal table-reading commands or focus the optional native range control and move through plotted values with arrow keys.",
+    "optionalModule": "modules/line-chart.js",
+    "sample": "<figure class=\"sk-chart sk-bar-chart\" data-sk-chart=\"bar-chart\" data-x-label=\"Department\" data-y-label=\"Records\">\n  <figcaption><strong>Work by department</strong><span> · Open · Closed</span></figcaption>\n  <div class=\"sk-chart__plot\" data-sk-chart-plot><svg viewBox=\"0 0 640 300\" aria-hidden=\"true\" focusable=\"false\"><text x=\"320\" y=\"291\" text-anchor=\"middle\" class=\"sk-chart__label\">Department</text><text x=\"60\" y=\"15\" text-anchor=\"start\" class=\"sk-chart__label\">Records</text><line x1=\"52\" x2=\"616\" y1=\"248\" y2=\"248\" class=\"sk-chart__grid\"></line><text x=\"46\" y=\"253\" text-anchor=\"end\" class=\"sk-chart__label\">-7</text><line x1=\"52\" x2=\"616\" y1=\"190.5\" y2=\"190.5\" class=\"sk-chart__grid\"></line><text x=\"46\" y=\"195.5\" text-anchor=\"end\" class=\"sk-chart__label\">3.25</text><line x1=\"52\" x2=\"616\" y1=\"133\" y2=\"133\" class=\"sk-chart__grid\"></line><text x=\"46\" y=\"138\" text-anchor=\"end\" class=\"sk-chart__label\">13.5</text><line x1=\"52\" x2=\"616\" y1=\"75.5\" y2=\"75.5\" class=\"sk-chart__grid\"></line><text x=\"46\" y=\"80.5\" text-anchor=\"end\" class=\"sk-chart__label\">23.75</text><line x1=\"52\" x2=\"616\" y1=\"18\" y2=\"18\" class=\"sk-chart__grid\"></line><text x=\"46\" y=\"23\" text-anchor=\"end\" class=\"sk-chart__label\">34</text><line x1=\"52\" x2=\"616\" y1=\"208.7317073170732\" y2=\"208.7317073170732\" class=\"sk-chart__zero\"></line><text x=\"122.5\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">Operations</text><text x=\"263.5\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">Finance</text><text x=\"404.5\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">Support</text><text x=\"545.5\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">Research</text><rect class=\"sk-chart__mark\" x=\"66.1\" y=\"135.8048780487805\" width=\"56.400000000000006\" height=\"72.92682926829269\" data-series=\"0\"><title>Open, Operations: 13</title></rect><rect class=\"sk-chart__mark\" x=\"122.5\" y=\"68.48780487804879\" width=\"56.400000000000006\" height=\"140.2439024390244\" data-series=\"1\"><title>Closed, Operations: 25</title></rect><rect class=\"sk-chart__mark\" x=\"207.10000000000002\" y=\"158.2439024390244\" width=\"56.400000000000006\" height=\"50.48780487804879\" data-series=\"0\"><title>Open, Finance: 9</title></rect><rect class=\"sk-chart__mark\" x=\"263.5\" y=\"113.3658536585366\" width=\"56.400000000000006\" height=\"95.3658536585366\" data-series=\"1\"><title>Closed, Finance: 17</title></rect><rect class=\"sk-chart__mark\" x=\"348.1\" y=\"74.09756097560975\" width=\"56.400000000000006\" height=\"134.63414634146343\" data-series=\"0\"><title>Open, Support: 24</title></rect><rect class=\"sk-chart__mark\" x=\"404.5\" y=\"18\" width=\"56.400000000000006\" height=\"190.7317073170732\" data-series=\"1\"><title>Closed, Support: 34</title></rect><rect class=\"sk-chart__mark\" x=\"489.1\" y=\"208.7317073170732\" width=\"56.400000000000006\" height=\"39.26829268292681\" data-series=\"0\"><title>Open, Research: -7</title></rect><rect class=\"sk-chart__mark\" x=\"545.5\" y=\"90.92682926829269\" width=\"56.400000000000006\" height=\"117.8048780487805\" data-series=\"1\"><title>Closed, Research: 21</title></rect></svg></div>\n  <div class=\"sk-chart__inspector\" data-sk-chart-inspector hidden>\n    <label>Inspect plotted values <input type=\"range\" min=\"0\" max=\"0\" value=\"0\"></label>\n    <output aria-live=\"polite\"></output>\n  </div>\n  <div class=\"sk-chart__data\" data-sk-chart-data tabindex=\"0\" role=\"region\" aria-label=\"Work by department data\">\n    <table>\n      <caption>Work by department values</caption>\n      <thead><tr><th scope=\"col\">Department</th><th scope=\"col\">Open</th><th scope=\"col\">Closed</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\" data-value=\"Operations\">Operations</th><td>13</td><td>25</td></tr>\n        <tr><th scope=\"row\" data-value=\"Finance\">Finance</th><td>9</td><td>17</td></tr>\n        <tr><th scope=\"row\" data-value=\"Support\">Support</th><td>24</td><td>34</td></tr>\n        <tr><th scope=\"row\" data-value=\"Research\">Research</th><td>-7</td><td>21</td></tr>\n      </tbody>\n    </table>\n  </div>\n</figure>\n"
+  },
+  {
+    "slug": "before-after",
+    "name": "Before and After",
+    "category": "Content",
+    "description": "An opt-in comparison of two aligned images with a keyboard-operable reveal.",
+    "variants": [
+      "horizontal",
+      "vertical"
+    ],
+    "keyboard": "Without the module both images are shown in source order. The module overlays the after image and connects the native input to the divider. Drag along the image axis or use the range’s native arrow keys and standard commands.",
+    "optionalModule": "modules/before-after.js",
+    "sample": "<figure class=\"sk-before-after\" data-orientation=\"horizontal\">\n  <div class=\"sk-before-after__visual\" data-sk-comparison-surface>\n    <img draggable=\"false\" class=\"sk-before-after__before\" width=\"320\" height=\"180\" alt=\"Before, a route passes around barriers\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%20viewBox%3D%220%200%20320%20180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%23eee%22/%3E%3Crect%20x%3D%22135%22%20y%3D%2255%22%20width%3D%2250%22%20height%3D%2270%22%20fill%3D%22%23555%22/%3E%3Cpath%20d%3D%22M30%2090h55V35h150v55h55%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%227%22/%3E%3C/svg%3E\">\n    <img draggable=\"false\" class=\"sk-before-after__after\" width=\"320\" height=\"180\" alt=\"After, a clear direct route\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%20viewBox%3D%220%200%20320%20180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%23eee%22/%3E%3Crect%20x%3D%22135%22%20y%3D%2220%22%20width%3D%2250%22%20height%3D%2235%22%20fill%3D%22%23555%22/%3E%3Cpath%20d%3D%22M30%2090H290%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%227%22/%3E%3C/svg%3E\">\n    <span class=\"sk-before-after__divider\" aria-hidden=\"true\"></span>\n  </div>\n  <div class=\"sk-before-after__controls\" data-sk-comparison-controls hidden>\n    <label for=\"route-comparison-position\">Reveal the after image</label>\n    <input class=\"sk-slider\" id=\"route-comparison-position\" aria-describedby=\"route-comparison-caption\" type=\"range\" min=\"0\" max=\"100\" step=\"1\" value=\"50\">\n    <output for=\"route-comparison-position\"></output>\n  </div>\n  <figcaption id=\"route-comparison-caption\">Route access before and after relocating the barrier. Before shows a detour. After shows a direct path.</figcaption>\n</figure>\n"
+  },
+  {
     "slug": "bento-grid",
     "name": "Bento Grid",
     "category": "Content",
@@ -106,6 +249,16 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<div class=\"sk-component-container\"><section class=\"sk-bento-grid\" aria-labelledby=\"bento-grid-title\">\n  <div class=\"sk-bento-grid__intro\">\n    <span class=\"sk-badge\" data-variant=\"outline\">Services</span>\n    <div class=\"sk-bento-grid__content\">\n      <h2 id=\"bento-grid-title\">Build systems that stay sharp.</h2>\n      <p>A true bento composition with uneven spans, square panels, and mono titles.</p>\n    </div>\n  </div>\n  <article class=\"sk-bento-grid__item\" data-span=\"wide\">\n    <p class=\"sk-bento-grid__kicker\">01</p>\n    <h3>Custom Apps</h3>\n    <p>Production interfaces, dashboards, and customer workflows with clean component boundaries.</p>\n  </article>\n  <article class=\"sk-bento-grid__item\" data-span=\"tall\">\n    <p class=\"sk-bento-grid__kicker\">02</p>\n    <h3>Security Audits</h3>\n    <p>Focused reviews with remediation paths, checklists, and durable proof.</p>\n  </article>\n  <article class=\"sk-bento-grid__item\">\n    <p class=\"sk-bento-grid__kicker\">03</p>\n    <h3>Plugins</h3>\n    <p>Purpose-built extensions.</p>\n  </article>\n  <article class=\"sk-bento-grid__item\">\n    <p class=\"sk-bento-grid__kicker\">04</p>\n    <h3>Design Systems</h3>\n    <p>Reusable component contracts.</p>\n  </article>\n</section></div>\n"
+  },
+  {
+    "slug": "block-editor",
+    "name": "Content Block Editor",
+    "category": "Content",
+    "description": "Edit, duplicate, reorder, validate, serialize and preview structured content blocks.",
+    "variants": [],
+    "keyboard": "Native controls remain in ordinary focus order; enhanced controls add documented shortcuts where supported.",
+    "optionalModule": "modules/block-editor.js",
+    "sample": "<section class=\"sk-block-editor\" aria-labelledby=\"editor-title\">\n  <h2 id=\"editor-title\">Edit the release notes</h2>\n  <p role=\"status\" data-sk-block-status></p>\n  <div class=\"sk-block-editor__toolbar\" data-sk-block-toolbar hidden>\n    <label>Block type <select class=\"sk-select\" data-sk-block-type></select></label>\n    <button class=\"sk-button\" type=\"button\" data-sk-block-action=\"add\">Add block</button>\n    <button class=\"sk-button\" type=\"button\" data-sk-block-action=\"undo\">Undo</button>\n    <button class=\"sk-button\" type=\"button\" data-sk-block-action=\"redo\">Redo</button>\n    <button class=\"sk-button\" type=\"button\" data-sk-block-action=\"preview\" aria-pressed=\"false\">Preview</button>\n  </div>\n  <ol class=\"sk-block-editor__blocks\" data-sk-block-list role=\"list\">\n    <li data-block-type=\"heading\"><h3>Delivery notes</h3></li>\n    <li data-block-type=\"paragraph\"><p>The reference was verified in the browser matrix.</p></li>\n  </ol>\n</section>\n"
   },
   {
     "slug": "bottom-navigation",
@@ -130,6 +283,19 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<nav class=\"sk-breadcrumbs\" aria-label=\"Breadcrumbs\"><ol><li><a href=\"#home\">Home</a></li><li><a href=\"#components\">Components</a></li><li aria-current=\"page\">Breadcrumbs</li></ol></nav>\n"
+  },
+  {
+    "slug": "business-hours",
+    "name": "Business Hours",
+    "category": "Content",
+    "description": "A weekly local opening-hours schedule with special dates, overnight periods and a current-state badge.",
+    "variants": [
+      "default",
+      "exception-hours"
+    ],
+    "keyboard": "The schedule remains visible without JavaScript. The optional module evaluates the local day and wall-clock time, including breaks and spans across midnight. A calendar exception takes priority over standard hours and suppresses previous-day carryover for that date.",
+    "optionalModule": "modules/countdown.js",
+    "sample": "<section class=\"sk-business-hours\" aria-labelledby=\"business-hours-title\" data-time-zone=\"America/Detroit\">\n  <h2 id=\"business-hours-title\">Ridge Park office hours</h2>\n  <p>Eastern time</p><p role=\"status\" data-sk-hours-status hidden></p>\n  <dl class=\"sk-business-hours__schedule\">\n    <div data-weekday=\"monday\"><dt>Monday</dt><dd><span data-open=\"09:00\" data-close=\"12:00\">9 a.m.–noon</span> and <span data-open=\"13:00\" data-close=\"17:00\">1–5 p.m.</span></dd></div>\n    <div data-weekday=\"tuesday\"><dt>Tuesday</dt><dd><span data-open=\"09:00\" data-close=\"17:00\">9 a.m.–5 p.m.</span></dd></div>\n    <div data-weekday=\"wednesday\"><dt>Wednesday</dt><dd><span data-open=\"09:00\" data-close=\"17:00\">9 a.m.–5 p.m.</span></dd></div>\n    <div data-weekday=\"thursday\"><dt>Thursday</dt><dd><span data-open=\"09:00\" data-close=\"17:00\">9 a.m.–5 p.m.</span></dd></div>\n    <div data-weekday=\"friday\"><dt>Friday</dt><dd><span data-open=\"22:00\" data-close=\"02:00\">10 p.m.–2 a.m. Saturday</span></dd></div>\n    <div data-weekday=\"saturday\"><dt>Saturday</dt><dd>Closed except early Friday hours</dd></div>\n    <div data-weekday=\"sunday\"><dt>Sunday</dt><dd>Closed</dd></div>\n  </dl>\n  <h3>Special hours</h3>\n  <dl class=\"sk-business-hours__schedule\">\n    <div data-date=\"2026-12-25\"><dt><time datetime=\"2026-12-25\">December 25, 2026</time></dt><dd>Closed</dd></div>\n    <div data-date=\"2026-12-31\"><dt><time datetime=\"2026-12-31\">December 31, 2026</time></dt><dd><span data-open=\"09:00\" data-close=\"12:00\">9 a.m.–noon</span></dd></div>\n  </dl>\n</section>\n"
   },
   {
     "slug": "button",
@@ -159,6 +325,31 @@ window.SiteKitCatalog = [
     "sample": "<form class=\"sk-stack\">\n  <div class=\"sk-text-input\"><label for=\"group-request-name\">Request name</label><input id=\"group-request-name\" name=\"request\" value=\"Draft\"></div>\n  <div class=\"sk-button-group\" data-orientation=\"horizontal\" role=\"group\" aria-label=\"Request actions\">\n    <button class=\"sk-button\" type=\"reset\" data-variant=\"primary\">Reset changes</button>\n    <a class=\"sk-button\" data-variant=\"secondary\" href=\"#button-group-details\">View details</a>\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" disabled>Publish</button>\n  </div>\n</form>\n<p id=\"button-group-details\">This example changes the draft locally.</p>\n"
   },
   {
+    "slug": "calculator-panel",
+    "name": "Calculator Panel",
+    "category": "Tools",
+    "description": "A form-driven calculation panel with visible assumptions, results and an optional breakdown.",
+    "variants": [
+      "default",
+      "product"
+    ],
+    "keyboard": "The native form validates inputs and the optional module computes on submit. Supported results update an output and optional semantic breakdown. The fallback displays the calculation method and an initial result, and consumers may provide a real form target.",
+    "optionalModule": "modules/calculator-panel.js",
+    "sample": "<section class=\"sk-calculator-panel\" aria-labelledby=\"estimate-title\">\n  <h2 id=\"estimate-title\">Inspection effort estimate</h2>\n  <p>Add the preparation and on-site hours to estimate the total. Travel time is excluded.</p>\n  <form class=\"sk-form\" data-sk-calculator-form data-operation=\"sum\" action=\"#manual-estimate\">\n    <label class=\"sk-text-input\">Preparation hours <input type=\"number\" name=\"preparation\" data-sk-calculator-value min=\"0\" max=\"100\" step=\"0.5\" value=\"2\" required></label>\n    <label class=\"sk-text-input\">On-site hours <input type=\"number\" name=\"visit\" data-sk-calculator-value min=\"0\" max=\"100\" step=\"0.5\" value=\"3\" required></label>\n    <button class=\"sk-button\" type=\"submit\">Calculate estimate</button>\n  </form>\n  <p>Estimated hours <output data-sk-calculator-result>5</output></p>\n  <dl class=\"sk-calculator-panel__breakdown\" data-sk-calculator-breakdown></dl>\n  <p role=\"status\" data-sk-calculator-feedback></p>\n  <p id=\"manual-estimate\">Manual estimate for the displayed values is 2 + 3 = 5 hours.</p>\n</section>\n"
+  },
+  {
+    "slug": "calendar",
+    "name": "Calendar",
+    "category": "Data Display",
+    "description": "A bounded schedule with month, week, day and agenda views, explicit calendar dates and locale-aware timed events.",
+    "variants": [
+      "default"
+    ],
+    "keyboard": "Use native controls. Grid arrows move date focus and Home/End move within the week.",
+    "optionalModule": "modules/calendar.js",
+    "sample": "<section class=\"sk-calendar\" aria-labelledby=\"calendar-title\" data-locale=\"en-US\" data-week-start=\"1\">\n  <h3 id=\"calendar-title\">Field survey calendar</h3>\n  <div data-calendar-controls class=\"sk-calendar__controls\" hidden>\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-calendar-back>Previous period</button>\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-calendar-next>Next period</button>\n    <label for=\"calendar-date\">Date</label>\n    <input class=\"sk-date-input\" id=\"calendar-date\" type=\"date\" data-calendar-date value=\"2027-05-21\">\n    <label for=\"calendar-view\">View</label>\n    <select class=\"sk-select\" id=\"calendar-view\" data-calendar-view>\n      <option value=\"month\">Month</option><option value=\"week\">Week</option><option value=\"day\">Day</option><option value=\"agenda\">Agenda</option>\n    </select>\n    <label for=\"calendar-zone\">Time zone</label>\n    <select class=\"sk-select\" id=\"calendar-zone\" data-calendar-zone>\n      <option value=\"America/Detroit\">America/Detroit</option><option value=\"Europe/Paris\">Europe/Paris</option>\n    </select>\n  </div>\n  <div data-calendar-render class=\"sk-calendar__render\"></div>\n  <p data-calendar-status role=\"status\"></p>\n  <details data-calendar-source open>\n    <summary>Complete event list</summary>\n    <ol>\n      <li data-calendar-start=\"2027-05-21\"><span data-calendar-title>Coordinator availability</span> · <time datetime=\"2027-05-21\">May 21</time> · All day</li>\n      <li data-calendar-start=\"2027-05-21T13:00:00Z\" data-calendar-end=\"2027-05-21T14:00:00Z\"><a href=\"#calendar-event-details\" data-calendar-title>Door measurement</a> · <time datetime=\"2027-05-21T13:00:00Z\">May 21, 9:00 AM Detroit</time></li>\n      <li data-calendar-start=\"2027-05-23T22:30:00Z\" data-calendar-end=\"2027-05-24T01:00:00Z\"><span data-calendar-title>Evening survey</span> · <time datetime=\"2027-05-23T22:30:00Z\">May 23, 6:30 PM Detroit</time></li>\n    </ol>\n  </details>\n  <p id=\"calendar-event-details\">Door measurement takes place at the west entrance.</p>\n</section>\n"
+  },
+  {
     "slug": "card",
     "name": "Card",
     "category": "Content",
@@ -182,6 +373,30 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<section class=\"sk-carousel\" aria-labelledby=\"carousel-title\"><h2 id=\"carousel-title\">Featured components</h2><div class=\"sk-carousel__track\" tabindex=\"0\"><article><h3>Card</h3><p>Structured content.</p></article><article><h3>Tabs</h3><p>Switchable panels.</p></article><article><h3>Modal</h3><p>Focused dialog.</p></article></div><div class=\"sk-carousel__controls\"><button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-carousel-prev>Prev</button><button class=\"sk-button\" type=\"button\" data-carousel-next>Next</button></div></section>\n"
+  },
+  {
+    "slug": "case-study-card",
+    "name": "Case Study Card",
+    "category": "Content",
+    "description": "A concise customer project summary with a challenge, intervention, and documented outcome.",
+    "variants": [
+      "default",
+      "with-image"
+    ],
+    "keyboard": "Links and controls follow native focus and activation order.",
+    "sample": "<article class=\"sk-case-study-card\" aria-labelledby=\"case-study-title\">\n  <header><p class=\"sk-case-study-card__context\">North Ridge Co-op <span class=\"sk-badge\" data-variant=\"neutral\">Logistics</span></p>\n    <h2 id=\"case-study-title\"><a class=\"sk-link\" href=\"#ridge-case-method\">A clearer route from depot to delivery</a></h2>\n  </header>\n  <div class=\"sk-case-study-card__body\">\n    <p><strong>Challenge.</strong> Separate route logs slowed weekly planning.</p>\n    <p><strong>Solution.</strong> The team consolidated route notes and reviewed exceptions together.</p>\n  </div>\n  <dl class=\"sk-case-study-card__results\">\n    <div><dt>Planning time saved</dt><dd>4 hours per week</dd></div>\n    <div><dt>Observation period</dt><dd>Six weeks</dd></div>\n  </dl>\n</article>\n<section id=\"ridge-case-method\" tabindex=\"-1\"><h2>How the team measured planning time</h2><p>Each planner recorded meeting time before and after the change.</p></section>\n"
+  },
+  {
+    "slug": "changelog",
+    "name": "Changelog",
+    "category": "Content",
+    "description": "A dated release history grouped by version and change category.",
+    "variants": [
+      "default",
+      "compact"
+    ],
+    "keyboard": "Links and controls follow native focus and activation order.",
+    "sample": "<section class=\"sk-changelog\" aria-labelledby=\"changelog-title\">\n  <h2 id=\"changelog-title\">Release history</h2>\n  <ol class=\"sk-changelog__entries\">\n    <li><article id=\"release-1-4-0\">\n      <header><h3>Version 1.4.0</h3><time datetime=\"2026-11-02\">November 2, 2026</time></header>\n      <section data-change-category=\"added\"><h4>Added</h4><ul><li>Export an inspection summary as a plain-text report.</li></ul></section>\n      <section data-change-category=\"fixed\"><h4>Fixed</h4><ul><li>Retain the selected region after resetting filters.</li></ul></section>\n      <p><a class=\"sk-link\" href=\"#release-upgrade\">Upgrade notes</a></p>\n    </article></li>\n    <li><article id=\"release-1-3-0\">\n      <header><h3>Version 1.3.0</h3><time datetime=\"2026-09-18\">September 18, 2026</time></header>\n      <section data-change-category=\"changed\"><h4>Changed</h4><ul><li>Grouped scheduled reviews in their own section.</li></ul></section>\n    </article></li>\n  </ol>\n</section>\n<section id=\"release-upgrade\" tabindex=\"-1\"><h2>Upgrade notes</h2><p>Existing report links keep their previous URLs.</p></section>\n"
   },
   {
     "slug": "checkbox",
@@ -258,6 +473,19 @@ window.SiteKitCatalog = [
     "sample": "<div class=\"sk-combobox\"><label for=\"combobox-input\">Component</label><input id=\"combobox-input\" type=\"text\" role=\"combobox\" aria-controls=\"combobox-options\" aria-expanded=\"true\" value=\"Button\" autocomplete=\"off\"><ul id=\"combobox-options\" role=\"listbox\"><li role=\"option\" aria-selected=\"true\">Button</li><li role=\"option\">Card</li><li role=\"option\">Modal</li></ul></div>\n"
   },
   {
+    "slug": "command-palette",
+    "name": "Command Palette",
+    "category": "Navigation",
+    "description": "A keyboard-opened command search dialog with grouped local and consumer-provided actions.",
+    "variants": [
+      "grouped",
+      "shortcuts"
+    ],
+    "keyboard": "Control+K or Command+K opens an opted-in palette. Up and Down move through available results, Enter selects, Tab stays inside the native modal, and Escape closes.",
+    "optionalModule": "modules/command-palette.js",
+    "sample": "<div class=\"sk-command-palette\">\n  <button class=\"sk-button\" type=\"button\" data-sk-palette-open aria-haspopup=\"dialog\" aria-controls=\"report-palette\" hidden>Find action <kbd class=\"sk-kbd\">Ctrl</kbd> + <kbd class=\"sk-kbd\">K</kbd></button>\n  <dialog class=\"sk-command-palette__dialog\" id=\"report-palette\" aria-labelledby=\"report-palette-title\">\n    <header class=\"sk-command-palette__header\">\n      <h2 id=\"report-palette-title\">Find action</h2>\n      <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-sk-palette-close>Close</button>\n    </header>\n    <div class=\"sk-text-input\">\n      <label for=\"report-palette-input\">Search commands</label>\n      <input id=\"report-palette-input\" data-sk-palette-input type=\"search\" role=\"combobox\" aria-autocomplete=\"list\" aria-controls=\"report-palette-results\" aria-expanded=\"true\" maxlength=\"160\" autocomplete=\"off\">\n    </div>\n    <p role=\"status\" data-sk-palette-status></p>\n    <ul id=\"report-palette-results\" role=\"listbox\" aria-label=\"Matching commands\" data-sk-palette-results></ul>\n  </dialog>\n  <nav data-sk-palette-fallback aria-label=\"Report commands\">\n    <ul data-sk-command-category=\"Reports\">\n      <li><a href=\"#report-list\" data-sk-command-id=\"reports\" data-sk-command-keywords=\"exports projects\">Browse reports</a></li>\n      <li><a href=\"#report-history\" data-sk-command-id=\"history\">Review history</a></li>\n    </ul>\n    <ul data-sk-command-category=\"Workspace\">\n      <li><a href=\"#report-settings\" data-sk-command-id=\"settings\" data-sk-command-shortcut=\"G then S\">Workspace settings</a></li>\n    </ul>\n  </nav>\n</div>\n<h2 id=\"report-list\">Report list</h2>\n<p>June field report and annual field review.</p>\n<h2 id=\"report-history\">Report history</h2>\n<p>The June report was approved on July 2.</p>\n<h2 id=\"report-settings\">Report settings</h2>\n<p>Review the reporting calendar and subscribers.</p>\n"
+  },
+  {
     "slug": "command-strip",
     "name": "Command Strip",
     "category": "Data Display",
@@ -269,6 +497,28 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "No keyboard behavior required unless interactive content is slotted.",
     "sample": "<section class=\"sk-command-strip\" aria-label=\"Command Strip\"><span>Version 1.0.0</span><span>Source-vendored</span></section>\n"
+  },
+  {
+    "slug": "comment-thread",
+    "name": "Comment Thread",
+    "category": "Content",
+    "description": "Show nested collaboration comments and an optional consumer-owned reply, editing and resolution flow.",
+    "variants": [],
+    "keyboard": "Native controls remain in ordinary focus order; enhanced controls add documented shortcuts where supported.",
+    "optionalModule": "modules/message-composer.js",
+    "sample": "<section class=\"sk-comment-thread\" aria-labelledby=\"comments-title\">\n  <header><h2 id=\"comments-title\">Checklist discussion</h2><span class=\"sk-badge\" data-variant=\"neutral\">Open</span></header>\n  <ol role=\"list\" data-sk-comment-list>\n    <li><article data-sk-comment-id=\"note-1\"><h3>Avery Morgan</h3><time datetime=\"2026-06-12T14:00:00Z\">June 12, 14:00 UTC</time>\n      <p>Could <a href=\"#comments-title\">@Jordan</a> confirm the browser evidence?</p>\n      <details class=\"sk-collapsible\"><summary>One reply</summary><div class=\"sk-collapsible__content\"><ol role=\"list\"><li><article><h4>Jordan Reed</h4><time datetime=\"2026-06-12T14:45:00Z\">June 12, 14:45 UTC</time><p>The evidence links are ready for review.</p></article></li></ol></div></details>\n      <button class=\"sk-button\" type=\"button\" data-sk-comment-reply hidden>Reply to Avery</button>\n      <button class=\"sk-button\" type=\"button\" data-sk-comment-edit hidden>Edit comment</button>\n    </article></li>\n  </ol>\n  <form class=\"sk-form\" data-sk-comment-form hidden>\n    <label for=\"comment-body\">Reply or edit comment</label><textarea class=\"sk-textarea\" id=\"comment-body\" name=\"body\" maxlength=\"4000\" required></textarea>\n    <button class=\"sk-button\" type=\"submit\">Submit comment</button><button class=\"sk-button\" type=\"button\" data-sk-comment-cancel>Cancel</button>\n  </form>\n  <button class=\"sk-button\" type=\"button\" data-sk-comment-resolve hidden>Resolve discussion</button>\n  <p role=\"status\" data-sk-comment-status></p>\n</section>\n"
+  },
+  {
+    "slug": "comparison-matrix",
+    "name": "Comparison Matrix",
+    "category": "Data Display",
+    "description": "A captioned semantic feature matrix with named column and row groups.",
+    "variants": [
+      "default",
+      "detailed"
+    ],
+    "keyboard": "Tab reaches the named scrolling region. Native arrow keys scroll the region where needed.",
+    "sample": "<div class=\"sk-comparison-matrix\" role=\"region\" aria-label=\"Support plan matrix\" tabindex=\"0\">\n  <table>\n    <caption>Support plan capabilities</caption>\n    <thead><tr><th scope=\"col\">Feature</th><th scope=\"col\">Standard</th><th scope=\"col\">Priority</th></tr></thead>\n    <tbody><tr><th scope=\"rowgroup\" colspan=\"3\">Response</th></tr>\n      <tr><th scope=\"row\">First response</th><td>Next business day</td><td>Four business hours</td></tr>\n      <tr><th scope=\"row\">Weekend coverage</th><td>Unavailable</td><td>Available as an add-on</td></tr>\n    </tbody>\n    <tbody><tr><th scope=\"rowgroup\" colspan=\"3\">Review</th></tr>\n      <tr><th scope=\"row\">Quarterly review</th><td>Unavailable</td><td>Included</td></tr>\n      <tr><th scope=\"row\">Archive exports</th><td>Included</td><td>Included</td></tr>\n    </tbody>\n  </table>\n</div>\n"
   },
   {
     "slug": "content-section",
@@ -285,6 +535,39 @@ window.SiteKitCatalog = [
     "sample": "<div class=\"sk-component-container\"><section class=\"sk-content-section\" aria-labelledby=\"content-section-title\">\n  <div class=\"sk-content-section__copy\">\n    <span class=\"sk-badge\" data-variant=\"outline\">Workflow</span>\n    <h2 id=\"content-section-title\">Build fast, deploy faster.</h2>\n    <p>Use a focused content block when the page needs a deeper argument than a hero or card can carry.</p>\n    <a class=\"sk-button\" href=\"#content-section-title\">Read the guide</a>\n  </div>\n  <figure class=\"sk-content-section__media\">\n    <figcaption>Deploy pipeline</figcaption>\n    <dl>\n      <div><dt>Build</dt><dd>42s</dd></div>\n      <div><dt>Checks</dt><dd>Passing</dd></div>\n      <div><dt>Theme</dt><dd>Tokenized</dd></div>\n    </dl>\n  </figure>\n</section></div>\n"
   },
   {
+    "slug": "context-menu",
+    "name": "Context Menu",
+    "category": "Overlays",
+    "description": "Contextual actions for a focused document or record, with native disclosures and opt-in pointer and keyboard placement.",
+    "variants": [],
+    "keyboard": "Context Menu and Shift+F10 open at the context trigger. Arrow keys traverse actions and nested branches. Escape closes and returns focus.",
+    "optionalModule": "modules/context-menu.js",
+    "sample": "<section class=\"sk-context-menu\" data-sk-menu=\"context\" aria-label=\"Document actions\">\n  <a class=\"sk-button\" data-variant=\"secondary\" href=\"#context-document\" data-sk-context-target>document.md</a>\n  <details data-sk-menu-branch>\n    <summary>Document actions</summary>\n    <ul class=\"sk-context-menu__list\">\n      <li><a href=\"#context-document\">Open document</a></li>\n      <li data-sk-menu-divider></li>\n      <li>\n        <details data-sk-menu-branch>\n          <summary>Export</summary>\n          <ul>\n            <li><a href=\"#context-export\">Markdown export</a></li>\n            <li><button type=\"button\" disabled>PDF export</button></li>\n          </ul>\n        </details>\n      </li>\n    </ul>\n  </details>\n  <h2 id=\"context-document\">Document preview</h2>\n  <p id=\"context-export\">The Markdown export contains the current document.</p>\n</section>\n"
+  },
+  {
+    "slug": "countdown",
+    "name": "Countdown",
+    "category": "Feedback",
+    "description": "A live countdown driven by a fixed absolute timestamp and a readable static deadline.",
+    "variants": [
+      "default",
+      "utc-deadline"
+    ],
+    "keyboard": "JavaScript calculates from the absolute deadline at each tick and refreshes on returning to the page. The fixed deadline is always visible. The widget announces expiration once and stops ticking.",
+    "optionalModule": "modules/countdown.js",
+    "sample": "<section class=\"sk-countdown\" aria-labelledby=\"proposal-countdown-title\" data-expired-label=\"Proposal window closed.\">\n  <h2 id=\"proposal-countdown-title\">Proposal submission deadline</h2>\n  <p>Submit by <time datetime=\"2027-02-20T17:00:00-05:00\">February 20, 2027 at 5 p.m. Eastern</time>.</p>\n  <p class=\"sk-countdown__value\" data-sk-countdown-value hidden></p>\n  <p role=\"status\" data-sk-countdown-status class=\"sk-sr-only\"></p>\n</section>\n"
+  },
+  {
+    "slug": "coupon-input",
+    "name": "Coupon Input",
+    "category": "Commerce",
+    "description": "Request application-owned coupon operations and show the supplied result.",
+    "variants": [],
+    "keyboard": "Native links, disclosures and fields operate in normal Tab order.",
+    "optionalModule": "modules/coupon-input.js",
+    "sample": "<form class=\"sk-coupon-input sk-form\" method=\"post\">\n  <fieldset data-sk-coupon-controls disabled>\n  <label for=\"coupon-code\">Discount code</label>\n  <div class=\"sk-coupon-input__actions\">\n    <input class=\"sk-text-input\" type=\"text\" id=\"coupon-code\" name=\"coupon\" maxlength=\"80\" autocomplete=\"off\" aria-describedby=\"coupon-help\">\n    <button class=\"sk-button\" name=\"action\" value=\"apply\">Apply</button>\n    <button class=\"sk-button\" name=\"action\" value=\"remove\" data-variant=\"secondary\">Remove</button>\n  </div>\n  </fieldset>\n  <p id=\"coupon-help\">The checkout application supplies the result and applies any discount.</p>\n  <p role=\"status\" data-sk-coupon-result></p>\n</form>\n"
+  },
+  {
     "slug": "cta",
     "name": "CTA",
     "category": "Content",
@@ -296,6 +579,43 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<section class=\"sk-cta\" aria-labelledby=\"cta-title\"><div class=\"sk-cta__inner\"><div class=\"sk-cta__copy\"><h2 id=\"cta-title\">Ship the next page.</h2><p>Compose tokenized sections and move from idea to production.</p></div><div class=\"sk-cta__actions\"><button class=\"sk-button\" type=\"button\">Continue</button></div></div></section>\n"
+  },
+  {
+    "slug": "currency-input",
+    "name": "Currency Input",
+    "category": "Forms",
+    "description": "A locale-aware monetary field preserving exact decimal submission.",
+    "variants": [
+      "default"
+    ],
+    "keyboard": "Native keyboard editing, paste and decimal input mode.",
+    "optionalModule": "modules/currency-input.js",
+    "sample": "<div class=\"sk-currency-input\" data-currency=\"EUR\" data-locale=\"de-DE\" data-precision=\"2\" data-negative=\"allow\">\n  <label for=\"currency-allowance\">Travel allowance (EUR)</label>\n  <input id=\"currency-allowance\" name=\"allowance\" type=\"text\" inputmode=\"decimal\" maxlength=\"64\" value=\"1250.50\" aria-describedby=\"currency-hint currency-error\" required>\n  <p id=\"currency-hint\">Enter an amount with up to two decimal places.</p>\n  <p id=\"currency-error\" data-currency-error role=\"status\"></p>\n</div>\n"
+  },
+  {
+    "slug": "data-list",
+    "name": "Data List",
+    "category": "Data Display",
+    "description": "Grouped record fields with horizontal and vertical description-list layouts.",
+    "variants": [
+      "vertical",
+      "horizontal"
+    ],
+    "keyboard": "Use ordinary Tab order for inline actions.",
+    "sample": "<section class=\"sk-data-list\" data-layout=\"horizontal\" aria-labelledby=\"record-title\">\n  <h2 id=\"record-title\">Agreement details</h2>\n  <section>\n    <h3>Identification</h3>\n    <dl>\n      <div class=\"sk-data-list__item\"><dt>Reference</dt><dd>R-2041</dd></div>\n      <div class=\"sk-data-list__item\"><dt>Owner</dt><dd>Avery Morgan</dd></div>\n      <div class=\"sk-data-list__item\"><dt>Status</dt><dd><span class=\"sk-badge\" data-variant=\"neutral\">Under review</span> <a href=\"#record-review\">Review details</a></dd></div>\n    </dl>\n  </section>\n  <section>\n    <h3>Dates</h3>\n    <dl>\n      <div class=\"sk-data-list__item\"><dt>Received</dt><dd><time datetime=\"2026-06-10\">June 10, 2026</time></dd></div>\n      <div class=\"sk-data-list__item\"><dt>Due</dt><dd><time datetime=\"2026-07-01\">July 1, 2026</time></dd></div>\n    </dl>\n  </section>\n  <p id=\"record-review\">The content owner and records team are reviewing this agreement.</p>\n</section>\n"
+  },
+  {
+    "slug": "data-table",
+    "name": "Data Table",
+    "category": "Data Display",
+    "description": "A semantic table with optional sorting, filtering, pagination, selection, column controls, and application-owned data.",
+    "variants": [
+      "client",
+      "external"
+    ],
+    "keyboard": "Native Tab order reaches filter, sort, selection, expansion and pagination controls. A focused scroll region accepts browser scrolling keys.",
+    "optionalModule": "modules/data-table.js",
+    "sample": "<section class=\"sk-data-table\" data-mode=\"client\" data-page-size=\"2\" data-sticky aria-label=\"Project assignments\">\n  <div class=\"sk-data-table__controls\" data-sk-table-controls hidden>\n    <label class=\"sk-text-input\">Filter assignments<input type=\"search\" data-sk-table-query></label>\n    <details>\n      <summary>Visible columns</summary>\n      <label><input type=\"checkbox\" data-sk-table-column-toggle=\"owner\" checked> Owner</label>\n      <label><input type=\"checkbox\" data-sk-table-column-toggle=\"estimate\" checked> Estimate</label>\n    </details>\n    <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-sk-table-bulk=\"clear\">Clear selection</button>\n  </div>\n  <p data-sk-table-status role=\"status\" tabindex=\"-1\" hidden></p>\n  <div class=\"sk-table sk-data-table__scroll\" role=\"region\" aria-label=\"Project assignments table\" tabindex=\"0\">\n    <table>\n      <caption>Open project assignments</caption>\n      <thead><tr>\n        <th scope=\"col\" data-sk-table-controls hidden><input type=\"checkbox\" data-sk-table-select-page aria-label=\"Select the visible assignments\"></th>\n        <th scope=\"col\" data-sk-table-column=\"assignment\">Assignment <button class=\"sk-button\" data-variant=\"ghost\" type=\"button\" data-sk-table-sort aria-label=\"Sort by assignment\" data-sk-table-controls hidden>Sort</button></th>\n        <th scope=\"col\" data-sk-table-column=\"owner\">Owner <button class=\"sk-button\" data-variant=\"ghost\" type=\"button\" data-sk-table-sort aria-label=\"Sort by owner\" data-sk-table-controls hidden>Sort</button></th>\n        <th scope=\"col\" data-sk-table-column=\"estimate\" data-sort-type=\"number\" data-align=\"end\">Estimate <button class=\"sk-button\" data-variant=\"ghost\" type=\"button\" data-sk-table-sort aria-label=\"Sort by estimate\" data-sk-table-controls hidden>Sort</button></th>\n      </tr></thead>\n      <tbody>\n        <tr data-sk-table-row=\"forms\">\n          <td data-sk-table-controls hidden><input type=\"checkbox\" data-sk-table-select-row aria-label=\"Select form review\"></td>\n          <th scope=\"row\" data-sk-table-column=\"assignment\" data-sort-value=\"Form review\"><details><summary>Form review</summary><p>Check labels before handoff.</p></details></th>\n          <td data-sk-table-column=\"owner\">Design</td><td data-sk-table-column=\"estimate\" data-align=\"end\" data-sort-value=\"12\">12 hours</td>\n        </tr>\n        <tr data-sk-table-row=\"inventory\">\n          <td data-sk-table-controls hidden><input type=\"checkbox\" data-sk-table-select-row aria-label=\"Select inventory checks\"></td>\n          <th scope=\"row\" data-sk-table-column=\"assignment\">Inventory checks</th>\n          <td data-sk-table-column=\"owner\">Operations</td><td data-sk-table-column=\"estimate\" data-align=\"end\" data-sort-value=\"2\">2 hours</td>\n        </tr>\n        <tr data-sk-table-row=\"docs\">\n          <td data-sk-table-controls hidden><input type=\"checkbox\" data-sk-table-select-row aria-label=\"Select documentation updates\"></td>\n          <th scope=\"row\" data-sk-table-column=\"assignment\">Documentation updates</th>\n          <td data-sk-table-column=\"owner\">Design</td><td data-sk-table-column=\"estimate\" data-align=\"end\" data-sort-value=\"6\">6 hours</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n  <nav class=\"sk-data-table__pagination\" aria-label=\"Assignment pages\" data-sk-table-controls hidden>\n    <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-sk-table-page=\"-1\">Previous</button>\n    <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-sk-table-page=\"1\">Next</button>\n  </nav>\n</section>\n"
   },
   {
     "slug": "date-input",
@@ -320,6 +640,44 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<section class=\"sk-date-picker\" aria-labelledby=\"date-picker-title\"><label for=\"date-value\">Date (YYYY-MM-DD)</label><input id=\"date-value\" name=\"date\" type=\"date\" value=\"2026-07-09\"><header hidden><button type=\"button\" aria-label=\"Previous month\">Prev</button><h2 id=\"date-picker-title\">Choose a date</h2><button type=\"button\" aria-label=\"Next month\">Next</button></header><div data-weekdays hidden aria-hidden=\"true\"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div><div role=\"grid\" hidden aria-label=\"Calendar\"></div></section>\n"
+  },
+  {
+    "slug": "date-range-picker",
+    "name": "Date Range Picker",
+    "category": "Forms",
+    "description": "Two native calendar inputs with a localized interval, presets, and inclusive date validation.",
+    "variants": [
+      "default"
+    ],
+    "keyboard": "Tab through the controls; calendar interaction is browser-native.",
+    "optionalModule": "modules/date-range-picker.js",
+    "sample": "<fieldset class=\"sk-date-range-picker\" data-locale=\"en-GB\">\n  <legend>Survey period</legend>\n  <div class=\"sk-date-range-picker__dates\">\n    <label for=\"survey-start\">Start date</label>\n    <input class=\"sk-date-input\" id=\"survey-start\" data-date-range-start name=\"start\" type=\"date\" min=\"2027-01-01\" max=\"2027-12-31\" required>\n    <label for=\"survey-end\">End date</label>\n    <input class=\"sk-date-input\" id=\"survey-end\" data-date-range-end name=\"end\" type=\"date\" min=\"2027-01-01\" max=\"2027-12-31\" required>\n  </div>\n  <div class=\"sk-date-range-picker__presets\" data-date-range-presets aria-label=\"Preset periods\" role=\"group\" hidden>\n    <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-date-from=\"2027-04-01\" data-date-to=\"2027-04-07\">April survey week</button>\n    <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-date-from=\"2027-05-01\" data-date-to=\"2027-05-31\">May surveys</button>\n  </div>\n  <p data-date-range-error role=\"status\"></p>\n  <output data-date-range-summary aria-live=\"off\" hidden></output>\n</fieldset>\n"
+  },
+  {
+    "slug": "diff-viewer",
+    "name": "Diff Viewer",
+    "category": "Tools",
+    "description": "Show unified or split document changes with line numbers and expandable context.",
+    "variants": [
+      "unified",
+      "split"
+    ],
+    "keyboard": "Native disclosures, search fields, range controls and links follow ordinary Tab order.",
+    "optionalModule": "modules/log-viewer.js",
+    "sample": "<figure class=\"sk-diff-viewer\" data-variant=\"unified\">\n  <figcaption><strong>notes.md</strong> · Two changed lines</figcaption>\n  <div hidden data-sk-diff-tools><button class=\"sk-button\" type=\"button\" data-sk-diff-copy>Copy changes</button><label><input type=\"checkbox\" data-sk-diff-whitespace> Show whitespace</label></div>\n  <p role=\"status\" data-sk-diff-status></p>\n  <div class=\"sk-diff-viewer__viewport\" tabindex=\"0\" role=\"region\" aria-label=\"Changes in notes.md\">\n    <table><caption>Unified changes in notes.md</caption><thead><tr><th scope=\"col\">Old</th><th scope=\"col\">New</th><th scope=\"col\">Content</th></tr></thead>\n      <tbody>\n        <tr><td>1</td><td>1</td><td><code data-sk-diff-text>Release checklist</code></td></tr>\n        <tr data-change=\"removed\"><td>2</td><td>—</td><td><span class=\"sk-visually-hidden\">Removed: </span><span aria-hidden=\"true\">−</span> <code data-sk-diff-text>Review the notes.</code></td></tr>\n        <tr data-change=\"added\"><td>—</td><td>2</td><td><span class=\"sk-visually-hidden\">Added: </span><span aria-hidden=\"true\">+</span> <code data-sk-diff-text>Review the fixture results.</code></td></tr>\n        <tr><td colspan=\"3\"><details class=\"sk-collapsible\"><summary>One unchanged context line</summary><div class=\"sk-collapsible__content\"><code data-sk-diff-text>Confirm the recorded version.</code></div></details></td></tr>\n      </tbody>\n    </table>\n  </div>\n</figure>\n"
+  },
+  {
+    "slug": "donut-chart",
+    "name": "Donut Chart",
+    "category": "Data Display",
+    "description": "Show positive contributions to a whole with a readable center total.",
+    "variants": [
+      "default",
+      "pie"
+    ],
+    "keyboard": "Use normal table-reading commands or focus the optional native range control and move through plotted values with arrow keys.",
+    "optionalModule": "modules/line-chart.js",
+    "sample": "<figure class=\"sk-chart sk-donut-chart\" data-sk-chart=\"donut-chart\">\n  <figcaption><strong>Support requests by channel</strong><span> · Requests</span></figcaption>\n  <div class=\"sk-chart__plot\" data-sk-chart-plot><svg viewBox=\"0 0 640 300\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"320\" cy=\"140\" r=\"102\" stroke-width=\"42\" class=\"sk-chart__segment sk-chart__track\"></circle><circle class=\"sk-chart__segment\" cx=\"320\" cy=\"140\" r=\"102\" pathLength=\"1\" stroke-width=\"42\" style=\"--sitekit-dash:0.578125 0.421875;stroke-dashoffset:0\" transform=\"rotate(-90 320 140)\" data-series=\"0\"><title>Email: 74</title></circle><circle class=\"sk-chart__segment\" cx=\"320\" cy=\"140\" r=\"102\" pathLength=\"1\" stroke-width=\"42\" style=\"--sitekit-dash:0.2734375 0.7265625;stroke-dashoffset:-0.578125\" transform=\"rotate(-90 320 140)\" data-series=\"1\"><title>Chat: 35</title></circle><circle class=\"sk-chart__segment\" cx=\"320\" cy=\"140\" r=\"102\" pathLength=\"1\" stroke-width=\"42\" style=\"--sitekit-dash:0.1484375 0.8515625;stroke-dashoffset:-0.8515625\" transform=\"rotate(-90 320 140)\" data-series=\"2\"><title>Phone: 19</title></circle><text x=\"320\" y=\"145\" text-anchor=\"middle\" class=\"sk-chart__label\">128</text></svg></div>\n  <div class=\"sk-chart__inspector\" data-sk-chart-inspector hidden>\n    <label>Inspect plotted values <input type=\"range\" min=\"0\" max=\"0\" value=\"0\"></label>\n    <output aria-live=\"polite\"></output>\n  </div>\n  <div class=\"sk-chart__data\" data-sk-chart-data tabindex=\"0\" role=\"region\" aria-label=\"Support requests by channel data\">\n    <table>\n      <caption>Support requests by channel values</caption>\n      <thead><tr><th scope=\"col\">Category</th><th scope=\"col\">Requests</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\" data-value=\"Email\">Email</th><td>74</td></tr>\n        <tr><th scope=\"row\" data-value=\"Chat\">Chat</th><td>35</td></tr>\n        <tr><th scope=\"row\" data-value=\"Phone\">Phone</th><td>19</td></tr>\n      </tbody>\n    </table>\n  </div>\n</figure>\n"
   },
   {
     "slug": "drawer",
@@ -385,6 +743,25 @@ window.SiteKitCatalog = [
     "sample": "<section class=\"sk-error-state\" aria-labelledby=\"error-state-title\"><span data-error-code>Sync failed</span><h2 id=\"error-state-title\">We could not save changes.</h2><p>The API returned a recoverable error. Retry the request or review the deployment log.</p><div><button class=\"sk-button\" type=\"button\">Continue</button></div></section>\n"
   },
   {
+    "slug": "evidence-receipt",
+    "name": "Evidence Receipt",
+    "category": "Tools",
+    "description": "Content-addressed receipt presentation with explicit provenance and an externally supplied verification result.",
+    "variants": [],
+    "keyboard": "Tab reaches artifact details and application export links.",
+    "sample": "<article class=\"sk-evidence-receipt\" aria-labelledby=\"evidence-title\" data-verification=\"unverified\">\n  <header><h2 id=\"evidence-title\">Evidence receipt R-308</h2><span class=\"sk-badge\" data-variant=\"neutral\">Unverified</span></header>\n  <dl>\n    <div><dt>Receipt identifier</dt><dd><code>R-308</code></dd></div>\n    <div><dt>Artifact</dt><dd><a href=\"#evidence-artifact\">Contract test report</a></dd></div>\n    <div><dt>Recorded at</dt><dd><time datetime=\"2026-06-12T14:00:00Z\">June 12, 2026 at 14:00 UTC</time></dd></div>\n    <div><dt>Provenance</dt><dd>Build run 214, fixture revision 6.</dd></div>\n    <div><dt>Supplied checksum</dt><dd><code>7d0a694ee81dc843582d1b6f53bb14d1a4ba98098c8355a0f0acb0bfa88af065</code></dd></div>\n    <div><dt>Algorithm</dt><dd>SHA-256</dd></div>\n  </dl>\n  <details class=\"sk-collapsible\" id=\"evidence-artifact\"><summary>Artifact description</summary><div class=\"sk-collapsible__content\"><p>The run recorded five checks. Independent verification is pending.</p></div></details>\n</article>\n"
+  },
+  {
+    "slug": "execution-trace",
+    "name": "Execution Trace",
+    "category": "Tools",
+    "description": "Show hierarchical execution spans, duration, state, inputs and evidence, with a chronological view.",
+    "variants": [],
+    "keyboard": "Native disclosures, search fields, range controls and links follow ordinary Tab order.",
+    "optionalModule": "modules/workflow-graph.js",
+    "sample": "<section class=\"sk-execution-trace\" aria-labelledby=\"trace-title\">\n  <h2 id=\"trace-title\">Documentation verification</h2>\n  <label data-sk-trace-controls hidden>Trace view <select class=\"sk-select\"><option value=\"tree\">Hierarchy</option><option value=\"timeline\">Timeline</option></select></label>\n  <div data-sk-trace-view=\"tree\">\n    <ol role=\"list\">\n      <li><details class=\"sk-collapsible\" open><summary>Check documentation · Passed · 840 ms</summary>\n        <div class=\"sk-collapsible__content\">\n          <dl><dt>Span</dt><dd><code>run-214/check</code></dd><dt>Parent</dt><dd>None</dd><dt>Input</dt><dd>Documentation source</dd><dt>Output</dt><dd>Verified routes</dd><dt>Provenance</dt><dd><a href=\"#trace-receipt\">Run receipt</a></dd></dl>\n          <ol role=\"list\"><li>Read source · Passed · 240 ms</li><li>Check anchors · Passed · 600 ms</li></ol>\n        </div>\n      </details></li>\n      <li><details class=\"sk-collapsible\"><summary>Browser checks · Unknown duration</summary><div class=\"sk-collapsible__content\"><p>Child spans were unavailable when the receipt was recorded.</p></div></details></li>\n    </ol>\n  </div>\n  <div data-sk-trace-view=\"timeline\">\n    <table><caption>Execution order</caption><thead><tr><th scope=\"col\">Span</th><th scope=\"col\">Start</th><th scope=\"col\">Duration</th><th scope=\"col\">Status</th></tr></thead><tbody>\n      <tr><th scope=\"row\">Check documentation</th><td>0 ms</td><td>840 ms</td><td>Passed</td></tr>\n      <tr><th scope=\"row\">Read source</th><td>0 ms</td><td>240 ms</td><td>Passed</td></tr>\n      <tr><th scope=\"row\">Check anchors</th><td>240 ms</td><td>600 ms</td><td>Passed</td></tr>\n      <tr><th scope=\"row\">Browser checks</th><td>840 ms</td><td>Unknown</td><td>Incomplete</td></tr>\n    </tbody></table>\n  </div>\n  <p id=\"trace-receipt\">Receipt R-214 · Recorded by the local verifier.</p>\n</section>\n"
+  },
+  {
     "slug": "feature-grid",
     "name": "Feature Grid",
     "category": "Content",
@@ -434,6 +811,16 @@ window.SiteKitCatalog = [
     "sample": "<div class=\"sk-file-upload\"><label for=\"file-upload-control\">Upload files</label><input id=\"file-upload-control\" type=\"file\"><p>Choose a local file. Your application owns uploading.</p></div>\n"
   },
   {
+    "slug": "filter-builder",
+    "name": "Filter Builder",
+    "category": "Data Display",
+    "description": "A nested editor for validated field and value conditions and serializable AND/OR groups.",
+    "variants": [],
+    "keyboard": "Use native Tab order, selection and activation. Adding a group or condition focuses its first control and removing returns focus to its parent group.",
+    "optionalModule": "modules/filter-builder.js",
+    "sample": "<section class=\"sk-filter-builder\" aria-label=\"Assignment filters\">\n  <h2>Assignment filters</h2>\n  <p data-sk-filter-fallback>Owner contains Design, and status is open or priority is at least 3.</p>\n  <template data-sk-filter-fields>\n    <span data-field=\"owner\" data-type=\"text\" data-operators=\"contains equals is-empty\">Owner</span>\n    <span data-field=\"status\" data-type=\"choice\" data-operators=\"equals not-equals\">Status\n      <span data-choice=\"open\">Open</span><span data-choice=\"closed\">Closed</span>\n    </span>\n    <span data-field=\"priority\" data-type=\"number\" data-operators=\"equals greater-than-or-equal less-than-or-equal\">Priority</span>\n  </template>\n  <input type=\"hidden\" name=\"assignment_filters\" data-sk-filter-value disabled value='{\"kind\":\"group\",\"combinator\":\"and\",\"children\":[{\"kind\":\"rule\",\"field\":\"owner\",\"operator\":\"contains\",\"value\":\"Design\"},{\"kind\":\"group\",\"combinator\":\"or\",\"children\":[{\"kind\":\"rule\",\"field\":\"status\",\"operator\":\"equals\",\"value\":\"open\"},{\"kind\":\"rule\",\"field\":\"priority\",\"operator\":\"greater-than-or-equal\",\"value\":3}]}]}'>\n  <div class=\"sk-filter-builder__editor\" data-sk-filter-editor hidden></div>\n  <div class=\"sk-filter-builder__actions\" data-sk-filter-controls hidden>\n    <button class=\"sk-button\" type=\"button\" data-sk-filter-apply>Apply filters</button>\n    <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-sk-filter-reset>Reset filters</button>\n  </div>\n  <p data-sk-filter-status role=\"status\" hidden></p>\n  <details data-sk-filter-controls hidden>\n    <summary>Inspect applied filter</summary>\n    <pre class=\"sk-filter-builder__output\" data-sk-filter-output>No filter applied.</pre>\n  </details>\n</section>\n"
+  },
+  {
     "slug": "footer",
     "name": "Footer",
     "category": "Content",
@@ -445,6 +832,18 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "No keyboard behavior required unless interactive content is slotted.",
     "sample": "<footer class=\"sk-footer\"><div class=\"sk-footer__inner\"><p>SiteKit</p><nav aria-label=\"Footer\"><a href=\"#main\">Documentation</a></nav><small>SiteKit · MIT</small></div></footer>\n"
+  },
+  {
+    "slug": "footnotes",
+    "name": "Footnotes",
+    "category": "Content",
+    "description": "Numbered citations, linked explanatory notes, and explicit return destinations.",
+    "variants": [
+      "default",
+      "repeated-reference"
+    ],
+    "keyboard": "Links and controls follow native focus and activation order.",
+    "sample": "<p>Verify the clearance at the narrowest point on the route.<sup><a id=\"clearance-ref-1\" class=\"sk-footnotes__ref\" href=\"#clearance-footnote-1\" aria-label=\"Footnote 1\">1</a></sup></p>\n<section class=\"sk-footnotes\" aria-labelledby=\"clearance-footnotes-title\">\n  <h2 id=\"clearance-footnotes-title\">Footnotes</h2>\n  <ol><li id=\"clearance-footnote-1\" tabindex=\"-1\">\n    <p>The narrowest point may be a turn or temporary obstruction. Record its location beside the measurement.</p>\n    <a class=\"sk-link\" href=\"#clearance-ref-1\">Return to footnote 1 reference</a>\n  </li></ol>\n</section>\n"
   },
   {
     "slug": "form",
@@ -471,6 +870,30 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<div class=\"sk-form-field\"><label for=\"demo-form-field\">Form Field</label><input id=\"demo-form-field\" name=\"project\" type=\"text\" aria-describedby=\"demo-form-field-help\"><p class=\"sk-form-field__help\" id=\"demo-form-field-help\">Use a short project name.</p></div>\n"
+  },
+  {
+    "slug": "gantt-chart",
+    "name": "Gantt Chart",
+    "category": "Data Display",
+    "description": "A bounded day-based schedule with task ranges, milestones, progress and dependency visualization.",
+    "variants": [
+      "default"
+    ],
+    "keyboard": "Tab to the scale selector and named scrolling regions, then scroll with native keyboard behavior.",
+    "optionalModule": "modules/gantt-chart.js",
+    "sample": "<section class=\"sk-gantt-chart\" aria-labelledby=\"gantt-title\" data-locale=\"en-GB\">\n  <h3 id=\"gantt-title\">Report preparation schedule</h3>\n  <div data-gantt-controls hidden>\n    <label for=\"gantt-scale\">Date scale</label>\n    <select class=\"sk-select\" id=\"gantt-scale\" data-gantt-scale>\n      <option value=\"day\">Days</option><option value=\"week\" selected>Weeks</option><option value=\"month\">Months</option>\n    </select>\n  </div>\n  <div class=\"sk-gantt-chart__graphics\" data-gantt-render role=\"region\" aria-label=\"Visual task timeline\" tabindex=\"0\" hidden></div>\n  <p data-gantt-status role=\"status\"></p>\n  <div class=\"sk-gantt-chart__data\" role=\"region\" aria-label=\"Task schedule table\" tabindex=\"0\">\n    <table class=\"sk-table\">\n      <caption>Schedule, dependencies and completion</caption>\n      <thead><tr><th scope=\"col\">Task</th><th scope=\"col\">Start</th><th scope=\"col\">Finish</th><th scope=\"col\">Depends on</th><th scope=\"col\">Status</th></tr></thead>\n      <tbody data-gantt-tasks>\n        <tr data-task-id=\"survey\" data-start=\"2027-05-17\" data-end=\"2027-05-22\" data-progress=\"75\">\n          <th scope=\"row\">Collect site notes</th><td><time datetime=\"2027-05-17\">May 17</time></td>\n          <td><time datetime=\"2027-05-22\">May 22</time></td><td>None</td><td>75% complete</td>\n        </tr>\n        <tr data-task-id=\"verification\" data-start=\"2027-05-23\" data-end=\"2027-05-27\" data-progress=\"25\" data-depends-on=\"survey\">\n          <th scope=\"row\">Verify measurements</th><td><time datetime=\"2027-05-23\">May 23</time></td>\n          <td><time datetime=\"2027-05-27\">May 27</time></td><td>Collect site notes</td><td>25% complete</td>\n        </tr>\n        <tr data-task-id=\"handoff\" data-start=\"2027-05-28\" data-end=\"2027-05-28\" data-progress=\"0\" data-depends-on=\"verification\" data-milestone>\n          <th scope=\"row\">Send report</th><td><time datetime=\"2027-05-28\">May 28</time></td>\n          <td><time datetime=\"2027-05-28\">May 28</time></td><td>Verify measurements</td><td>Milestone pending</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</section>\n"
+  },
+  {
+    "slug": "gauge-chart",
+    "name": "Gauge Chart",
+    "category": "Data Display",
+    "description": "Show one bounded capacity value with explicit normal, warning and critical thresholds.",
+    "variants": [
+      "critical"
+    ],
+    "keyboard": "Use normal table-reading commands or focus the optional native range control and move through plotted values with arrow keys.",
+    "optionalModule": "modules/line-chart.js",
+    "sample": "<figure class=\"sk-chart sk-gauge-chart\" data-sk-chart=\"gauge-chart\" data-min=\"0\" data-max=\"100\" data-warning=\"70\" data-danger=\"90\">\n  <figcaption><strong>Queue capacity</strong><span> · Percent used</span></figcaption>\n  <div class=\"sk-chart__plot\" data-sk-chart-plot><svg viewBox=\"0 0 640 300\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M 130 236 A 190 190 0 0 1 510 236\" stroke-width=\"36\" class=\"sk-chart__segment sk-chart__track\"></path><path class=\"sk-chart__segment\" d=\"M 130 236 A 190 190 0 0 1 510 236\" pathLength=\"1\" style=\"--sitekit-dash:0.76 0.24\" stroke-width=\"36\" data-series=\"2\"><title>76 of 100: Warning</title></path><text x=\"320\" y=\"195\" text-anchor=\"middle\" class=\"sk-chart__label\">76</text><text x=\"320\" y=\"220\" text-anchor=\"middle\" class=\"sk-chart__label\">Warning</text><text x=\"130\" y=\"269\" text-anchor=\"middle\" class=\"sk-chart__label\">0</text><text x=\"510\" y=\"269\" text-anchor=\"middle\" class=\"sk-chart__label\">100</text></svg></div>\n  <div class=\"sk-chart__inspector\" data-sk-chart-inspector hidden>\n    <label>Inspect plotted values <input type=\"range\" min=\"0\" max=\"0\" value=\"0\"></label>\n    <output aria-live=\"polite\"></output>\n  </div>\n  <div class=\"sk-chart__data\" data-sk-chart-data tabindex=\"0\" role=\"region\" aria-label=\"Queue capacity data\">\n    <table>\n      <caption>Queue capacity values</caption>\n      <thead><tr><th scope=\"col\">Category</th><th scope=\"col\">Percent used</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\" data-value=\"Peak\">Peak</th><td>76</td></tr>\n      </tbody>\n    </table>\n  </div>\n</figure>\n"
   },
   {
     "slug": "generator-panel",
@@ -509,6 +932,16 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<header class=\"sk-heading\"><p>Section</p><h2>Build with clear hierarchy.</h2><span>Supporting metadata stays compact and readable.</span></header>\n"
+  },
+  {
+    "slug": "heatmap",
+    "name": "Heatmap",
+    "category": "Data Display",
+    "description": "Compare activity density across two categorical axes.",
+    "variants": [],
+    "keyboard": "Use normal table-reading commands or focus the optional native range control and move through plotted values with arrow keys.",
+    "optionalModule": "modules/line-chart.js",
+    "sample": "<figure class=\"sk-chart sk-heatmap\" data-sk-chart=\"heatmap\" data-x-label=\"Shift\" data-y-label=\"Day\">\n  <figcaption><strong>Requests by weekday and shift</strong><span> · Morning · Afternoon · Evening</span></figcaption>\n  <div class=\"sk-chart__plot\" data-sk-chart-plot><svg viewBox=\"0 0 640 300\" aria-hidden=\"true\" focusable=\"false\"><text x=\"320\" y=\"291\" text-anchor=\"middle\" class=\"sk-chart__label\">Shift</text><text x=\"60\" y=\"15\" text-anchor=\"start\" class=\"sk-chart__label\">Day</text><text x=\"146\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">Morning</text><text x=\"334\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">Afternoon</text><text x=\"522\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">Evening</text><text x=\"47\" y=\"46\" text-anchor=\"end\" class=\"sk-chart__label\">Mon</text><rect class=\"sk-chart__mark\" x=\"52\" y=\"18\" width=\"188\" height=\"46\" fill-opacity=\"0.19135135135135134\" data-series=\"0\"><title>Mon, Morning: 3</title></rect><rect class=\"sk-chart__mark\" x=\"240\" y=\"18\" width=\"188\" height=\"46\" fill-opacity=\"0.6432432432432432\" data-series=\"0\"><title>Mon, Afternoon: 22</title></rect><rect class=\"sk-chart__mark\" x=\"428\" y=\"18\" width=\"188\" height=\"46\" fill-opacity=\"0.3340540540540541\" data-series=\"0\"><title>Mon, Evening: 9</title></rect><text x=\"47\" y=\"92\" text-anchor=\"end\" class=\"sk-chart__label\">Tue</text><rect class=\"sk-chart__mark\" x=\"52\" y=\"64\" width=\"188\" height=\"46\" fill-opacity=\"0.35783783783783785\" data-series=\"0\"><title>Tue, Morning: 10</title></rect><rect class=\"sk-chart__mark\" x=\"240\" y=\"64\" width=\"188\" height=\"46\" fill-opacity=\"1\" data-series=\"0\"><title>Tue, Afternoon: 37</title></rect><rect class=\"sk-chart__mark\" x=\"428\" y=\"64\" width=\"188\" height=\"46\" fill-opacity=\"0.45297297297297295\" data-series=\"0\"><title>Tue, Evening: 14</title></rect><text x=\"47\" y=\"138\" text-anchor=\"end\" class=\"sk-chart__label\">Wed</text><rect class=\"sk-chart__mark\" x=\"52\" y=\"110\" width=\"188\" height=\"46\" fill-opacity=\"0.5005405405405405\" data-series=\"0\"><title>Wed, Morning: 16</title></rect><rect class=\"sk-chart__mark\" x=\"428\" y=\"110\" width=\"188\" height=\"46\" fill-opacity=\"0.4291891891891892\" data-series=\"0\"><title>Wed, Evening: 13</title></rect><text x=\"47\" y=\"184\" text-anchor=\"end\" class=\"sk-chart__label\">Thu</text><rect class=\"sk-chart__mark\" x=\"52\" y=\"156\" width=\"188\" height=\"46\" fill-opacity=\"0.3816216216216216\" data-series=\"0\"><title>Thu, Morning: 11</title></rect><rect class=\"sk-chart__mark\" x=\"240\" y=\"156\" width=\"188\" height=\"46\" fill-opacity=\"0.8810810810810811\" data-series=\"0\"><title>Thu, Afternoon: 32</title></rect><rect class=\"sk-chart__mark\" x=\"428\" y=\"156\" width=\"188\" height=\"46\" fill-opacity=\"0.31027027027027027\" data-series=\"0\"><title>Thu, Evening: 8</title></rect><text x=\"47\" y=\"230\" text-anchor=\"end\" class=\"sk-chart__label\">Fri</text><rect class=\"sk-chart__mark\" x=\"52\" y=\"202\" width=\"188\" height=\"46\" fill-opacity=\"0.31027027027027027\" data-series=\"0\"><title>Fri, Morning: 8</title></rect><rect class=\"sk-chart__mark\" x=\"240\" y=\"202\" width=\"188\" height=\"46\" fill-opacity=\"0.5481081081081081\" data-series=\"0\"><title>Fri, Afternoon: 18</title></rect><rect class=\"sk-chart__mark\" x=\"428\" y=\"202\" width=\"188\" height=\"46\" fill-opacity=\"0.21513513513513513\" data-series=\"0\"><title>Fri, Evening: 4</title></rect></svg></div>\n  <div class=\"sk-chart__inspector\" data-sk-chart-inspector hidden>\n    <label>Inspect plotted values <input type=\"range\" min=\"0\" max=\"0\" value=\"0\"></label>\n    <output aria-live=\"polite\"></output>\n  </div>\n  <div class=\"sk-chart__data\" data-sk-chart-data tabindex=\"0\" role=\"region\" aria-label=\"Requests by weekday and shift data\">\n    <table>\n      <caption>Requests by weekday and shift values</caption>\n      <thead><tr><th scope=\"col\">Shift</th><th scope=\"col\">Morning</th><th scope=\"col\">Afternoon</th><th scope=\"col\">Evening</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\" data-value=\"Mon\">Mon</th><td>3</td><td>22</td><td>9</td></tr>\n        <tr><th scope=\"row\" data-value=\"Tue\">Tue</th><td>10</td><td>37</td><td>14</td></tr>\n        <tr><th scope=\"row\" data-value=\"Wed\">Wed</th><td>16</td><td>—</td><td>13</td></tr>\n        <tr><th scope=\"row\" data-value=\"Thu\">Thu</th><td>11</td><td>32</td><td>8</td></tr>\n        <tr><th scope=\"row\" data-value=\"Fri\">Fri</th><td>8</td><td>18</td><td>4</td></tr>\n      </tbody>\n    </table>\n  </div>\n</figure>\n"
   },
   {
     "slug": "hero",
@@ -552,6 +985,26 @@ window.SiteKitCatalog = [
     "sample": "<figure class=\"sk-image\"><div role=\"img\" aria-label=\"SiteKit placeholder image\">Image</div><figcaption>Tokenized image frame</figcaption></figure>\n"
   },
   {
+    "slug": "json-viewer",
+    "name": "JSON Viewer",
+    "category": "Tools",
+    "description": "Inspect parsed JSON keys and values using native disclosures, type labels and search.",
+    "variants": [],
+    "keyboard": "Native disclosures, search fields, range controls and links follow ordinary Tab order.",
+    "optionalModule": "modules/log-viewer.js",
+    "sample": "<section class=\"sk-json-viewer\" aria-labelledby=\"json-title\">\n  <h2 id=\"json-title\">Build receipt data</h2>\n  <label data-sk-json-tools hidden>Search keys <input class=\"sk-search-input\" type=\"search\" data-sk-json-search></label>\n  <p role=\"status\" data-sk-json-status></p>\n  <div data-sk-json-tree></div>\n  <pre tabindex=\"0\" aria-label=\"Raw JSON\" data-sk-json-source>{\n  \"run\": 214,\n  \"status\": \"passed\",\n  \"artifacts\": [\n    {\"path\": \"report.json\", \"checked\": true},\n    {\"path\": \"logs.txt\", \"checked\": false}\n  ]\n}</pre>\n</section>\n"
+  },
+  {
+    "slug": "kanban-board",
+    "name": "Kanban Board",
+    "category": "Data Display",
+    "description": "A workflow board with named lanes, counts, and optional pointer and keyboard movement.",
+    "variants": [],
+    "keyboard": "Alt with arrows moves a focused handle. Explicit buttons provide an equivalent movement path.",
+    "optionalModule": "modules/sortable-list.js",
+    "sample": "<section class=\"sk-kanban-board\" data-sk-reorder aria-label=\"Publishing board\">\n  <h2>Publishing board</h2>\n  <p data-sk-reorder-controls hidden>Drag a Move handle, choose a column with the action buttons, or press Alt and an arrow key on a handle.</p>\n  <div class=\"sk-kanban-board__columns\">\n    <section class=\"sk-kanban-board__lane\" data-sk-reorder-lane aria-label=\"Planned\">\n      <header><h3>Planned</h3><p><span data-sk-reorder-count>2</span> cards</p></header>\n      <ul class=\"sk-kanban-board__cards\" data-sk-reorder-list=\"planned\" aria-label=\"Planned\" role=\"list\">\n        <li class=\"sk-card\" data-sk-reorder-item=\"brief\" data-reorder-label=\"Draft the brief\">\n          <h4>Draft the brief</h4><p>Summarize the workshop goals and audience.</p>\n          <div class=\"sk-kanban-board__controls\" data-sk-reorder-controls hidden>\n            <button class=\"sk-button\" type=\"button\" data-sk-reorder-handle aria-label=\"Move Draft the brief with Alt and arrow keys\">Move</button>\n            <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-sk-reorder-move=\"up\" aria-label=\"Move Draft the brief up\">Up</button>\n            <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-sk-reorder-move=\"down\" aria-label=\"Move Draft the brief down\">Down</button>\n            <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-sk-reorder-move=\"previous\" aria-label=\"Move Draft the brief to previous column\">Previous column</button>\n            <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-sk-reorder-move=\"next\" aria-label=\"Move Draft the brief to next column\">Next column</button>\n          </div>\n        </li>\n        <li class=\"sk-card\" data-sk-reorder-item=\"photos\" data-reorder-label=\"Review photos\">\n          <h4>Review photos</h4><p>Check captions and image credits.</p>\n          <div class=\"sk-kanban-board__controls\" data-sk-reorder-controls hidden>\n            <button class=\"sk-button\" type=\"button\" data-sk-reorder-handle aria-label=\"Move Review photos with Alt and arrow keys\">Move</button>\n            <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-sk-reorder-move=\"up\" aria-label=\"Move Review photos up\">Up</button>\n            <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-sk-reorder-move=\"down\" aria-label=\"Move Review photos down\">Down</button>\n            <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-sk-reorder-move=\"previous\" aria-label=\"Move Review photos to previous column\">Previous column</button>\n            <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-sk-reorder-move=\"next\" aria-label=\"Move Review photos to next column\">Next column</button>\n          </div>\n        </li>\n      </ul>\n      <p data-sk-reorder-empty hidden>No cards in Planned.</p>\n    </section>\n    <section class=\"sk-kanban-board__lane\" data-sk-reorder-lane aria-label=\"Review\">\n      <header><h3>Review</h3><p><span data-sk-reorder-count>1</span> cards</p></header>\n      <ul class=\"sk-kanban-board__cards\" data-sk-reorder-list=\"review\" aria-label=\"Review\" role=\"list\">\n        <li class=\"sk-card\" data-sk-reorder-item=\"layout\" data-reorder-label=\"Approve layout\">\n          <h4>Approve layout</h4><p>Review the proof at a narrow width.</p>\n          <div class=\"sk-kanban-board__controls\" data-sk-reorder-controls hidden>\n            <button class=\"sk-button\" type=\"button\" data-sk-reorder-handle aria-label=\"Move Approve layout with Alt and arrow keys\">Move</button>\n            <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-sk-reorder-move=\"up\" aria-label=\"Move Approve layout up\">Up</button>\n            <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-sk-reorder-move=\"down\" aria-label=\"Move Approve layout down\">Down</button>\n            <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-sk-reorder-move=\"previous\" aria-label=\"Move Approve layout to previous column\">Previous column</button>\n            <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-sk-reorder-move=\"next\" aria-label=\"Move Approve layout to next column\">Next column</button>\n          </div>\n        </li>\n      </ul>\n      <p data-sk-reorder-empty hidden>No cards in Review.</p>\n    </section>\n    <section class=\"sk-kanban-board__lane\" data-sk-reorder-lane aria-label=\"Done\">\n      <header><h3>Done</h3><p><span data-sk-reorder-count>0</span> cards</p></header>\n      <ul class=\"sk-kanban-board__cards\" data-sk-reorder-list=\"done\" aria-label=\"Done\" role=\"list\">\n\n      </ul>\n      <p data-sk-reorder-empty>No cards in Done.</p>\n    </section>\n  </div>\n  <p data-sk-reorder-status role=\"status\" hidden></p>\n</section>\n"
+  },
+  {
     "slug": "kbd",
     "name": "Keyboard Shortcut",
     "category": "Foundations",
@@ -574,6 +1027,29 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<label class=\"sk-label\" for=\"label-example\">Project name</label>\n<input id=\"label-example\" name=\"project\" type=\"text\">\n"
+  },
+  {
+    "slug": "lightbox",
+    "name": "Lightbox",
+    "category": "Overlays",
+    "description": "An opt-in dialog for expanding a series of locally authored images.",
+    "variants": [
+      "default",
+      "single-image"
+    ],
+    "keyboard": "Escape and Close viewer dismiss the modal and restore focus. Previous, Next and Left/Right move through available items. Zoom enlarges the media and focuses a scrollable region. The canonical links point to inline images when the module is absent.",
+    "optionalModule": "modules/lightbox.js",
+    "sample": "<div class=\"sk-lightbox\">\n  <ul class=\"sk-lightbox__items\" role=\"list\">\n    <li><figure id=\"lightbox-north\"><a href=\"#lightbox-north\" data-sk-lightbox-item><img width=\"320\" height=\"180\" alt=\"Loop showing the north route between two checkpoints\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%20viewBox%3D%220%200%20320%20180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%23f2f2f2%22/%3E%3Cpath%20d%3D%22M75%2035H245V140H75Z%22%20fill%3D%22none%22%20stroke%3D%22%23222%22%20stroke-width%3D%227%22/%3E%3Ccircle%20cx%3D%2275%22%20cy%3D%2235%22%20r%3D%228%22/%3E%3Ccircle%20cx%3D%22245%22%20cy%3D%22140%22%20r%3D%228%22/%3E%3C/svg%3E\"></a><figcaption>North route planning diagram</figcaption></figure></li>\n    <li><figure id=\"lightbox-east\"><a href=\"#lightbox-east\" data-sk-lightbox-item><img width=\"320\" height=\"180\" alt=\"Three connected checkpoints on the east route\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%20viewBox%3D%220%200%20320%20180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%23f2f2f2%22/%3E%3Cpath%20d%3D%22M65%20140L160%2035L255%20140%22%20fill%3D%22none%22%20stroke%3D%22%23222%22%20stroke-width%3D%227%22/%3E%3Ccircle%20cx%3D%2265%22%20cy%3D%22140%22%20r%3D%228%22/%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%2235%22%20r%3D%228%22/%3E%3Ccircle%20cx%3D%22255%22%20cy%3D%22140%22%20r%3D%228%22/%3E%3C/svg%3E\"></a><figcaption>East route planning diagram</figcaption></figure></li>\n  </ul>\n  <dialog class=\"sk-lightbox__dialog\" id=\"lightbox-viewer-dialog\" data-sk-lightbox-dialog aria-labelledby=\"lightbox-viewer-title\">\n  <header class=\"sk-lightbox__header\"><h2 id=\"lightbox-viewer-title\">Expanded media</h2><button class=\"sk-button\" type=\"button\" data-sk-lightbox-close>Close viewer</button></header>\n  <div class=\"sk-lightbox__viewport\" data-sk-lightbox-viewport tabindex=\"0\" role=\"region\" aria-label=\"Expanded media view\"><div data-sk-lightbox-media></div></div>\n  <p data-sk-lightbox-caption></p>\n  <div class=\"sk-lightbox__actions\">\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-sk-lightbox-previous>Previous item</button>\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-sk-lightbox-next>Next item</button>\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-sk-lightbox-zoom>Zoom image</button>\n  </div>\n  <p role=\"status\" data-sk-lightbox-status></p>\n</dialog>\n</div>\n"
+  },
+  {
+    "slug": "line-chart",
+    "name": "Line Chart",
+    "category": "Data Display",
+    "description": "Show changes across ordered dates; missing observations split the trend line.",
+    "variants": [],
+    "keyboard": "Use normal table-reading commands or focus the optional native range control and move through plotted values with arrow keys.",
+    "optionalModule": "modules/line-chart.js",
+    "sample": "<figure class=\"sk-chart sk-line-chart\" data-sk-chart=\"line-chart\" data-x-label=\"Month\" data-y-label=\"Net change\">\n  <figcaption><strong>Monthly net change</strong><span> · North team · South team</span></figcaption>\n  <div class=\"sk-chart__plot\" data-sk-chart-plot><svg viewBox=\"0 0 640 300\" aria-hidden=\"true\" focusable=\"false\"><text x=\"320\" y=\"291\" text-anchor=\"middle\" class=\"sk-chart__label\">Month</text><text x=\"60\" y=\"15\" text-anchor=\"start\" class=\"sk-chart__label\">Net change</text><line x1=\"52\" x2=\"616\" y1=\"248\" y2=\"248\" class=\"sk-chart__grid\"></line><text x=\"46\" y=\"253\" text-anchor=\"end\" class=\"sk-chart__label\">-10</text><line x1=\"52\" x2=\"616\" y1=\"190.5\" y2=\"190.5\" class=\"sk-chart__grid\"></line><text x=\"46\" y=\"195.5\" text-anchor=\"end\" class=\"sk-chart__label\">9.25</text><line x1=\"52\" x2=\"616\" y1=\"133\" y2=\"133\" class=\"sk-chart__grid\"></line><text x=\"46\" y=\"138\" text-anchor=\"end\" class=\"sk-chart__label\">28.5</text><line x1=\"52\" x2=\"616\" y1=\"75.5\" y2=\"75.5\" class=\"sk-chart__grid\"></line><text x=\"46\" y=\"80.5\" text-anchor=\"end\" class=\"sk-chart__label\">47.75</text><line x1=\"52\" x2=\"616\" y1=\"18\" y2=\"18\" class=\"sk-chart__grid\"></line><text x=\"46\" y=\"23\" text-anchor=\"end\" class=\"sk-chart__label\">67</text><line x1=\"52\" x2=\"616\" y1=\"218.12987012987014\" y2=\"218.12987012987014\" class=\"sk-chart__zero\"></line><text x=\"52\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">Jan</text><text x=\"164.8\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">Feb</text><text x=\"277.6\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">Mar</text><text x=\"390.4\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">Apr</text><text x=\"503.2\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">May</text><text x=\"616\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">Jun</text><polyline points=\"52,125.53246753246754 164.8,80.72727272727272\" class=\"sk-chart__line\" data-series=\"0\"></polyline><circle class=\"sk-chart__mark\" cx=\"52\" cy=\"125.53246753246754\" r=\"4\" data-series=\"0\"><title>North team, Jan: 31</title></circle><circle class=\"sk-chart__mark\" cx=\"164.8\" cy=\"80.72727272727272\" r=\"4\" data-series=\"0\"><title>North team, Feb: 46</title></circle><polyline points=\"390.4,248 503.2,32.93506493506493 616,56.83116883116884\" class=\"sk-chart__line\" data-series=\"0\"></polyline><circle class=\"sk-chart__mark\" cx=\"390.4\" cy=\"248\" r=\"4\" data-series=\"0\"><title>North team, Apr: -10</title></circle><circle class=\"sk-chart__mark\" cx=\"503.2\" cy=\"32.93506493506493\" r=\"4\" data-series=\"0\"><title>North team, May: 62</title></circle><circle class=\"sk-chart__mark\" cx=\"616\" cy=\"56.83116883116884\" r=\"4\" data-series=\"0\"><title>North team, Jun: 54</title></circle><polyline points=\"52,143.45454545454544 164.8,104.62337662337663 277.6,113.58441558441558 390.4,83.71428571428572 503.2,59.81818181818181 616,18\" class=\"sk-chart__line\" data-series=\"1\"></polyline><circle class=\"sk-chart__mark\" cx=\"52\" cy=\"143.45454545454544\" r=\"4\" data-series=\"1\"><title>South team, Jan: 25</title></circle><circle class=\"sk-chart__mark\" cx=\"164.8\" cy=\"104.62337662337663\" r=\"4\" data-series=\"1\"><title>South team, Feb: 38</title></circle><circle class=\"sk-chart__mark\" cx=\"277.6\" cy=\"113.58441558441558\" r=\"4\" data-series=\"1\"><title>South team, Mar: 35</title></circle><circle class=\"sk-chart__mark\" cx=\"390.4\" cy=\"83.71428571428572\" r=\"4\" data-series=\"1\"><title>South team, Apr: 45</title></circle><circle class=\"sk-chart__mark\" cx=\"503.2\" cy=\"59.81818181818181\" r=\"4\" data-series=\"1\"><title>South team, May: 53</title></circle><circle class=\"sk-chart__mark\" cx=\"616\" cy=\"18\" r=\"4\" data-series=\"1\"><title>South team, Jun: 67</title></circle></svg></div>\n  <div class=\"sk-chart__inspector\" data-sk-chart-inspector hidden>\n    <label>Inspect plotted values <input type=\"range\" min=\"0\" max=\"0\" value=\"0\"></label>\n    <output aria-live=\"polite\"></output>\n  </div>\n  <div class=\"sk-chart__data\" data-sk-chart-data tabindex=\"0\" role=\"region\" aria-label=\"Monthly net change data\">\n    <table>\n      <caption>Monthly net change values</caption>\n      <thead><tr><th scope=\"col\">Month</th><th scope=\"col\">North team</th><th scope=\"col\">South team</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\" data-value=\"Jan\">Jan</th><td>31</td><td>25</td></tr>\n        <tr><th scope=\"row\" data-value=\"Feb\">Feb</th><td>46</td><td>38</td></tr>\n        <tr><th scope=\"row\" data-value=\"Mar\">Mar</th><td>—</td><td>35</td></tr>\n        <tr><th scope=\"row\" data-value=\"Apr\">Apr</th><td>-10</td><td>45</td></tr>\n        <tr><th scope=\"row\" data-value=\"May\">May</th><td>62</td><td>53</td></tr>\n        <tr><th scope=\"row\" data-value=\"Jun\">Jun</th><td>54</td><td>67</td></tr>\n      </tbody>\n    </table>\n  </div>\n</figure>\n"
   },
   {
     "slug": "link",
@@ -600,6 +1076,53 @@ window.SiteKitCatalog = [
     "sample": "<ul class=\"sk-list\"><li>Semantic markup</li><li>Tokenized spacing</li><li>Readable hierarchy</li></ul>\n"
   },
   {
+    "slug": "location-card",
+    "name": "Location Card",
+    "category": "Content",
+    "description": "A branch or office summary with contact details, directions, and accessibility information.",
+    "variants": [
+      "default",
+      "map-preview"
+    ],
+    "keyboard": "Links and controls follow native focus and activation order.",
+    "sample": "<article class=\"sk-location-card\" aria-labelledby=\"location-title\">\n  <header><h2 id=\"location-title\">Ridge Park service office</h2><p>Appointments and equipment pickup</p></header>\n  <address>145 Ridge Park Drive<br>Lakeview, MI 48850<br><a class=\"sk-link\" href=\"tel:+16165550123\">616-555-0123</a></address>\n  <div class=\"sk-location-card__access\"><h3>Access</h3><p>Step-free entry at the east door and an accessible parking space beside the entrance.</p></div>\n  <div class=\"sk-location-card__actions\"><a class=\"sk-button\" href=\"#ridge-park-directions\">Read directions</a><a class=\"sk-link\" href=\"tel:+16165550123\">Call this office</a></div>\n</article>\n<section id=\"ridge-park-directions\" tabindex=\"-1\"><h2>Ridge Park directions</h2><p>Follow the driveway past the equipment bay. The east door is on your left.</p></section>\n"
+  },
+  {
+    "slug": "log-viewer",
+    "name": "Log Viewer",
+    "category": "Tools",
+    "description": "Inspect timestamped structured log records with local search, severity, and opt-in follow-tail.",
+    "variants": [],
+    "keyboard": "Native disclosures, search fields, range controls and links follow ordinary Tab order.",
+    "optionalModule": "modules/log-viewer.js",
+    "sample": "<section class=\"sk-log-viewer\" aria-labelledby=\"logs-title\">\n  <h2 id=\"logs-title\">Import log</h2>\n  <div data-sk-log-tools hidden>\n    <label>Search records <input class=\"sk-search-input\" type=\"search\" data-sk-log-search></label>\n    <label>Severity <select class=\"sk-select\" data-sk-log-level><option value=\"\">All levels</option><option>Info</option><option>Warning</option><option>Error</option></select></label>\n    <label><input type=\"checkbox\" data-sk-log-follow> Follow latest records</label>\n    <button class=\"sk-button\" data-sk-log-more type=\"button\">Show more</button>\n  </div>\n  <p role=\"status\" data-sk-log-status></p>\n  <div class=\"sk-log-viewer__viewport\" tabindex=\"0\" role=\"region\" aria-label=\"Import records\">\n    <ol data-sk-log-records role=\"list\">\n      <li><time datetime=\"2026-06-12T09:00:00Z\">09:00 UTC</time> <strong>Info</strong> · import · Received three source records.</li>\n      <li><time datetime=\"2026-06-12T09:01:00Z\">09:01 UTC</time> <strong>Warning</strong> · parser · One row is missing a label.</li>\n    </ol>\n  </div>\n</section>\n"
+  },
+  {
+    "slug": "masked-input",
+    "name": "Masked Input",
+    "category": "Forms",
+    "description": "A configurable text field with bounded mask formatting and unformatted form values.",
+    "variants": [
+      "default"
+    ],
+    "keyboard": "Normal keyboard editing and paste; deletion can cross literal separators.",
+    "optionalModule": "modules/masked-input.js",
+    "sample": "<div class=\"sk-masked-input\" data-mask=\"AA-####\">\n  <label for=\"masked-report\">Report reference</label>\n  <input id=\"masked-report\" name=\"report\" autocomplete=\"off\" type=\"text\" maxlength=\"64\" aria-describedby=\"masked-hint masked-error\" required>\n  <p id=\"masked-hint\">Enter two letters and four digits, such as AA-2048.</p>\n  <p id=\"masked-error\" data-mask-error role=\"status\"></p>\n</div>\n"
+  },
+  {
+    "slug": "media-gallery",
+    "name": "Media Gallery",
+    "category": "Data Display",
+    "description": "A responsive collection of captioned images and playable video with optional filters and expansion.",
+    "variants": [
+      "grid",
+      "columns"
+    ],
+    "keyboard": "Native links and video controls work without scripts. The optional module enables filtering and expands matching results. Its shared dialog restores focus to the activated link.",
+    "optionalModule": "modules/lightbox.js",
+    "sample": "<div class=\"sk-media-gallery\" data-layout=\"grid\">\n  <label class=\"sk-select\" hidden>Filter media <select data-sk-gallery-filter><option value=\"all\">All media</option><option value=\"image\">Images</option><option value=\"video\">Videos</option></select></label>\n  <p role=\"status\" data-sk-gallery-status></p>\n  <ul class=\"sk-media-gallery__items\" role=\"list\">\n    <li data-sk-gallery-kind=\"image\"><figure id=\"gallery-north\"><a href=\"#gallery-north\" data-sk-lightbox-item><img width=\"320\" height=\"180\" alt=\"Loop showing the north route between two checkpoints\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%20viewBox%3D%220%200%20320%20180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%23f2f2f2%22/%3E%3Cpath%20d%3D%22M75%2035H245V140H75Z%22%20fill%3D%22none%22%20stroke%3D%22%23222%22%20stroke-width%3D%227%22/%3E%3Ccircle%20cx%3D%2275%22%20cy%3D%2235%22%20r%3D%228%22/%3E%3Ccircle%20cx%3D%22245%22%20cy%3D%22140%22%20r%3D%228%22/%3E%3C/svg%3E\"></a><figcaption>North route planning diagram</figcaption></figure></li>\n    <li data-sk-gallery-kind=\"video\"><figure id=\"gallery-video\">\n      <video width=\"640\" height=\"360\" controls playsinline preload=\"metadata\" aria-label=\"Survey markers animation\" src=\"data:video/webm;base64,GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAABG6EU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHWTbuMU6uEElTDZ1OsggElTbuMU6uEHFO7a1OsghGk7AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsCrXsYMPQkBNgIxMYXZmNjIuMy4xMDBXQYxMYXZmNjIuMy4xMDBEiYhAn0AAAAAAABZUrmvKrgEAAAAAAABB14EBc8WIIaEAq6iAH+acgQAitZyDdW5kiIEAhoVWX1ZQOYOBASPjg4QCYloA4JKwggKAuoIBaJqBAlWwhFW5gQESVMNnQH9zc59jwIBnyJlFo4dFTkNPREVSRIeMTGF2ZjYyLjMuMTAwc3PaY8CLY8WIIaEAq6iAH+ZnyKVFo4dFTkNPREVSRIeYTGF2YzYyLjExLjEwMCBsaWJ2cHgtdnA5Z8ihRaOIRFVSQVRJT05Eh5MwMDowMDowMi4wMDAwMDAwMDAAH0O2dU/054EAo0nLgQAAgIJJg0IAJ/AWdhA4JBwYShACQH+R47s3uL2L4n/U+n6/j6r435vdXpXq/WfG/R9vf8F6j1Hpfjfm+F+bpH5uDei6P4b5PpCTtoThMck6XFW++oAHCOvaAWsgAAAABGxoEkLjDUgJkLTAsw6+zuYrzGxVhPKKB1eh78d2oXBtVTMYa4AUeZ8bWnwG12o38uhTLA7aXIK6DXuBqhVgfEe4LqShInXqeQb3Hl0wnsduf4BJhKRghXU4UN7KTFSEEvy59QNrfucowq8d7skyARZ8c3jTCmAD1EOo6ZCEHzEBlHvSxOTmduysrNbEnKgaNwuBWgziddNW2Pp7k8YGirEmwYrc1/WI96mW27cGuIKoBuSxNY1igvmpg1ZxM3X3PX7cVpXPXp/WbrQHRUaHugxEl9UdF9eKeSAxCU4ngGfnhHTGcBKteRMHG/avg5us87P4yV6g/HJk58U0EjEejRmZmEW5VTFrqkL1vKZUYLGEgNwfPveFmdaYUxUl6r/v96lRSFxoD2Z5HLIfTJRuPKuD0rigAZQKbjxhJmTYHb+rjyr8GBQRRxnEYOncZIZK29SwUQXEw+FCnfjla4YW+DeffmQrascOoXxgBXy9SxHNFcQD6JPSUA37Ib3gmsfGh/ZJzltFA9C7tdMwzqdXVYntoORgAb6S2QOKRZASV1gEB1rw99F4gU9PMjsgrLQZcGP6Oy2S7S4eDGnaSnAlggmbeULNdDceiSRcrLWH/6c0iReRzIjhgFW1VMjjIwPmiJrwluGbFvXIf4BlRDMuLo8RQ9c/lvGPycUKYZ1ZEJ+NHtEaLFLZUfQEz5nczCAa14Ex/9KLIHsmCINva4ywL8jGsyBwb8rm8BGYOLH8LUU3KkcMO+tyX/8sc8KAe0WegbLzO77n91gArPEazsOjhcAYXjOJxem733Wss+Okz6O3hf86t22btmfGPU6EezBkkntP+Pct2V03ne3/ialkbeK8rBFauaWSNRVy+N9C8prSAWBNm+yatK4XD5F3wObXYHUBrVksAbYqoMTNNRrneM50jts5NyoRBh8MRaoUD//vvPLvTwkJzyJKu9OFXovMv+YoBcNn926+MjxAq0oQ4N1K4cE4wk5U/BkYJ6HFNnLb9lRiC5oERziYpfS4FLaVph4aRD2GJDRg+5tUmWEjMxblqeJ2IhN6yfSS6m23fiRZ9LOGTl/NtS/w1o9iK2DYxROzecjlb/YyDKxzJ8ytS8UyMCmzukHZnCRL78baOgsO3u2pIFWA7XmXY4gf0/cLF0PdQ4XiggtIdTG5UznPlnylgBD8j13Q43LnW2dSYX1SYQO20v7SqWeObk/IXyc57XF1e1VXUCjXgXwgAlh8KkdgiPMyLcrGezMtLe0TZe3zk5YcluKPX3Mqw+QKIxN74AuewSgYSlwOJHzT7E126GUhniSMuYRPNO4V7GJ5u84/QErac0iE+63tkos32utZKYZ79fI8EJUt9bswn3kXRpQ5hIoKw/LJVq04ZUv7IBjGDXkpY2D7g1xR57SasWhUcrDM/s9T9OKXwE7XesywPgYZ9y7l5iH6tiY6RAAmiCaCAvaSkt9hTVi8F53opS2eAu9bgAE5B7rWkuSQs5PzciWRIepL3JWVCE5iefIAaBJC4w1H+s49gEVwgSkFgBPQoC20OJK6SfDbfQaK4N6yAbPsu8/G2BiLNvoTc+wAgiG86ACJmrhCX/m0Cdcby/xfwgXpx2AVheP92C5EpsgXMMs+xxaIMKQbEMX3FWKzmKvKc9Rde2loi3xsKAEYaVUFSS////jrQP///67PgFL///1mSRiQ1BBKQhVH0lOTLdntI10aoGekMVfwN/XqXFuZlXQ6DCDu8e8/yhDEadwW1/WMzte7DhrGXAHKxMyt4TYwRC80OacKwvLDlQDPLZW8fI5FonPAj/PLcQGBRmSD5X7oqOjzi+O0YQlCdVpkA02wCIxR2jZ44qLyBLx721CIL/6etHgd/0+V7SH5FWpSozKIHjvMmi1cYlsUkEObQESPLIP1d19X+Pw27dlIO7O6Q4nNnA7Q4B7YzEXCTCFMgKRFwkHI19A5sMuYKME5bQAyTjtCPd+AxAo/Iu+mg9+Tu1gfzsuTwxUgHOsSf0R4TmG3vqwcH8VSfAscazaWiawxRJxw0GFUdWe9ToR7MGSSe0/49y3ZXTeeaphJ8TYWVdK9GWlZndsKruAS5VW+u/EMWkyIpu5wKP99SFtfDiLpHaRLYGSHQAfBZoV+/g5fQUA+2PKwQ++8fOB9Cnc+rvYZe2AzmvdFPBCXvyclXBNSQO995kQ1HBkszPDlxdqLArxZdNfQK8lGioM1pqgkuNAqpLEqXb9i+RY7VdefpQScjqeTt63MqKGTD0e0iAxYT43XFKrYM8Jj2VlQyZrDiKMXKy0yfgfxwUmry1vvQGEtZGKqXkvR0ZoXKWneuFHsCaQ825BtvUw2HqoYBw3WU6crr3UNUWO9dt5dgHPURxpqp4vXdkr/2dA/gXt5a41BWHRiCU6xVt2EiojfY+zx5jpp2j7DYFihVAWLOKIF3uXc+g6W1d/vf04hnFwsgXm8pvjs6kgG62SfNoMrZlkrdBIvhj3lshVGogMuLy3F40uMM5CubX+6QF/xxDywrqhCUI3ejqwvXbM40BSPn+HWC52Ghs8cVNQTNaK0o6OS6UFaSkzGtIQ1WXezM1qa/Pz8X5H5TqLLYq3VvTUWJNr6/WMQ8hKN6do5dhfBoVNcBuzNOesg8pjH+ulD93+T4iQWGqHukJ5gSThnTlnsJLI+ssbiVQKmWtgdmi6boadXXa2NLDp4m94dD+vvYCh5mokA4yatb480+pURq11WAxIXNWHcMjdWlRrhq6FywIVIFOrgagdhUBrS55ZdMlBmIVxV6wGKu2cWLYSaXD2OG/blNnVhmQocaii6m9kJGU2O1i7D+yLJDLvoQ3ypr3mRyrSfwUMG4saSXXuMyNd4CSwhRD2b0msusar7hhhYuCGWClhCXBujI3FIF0Ib5k6my+AYHC8ajPhW63uVp9H1fDwYlIMT6KBhmlnLHN4OHlP6ajwcuQmzsFrKoTNj33WOEYp21D9gq71oiu09ihecOQcBkcEDyq6swr9XvZlZ20URpkvuBMiQKahg4/0sTVZwrMyMWNUueozrd2V8QjjNCv38HLyjYnwzpn4lJQD5oHAObXYGPtYwWaRSyLeMwyp74tvGzaaM/fZXDreCjyHxzENpNgbvSSbaDd2A30CiHgrB5ambNDBCr/kV6ngjTXNYJAs2wAJAep6vbWiqctCUOHDYLQmFMu7Fhnp2SYBaLtv2HiSnVM75KOypkF8TNACjoYEAKACGAECSnEhQAQADACfRbsAAAAAAAARYcNEgWHDRIKOegQBQAIYAQJKcOE7hAAGAIAAAAAAABFhw0SBYcNEgo56BAHgAhgBAkpw4UAEAAYAgAAAAAAAEWHDRIFhw0SCjnoEAoACGAECSnDhNQQABgCAAAAAAAARYcNEgWHDRIKOegQDIAIYAQJKcOFABAAGAIAAAAAAABFhw0SBYcNEgo56BAPAAhgBAkpw4TuEAAYAgAAAAAAAEWHDRIFhw0SCjnoEBGACGAECSnDhQAQABgCAAAAAAAARYcNEgWHDRIKOegQFAAIYAQJKcOEohAAGAIAAAAAAABFhw0SBYcNEgo56BAWgAhgBAkpw4UAEAAYAgAAAAAAAEWHDRIFhw0SCjnoEBkACGAMCSnDhKIQABgCAAAAAAAARYcNEgWHDRIKOegQG4AIYAQJKcOFABAAGAIAAAAAAABFhw0SBYcNEgo56BAeAAhgBAkpw4TUEAAYAgAAAAAAAEWHDRIFhw0SCjnoECCACGAECSnDhQAQABgCAAAAAAAARYcNEgWHDRIKOegQIwAIYAQJKcOE7hAAGAIAAAAAAABFhw0SBYcNEgo56BAlgAhgBAkpw4UAEAAYAgAAAAAAAEWHDRIFhw0SCjnoECgACGAECSnDhKIQABgCAAAAAAAARYcNEgWHDRIKOegQKoAIYAQJKcOFABAAGAIAAAAAAABFhw0SBYcNEgo56BAtAAhgBAkpw4TuEAAYAgAAAAAAAEWHDRIFhw0SCjnoEC+ACGAECSnDhQAQABgCAAAAAAAARYcNEgWHDRIKOegQMgAIYAwJKcOEohAAGAIAAAAAAABFhw0SBYcNEgo56BA0gAhgBAkpw4UAEAAYAgAAAAAAAEWHDRIFhw0SCjnoEDcACGAECSnDhO4QABgCAAAAAAAARYcNEgWHDRIKOegQOYAIYAQJKcOFABAAGAIAAAAAAABFhw0SBYcNEgo56BA8AAhgBAkpw4SiEAAYAgAAAAAAAEWHDRIFhw0SCjnoED6ACGAECSnDhQAQABgCAAAAAAAARYcNEgWHDRIKOegQQQAIYAQJKcOE7hAAGAIAAAAAAABFhw0SBYcNEgo56BBDgAhgBAkpw4UAEAAYAgAAAAAAAEWHDRIFhw0SCjnoEEYACGAECSnDhNQQABgCAAAAAAAARYcNEgWHDRIKOegQSIAIYAQJKcOFABAAGAIAAAAAAABFhw0SBYcNEgo56BBLAAhgDAkpw4SiEAAYAgAAAAAAAEWHDRIFhw0SCjnoEE2ACGAECSnDhQAQABgCAAAAAAAARYcNEgWHDRIKOegQUAAIYAQJKcOEohAAGAIAAAAAAABFhw0SBYcNEgo56BBSgAhgBAkpw4UAEAAYAgAAAAAAAEWHDRIFhw0SCjnoEFUACGAECSnDhO4QABgCAAAAAAAARYcNEgWHDRIKOegQV4AIYAQJKcOFABAAGAIAAAAAAABFhw0SBYcNEgo56BBaAAhgBAkpw4TUEAAYAgAAAAAAAEWHDRIFhw0SCjnoEFyACGAECSnDhQAQABgCAAAAAAAARYcNEgWHDRIKOegQXwAIYAQJKcOE7hAAGAIAAAAAAABFhw0SBYcNEgo56BBhgAhgBAkpw4UAEAAYAgAAAAAAAEWHDRIFhw0SCjnoEGQACGAMCSnDhKIQABgCAAAAAAAARYcNEgWHDRIKOegQZoAIYAQJKcOFABAAGAIAAAAAAABFhw0SBYcNEgo56BBpAAhgBAkpw4TuEAAYAgAAAAAAAEWHDRIFhw0SCjnoEGuACGAECSnDhQAQABgCAAAAAAAARYcNEgWHDRIKOegQbgAIYAQJKcOE1BAAGAIAAAAAAABFhw0SBYcNEgo56BBwgAhgBAkpw4UAEAAYAgAAAAAAAEWHDRIFhw0SCjnoEHMACGAECSnDhO4QABgCAAAAAAAARYcNEgWHDRIKOegQdYAIYAQJKcOFABAAGAIAAAAAAABFhw0SBYcNEgo56BB4AAhgBAkpw4SiEAAYAgAAAAAAAEWHDRIFhw0SCjnoEHqACGAECSnDhQAQABgCAAAAAAAARYcNEgWHDRIBxTu2uRu4+zgQC3iveBAfGCAarwgQM=\"><track kind=\"captions\" srclang=\"en\" label=\"English\" src=\"data:text/vtt,WEBVTT%0A%0A00%3A00.000%20--%3E%2000%3A01.000%0A%5BSilent%20survey%20animation%5D\" default></video>\n      <a class=\"sk-link\" href=\"#gallery-video\" data-sk-lightbox-item data-media-type=\"video\" data-media-label=\"Survey markers animation\">Expand survey animation</a>\n      <figcaption>Silent animation of the survey diagram. The marker moves from the entrance to the assembly point.</figcaption>\n    </figure></li>\n    <li data-sk-gallery-kind=\"image\"><figure id=\"gallery-east\"><a href=\"#gallery-east\" data-sk-lightbox-item><img width=\"320\" height=\"180\" alt=\"Three connected checkpoints on the east route\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%20viewBox%3D%220%200%20320%20180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%23f2f2f2%22/%3E%3Cpath%20d%3D%22M65%20140L160%2035L255%20140%22%20fill%3D%22none%22%20stroke%3D%22%23222%22%20stroke-width%3D%227%22/%3E%3Ccircle%20cx%3D%2265%22%20cy%3D%22140%22%20r%3D%228%22/%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%2235%22%20r%3D%228%22/%3E%3Ccircle%20cx%3D%22255%22%20cy%3D%22140%22%20r%3D%228%22/%3E%3C/svg%3E\"></a><figcaption>East route planning diagram</figcaption></figure></li>\n  </ul>\n  <dialog class=\"sk-lightbox__dialog\" id=\"gallery-viewer-dialog\" data-sk-lightbox-dialog aria-labelledby=\"gallery-viewer-title\">\n  <header class=\"sk-lightbox__header\"><h2 id=\"gallery-viewer-title\">Expanded media</h2><button class=\"sk-button\" type=\"button\" data-sk-lightbox-close>Close viewer</button></header>\n  <div class=\"sk-lightbox__viewport\" data-sk-lightbox-viewport tabindex=\"0\" role=\"region\" aria-label=\"Expanded media view\"><div data-sk-lightbox-media></div></div>\n  <p data-sk-lightbox-caption></p>\n  <div class=\"sk-lightbox__actions\">\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-sk-lightbox-previous>Previous item</button>\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-sk-lightbox-next>Next item</button>\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-sk-lightbox-zoom>Zoom image</button>\n  </div>\n  <p role=\"status\" data-sk-lightbox-status></p>\n</dialog>\n</div>\n"
+  },
+  {
     "slug": "mega-menu",
     "name": "Mega Menu",
     "category": "Navigation",
@@ -609,6 +1132,46 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive summaries use Enter and Space to open and close panels; Tab reaches visible links in order.",
     "sample": "<nav class=\"sk-mega-menu\" aria-label=\"Products\">\n  <ul class=\"sk-mega-menu__list\">\n    <li><a class=\"sk-mega-menu__direct\" href=\"#catalog\">Catalog</a></li>\n    <li>\n      <details class=\"sk-mega-menu__item\" open>\n        <summary>Products and services</summary>\n        <div class=\"sk-mega-menu__panel\">\n          <section aria-labelledby=\"mega-shop-heading\">\n            <h3 id=\"mega-shop-heading\">Shop</h3>\n            <ul class=\"sk-mega-menu__links\">\n              <li><a href=\"#field-notebooks\" aria-describedby=\"field-notebooks-summary\">Field notebooks</a><p id=\"field-notebooks-summary\">Weather-resistant books for site work.</p></li>\n              <li><a href=\"#equipment\" aria-describedby=\"equipment-summary\">Equipment cases</a><p id=\"equipment-summary\">Transport instruments and tools safely.</p></li>\n            </ul>\n          </section>\n          <section aria-labelledby=\"mega-services-heading\">\n            <h3 id=\"mega-services-heading\">Services</h3>\n            <ul class=\"sk-mega-menu__links\">\n              <li><a href=\"#repair\" aria-describedby=\"repair-summary\">Repair and maintenance</a><p id=\"repair-summary\">Restore and calibrate your equipment.</p></li>\n            </ul>\n          </section>\n          <aside class=\"sk-mega-menu__feature\" aria-labelledby=\"mega-feature-heading\">\n            <h3 id=\"mega-feature-heading\">Open workshop</h3>\n            <p>Bring a project and try the workspace.</p>\n            <a class=\"sk-button\" data-variant=\"secondary\" href=\"#workshop\">Explore the workshop</a>\n          </aside>\n        </div>\n      </details>\n    </li>\n  </ul>\n</nav>\n<section aria-label=\"Catalog destinations\">\n  <h3 id=\"catalog\">Catalog</h3>\n  <ul>\n    <li id=\"field-notebooks\">Field notebooks</li>\n    <li id=\"equipment\">Equipment cases</li>\n    <li id=\"repair\">Repair and maintenance</li>\n    <li id=\"workshop\">Open workshop</li>\n  </ul>\n</section>\n"
+  },
+  {
+    "slug": "mention-picker",
+    "name": "Mention Picker",
+    "category": "Forms",
+    "description": "Search application entities and insert a selected token at the caret in a draft.",
+    "variants": [],
+    "keyboard": "Native controls remain in ordinary focus order; enhanced controls add documented shortcuts where supported.",
+    "optionalModule": "modules/mention-picker.js",
+    "sample": "<section class=\"sk-mention-picker\" aria-labelledby=\"mention-title\">\n  <h2 id=\"mention-title\">Mention a reviewer</h2>\n  <label for=\"mention-draft\">Draft</label><textarea class=\"sk-textarea\" id=\"mention-draft\" name=\"draft\" rows=\"3\" data-sk-mention-draft>Review requested from </textarea>\n  <div data-sk-mention-enhancement hidden>\n    <label for=\"mention-query\">Search people or agents</label><input class=\"sk-search-input\" id=\"mention-query\" type=\"search\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"mention-results\" aria-autocomplete=\"list\" autocomplete=\"off\" data-sk-mention-query>\n    <ul id=\"mention-results\" role=\"listbox\" aria-label=\"Mention suggestions\" hidden data-sk-mention-list></ul>\n    <p role=\"status\" data-sk-mention-status></p>\n  </div>\n  <p data-sk-mention-fallback>Type a name in the draft when a picker is unavailable.</p>\n</section>\n"
+  },
+  {
+    "slug": "menubar",
+    "name": "Menubar",
+    "category": "Navigation",
+    "description": "Desktop workspace command groups with nested action lists, shortcut labels and a native disclosure fallback.",
+    "variants": [],
+    "keyboard": "Left and Right move between top-level commands with direction awareness. Up and Down open and traverse commands. Arrow toward a submenu opens it and Escape closes a branch.",
+    "optionalModule": "modules/context-menu.js",
+    "sample": "<section class=\"sk-menubar\" data-sk-menu=\"menubar\" aria-label=\"Document workspace\">\n  <ul class=\"sk-menubar__bar\" data-sk-menubar aria-label=\"Workspace commands\">\n    <li>\n      <details data-sk-menu-branch>\n        <summary>File</summary>\n        <ul>\n          <li><a href=\"#menubar-source\">Open source</a></li>\n          <li data-sk-menu-divider></li>\n          <li><details data-sk-menu-branch>\n            <summary>Export</summary>\n            <ul>\n              <li><a href=\"#menubar-export\">Export Markdown <kbd class=\"sk-kbd\" aria-label=\"Shortcut Shift E\">⇧ E</kbd></a></li>\n              <li><button type=\"button\" disabled>Export PDF</button></li>\n            </ul>\n          </details></li>\n        </ul>\n      </details>\n    </li>\n    <li>\n      <details data-sk-menu-branch>\n        <summary>View</summary>\n        <ul><li><a href=\"#menubar-guide\">Editing guide</a></li></ul>\n      </details>\n    </li>\n  </ul>\n  <h2 id=\"menubar-source\">Workspace source</h2>\n  <p id=\"menubar-export\">The source is available as Markdown.</p>\n  <p id=\"menubar-guide\">Review changes before sharing.</p>\n</section>\n"
+  },
+  {
+    "slug": "message-composer",
+    "name": "Message Composer",
+    "category": "Forms",
+    "description": "Compose multiline drafts with attachments and explicit consumer-owned send behavior.",
+    "variants": [],
+    "keyboard": "Native controls remain in ordinary focus order; enhanced controls add documented shortcuts where supported.",
+    "optionalModule": "modules/message-composer.js",
+    "sample": "<form class=\"sk-message-composer sk-form\" aria-label=\"Compose message\" method=\"post\">\n  <fieldset data-sk-composer-controls disabled>\n    <legend>Message</legend>\n    <label for=\"composer-text\">Write a reply</label>\n    <textarea class=\"sk-textarea\" id=\"composer-text\" name=\"body\" rows=\"4\" maxlength=\"4000\" required></textarea>\n    <label for=\"composer-files\">Optional attachments</label><input id=\"composer-files\" name=\"attachments\" type=\"file\" multiple>\n    <button class=\"sk-button\" type=\"submit\">Send</button>\n    <p>Use <kbd class=\"sk-kbd\">Ctrl</kbd> + <kbd class=\"sk-kbd\">Enter</kbd> or <kbd class=\"sk-kbd\">Command</kbd> + <kbd class=\"sk-kbd\">Enter</kbd> to send.</p>\n  </fieldset>\n  <p role=\"status\" data-sk-composer-status>Connect an application to send this message.</p>\n</form>\n"
+  },
+  {
+    "slug": "message-thread",
+    "name": "Message Thread",
+    "category": "Content",
+    "description": "Present chronological messages with sender, time, attachments, and delivery states.",
+    "variants": [],
+    "keyboard": "Native controls remain in ordinary focus order; enhanced controls add documented shortcuts where supported.",
+    "optionalModule": "modules/message-composer.js",
+    "sample": "<section class=\"sk-message-thread\" aria-labelledby=\"thread-title\">\n  <h2 id=\"thread-title\">Review conversation</h2>\n  <p role=\"status\" data-sk-message-status></p>\n  <div tabindex=\"0\" role=\"region\" aria-label=\"Conversation history\" class=\"sk-message-thread__viewport\">\n    <ol role=\"list\" data-sk-message-list>\n      <li><article><h3>Avery Morgan</h3><time datetime=\"2026-06-12T13:00:00Z\">13:00 UTC</time><p>Could you review the updated checklist?</p><p>Delivered</p></article></li>\n      <li><article><h3>Jordan Reed</h3><time datetime=\"2026-06-12T13:15:00Z\">13:15 UTC</time><p>Yes. I attached the summary for context.</p><p><a href=\"#thread-attachment\">Review summary</a></p></article></li>\n    </ol>\n  </div>\n  <details class=\"sk-collapsible\" id=\"thread-attachment\"><summary>Review summary</summary><div class=\"sk-collapsible__content\"><p>All examples were checked with the local runtime.</p></div></details>\n</section>\n"
   },
   {
     "slug": "metadata-panel",
@@ -622,6 +1185,19 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "No keyboard behavior required unless interactive content is slotted.",
     "sample": "<aside class=\"sk-metadata-panel\" aria-label=\"Metadata Panel\"><dl><div><dt>Version</dt><dd>1.0.0</dd></div></dl></aside>\n"
+  },
+  {
+    "slug": "metric-card",
+    "name": "Metric Card",
+    "category": "Data Display",
+    "description": "A measured KPI with units, explanatory context and direction-independent comparison outcomes.",
+    "variants": [
+      "positive",
+      "negative",
+      "neutral"
+    ],
+    "keyboard": "Text follows DOM order. A composed Sparkline retains its own native data region.",
+    "sample": "<article class=\"sk-metric-card\" aria-labelledby=\"metric-title\">\n  <header><h2 id=\"metric-title\">Median response time</h2><p>Support requests answered this week</p></header>\n  <p class=\"sk-metric-card__value\"><data value=\"18\">18</data> <span>minutes</span></p>\n  <p class=\"sk-metric-card__comparison\" data-outcome=\"positive\">\n    <span aria-hidden=\"true\">↓</span>\n    <span>Down 6 minutes compared with the previous week</span>\n    <span class=\"sk-badge\" data-variant=\"neutral\">Improved</span>\n  </p>\n</article>\n"
   },
   {
     "slug": "mobile-menu",
@@ -648,6 +1224,19 @@ window.SiteKitCatalog = [
     "sample": "<button class=\"sk-button\" type=\"button\" data-sk-modal-open=\"demo-modal\">Open Review changes</button><dialog class=\"sk-modal\" data-sk-modal id=\"demo-modal\" tabindex=\"-1\" aria-labelledby=\"demo-modal-title\"><h2 id=\"demo-modal-title\">Review changes</h2><div>Semantic HTML, local assets, and reusable styles.</div><form method=\"dialog\" class=\"sk-modal__actions\"><button class=\"sk-button\" type=\"submit\" data-sk-modal-close data-variant=\"secondary\">Close</button><button class=\"sk-button\" type=\"button\">Continue</button></form></dialog>\n"
   },
   {
+    "slug": "multi-select",
+    "name": "Multi Select",
+    "category": "Forms",
+    "description": "Searchable grouped selections backed by an ordinary native multiple select.",
+    "variants": [
+      "grouped",
+      "filterable"
+    ],
+    "keyboard": "Tab visits search, visible checkboxes and selection actions. Space toggles a focused checkbox. The native multiple select provides its own fallback keyboard behavior.",
+    "optionalModule": "modules/multi-select.js",
+    "sample": "<form class=\"sk-form\">\n  <div class=\"sk-multi-select\" data-max-selections=\"3\">\n    <label class=\"sk-select\" data-sk-multi-fallback>Report regions\n      <select name=\"region\" multiple required>\n        <optgroup label=\"Northern district\">\n          <option value=\"ridge\" selected>Ridge</option>\n          <option value=\"forest\" data-keywords=\"trees woodland\">Forest</option>\n        </optgroup>\n        <optgroup label=\"Southern district\">\n          <option value=\"harbor\">Harbor</option>\n          <option value=\"valley\">Valley</option>\n          <option value=\"closed\" disabled>Closed survey area</option>\n        </optgroup>\n      </select>\n    </label>\n    <div class=\"sk-multi-select__editor\" data-sk-multi-editor hidden>\n      <div class=\"sk-text-input\"><label for=\"regions-query\">Filter report regions</label><input id=\"regions-query\" type=\"search\" data-sk-multi-query maxlength=\"160\"></div>\n      <div class=\"sk-multi-select__actions\">\n        <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-sk-multi-select-all>Select matching regions</button>\n        <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-sk-multi-clear>Clear selections</button>\n      </div>\n      <p role=\"status\" data-sk-multi-status></p>\n      <ul class=\"sk-multi-select__selection\" role=\"list\" aria-label=\"Selected regions\" data-sk-multi-selection></ul>\n      <div class=\"sk-multi-select__options\" data-sk-multi-options></div>\n    </div>\n  </div>\n  <button class=\"sk-button\" type=\"reset\" data-variant=\"secondary\">Reset regions</button>\n</form>\n"
+  },
+  {
     "slug": "navigation",
     "name": "Navigation",
     "category": "Navigation",
@@ -672,6 +1261,49 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<div class=\"sk-component-container\"><section class=\"sk-newsletter-signup\" aria-labelledby=\"newsletter-title\">\n  <div class=\"sk-newsletter-signup__copy\">\n    <span class=\"sk-badge\" data-variant=\"outline\">Newsletter</span>\n    <h2 id=\"newsletter-title\">Stay in the loop.</h2>\n    <p>Get concise build notes, release prompts, and design-system updates.</p>\n  </div>\n  <form class=\"sk-newsletter-signup__form\">\n    <label for=\"newsletter-email\">Email address</label>\n    <div>\n      <input id=\"newsletter-email\" name=\"email\" type=\"email\" autocomplete=\"email\" placeholder=\"you@example.com\">\n      <button class=\"sk-button\" type=\"submit\">Subscribe</button>\n    </div>\n    <p>One useful note at a time. No feed noise.</p>\n  </form>\n</section></div>\n"
+  },
+  {
+    "slug": "notification-center",
+    "name": "Notification Center",
+    "category": "Feedback",
+    "description": "A persistent list of consumer notifications with optional local filters and mark-as-read actions.",
+    "variants": [
+      "default"
+    ],
+    "keyboard": "Tab through filters, links and mark-as-read actions.",
+    "optionalModule": "modules/notification-center.js",
+    "sample": "<section class=\"sk-notification-center\" aria-labelledby=\"workspace-notification-title\">\n  <h3 id=\"workspace-notification-title\">Notifications</h3>\n  <div class=\"sk-notification-center__controls\" data-notification-controls hidden>\n    <label for=\"notification-category\">Category</label>\n    <select id=\"notification-category\" data-notification-category>\n      <option value=\"\">All categories</option><option value=\"reports\">Reports</option><option value=\"team\">Team</option>\n    </select>\n    <label><input type=\"checkbox\" data-notification-unread> Unread only</label>\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-notification-read-all>Mark all as read</button>\n  </div>\n  <p data-notification-count>2 unread</p>\n  <ul class=\"sk-notification-center__entries\" role=\"list\">\n    <li data-notification-id=\"report-ready\" data-notification-kind=\"reports\" data-notification-state=\"unread\">\n      <h4>April reports are ready</h4>\n      <p><time datetime=\"2027-04-30T16:00:00Z\">April 30, 2027</time> <span data-notification-label>Unread</span></p>\n      <a href=\"#notification-report-details\">Read April report details</a>\n      <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-notification-read aria-label=\"Mark April reports as read\" hidden>Mark as read</button>\n    </li>\n    <li data-notification-id=\"review-assigned\" data-notification-kind=\"team\" data-notification-state=\"unread\">\n      <h4>New review assignment</h4>\n      <p><time datetime=\"2027-05-01T09:00:00Z\">May 1, 2027</time> <span data-notification-label>Unread</span></p>\n      <a href=\"#notification-review-details\">View assignment</a>\n      <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-notification-read aria-label=\"Mark review assignment as read\" hidden>Mark as read</button>\n    </li>\n  </ul>\n  <p data-notification-empty hidden>No notifications match.</p>\n  <p data-notification-status role=\"status\"></p>\n</section>\n<section aria-label=\"Notification details\">\n  <h4 id=\"notification-report-details\">April report details</h4><p>Three reports are ready for review.</p>\n  <h4 id=\"notification-review-details\">Assignment details</h4><p>The review is due Friday.</p>\n</section>\n"
+  },
+  {
+    "slug": "order-history",
+    "name": "Order History",
+    "category": "Commerce",
+    "description": "Display past orders, dates, prices, statuses and invoices in a semantic table.",
+    "variants": [],
+    "keyboard": "Native links, disclosures and fields operate in normal Tab order.",
+    "sample": "<section class=\"sk-order-history\" aria-labelledby=\"history-title\">\n  <h2 id=\"history-title\">Purchases</h2>\n  <div class=\"sk-table sk-order-history__table\" tabindex=\"0\" role=\"region\" aria-label=\"Purchase history\">\n    <table>\n      <caption>Orders placed in June 2026</caption>\n      <thead><tr><th scope=\"col\">Order</th><th scope=\"col\">Placed</th><th scope=\"col\">Total</th><th scope=\"col\">Status</th><th scope=\"col\">Invoice</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\">J-1024</th><td><time datetime=\"2026-06-12\">June 12</time></td><td><data value=\"83.52\">$83.52 USD</data></td><td>Shipped</td><td><a href=\"#invoice-j1024\">Invoice J-1024</a></td></tr>\n        <tr><th scope=\"row\">J-1019</th><td><time datetime=\"2026-06-06\">June 6</time></td><td><data value=\"24.00\">$24.00 USD</data></td><td>Delivered</td><td><a href=\"#invoice-j1019\">Invoice J-1019</a></td></tr>\n      </tbody>\n    </table>\n  </div>\n  <details class=\"sk-collapsible\" id=\"invoice-j1024\"><summary>Invoice J-1024 summary</summary><div class=\"sk-collapsible__content\"><p>Notebook set and delivery charges.</p></div></details>\n  <details class=\"sk-collapsible\" id=\"invoice-j1019\"><summary>Invoice J-1019 summary</summary><div class=\"sk-collapsible__content\"><p>Standard journal.</p></div></details>\n</section>\n"
+  },
+  {
+    "slug": "order-tracking",
+    "name": "Order Tracking",
+    "category": "Commerce",
+    "description": "Show estimated delivery, carrier details, chronological milestones and shipment exceptions.",
+    "variants": [],
+    "keyboard": "Native links, disclosures and fields operate in normal Tab order.",
+    "sample": "<section class=\"sk-order-tracking\" aria-labelledby=\"tracking-title\">\n  <header><h2 id=\"tracking-title\">Order J-1024</h2><span class=\"sk-badge\" data-variant=\"neutral\">Delayed</span></header>\n  <p>Carrier · Regional parcel service</p>\n  <p>Estimated delivery<span> </span><time datetime=\"2026-06-18\">June 18, 2026</time></p>\n  <ol class=\"sk-order-tracking__milestones\" aria-label=\"Shipment milestones\" role=\"list\">\n    <li><time datetime=\"2026-06-12\">June 12</time> · Order received.</li>\n    <li><time datetime=\"2026-06-13\">June 13</time> · Parcel handed to carrier.</li>\n    <li aria-current=\"step\"><time datetime=\"2026-06-14\">June 14</time> · Weather delay at the distribution center.</li>\n  </ol>\n  <details class=\"sk-collapsible\"><summary>Tracking details</summary><div class=\"sk-collapsible__content\"><p>Reference R-14983. The carrier will supply the next tracking scan.</p></div></details>\n</section>\n"
+  },
+  {
+    "slug": "otp-input",
+    "name": "OTP Input",
+    "category": "Forms",
+    "description": "A single native verification-code field with optional paste normalization.",
+    "variants": [
+      "numeric",
+      "alphanumeric"
+    ],
+    "keyboard": "Use native typing, caret navigation, selection, editing and paste.",
+    "optionalModule": "modules/otp-input.js",
+    "sample": "<div class=\"sk-otp-input\" data-mode=\"numeric\">\n  <label for=\"otp-code\">Verification code</label>\n  <input id=\"otp-code\" name=\"code\" aria-describedby=\"otp-instructions\" type=\"text\" inputmode=\"numeric\" autocomplete=\"one-time-code\" minlength=\"6\" maxlength=\"6\" pattern=\"[0-9]{6}\" required>\n  <p id=\"otp-instructions\">Enter the six-digit code.</p>\n</div>\n"
   },
   {
     "slug": "page-header",
@@ -711,6 +1343,39 @@ window.SiteKitCatalog = [
     "sample": "<section class=\"sk-partners-strip\" aria-labelledby=\"partners-title\">\n  <h2 id=\"partners-title\">Trusted by leading teams</h2>\n  <ul>\n    <li>Northstar</li>\n    <li>Atlas</li>\n    <li>Signal</li>\n    <li>Foundry</li>\n  </ul>\n</section>\n"
   },
   {
+    "slug": "password-input",
+    "name": "Password Input",
+    "category": "Forms",
+    "description": "A native password field with optional visibility and strength guidance.",
+    "variants": [
+      "default"
+    ],
+    "keyboard": "Tab to the field and button. Use native typing/paste and Enter or Space on the button.",
+    "optionalModule": "modules/password-input.js",
+    "sample": "<div class=\"sk-password-input\">\n  <label for=\"password-new\">New password</label>\n  <div class=\"sk-password-input__field\">\n    <input id=\"password-new\" aria-describedby=\"password-requirements\" name=\"password\" type=\"password\" minlength=\"12\" autocomplete=\"new-password\" required>\n    <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-password-toggle aria-controls=\"password-new\" aria-pressed=\"false\" hidden>Show password</button>\n  </div>\n  <p id=\"password-requirements\">Use at least 12 characters.</p>\n  <div data-password-feedback hidden>\n    <label for=\"password-meter\">Estimated strength</label>\n    <meter id=\"password-meter\" min=\"0\" max=\"4\" value=\"0\"></meter>\n    <output data-password-score aria-live=\"off\">No estimate</output>\n  </div>\n</div>\n"
+  },
+  {
+    "slug": "payment-method",
+    "name": "Payment Method",
+    "category": "Commerce",
+    "description": "Show masked method summaries, provider context and expiration metadata.",
+    "variants": [],
+    "keyboard": "Native links, disclosures and fields operate in normal Tab order.",
+    "sample": "<section class=\"sk-payment-method\" aria-labelledby=\"payment-title\">\n  <h2 id=\"payment-title\">Saved payment methods</h2>\n  <ul role=\"list\" class=\"sk-payment-method__list\">\n    <li><strong>Rewards card</strong><span>Card ending in 2074</span><span>Expires <time datetime=\"2028-03\">March 2028</time></span><span class=\"sk-badge\" data-variant=\"neutral\">Default</span></li>\n    <li><strong>Business wallet</strong><span>External wallet provider</span></li>\n  </ul>\n  <details class=\"sk-collapsible\"><summary>Manage a payment method</summary><div class=\"sk-collapsible__content\"><p>Open the secure billing portal provided by your application to add or update a payment method.</p></div></details>\n</section>\n"
+  },
+  {
+    "slug": "permission-matrix",
+    "name": "Permission Matrix",
+    "category": "Tools",
+    "description": "Semantic role and capability comparison with optional permission-change requests.",
+    "variants": [
+      "default"
+    ],
+    "keyboard": "Use standard table reading order and native checkbox activation.",
+    "optionalModule": "modules/permission-matrix.js",
+    "sample": "<div class=\"sk-permission-matrix\">\n  <div class=\"sk-permission-matrix__scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Workspace permissions\">\n    <table class=\"sk-table\">\n      <caption>Report workspace permissions</caption>\n      <thead><tr><th scope=\"col\">Capability</th><th scope=\"col\">Editor</th><th scope=\"col\">Reviewer</th></tr></thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\">Open reports</th>\n          <td><span data-permission-label>Inherited from Workspace member</span></td>\n          <td><span data-permission-label>Allowed</span></td>\n        </tr>\n        <tr>\n          <th scope=\"row\">Publish reports</th>\n          <td>\n            <span data-permission-label>Allowed</span>\n            <label data-permission-edit hidden><input type=\"checkbox\" data-role=\"editor\" data-capability=\"publish\" data-permission-state=\"allowed\" checked> Editor can publish reports</label>\n          </td>\n          <td>\n            <span data-permission-label>Denied</span>\n            <label data-permission-edit hidden><input type=\"checkbox\" data-role=\"reviewer\" data-capability=\"publish\" data-permission-state=\"denied\"> Reviewer can publish reports</label>\n          </td>\n        </tr>\n        <tr>\n          <th scope=\"row\">Edit archived reports</th>\n          <td>\n            <span data-permission-label>Mixed across report groups</span>\n            <label data-permission-edit hidden><input type=\"checkbox\" data-role=\"editor\" data-capability=\"edit-archive\" data-permission-state=\"mixed\"> Editor can edit every archived report</label>\n          </td>\n          <td><span data-permission-label>Denied</span></td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n  <p data-permission-status role=\"status\"></p>\n</div>\n"
+  },
+  {
     "slug": "popover",
     "name": "Popover",
     "category": "Overlays",
@@ -721,6 +1386,42 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<div class=\"sk-popover\"><button class=\"sk-button\" type=\"button\" aria-expanded=\"false\">Details</button><div role=\"dialog\" aria-label=\"Details popover\" hidden><p>Compact contextual information.</p></div></div>\n"
+  },
+  {
+    "slug": "presence-indicator",
+    "name": "Presence Indicator",
+    "category": "Feedback",
+    "description": "An inline symbol and readable text for reported availability.",
+    "variants": [
+      "default"
+    ],
+    "keyboard": "Read inline; this is not an interactive control.",
+    "sample": "<ul aria-label=\"Design team presence\">\n  <li>Avery <span class=\"sk-presence-indicator\" data-presence=\"online\"><span aria-hidden=\"true\"></span><span>Online</span></span></li>\n  <li>Jordan <span class=\"sk-presence-indicator\" data-presence=\"away\"><span aria-hidden=\"true\"></span><span>Away</span></span></li>\n  <li>Rei <span class=\"sk-presence-indicator\" data-presence=\"busy\"><span aria-hidden=\"true\"></span><span>Busy</span></span></li>\n  <li>Mika <span class=\"sk-presence-indicator\" data-presence=\"offline\"><span aria-hidden=\"true\"></span><span>Offline</span></span></li>\n  <li>Taylor <span class=\"sk-presence-indicator\" data-presence=\"unknown\"><span aria-hidden=\"true\"></span><span>Presence unknown</span></span></li>\n</ul>\n"
+  },
+  {
+    "slug": "price-display",
+    "name": "Price Display",
+    "category": "Commerce",
+    "description": "Present regular prices, sale prices, quantities and intervals with explicit currency.",
+    "variants": [
+      "sale",
+      "range"
+    ],
+    "keyboard": "Native links, disclosures and fields operate in normal Tab order.",
+    "sample": "<div class=\"sk-price-display\">\n  <span class=\"sk-price-display__current\"><span class=\"sk-visually-hidden\">Sale price </span><data value=\"79.00\">$79.00 USD</data></span>\n  <span class=\"sk-price-display__previous\"><span class=\"sk-visually-hidden\">Regular price </span><s><data value=\"99.00\">$99.00 USD</data></s></span>\n  <span class=\"sk-price-display__interval\">per month</span>\n</div>\n"
+  },
+  {
+    "slug": "pricing-calculator",
+    "name": "Pricing Calculator",
+    "category": "Commerce",
+    "description": "A minor-unit estimate for plan tiers, quantities, billing periods, add-ons and discounts.",
+    "variants": [
+      "default",
+      "yearly"
+    ],
+    "keyboard": "The module calculates the estimate entirely in integer minor units and applies a single discount rounded to the nearest minor unit. The static example names its starting assumptions and retains form controls. Use the billing period to interpret both plan and add-on amounts.",
+    "optionalModule": "modules/calculator-panel.js",
+    "sample": "<section class=\"sk-pricing-calculator\" aria-labelledby=\"pricing-estimate-title\">\n  <h2 id=\"pricing-estimate-title\">Team workspace estimate</h2>\n  <p>Estimated charges exclude taxes and do not create an order.</p>\n  <form class=\"sk-form\" data-sk-calculator-form data-currency=\"USD\" action=\"#pricing-assumptions\">\n    <label class=\"sk-select\">Plan <select data-sk-pricing-plan name=\"plan\">\n      <option value=\"field\" data-monthly-minor=\"1999\" data-yearly-minor=\"21588\">Field</option>\n      <option value=\"studio\" data-monthly-minor=\"3999\" data-yearly-minor=\"43188\">Studio</option>\n    </select></label>\n    <label class=\"sk-text-input\">Seats <input type=\"number\" name=\"seats\" data-sk-pricing-quantity min=\"1\" max=\"500\" step=\"1\" value=\"3\" required></label>\n    <label class=\"sk-select\">Billing period <select data-sk-pricing-period name=\"period\"><option value=\"monthly\">Monthly</option><option value=\"yearly\">Yearly</option></select></label>\n    <label class=\"sk-checkbox\"><input type=\"checkbox\" name=\"review\" data-sk-pricing-extra data-label=\"Review pack\" data-monthly-minor=\"700\" data-yearly-minor=\"7560\"> Review pack</label>\n    <label class=\"sk-select\">Discount <select data-sk-pricing-discount name=\"discount\"><option data-discount-bps=\"0\">None</option><option data-discount-bps=\"1000\">Team estimate 10%</option></select></label>\n    <button class=\"sk-button\" type=\"submit\">Update estimate</button>\n  </form>\n  <p>Estimated total <output data-sk-calculator-result>$59.97</output></p>\n  <dl class=\"sk-calculator-panel__breakdown\" data-sk-calculator-breakdown></dl>\n  <p role=\"status\" data-sk-calculator-feedback></p>\n  <p id=\"pricing-assumptions\">The example starts at three Field seats at $19.99 a seat each month.</p>\n</section>\n"
   },
   {
     "slug": "pricing-table",
@@ -736,6 +1437,18 @@ window.SiteKitCatalog = [
     "sample": "<div class=\"sk-pricing-table\"><table><caption>Plan comparison</caption><thead><tr><th scope=\"col\">Feature</th><th scope=\"col\">Starter</th><th scope=\"col\">Pro</th><th scope=\"col\">Scale</th></tr></thead><tbody><tr><th scope=\"row\">Monthly price</th><td data-price>$19</td><td data-price>$49</td><td data-price>$99</td></tr><tr><th scope=\"row\">Projects</th><td>3</td><td>25</td><td>Unlimited</td></tr><tr><th scope=\"row\">Components</th><td>Core</td><td>Core + commerce</td><td>Everything</td></tr><tr><th scope=\"row\">Support</th><td>Email</td><td>Priority</td><td>Dedicated channel</td></tr></tbody></table></div>\n"
   },
   {
+    "slug": "process-steps",
+    "name": "Process Steps",
+    "category": "Content",
+    "description": "An ordered explanation of a customer journey or repeatable process.",
+    "variants": [
+      "horizontal",
+      "vertical"
+    ],
+    "keyboard": "Links and controls follow native focus and activation order.",
+    "sample": "<ol class=\"sk-process-steps\" data-layout=\"horizontal\" aria-label=\"How a survey works\">\n  <li><h2>Request a survey</h2><p>Share the property type and a date that works for you.</p></li>\n  <li><h2>Walk the site</h2><p>A specialist reviews the building and discusses access needs.</p></li>\n  <li><h2>Review the findings</h2><p>Get a written summary with priorities and a follow-up discussion.</p><a class=\"sk-link\" href=\"#survey-summary\">See what the summary includes</a></li>\n</ol>\n<section id=\"survey-summary\" tabindex=\"-1\"><h2>Survey summary</h2><p>Findings cover entrances, clearances and priority repairs.</p></section>\n"
+  },
+  {
     "slug": "product-card",
     "name": "Product Card",
     "category": "Commerce",
@@ -747,6 +1460,15 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<section class=\"sk-product-card\" aria-labelledby=\"product-card-title\"><div class=\"sk-product-card__layout\"><div><h2 id=\"product-card-title\">SiteKit Pro</h2><p>Reusable component contracts, lab previews, and commerce-ready sections.</p><p class=\"sk-product-card__price\">$49</p><div class=\"sk-product-card__actions\"><button class=\"sk-button\" type=\"button\">Continue</button></div></div><div data-product-media aria-hidden=\"true\">Product</div></div></section>\n"
+  },
+  {
+    "slug": "product-detail",
+    "name": "Product Detail",
+    "category": "Commerce",
+    "description": "Compose media, price, availability and purchasing options for one product.",
+    "variants": [],
+    "keyboard": "Native links, disclosures and fields operate in normal Tab order.",
+    "sample": "<article class=\"sk-product-detail\" aria-labelledby=\"product-detail-title\">\n  <div class=\"sk-product-detail__description\">\n    <h2 id=\"product-detail-title\">Field notes journal</h2>\n    <p>Thread-bound writing journal with numbered pages and a lay-flat cover.</p>\n    <figure class=\"sk-image\">\n      <svg viewBox=\"0 0 240 160\" role=\"img\" aria-label=\"Illustration of an open journal\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n        <path d=\"M30 25h70l20 10 20-10h70v113h-70l-20 10-20-10H30zM120 35v113M42 61h58m-58 18h58m-58 18h58m40-36h58m-58 18h58m-58 18h58\"/>\n      </svg>\n      <figcaption>Field notes journal</figcaption>\n    </figure>\n  </div>\n  <section class=\"sk-product-detail__purchase\" aria-label=\"Purchase options\">\n    <p class=\"sk-price-display\"><data value=\"24.00\">$24.00 USD</data></p>\n    <p><span class=\"sk-badge\" data-variant=\"neutral\">In stock</span></p>\n    <form class=\"sk-form\" action=\"#product-detail-review\" method=\"get\">\n      <label for=\"journal-cover\">Cover</label>\n      <select class=\"sk-select\" id=\"journal-cover\" name=\"cover\"><option value=\"paper\">Paper</option><option value=\"linen\">Linen</option></select>\n      <label for=\"product-quantity\">Quantity</label>\n      <input class=\"sk-text-input\" id=\"product-quantity\" name=\"quantity\" type=\"number\" value=\"1\" min=\"1\" max=\"8\" required>\n      <button class=\"sk-button\">Review selection</button>\n    </form>\n    <details class=\"sk-collapsible\" id=\"product-detail-review\"><summary>Ordering information</summary><div class=\"sk-collapsible__content\"><p>Check the entered options and quantity before asking the storefront to confirm availability.</p></div></details>\n  </section>\n</article>\n"
   },
   {
     "slug": "product-grid",
@@ -812,6 +1534,15 @@ window.SiteKitCatalog = [
     "sample": "<section class=\"sk-promo-banner\" aria-labelledby=\"promo-banner-title\"><div class=\"sk-promo-banner__copy\"><h2 id=\"promo-banner-title\">Launch week bundle</h2><p>Save 20% on templates, components, and deployment recipes.</p></div><div class=\"sk-promo-banner__actions\"><button class=\"sk-button\" type=\"button\">Continue</button><button type=\"button\" data-sk-dismiss aria-label=\"Dismiss announcement\">Close</button></div></section>\n"
   },
   {
+    "slug": "property-grid",
+    "name": "Property Grid",
+    "category": "Forms",
+    "description": "Categorized, responsive property editors built with native form fields and disclosures.",
+    "variants": [],
+    "keyboard": "Tab follows authored controls. Enter and Space toggle native details. Inputs use their native keyboard controls.",
+    "sample": "<form class=\"sk-property-grid\" aria-label=\"Publishing profile\">\n  <h2>Publishing profile</h2>\n  <details class=\"sk-property-grid__group\" open>\n    <summary>Identity</summary>\n    <div class=\"sk-property-grid__fields\">\n      <div class=\"sk-property-grid__row\">\n        <label for=\"property-profile-name\">Display name</label>\n        <input id=\"property-profile-name\" name=\"title\" type=\"text\" required maxlength=\"80\" value=\"Fieldwork notes\">\n      </div>\n      <div class=\"sk-property-grid__row\">\n        <label for=\"property-profile-divider\">Accent color</label>\n        <input id=\"property-profile-divider\" name=\"accent\" type=\"color\" value=\"#304866\">\n      </div>\n      <div class=\"sk-property-grid__row\">\n        <label for=\"property-profile-revision\">Source revision</label>\n        <input id=\"property-profile-revision\" type=\"text\" readonly value=\"Revision 27\">\n      </div>\n    </div>\n  </details>\n  <details class=\"sk-property-grid__group\">\n    <summary>Delivery</summary>\n    <div class=\"sk-property-grid__fields\">\n      <div class=\"sk-property-grid__row\">\n        <label for=\"property-profile-channel\">Channel</label>\n        <select id=\"property-profile-channel\" name=\"channel\"><option value=\"draft\">Draft</option><option value=\"review\">Review</option></select>\n      </div>\n      <div class=\"sk-property-grid__row\">\n        <label for=\"property-profile-reminders\">Send reminders</label>\n        <input id=\"property-profile-reminders\" name=\"reminders\" type=\"checkbox\" checked>\n      </div>\n      <div class=\"sk-property-grid__row\">\n        <label for=\"property-profile-limit\">Items per summary</label>\n        <div>\n          <input id=\"property-profile-limit\" name=\"limit\" type=\"number\" min=\"1\" max=\"100\" step=\"1\" value=\"12\" aria-describedby=\"property-profile-hint\">\n          <p id=\"property-profile-hint\" class=\"sk-property-grid__help\">Enter a whole number from 1 to 100.</p>\n        </div>\n      </div>\n    </div>\n  </details>\n  <div class=\"sk-property-grid__actions\">\n    <button class=\"sk-button\" data-variant=\"secondary\" type=\"reset\">Reset profile</button>\n  </div>\n</form>\n"
+  },
+  {
     "slug": "quote",
     "name": "Quote",
     "category": "Content",
@@ -834,6 +1565,18 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<fieldset class=\"sk-radio-button\"><legend>Plan</legend><label><input type=\"radio\" name=\"plan\" checked> Starter</label><label><input type=\"radio\" name=\"plan\"> Pro</label></fieldset>\n"
+  },
+  {
+    "slug": "range-slider",
+    "name": "Range Slider",
+    "category": "Forms",
+    "description": "Two linked native range handles and numeric fields for a bounded interval.",
+    "variants": [
+      "default"
+    ],
+    "keyboard": "Interactive handles use Tab and native arrow controls. Each number field can edit its bound directly.",
+    "optionalModule": "modules/range-slider.js",
+    "sample": "<fieldset class=\"sk-range-slider\">\n  <legend>Report duration</legend>\n  <p id=\"range-hint\">Choose a minimum and maximum duration in minutes. The minimum cannot exceed the maximum.</p>\n  <div class=\"sk-range-slider__track\" data-range-track hidden>\n    <div class=\"sk-range-slider__indicator\" aria-hidden=\"true\"></div>\n    <input type=\"range\" data-range-handle=\"minimum\" aria-label=\"Minimum duration\" aria-describedby=\"range-hint\">\n    <input type=\"range\" data-range-handle=\"maximum\" aria-label=\"Maximum duration\" aria-describedby=\"range-hint\">\n  </div>\n  <div class=\"sk-range-slider__numbers\">\n    <label for=\"range-minimum\">Minimum duration (minutes)</label>\n    <input id=\"range-minimum\" data-range-number=\"minimum\" name=\"minimum\" type=\"number\" aria-describedby=\"range-hint range-error\" min=\"0\" max=\"120\" step=\"5\" value=\"20\" required>\n    <label for=\"range-maximum\">Maximum duration (minutes)</label>\n    <input id=\"range-maximum\" data-range-number=\"maximum\" name=\"maximum\" type=\"number\" aria-describedby=\"range-hint range-error\" min=\"0\" max=\"120\" step=\"5\" value=\"60\" required>\n  </div>\n  <p id=\"range-error\" data-range-error role=\"status\" hidden></p>\n</fieldset>\n"
   },
   {
     "slug": "rating",
@@ -859,6 +1602,19 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<section class=\"sk-recent-posts\" aria-labelledby=\"recent-posts-title\">\n  <h2 id=\"recent-posts-title\">Latest insights</h2>\n  <div>\n    <article><p class=\"sk-recent-posts__meta\">Guide</p><h3><a href=\"#recent-posts-title\">How SiteKit keeps components consistent</a></h3><p>Source contracts, generated CSS, and previews stay connected.</p></article>\n    <article><p class=\"sk-recent-posts__meta\">Workflow</p><h3><a href=\"#recent-posts-title\">Migrating legacy patterns cleanly</a></h3><p>Use old layouts as source material, not visual drift.</p></article>\n  </div>\n</section>\n"
+  },
+  {
+    "slug": "resizable-panel",
+    "name": "Resizable Panel",
+    "category": "Foundations",
+    "description": "Two independently resizable panes with optional collapse, reset and local layout persistence.",
+    "variants": [
+      "horizontal",
+      "vertical"
+    ],
+    "keyboard": "Interactive separator uses axis-matched arrow keys, Home and End; Enter toggles primary collapse when enabled.",
+    "optionalModule": "modules/resizable-panel.js",
+    "sample": "<section class=\"sk-resizable-panel\" aria-label=\"Report comparison\" data-orientation=\"horizontal\" data-panel-min=\"20\" data-panel-max=\"80\" data-panel-default=\"60\">\n  <div class=\"sk-resizable-panel__split\">\n    <section class=\"sk-resizable-panel__pane\" data-panel-first id=\"panel-report\" aria-labelledby=\"panel-report-title\" tabindex=\"0\">\n      <h3 id=\"panel-report-title\">Report</h3><p>Field observations from the west entrance.</p>\n    </section>\n    <div class=\"sk-resizable-panel__separator\" data-panel-separator role=\"separator\" aria-label=\"Report panel size\" tabindex=\"0\" hidden>\n      <span aria-hidden=\"true\">⋮</span>\n    </div>\n    <section class=\"sk-resizable-panel__pane\" data-panel-second aria-label=\"Report notes\" tabindex=\"0\">\n      <h3>Notes</h3><p>Verify the entrance clearance on the next visit.</p>\n    </section>\n  </div>\n  <div class=\"sk-resizable-panel__controls\" data-panel-controls hidden>\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-panel-collapse=\"first\">Collapse report</button>\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-panel-collapse=\"second\">Collapse notes</button>\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-panel-reset>Reset panel sizes</button>\n  </div>\n</section>\n"
   },
   {
     "slug": "resource-links",
@@ -897,6 +1653,16 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<section class=\"sk-roadmap\" aria-labelledby=\"roadmap-title\">\n  <h2 id=\"roadmap-title\">Product roadmap</h2>\n  <ol>\n    <li><time datetime=\"2026-07\">Jul 2026</time><h3>Component import</h3><p>Legacy marketing patterns become token-driven SiteKit components.</p></li>\n    <li><time datetime=\"2026-08\">Aug 2026</time><h3>Recipe refresh</h3><p>Recipes consume the expanded component set.</p></li>\n    <li><time datetime=\"2026-09\">Sep 2026</time><h3>Snapshot review</h3><p>Visual baselines cover the full catalog.</p></li>\n  </ol>\n</section>\n"
+  },
+  {
+    "slug": "scatter-plot",
+    "name": "Scatter Plot",
+    "category": "Data Display",
+    "description": "Show two-dimensional relationships and outliers without connecting observations.",
+    "variants": [],
+    "keyboard": "Use normal table-reading commands or focus the optional native range control and move through plotted values with arrow keys.",
+    "optionalModule": "modules/line-chart.js",
+    "sample": "<figure class=\"sk-chart sk-scatter-plot\" data-sk-chart=\"scatter-plot\" data-x-label=\"Files reviewed\" data-y-label=\"Minutes\">\n  <figcaption><strong>Review duration and scope</strong><span> · Team A · Team B</span></figcaption>\n  <div class=\"sk-chart__plot\" data-sk-chart-plot><svg viewBox=\"0 0 640 300\" aria-hidden=\"true\" focusable=\"false\"><text x=\"320\" y=\"291\" text-anchor=\"middle\" class=\"sk-chart__label\">Files reviewed</text><text x=\"60\" y=\"15\" text-anchor=\"start\" class=\"sk-chart__label\">Minutes</text><line x1=\"52\" x2=\"616\" y1=\"248\" y2=\"248\" class=\"sk-chart__grid\"></line><text x=\"46\" y=\"253\" text-anchor=\"end\" class=\"sk-chart__label\">12</text><line x1=\"52\" x2=\"616\" y1=\"190.5\" y2=\"190.5\" class=\"sk-chart__grid\"></line><text x=\"46\" y=\"195.5\" text-anchor=\"end\" class=\"sk-chart__label\">32</text><line x1=\"52\" x2=\"616\" y1=\"133\" y2=\"133\" class=\"sk-chart__grid\"></line><text x=\"46\" y=\"138\" text-anchor=\"end\" class=\"sk-chart__label\">52</text><line x1=\"52\" x2=\"616\" y1=\"75.5\" y2=\"75.5\" class=\"sk-chart__grid\"></line><text x=\"46\" y=\"80.5\" text-anchor=\"end\" class=\"sk-chart__label\">72</text><line x1=\"52\" x2=\"616\" y1=\"18\" y2=\"18\" class=\"sk-chart__grid\"></line><text x=\"46\" y=\"23\" text-anchor=\"end\" class=\"sk-chart__label\">92</text><text x=\"52\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">1</text><text x=\"193\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">3</text><text x=\"334\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">5</text><text x=\"475\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">7</text><text x=\"616\" y=\"270\" text-anchor=\"middle\" class=\"sk-chart__label\">9</text><circle class=\"sk-chart__mark\" cx=\"52\" cy=\"248\" r=\"5\" data-series=\"0\"><title>Team A: 1, 12</title></circle><circle class=\"sk-chart__mark\" cx=\"52\" cy=\"225\" r=\"6\" data-series=\"1\"><title>Team B: 1, 20</title></circle><circle class=\"sk-chart__mark\" cx=\"122.5\" cy=\"216.375\" r=\"5\" data-series=\"0\"><title>Team A: 2, 23</title></circle><circle class=\"sk-chart__mark\" cx=\"122.5\" cy=\"219.25\" r=\"6\" data-series=\"1\"><title>Team B: 2, 22</title></circle><circle class=\"sk-chart__mark\" cx=\"263.5\" cy=\"199.125\" r=\"5\" data-series=\"0\"><title>Team A: 4, 29</title></circle><circle class=\"sk-chart__mark\" cx=\"263.5\" cy=\"138.75\" r=\"6\" data-series=\"1\"><title>Team B: 4, 50</title></circle><circle class=\"sk-chart__mark\" cx=\"475\" cy=\"133\" r=\"5\" data-series=\"0\"><title>Team A: 7, 52</title></circle><circle class=\"sk-chart__mark\" cx=\"475\" cy=\"179\" r=\"6\" data-series=\"1\"><title>Team B: 7, 36</title></circle><circle class=\"sk-chart__mark\" cx=\"545.5\" cy=\"170.375\" r=\"5\" data-series=\"0\"><title>Team A: 8, 39</title></circle><circle class=\"sk-chart__mark\" cx=\"545.5\" cy=\"89.875\" r=\"6\" data-series=\"1\"><title>Team B: 8, 67</title></circle><circle class=\"sk-chart__mark\" cx=\"616\" cy=\"92.75\" r=\"5\" data-series=\"0\"><title>Team A: 9, 66</title></circle><circle class=\"sk-chart__mark\" cx=\"616\" cy=\"18\" r=\"6\" data-series=\"1\"><title>Team B: 9, 92</title></circle></svg></div>\n  <div class=\"sk-chart__inspector\" data-sk-chart-inspector hidden>\n    <label>Inspect plotted values <input type=\"range\" min=\"0\" max=\"0\" value=\"0\"></label>\n    <output aria-live=\"polite\"></output>\n  </div>\n  <div class=\"sk-chart__data\" data-sk-chart-data tabindex=\"0\" role=\"region\" aria-label=\"Review duration and scope data\">\n    <table>\n      <caption>Review duration and scope values</caption>\n      <thead><tr><th scope=\"col\">Files reviewed</th><th scope=\"col\">Team A</th><th scope=\"col\">Team B</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\" data-value=\"1\">1</th><td>12</td><td>20</td></tr>\n        <tr><th scope=\"row\" data-value=\"2\">2</th><td>23</td><td>22</td></tr>\n        <tr><th scope=\"row\" data-value=\"4\">4</th><td>29</td><td>50</td></tr>\n        <tr><th scope=\"row\" data-value=\"7\">7</th><td>52</td><td>36</td></tr>\n        <tr><th scope=\"row\" data-value=\"8\">8</th><td>39</td><td>67</td></tr>\n        <tr><th scope=\"row\" data-value=\"9\">9</th><td>66</td><td>92</td></tr>\n      </tbody>\n    </table>\n  </div>\n</figure>\n"
   },
   {
     "slug": "scroll-area",
@@ -960,6 +1726,41 @@ window.SiteKitCatalog = [
     "sample": "<div class=\"sk-separator\" role=\"separator\" aria-orientation=\"horizontal\"><span aria-hidden=\"true\">X</span></div>\n"
   },
   {
+    "slug": "service-card",
+    "name": "Service Card",
+    "category": "Content",
+    "description": "A service offer with scope, included benefits, optional price, and a conversion action.",
+    "variants": [
+      "default",
+      "with-icon"
+    ],
+    "keyboard": "Links and controls follow native focus and activation order.",
+    "sample": "<article class=\"sk-service-card\" aria-labelledby=\"inspection-service\">\n  <header><h2 id=\"inspection-service\">Home efficiency assessment</h2>\n    <p>A guided walkthrough to identify energy-saving improvements.</p>\n  </header>\n  <ul class=\"sk-service-card__benefits\">\n    <li>On-site inspection</li><li>Written priorities and estimated payback</li><li>Follow-up review call</li>\n  </ul>\n  <p class=\"sk-service-card__price\"><strong>From $180</strong> per walkthrough</p>\n  <a class=\"sk-button\" href=\"#assessment-request\">Request an assessment</a>\n</article>\n<section id=\"assessment-request\" tabindex=\"-1\"><h2>Request an assessment</h2><p>Have your property size and preferred dates ready.</p></section>\n"
+  },
+  {
+    "slug": "share-bar",
+    "name": "Share Bar",
+    "category": "Actions",
+    "description": "Ordinary sharing links with optional native sharing and clipboard actions.",
+    "variants": [
+      "default",
+      "alternate-links"
+    ],
+    "keyboard": "Ordinary links are always available. The module exposes sharing and clipboard buttons only when the browser offers those capabilities. Each operation follows a user gesture. Success and denial have visible feedback, and a canceled share is quiet.",
+    "optionalModule": "modules/share-bar.js",
+    "sample": "<div class=\"sk-share-bar\" role=\"group\" aria-label=\"Share the route guide\" data-sk-share-url=\"#share-route-guide\" data-sk-share-title=\"Route check-in guide\">\n  <ul class=\"sk-share-bar__actions\" role=\"list\">\n    <li><button class=\"sk-button\" type=\"button\" data-sk-share-native hidden>Share</button></li>\n    <li><button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-sk-share-copy hidden>Copy link</button></li>\n    <li><a class=\"sk-link\" href=\"mailto:?subject=Route%20check-in%20guide&amp;body=https%3A%2F%2Fexample.com%2Fguides%2Froute-check-in%2F\">Share by email</a></li>\n  </ul>\n  <p class=\"sk-share-bar__status\" data-sk-share-status role=\"status\"></p>\n</div>\n<section id=\"share-route-guide\" tabindex=\"-1\"><h2>Route check-in guide</h2><p>Compare checkpoints before sharing a route plan.</p></section>\n"
+  },
+  {
+    "slug": "shopping-cart",
+    "name": "Shopping Cart",
+    "category": "Commerce",
+    "description": "Show line items, quantities, removal, exact estimates, empty state and checkout.",
+    "variants": [],
+    "keyboard": "Native links, disclosures and fields operate in normal Tab order.",
+    "optionalModule": "modules/shopping-cart.js",
+    "sample": "<section class=\"sk-shopping-cart\" aria-labelledby=\"cart-title\">\n  <header><h2 id=\"cart-title\">Your cart</h2><p role=\"status\" data-sk-cart-status>2 items</p></header>\n  <form class=\"sk-form\" method=\"get\" action=\"#cart-summary\">\n    <ul class=\"sk-shopping-cart__lines\" role=\"list\">\n      <li data-sk-cart-line data-unit-minor=\"2400\">\n        <h3>Field notes journal</h3><p>$24.00 USD each</p>\n        <label for=\"cart-journal\">Journal quantity</label><input class=\"sk-text-input\" id=\"cart-journal\" name=\"journal\" type=\"number\" value=\"1\" min=\"1\" max=\"20\" data-sk-cart-quantity required>\n        <p>Line total <output data-sk-cart-line-total>$24.00</output></p>\n        <button class=\"sk-button\" data-variant=\"secondary\" type=\"submit\" name=\"remove\" value=\"journal\" data-sk-cart-remove>Remove journal</button>\n      </li>\n      <li data-sk-cart-line data-unit-minor=\"650\">\n        <h3>Refill card set</h3><p>$6.50 USD each</p>\n        <label for=\"cart-refill\">Refill quantity</label><input class=\"sk-text-input\" id=\"cart-refill\" name=\"refill\" type=\"number\" value=\"1\" min=\"1\" max=\"20\" data-sk-cart-quantity required>\n        <p>Line total <output data-sk-cart-line-total>$6.50</output></p>\n        <button class=\"sk-button\" data-variant=\"secondary\" type=\"submit\" name=\"remove\" value=\"refill\" data-sk-cart-remove>Remove refill set</button>\n      </li>\n    </ul>\n    <p data-sk-cart-empty hidden>Your cart is empty.</p>\n    <div id=\"cart-summary\"><p>Discount <output data-sk-cart-discount>$0.00</output></p><p>Estimated subtotal <output data-sk-cart-total>$30.50</output></p>\n      <p>Final charges and availability are confirmed at checkout.</p><button class=\"sk-button\" data-sk-cart-checkout>Review order</button></div>\n  </form>\n</section>\n"
+  },
+  {
     "slug": "sidebar",
     "name": "Application Sidebar",
     "category": "Navigation",
@@ -1006,6 +1807,26 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<div class=\"sk-slider\"><label for=\"slider-control\">Intensity</label><input id=\"slider-control\" type=\"range\" min=\"0\" max=\"100\" value=\"64\"></div>\n"
+  },
+  {
+    "slug": "sortable-list",
+    "name": "Sortable List",
+    "category": "Data Display",
+    "description": "An ordered collection with opt-in drag, keyboard and explicit movement controls.",
+    "variants": [],
+    "keyboard": "Alt with arrows moves a focused handle. Explicit buttons provide an equivalent movement path.",
+    "optionalModule": "modules/sortable-list.js",
+    "sample": "<section class=\"sk-sortable-list\" data-sk-reorder aria-label=\"Review sequence\">\n  <h2>Review sequence</h2>\n  <p data-sk-reorder-controls hidden>Drag a Move handle, use the action buttons, or press Alt and an arrow key on a handle.</p>\n  <ol class=\"sk-sortable-list__items\" data-sk-reorder-list=\"review\" aria-label=\"Review queue\">\n    <li data-sk-reorder-item=\"source\" data-reorder-label=\"Source check\">\n      <h3>Source check</h3><p>Confirm that the source paths exist.</p>\n      <div class=\"sk-sortable-list__controls\" data-sk-reorder-controls hidden>\n        <button class=\"sk-button\" type=\"button\" data-sk-reorder-handle aria-label=\"Move Source check with Alt and arrow keys\">Move</button>\n        <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-sk-reorder-move=\"up\" aria-label=\"Move Source check up\">Up</button>\n        <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-sk-reorder-move=\"down\" aria-label=\"Move Source check down\">Down</button>\n      </div>\n    </li>\n    <li data-sk-reorder-item=\"copy\" data-reorder-label=\"Copy review\">\n      <h3>Copy review</h3><p>Confirm headings, labels and status messages.</p>\n      <div class=\"sk-sortable-list__controls\" data-sk-reorder-controls hidden>\n        <button class=\"sk-button\" type=\"button\" data-sk-reorder-handle aria-label=\"Move Copy review with Alt and arrow keys\">Move</button>\n        <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-sk-reorder-move=\"up\" aria-label=\"Move Copy review up\">Up</button>\n        <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-sk-reorder-move=\"down\" aria-label=\"Move Copy review down\">Down</button>\n      </div>\n    </li>\n    <li data-sk-reorder-item=\"publish\" data-reorder-label=\"Publish review\">\n      <h3>Publish review</h3><p>Inspect the package and release notes.</p>\n      <div class=\"sk-sortable-list__controls\" data-sk-reorder-controls hidden>\n        <button class=\"sk-button\" type=\"button\" data-sk-reorder-handle aria-label=\"Move Publish review with Alt and arrow keys\">Move</button>\n        <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-sk-reorder-move=\"up\" aria-label=\"Move Publish review up\">Up</button>\n        <button class=\"sk-button\" data-variant=\"secondary\" type=\"button\" data-sk-reorder-move=\"down\" aria-label=\"Move Publish review down\">Down</button>\n      </div>\n    </li>\n  </ol>\n  <p data-sk-reorder-status role=\"status\" hidden></p>\n</section>\n"
+  },
+  {
+    "slug": "sparkline",
+    "name": "Sparkline",
+    "category": "Data Display",
+    "description": "Give a brief inline trend with a nearby accessible data view.",
+    "variants": [],
+    "keyboard": "Use normal table-reading commands or focus the optional native range control and move through plotted values with arrow keys.",
+    "optionalModule": "modules/line-chart.js",
+    "sample": "<figure class=\"sk-chart sk-sparkline\" data-sk-chart=\"sparkline\">\n  <figcaption><strong>Seven-day response trend</strong><span> · Minutes</span></figcaption>\n  <div class=\"sk-chart__plot\" data-sk-chart-plot><svg viewBox=\"0 0 640 300\" aria-hidden=\"true\" focusable=\"false\"><polyline points=\"52,101.63636363636363 146,122.54545454545455 240,18 334,206.1818181818182 428,164.36363636363637 522,248 616,227.0909090909091\" class=\"sk-chart__line\" data-series=\"0\"></polyline><circle class=\"sk-chart__mark\" cx=\"52\" cy=\"101.63636363636363\" r=\"6\" data-series=\"0\"><title>Minutes, Mon: 12</title></circle><circle class=\"sk-chart__mark\" cx=\"146\" cy=\"122.54545454545455\" r=\"6\" data-series=\"0\"><title>Minutes, Tue: 11</title></circle><circle class=\"sk-chart__mark\" cx=\"240\" cy=\"18\" r=\"6\" data-series=\"0\"><title>Minutes, Wed: 16</title></circle><circle class=\"sk-chart__mark\" cx=\"334\" cy=\"206.1818181818182\" r=\"6\" data-series=\"0\"><title>Minutes, Thu: 7</title></circle><circle class=\"sk-chart__mark\" cx=\"428\" cy=\"164.36363636363637\" r=\"6\" data-series=\"0\"><title>Minutes, Fri: 9</title></circle><circle class=\"sk-chart__mark\" cx=\"522\" cy=\"248\" r=\"6\" data-series=\"0\"><title>Minutes, Sat: 5</title></circle><circle class=\"sk-chart__mark\" cx=\"616\" cy=\"227.0909090909091\" r=\"6\" data-series=\"0\"><title>Minutes, Sun: 6</title></circle></svg></div>\n  <div class=\"sk-chart__inspector\" data-sk-chart-inspector hidden>\n    <label>Inspect plotted values <input type=\"range\" min=\"0\" max=\"0\" value=\"0\"></label>\n    <output aria-live=\"polite\"></output>\n  </div>\n  <div class=\"sk-chart__data\" data-sk-chart-data tabindex=\"0\" role=\"region\" aria-label=\"Seven-day response trend data\">\n    <table>\n      <caption>Seven-day response trend values</caption>\n      <thead><tr><th scope=\"col\">Category</th><th scope=\"col\">Minutes</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\" data-value=\"Mon\">Mon</th><td>12</td></tr>\n        <tr><th scope=\"row\" data-value=\"Tue\">Tue</th><td>11</td></tr>\n        <tr><th scope=\"row\" data-value=\"Wed\">Wed</th><td>16</td></tr>\n        <tr><th scope=\"row\" data-value=\"Thu\">Thu</th><td>7</td></tr>\n        <tr><th scope=\"row\" data-value=\"Fri\">Fri</th><td>9</td></tr>\n        <tr><th scope=\"row\" data-value=\"Sat\">Sat</th><td>5</td></tr>\n        <tr><th scope=\"row\" data-value=\"Sun\">Sun</th><td>6</td></tr>\n      </tbody>\n    </table>\n  </div>\n</figure>\n"
   },
   {
     "slug": "spinner",
@@ -1069,6 +1890,15 @@ window.SiteKitCatalog = [
     "sample": "<div class=\"sk-stepper\"><label for=\"stepper-control\">Seats</label><div><button type=\"button\">−</button><input id=\"stepper-control\" type=\"number\" value=\"3\"><button type=\"button\">+</button></div></div>\n"
   },
   {
+    "slug": "subscription-manager",
+    "name": "Subscription Manager",
+    "category": "Commerce",
+    "description": "Present billing, renewal, usage and cancellation state.",
+    "variants": [],
+    "keyboard": "Native links, disclosures and fields operate in normal Tab order.",
+    "sample": "<section class=\"sk-subscription-manager\" aria-labelledby=\"subscription-title\">\n  <header><h2 id=\"subscription-title\">Studio plan</h2><span class=\"sk-badge\" data-variant=\"neutral\">Cancels at renewal</span></header>\n  <dl>\n    <div><dt>Current billing</dt><dd><data value=\"24.00\">$24.00 USD</data> per month</dd></div>\n    <div><dt>Current access ends</dt><dd><time datetime=\"2026-07-01\">July 1, 2026</time></dd></div>\n    <div><dt>Seats in use</dt><dd><meter min=\"0\" max=\"8\" value=\"5\" aria-label=\"Seats in use\">5 of 8</meter> 5 of 8 seats</dd></div>\n  </dl>\n  <div class=\"sk-button-group\" role=\"group\" aria-label=\"Manage subscription\">\n    <a class=\"sk-button\" href=\"#subscription-plans\">Compare plans</a>\n    <a class=\"sk-button\" data-variant=\"secondary\" href=\"#subscription-status\">Cancellation details</a>\n  </div>\n  <details class=\"sk-collapsible\" id=\"subscription-plans\"><summary>Available plans</summary><div class=\"sk-collapsible__content\"><p>Studio includes eight seats. A plan change requires authorization in the billing portal.</p></div></details>\n  <details class=\"sk-collapsible\" id=\"subscription-status\"><summary>Scheduled cancellation</summary><div class=\"sk-collapsible__content\"><p>Access remains active through the current period and future renewal is disabled.</p></div></details>\n</section>\n"
+  },
+  {
     "slug": "table",
     "name": "Table",
     "category": "Data Display",
@@ -1106,6 +1936,19 @@ window.SiteKitCatalog = [
     "sample": "<div class=\"sk-tabs\"><div role=\"tablist\" aria-label=\"Tabs\"><button id=\"demo-tabs-0\" type=\"button\" role=\"tab\" aria-controls=\"demo-tabs-panel-0\" aria-selected=\"true\">Overview</button><button id=\"demo-tabs-1\" type=\"button\" role=\"tab\" aria-controls=\"demo-tabs-panel-1\" aria-selected=\"false\">Details</button></div><section id=\"demo-tabs-panel-0\" role=\"tabpanel\" aria-labelledby=\"demo-tabs-0\" tabindex=\"0\"><p>Overview content.</p></section><section id=\"demo-tabs-panel-1\" role=\"tabpanel\" aria-labelledby=\"demo-tabs-1\" tabindex=\"0\"><p>Details content.</p></section></div>\n"
   },
   {
+    "slug": "tag-input",
+    "name": "Tag Input",
+    "category": "Forms",
+    "description": "Editable tag collections with native suggestions, validation, and repeated form values.",
+    "variants": [
+      "free-form",
+      "suggested"
+    ],
+    "keyboard": "Enter adds or updates the entry. Escape cancels editing. Native Tab reaches edit, remove and movement actions. A browser-provided suggestion list keeps its own keyboard behavior.",
+    "optionalModule": "modules/tag-input.js",
+    "sample": "<form class=\"sk-form\">\n  <div class=\"sk-tag-input\" data-max-tags=\"3\">\n    <label class=\"sk-textarea\" data-sk-tag-fallback>Report topics, one per line\n      <textarea name=\"topic\" required>Accessibility\nDocumentation</textarea>\n    </label>\n    <div class=\"sk-tag-input__editor\" data-sk-tag-editor hidden>\n      <div class=\"sk-tag-input__entry\">\n        <div class=\"sk-text-input\"><label for=\"report-topic-entry\">Report topic</label><input id=\"report-topic-entry\" data-sk-tag-entry maxlength=\"60\" list=\"report-topic-suggestions\" autocomplete=\"off\"></div>\n        <button class=\"sk-button\" type=\"button\" data-sk-tag-add>Add tag</button>\n      </div>\n      <datalist id=\"report-topic-suggestions\"><option value=\"Localization\"></option><option value=\"Performance\"></option></datalist>\n      <ul class=\"sk-tag-input__list\" role=\"list\" aria-label=\"Report topics\" data-sk-tag-list></ul>\n      <p role=\"status\" data-sk-tag-status></p>\n    </div>\n    <div data-sk-tag-fields></div>\n  </div>\n  <button class=\"sk-button\" type=\"reset\" data-variant=\"secondary\">Reset topics</button>\n</form>\n"
+  },
+  {
     "slug": "team-grid",
     "name": "Team Grid",
     "category": "Content",
@@ -1117,6 +1960,16 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<section class=\"sk-team-grid\" aria-labelledby=\"team-title\">\n  <h2 id=\"team-title\">Meet the team</h2>\n  <ul>\n    <li><span aria-hidden=\"true\">AM</span><h3>Alexandra Morgan</h3><p>Product strategy</p></li>\n    <li><span aria-hidden=\"true\">MP</span><h3>Michael Patel</h3><p>Engineering systems</p></li>\n    <li><span aria-hidden=\"true\">JR</span><h3>Jamie Rivera</h3><p>Design operations</p></li>\n  </ul>\n</section>\n"
+  },
+  {
+    "slug": "terminal-viewer",
+    "name": "Terminal Viewer",
+    "category": "Tools",
+    "description": "Render command output as bounded text with a small allowed ANSI style set.",
+    "variants": [],
+    "keyboard": "Native disclosures, search fields, range controls and links follow ordinary Tab order.",
+    "optionalModule": "modules/log-viewer.js",
+    "sample": "<figure class=\"sk-terminal-viewer\">\n  <figcaption>Build output · Read only</figcaption>\n  <button class=\"sk-button\" type=\"button\" data-sk-terminal-copy hidden>Copy output</button>\n  <p role=\"status\" data-sk-terminal-status></p>\n  <p><kbd>npm run build</kbd></p>\n  <pre tabindex=\"0\" role=\"region\" aria-label=\"Build output\"><code data-sk-terminal-output>Source registry generated.\nBuild completed successfully.</code></pre>\n</figure>\n"
   },
   {
     "slug": "testimonial-rail",
@@ -1154,6 +2007,28 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<div class=\"sk-textarea\"><label for=\"textarea-control\">Notes</label><textarea id=\"textarea-control\">Document implementation details.</textarea></div>\n"
+  },
+  {
+    "slug": "time-picker",
+    "name": "Time Picker",
+    "category": "Forms",
+    "description": "A native local time field with optional localized 12-hour or 24-hour display.",
+    "variants": [
+      "12",
+      "24"
+    ],
+    "keyboard": "Time entry follows native browser editing and input semantics.",
+    "optionalModule": "modules/time-picker.js",
+    "sample": "<div class=\"sk-time-picker\" data-format=\"24\" data-locale=\"en-GB\">\n  <label for=\"time-visit\">Visit time</label>\n  <input id=\"time-visit\" type=\"time\" name=\"visitTime\" min=\"09:00\" max=\"17:00\" step=\"900\" value=\"13:30\" required>\n  <output for=\"time-visit\" data-time-display aria-live=\"off\" hidden></output>\n</div>\n"
+  },
+  {
+    "slug": "timeline",
+    "name": "Timeline",
+    "category": "Data Display",
+    "description": "Ordered events with timestamps, state labels and native expandable details.",
+    "variants": [],
+    "keyboard": "Tab reaches optional disclosure summaries and links.",
+    "sample": "<section class=\"sk-timeline\" aria-labelledby=\"timeline-title\">\n  <h2 id=\"timeline-title\">Service history</h2>\n  <ol class=\"sk-timeline__events\" role=\"list\">\n    <li class=\"sk-timeline__event\">\n      <time datetime=\"2026-06-10T09:00:00Z\">June 10, 09:00 UTC</time>\n      <h3>Request received <span class=\"sk-badge\" data-variant=\"neutral\">Received</span></h3>\n      <p>The customer supplied the address and preferred service date.</p>\n    </li>\n    <li class=\"sk-timeline__event\">\n      <time datetime=\"2026-06-11T13:30:00Z\">June 11, 13:30 UTC</time>\n      <h3>Inspection scheduled <span class=\"sk-badge\" data-variant=\"neutral\">Confirmed</span></h3>\n      <details class=\"sk-collapsible\">\n        <summary>Inspection details</summary>\n        <div class=\"sk-collapsible__content\"><p>Allow 45 minutes for the visit and provide access to the service area.</p></div>\n      </details>\n    </li>\n  </ol>\n</section>\n"
   },
   {
     "slug": "toast",
@@ -1204,6 +2079,31 @@ window.SiteKitCatalog = [
     "sample": "<span class=\"sk-tooltip\"><button class=\"sk-button\" type=\"button\" aria-describedby=\"tooltip-content\" aria-expanded=\"false\">Info</button><span id=\"tooltip-content\" role=\"tooltip\" hidden>Helpful context for this control.</span></span>\n"
   },
   {
+    "slug": "transfer-list",
+    "name": "Transfer List",
+    "category": "Forms",
+    "description": "Two native choice lists for moving options with independent filtering, focus handling and form submission.",
+    "variants": [
+      "default"
+    ],
+    "keyboard": "Browser-native multiple selection and Tab to move controls.",
+    "optionalModule": "modules/transfer-list.js",
+    "sample": "<fieldset class=\"sk-transfer-list\">\n  <legend>Assign report sections</legend>\n  <div data-transfer-fallback>\n    <label for=\"report-sections\">Report sections</label>\n    <select id=\"report-sections\" name=\"sections\" multiple size=\"5\" data-transfer-source>\n      <option value=\"overview\" selected>Overview</option>\n      <option value=\"inspection\">Inspection</option>\n      <option value=\"accessibility\">Accessibility</option>\n      <option value=\"materials\">Materials</option>\n      <option value=\"archive\" disabled>Archived sections</option>\n    </select>\n  </div>\n  <div class=\"sk-transfer-list__layout\" data-transfer-enhancement hidden>\n    <section aria-labelledby=\"available-sections\">\n      <h3 id=\"available-sections\">Available sections</h3>\n      <label for=\"available-filter\">Search available sections</label>\n      <input id=\"available-filter\" type=\"search\" data-transfer-search=\"available\" maxlength=\"100\">\n      <label for=\"available-items\">Available</label>\n      <select id=\"available-items\" data-transfer-view=\"available\" multiple size=\"5\"></select>\n      <p data-transfer-count=\"available\"></p>\n    </section>\n    <div class=\"sk-transfer-list__moves\" aria-label=\"Move sections\" role=\"group\">\n      <button class=\"sk-button\" type=\"button\" data-transfer-from=\"available\">Add selected</button>\n      <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-transfer-from=\"available\" data-transfer-all>Add all shown</button>\n      <button class=\"sk-button\" type=\"button\" data-transfer-from=\"chosen\">Remove selected</button>\n      <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-transfer-from=\"chosen\" data-transfer-all>Remove all shown</button>\n    </div>\n    <section aria-labelledby=\"chosen-sections\">\n      <h3 id=\"chosen-sections\">Selected sections</h3>\n      <label for=\"chosen-filter\">Search selected sections</label>\n      <input id=\"chosen-filter\" type=\"search\" data-transfer-search=\"chosen\" maxlength=\"100\">\n      <label for=\"chosen-items\">Selected</label>\n      <select id=\"chosen-items\" data-transfer-view=\"chosen\" multiple size=\"5\"></select>\n      <p data-transfer-count=\"chosen\"></p>\n    </section>\n  </div>\n  <p data-transfer-status role=\"status\"></p>\n</fieldset>\n"
+  },
+  {
+    "slug": "tree-grid",
+    "name": "Tree Grid",
+    "category": "Data Display",
+    "description": "A semantic table with optional hierarchical row navigation, expansion and selection.",
+    "variants": [
+      "browse",
+      "select"
+    ],
+    "keyboard": "Up and Down move between visible rows, Home and End jump, direction-aware arrows traverse branches, and Enter and Space expand or select.",
+    "optionalModule": "modules/tree-grid.js",
+    "sample": "<section class=\"sk-tree-grid\" aria-label=\"Documentation files\" data-sk-tree-grid data-selectable>\n  <p data-sk-tree-grid-controls hidden>Use Up and Down to move between rows, Left and Right to traverse branches, and Space to select.</p>\n  <div class=\"sk-table sk-tree-grid__scroll\" role=\"region\" aria-label=\"Documentation files table\" tabindex=\"0\">\n    <table>\n      <caption>Documentation repository</caption>\n      <thead><tr><th scope=\"col\">Name</th><th scope=\"col\">Kind</th><th scope=\"col\">Owner</th><th scope=\"col\" data-sk-tree-grid-selection data-sk-tree-grid-controls hidden>Selection</th></tr></thead>\n      <tbody>\n        <tr data-tree-id=\"guides\" data-tree-label=\"Guides\" data-tree-open>\n          <th scope=\"row\"><button class=\"sk-button\" data-variant=\"ghost\" type=\"button\" data-sk-tree-toggle data-sk-tree-grid-controls hidden aria-label=\"Collapse Guides\">−</button> Guides</th>\n          <td>Folder</td><td>Editorial</td><td data-sk-tree-grid-selection data-sk-tree-grid-controls hidden><input type=\"checkbox\" data-sk-tree-select aria-label=\"Select Guides\"></td>\n        </tr>\n        <tr data-tree-id=\"installation\" data-tree-parent=\"guides\" data-tree-label=\"Installation\" style=\"--sitekit-tree-grid-depth: 1\">\n          <th scope=\"row\">Installation <span class=\"sk-tree-grid__path\">in Guides</span></th>\n          <td>Article</td><td>Engineering</td><td data-sk-tree-grid-selection data-sk-tree-grid-controls hidden><input type=\"checkbox\" data-sk-tree-select aria-label=\"Select Installation\"></td>\n        </tr>\n        <tr data-tree-id=\"deployment\" data-tree-parent=\"guides\" data-tree-label=\"Deployment\" style=\"--sitekit-tree-grid-depth: 1\">\n          <th scope=\"row\"><button class=\"sk-button\" data-variant=\"ghost\" type=\"button\" data-sk-tree-toggle data-sk-tree-grid-controls hidden aria-label=\"Expand Deployment\">+</button> Deployment <span class=\"sk-tree-grid__path\">in Guides</span></th>\n          <td>Folder</td><td>Operations</td><td data-sk-tree-grid-selection data-sk-tree-grid-controls hidden><input type=\"checkbox\" data-sk-tree-select aria-label=\"Select Deployment\"></td>\n        </tr>\n        <tr data-tree-id=\"preview\" data-tree-parent=\"deployment\" data-tree-label=\"Preview sites\" style=\"--sitekit-tree-grid-depth: 2\">\n          <th scope=\"row\">Preview sites <span class=\"sk-tree-grid__path\">in Deployment</span></th>\n          <td>Article</td><td>Operations</td><td data-sk-tree-grid-selection data-sk-tree-grid-controls hidden><input type=\"checkbox\" data-sk-tree-select aria-label=\"Select Preview sites\"></td>\n        </tr>\n        <tr data-tree-id=\"glossary\" data-tree-label=\"Glossary\">\n          <th scope=\"row\">Glossary</th>\n          <td>Article</td><td>Editorial</td><td data-sk-tree-grid-selection data-sk-tree-grid-controls hidden><input type=\"checkbox\" data-sk-tree-select aria-label=\"Select Glossary\"></td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n  <p data-sk-tree-status role=\"status\" hidden></p>\n</section>\n"
+  },
+  {
     "slug": "tree-view",
     "name": "Tree View",
     "category": "Navigation",
@@ -1214,6 +2114,16 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<nav class=\"sk-tree-view\" aria-label=\"Component tree\"><ul><li><button type=\"button\" aria-expanded=\"true\">Inputs</button><ul><li><a href=\"#text-input\">Text input</a></li><li><a href=\"#select\">Select</a></li></ul></li></ul></nav>\n"
+  },
+  {
+    "slug": "treemap",
+    "name": "Treemap",
+    "category": "Data Display",
+    "description": "Show size contributions grouped by a parent category.",
+    "variants": [],
+    "keyboard": "Use normal table-reading commands or focus the optional native range control and move through plotted values with arrow keys.",
+    "optionalModule": "modules/line-chart.js",
+    "sample": "<figure class=\"sk-chart sk-treemap\" data-sk-chart=\"treemap\">\n  <figcaption><strong>Asset sizes by category</strong><span> · MiB</span></figcaption>\n  <div class=\"sk-chart__plot\" data-sk-chart-plot><svg viewBox=\"0 0 640 300\" aria-hidden=\"true\" focusable=\"false\"><text x=\"215.26315789473685\" y=\"33\" text-anchor=\"middle\" class=\"sk-chart__label\">Documents</text><rect class=\"sk-chart__mark\" x=\"52\" y=\"40\" width=\"326.5263157894737\" height=\"113.45454545454545\" data-series=\"0\"><title>Documents: Documents / Reports, 42</title></rect><text x=\"58\" y=\"58\" class=\"sk-chart__label\" style=\"fill:var(--sk-surface-card)\">Documents / Reports</text><rect class=\"sk-chart__mark\" x=\"52\" y=\"153.45454545454544\" width=\"326.5263157894737\" height=\"67.53246753246754\" data-series=\"0\"><title>Documents: Documents / Notes, 25</title></rect><text x=\"58\" y=\"171.45454545454544\" class=\"sk-chart__label\" style=\"fill:var(--sk-surface-card)\">Documents / Notes</text><rect class=\"sk-chart__mark\" x=\"52\" y=\"220.98701298701297\" width=\"326.5263157894737\" height=\"27.01298701298701\" data-series=\"0\"><title>Documents: Documents / Archive, 10</title></rect><text x=\"58\" y=\"238.98701298701297\" class=\"sk-chart__label\" style=\"fill:var(--sk-surface-card)\">Documents / Archive</text><text x=\"497.2631578947369\" y=\"33\" text-anchor=\"middle\" class=\"sk-chart__label\">Media</text><rect class=\"sk-chart__mark\" x=\"378.5263157894737\" y=\"40\" width=\"237.47368421052633\" height=\"133.71428571428572\" data-series=\"1\"><title>Media: Media / Video, 36</title></rect><text x=\"384.5263157894737\" y=\"58\" class=\"sk-chart__label\" style=\"fill:var(--sk-surface-card)\">Media / Video</text><rect class=\"sk-chart__mark\" x=\"378.5263157894737\" y=\"173.71428571428572\" width=\"237.47368421052633\" height=\"74.28571428571429\" data-series=\"1\"><title>Media: Media / Diagrams, 20</title></rect><text x=\"384.5263157894737\" y=\"191.71428571428572\" class=\"sk-chart__label\" style=\"fill:var(--sk-surface-card)\">Media / Diagrams</text></svg></div>\n  <div class=\"sk-chart__inspector\" data-sk-chart-inspector hidden>\n    <label>Inspect plotted values <input type=\"range\" min=\"0\" max=\"0\" value=\"0\"></label>\n    <output aria-live=\"polite\"></output>\n  </div>\n  <div class=\"sk-chart__data\" data-sk-chart-data tabindex=\"0\" role=\"region\" aria-label=\"Asset sizes by category data\">\n    <table>\n      <caption>Asset sizes by category values</caption>\n      <thead><tr><th scope=\"col\">Category</th><th scope=\"col\">MiB</th></tr></thead>\n      <tbody>\n        <tr data-group=\"Documents\"><th scope=\"row\" data-value=\"Reports\">Documents / Reports</th><td>42</td></tr>\n        <tr data-group=\"Documents\"><th scope=\"row\" data-value=\"Notes\">Documents / Notes</th><td>25</td></tr>\n        <tr data-group=\"Documents\"><th scope=\"row\" data-value=\"Archive\">Documents / Archive</th><td>10</td></tr>\n        <tr data-group=\"Media\"><th scope=\"row\" data-value=\"Video\">Media / Video</th><td>36</td></tr>\n        <tr data-group=\"Media\"><th scope=\"row\" data-value=\"Diagrams\">Media / Diagrams</th><td>20</td></tr>\n      </tbody>\n    </table>\n  </div>\n</figure>\n"
   },
   {
     "slug": "trust-strip",
@@ -1229,6 +2139,26 @@ window.SiteKitCatalog = [
     "sample": "<section class=\"sk-trust-strip\" aria-labelledby=\"trust-strip-title\"><h2 id=\"trust-strip-title\">Trusted delivery signals</h2><ul><li><strong>SSL</strong><span>Secure checkout</span></li><li><strong>24h</strong><span>Response window</span></li><li><strong>99.9%</strong><span>Uptime target</span></li><li><strong>30d</strong><span>Refund policy</span></li></ul></section>\n"
   },
   {
+    "slug": "variant-selector",
+    "name": "Variant Selector",
+    "category": "Commerce",
+    "description": "Select dependent product attributes against a supplied availability matrix.",
+    "variants": [],
+    "keyboard": "Native links, disclosures and fields operate in normal Tab order.",
+    "optionalModule": "modules/variant-selector.js",
+    "sample": "<fieldset class=\"sk-variant-selector sk-fieldset\" data-sk-variant-selector aria-describedby=\"variant-note\">\n  <legend>Choose a journal version</legend>\n  <div class=\"sk-variant-selector__option\">\n    <label for=\"variant-size\">Size</label>\n    <select class=\"sk-select\" id=\"variant-size\" name=\"size\" data-sk-variant-axis=\"size\" required>\n      <option value=\"\">Select a size</option><option value=\"small\">Small</option><option value=\"large\">Large</option>\n    </select>\n  </div>\n  <div class=\"sk-variant-selector__option\">\n    <label for=\"variant-cover\">Cover</label>\n    <select class=\"sk-select\" id=\"variant-cover\" name=\"cover\" data-sk-variant-axis=\"cover\" required>\n      <option value=\"\">Select a cover</option><option value=\"paper\">Paper</option><option value=\"linen\">Linen</option>\n    </select>\n  </div>\n  <p id=\"variant-note\">The storefront confirms final availability.</p>\n  <p role=\"status\" data-sk-variant-status></p>\n</fieldset>\n"
+  },
+  {
+    "slug": "verification-gate",
+    "name": "Verification Gate",
+    "category": "Tools",
+    "description": "A set of required verification checks and a conservative derived overall status.",
+    "variants": [],
+    "keyboard": "Tab reaches individual evidence links while the overall status is announced when it changes.",
+    "optionalModule": "modules/verification-gate.js",
+    "sample": "<section class=\"sk-verification-gate\" aria-labelledby=\"gate-title\" data-sk-verification>\n  <header><h2 id=\"gate-title\">Documentation release gate</h2><p role=\"status\" data-sk-gate-result>Unknown</p></header>\n  <ol class=\"sk-verification-gate__checks\" role=\"list\">\n    <li data-sk-check=\"links\" data-status=\"passed\" data-required>\n      <h3>Link integrity</h3><p>Passed · Internal links resolve.</p><a href=\"#gate-evidence\">Link check evidence</a>\n    </li>\n    <li data-sk-check=\"browser\" data-status=\"running\" data-required>\n      <h3>Browser checks</h3><p>Running · Chromium completed and WebKit is running.</p>\n    </li>\n    <li data-sk-check=\"review\" data-status=\"blocked\" data-required>\n      <h3>Editorial review</h3><p>Blocked · Reviewer assignment is pending.</p>\n    </li>\n  </ol>\n  <p id=\"gate-evidence\">The local link checker visited 26 documented routes.</p>\n</section>\n"
+  },
+  {
     "slug": "video",
     "name": "Video",
     "category": "Data Display",
@@ -1241,6 +2171,16 @@ window.SiteKitCatalog = [
     "sample": "<figure class=\"sk-video\"><div role=\"img\" aria-label=\"Video preview\">16:9 Video</div><figcaption>Accessible video frame with caption.</figcaption></figure>\n"
   },
   {
+    "slug": "virtual-list",
+    "name": "Virtual List",
+    "category": "Data Display",
+    "description": "Window an authored text collection and retain an accessible full-list alternative.",
+    "variants": [],
+    "keyboard": "Native disclosures, search fields, range controls and links follow ordinary Tab order.",
+    "optionalModule": "modules/virtual-list.js",
+    "sample": "<section class=\"sk-virtual-list\" aria-labelledby=\"virtual-title\">\n  <h2 id=\"virtual-title\">Workspace items</h2>\n  <div data-sk-virtual-controls hidden><button class=\"sk-button\" type=\"button\" data-sk-virtual-all>Show all items</button><p role=\"status\" data-sk-virtual-status></p></div>\n  <div class=\"sk-virtual-list__viewport\" tabindex=\"0\" role=\"region\" aria-label=\"Workspace item list\" data-sk-virtual-viewport><ol data-sk-virtual-items role=\"list\">\n    <li>Weekly summary</li><li>Release review</li><li>Design notes</li><li>Test evidence</li><li>Meeting minutes</li>\n  </ol></div>\n</section>\n"
+  },
+  {
     "slug": "visually-hidden",
     "name": "Visually Hidden",
     "category": "Foundations",
@@ -1251,5 +2191,40 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<p class=\"sk-visually-hidden\">This text is available to screen readers.</p><p aria-hidden=\"true\">Visible companion text.</p>\n"
+  },
+  {
+    "slug": "wizard",
+    "name": "Wizard",
+    "category": "Forms",
+    "description": "A staged form with conditional steps, native validation, optional review and externally managed submission.",
+    "variants": [
+      "default"
+    ],
+    "keyboard": "Interactive fields follow native order, and Back/Next moves focus to the subsequent named fieldset. Native validation identifies the first invalid included field.",
+    "optionalModule": "modules/wizard.js",
+    "sample": "<form class=\"sk-wizard sk-form\" aria-label=\"Request a site visit\" action=\"#visit-request\">\n  <ol class=\"sk-progress-indicator\" data-wizard-progress aria-label=\"Request progress\">\n    <li data-wizard-step=\"contact\">Contact</li>\n    <li data-wizard-step=\"equipment\">Equipment</li>\n    <li data-wizard-step=\"review\">Review</li>\n  </ol>\n  <fieldset tabindex=\"-1\" data-wizard-stage=\"contact\">\n    <legend>Contact</legend>\n    <label for=\"wizard-request\">Request name</label>\n    <input id=\"wizard-request\" name=\"request\" required maxlength=\"80\">\n    <label><input type=\"checkbox\" name=\"needs-equipment\" value=\"yes\"> Include equipment</label>\n  </fieldset>\n  <fieldset tabindex=\"-1\" data-wizard-stage=\"equipment\" data-wizard-when=\"needs-equipment\">\n    <legend>Equipment</legend>\n    <label for=\"wizard-equipment\">Equipment notes</label>\n    <textarea id=\"wizard-equipment\" name=\"equipment\" maxlength=\"300\"></textarea>\n  </fieldset>\n  <fieldset tabindex=\"-1\" data-wizard-stage=\"review\">\n    <legend>Review</legend>\n    <div data-wizard-summary hidden>\n      <dl><dt>Request</dt><dd data-wizard-review=\"request\"></dd><dt>Equipment notes</dt><dd data-wizard-review=\"equipment\"></dd></dl>\n    </div>\n    <p>Confirm the details before you send the visit request.</p>\n  </fieldset>\n  <div data-wizard-controls>\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-wizard-back hidden>Back</button>\n    <button class=\"sk-button\" type=\"button\" data-wizard-next hidden>Next</button>\n    <button class=\"sk-button\" type=\"submit\">Send request</button>\n  </div>\n  <p data-wizard-status role=\"status\"></p>\n</form>\n"
+  },
+  {
+    "slug": "workflow-graph",
+    "name": "Workflow Graph",
+    "category": "Tools",
+    "description": "Render a bounded directed workflow and its textual dependency list.",
+    "variants": [],
+    "keyboard": "Native disclosures, search fields, range controls and links follow ordinary Tab order.",
+    "optionalModule": "modules/workflow-graph.js",
+    "sample": "<figure class=\"sk-workflow-graph\" aria-labelledby=\"graph-title\">\n  <figcaption id=\"graph-title\">Documentation delivery workflow</figcaption>\n  <div data-sk-graph-tools hidden><label>Zoom <input type=\"range\" min=\"50\" max=\"175\" value=\"100\" step=\"25\" data-sk-graph-zoom></label></div>\n  <div class=\"sk-workflow-graph__viewport\" role=\"region\" tabindex=\"0\" aria-label=\"Workflow diagram\" data-sk-graph-viewport>\n    <svg viewBox=\"0 0 520 190\" aria-hidden=\"true\" focusable=\"false\">\n      <path d=\"M140 83h78m-10-5 10 5-10 5M340 83h78m-10-5 10 5-10 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/>\n      <g fill=\"none\" stroke=\"currentColor\"><rect x=\"18\" y=\"50\" width=\"122\" height=\"66\"/><rect x=\"218\" y=\"50\" width=\"122\" height=\"66\"/><rect x=\"418\" y=\"50\" width=\"90\" height=\"66\"/></g>\n      <g fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\"><text x=\"79\" y=\"78\">Draft</text><text x=\"79\" y=\"98\">Passed</text><text x=\"279\" y=\"78\">Review</text><text x=\"279\" y=\"98\">Running</text><text x=\"463\" y=\"78\">Publish</text><text x=\"463\" y=\"98\">Pending</text></g>\n    </svg>\n  </div>\n  <ol data-sk-graph-list role=\"list\" aria-label=\"Workflow stages and dependencies\">\n    <li data-sk-graph-node=\"draft\" data-status=\"Passed\"><strong>Draft</strong> · Passed. Starts here.</li>\n    <li data-sk-graph-node=\"review\" data-status=\"Running\" data-depends-on=\"draft\"><strong>Review</strong> · Running. Starts after Draft passes.</li>\n    <li data-sk-graph-node=\"publish\" data-status=\"Pending\" data-depends-on=\"review\"><strong>Publish</strong> · Pending. Starts after Review is approved.</li>\n  </ol>\n</figure>\n"
+  },
+  {
+    "slug": "workspace-tabs",
+    "name": "Workspace Tabs",
+    "category": "Navigation",
+    "description": "A document workspace with closable and reorderable tabs, pinned items, and an overflow chooser.",
+    "variants": [
+      "workspace",
+      "overflow"
+    ],
+    "keyboard": "Tab enters at the active document. Left/Right move and activate, Home/End jump, Alt+Shift+Left/Right reorder, and Delete requests closing. The separate action buttons work with native keyboard controls.",
+    "optionalModule": "modules/workspace-tabs.js",
+    "sample": "<div class=\"sk-workspace-tabs\">\n  <div class=\"sk-workspace-tabs__strip\" data-sk-workspace-tablist data-label=\"Open documents\">\n    <a id=\"workspace-map-tab\" href=\"#workspace-map\" data-sk-workspace-tab data-pinned><span data-sk-workspace-title>Map</span><span class=\"sk-workspace-tabs__marker sk-workspace-tabs__pinned\">Pinned</span><span class=\"sk-workspace-tabs__marker sk-workspace-tabs__dirty\">Unsaved</span></a>\n    <a id=\"workspace-notes-tab\" href=\"#workspace-notes\" data-sk-workspace-tab data-dirty><span data-sk-workspace-title>Notes</span><span class=\"sk-workspace-tabs__marker sk-workspace-tabs__pinned\">Pinned</span><span class=\"sk-workspace-tabs__marker sk-workspace-tabs__dirty\">Unsaved</span></a>\n    <a id=\"workspace-report-tab\" href=\"#workspace-report\" data-sk-workspace-tab><span data-sk-workspace-title>Report</span><span class=\"sk-workspace-tabs__marker sk-workspace-tabs__pinned\">Pinned</span><span class=\"sk-workspace-tabs__marker sk-workspace-tabs__dirty\">Unsaved</span></a>\n  </div>\n  <div class=\"sk-workspace-tabs__actions\" data-sk-workspace-actions hidden>\n    <label class=\"sk-select\">All documents <select data-sk-workspace-jump></select></label>\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-sk-workspace-previous>Move earlier</button>\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-sk-workspace-next>Move later</button>\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-sk-workspace-pin>Pin</button>\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-sk-workspace-close>Close document</button>\n  </div>\n  <p class=\"sk-workspace-tabs__status\" role=\"status\" tabindex=\"-1\" data-sk-workspace-status></p>\n  <div class=\"sk-workspace-tabs__panels\" data-sk-workspace-panels>\n    <section id=\"workspace-map\" data-sk-workspace-panel><h2>Survey map</h2><p>The north entrance and service road are marked for review.</p></section>\n    <section id=\"workspace-notes\" data-sk-workspace-panel><h2>Survey notes</h2><p>Two questions about the east stairwell remain open.</p></section>\n    <section id=\"workspace-report\" data-sk-workspace-panel><h2>Field report</h2><p>June field visits are ready for review.</p></section>\n  </div>\n</div>\n"
   }
 ];

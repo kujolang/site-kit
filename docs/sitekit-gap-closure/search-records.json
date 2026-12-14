@@ -6,6 +6,24 @@
     "url": "../../components/accordion/accordion.md"
   },
   {
+    "id": "activity-feed",
+    "title": "Activity Feed",
+    "description": "Show activities that apply to the current workspace.",
+    "url": "../../components/activity-feed/activity-feed.md"
+  },
+  {
+    "id": "address-form",
+    "title": "Address Form",
+    "description": "Use Address Form for shipping or billing. Use Form for unrelated profile details.",
+    "url": "../../components/address-form/address-form.md"
+  },
+  {
+    "id": "agent-card",
+    "title": "Agent Card",
+    "description": "Present an agent in a directory, operational workspace or review queue.",
+    "url": "../../components/agent-card/agent-card.md"
+  },
+  {
     "id": "alert",
     "title": "Alert",
     "description": "Show a status notice with an exclamation marker and optional severity colors.",
@@ -18,10 +36,52 @@
     "url": "../../components/app-shell/app-shell.md"
   },
   {
+    "id": "appointment-scheduler",
+    "title": "Appointment Scheduler",
+    "description": "Collect a request for a consumer-supplied appointment time.",
+    "url": "../../components/appointment-scheduler/appointment-scheduler.md"
+  },
+  {
+    "id": "approval-panel",
+    "title": "Approval Panel",
+    "description": "Give an authorized reviewer the context and explicit actions needed to approve or reject a proposal.",
+    "url": "../../components/approval-panel/approval-panel.md"
+  },
+  {
+    "id": "area-chart",
+    "title": "Area Chart",
+    "description": "Show series against a shared baseline; use the stacked example for contributions.",
+    "url": "../../components/area-chart/area-chart.md"
+  },
+  {
+    "id": "article-card",
+    "title": "Article Card",
+    "description": "Preview a single article in a publication, featured story list, or results page.",
+    "url": "../../components/article-card/article-card.md"
+  },
+  {
+    "id": "article-metadata",
+    "title": "Article Metadata",
+    "description": "Show publication and update times, contributors, categories and reading estimates on an article.",
+    "url": "../../components/article-metadata/article-metadata.md"
+  },
+  {
     "id": "aspect-ratio",
     "title": "Aspect Ratio",
     "description": "Reserve space for responsive images, videos and embedded content.",
     "url": "../../components/aspect-ratio/aspect-ratio.md"
+  },
+  {
+    "id": "audio-player",
+    "title": "Audio Player",
+    "description": "Present an app-provided audio recording with playback and text alternatives.",
+    "url": "../../components/audio-player/audio-player.md"
+  },
+  {
+    "id": "author-bio",
+    "title": "Author Bio",
+    "description": "Provide the identity and editorial background of an individual author.",
+    "url": "../../components/author-bio/author-bio.md"
   },
   {
     "id": "avatar",
@@ -42,10 +102,28 @@
     "url": "../../components/badge/badge.md"
   },
   {
+    "id": "bar-chart",
+    "title": "Bar Chart",
+    "description": "Compare discrete categories using grouped, stacked and proportional lengths.",
+    "url": "../../components/bar-chart/bar-chart.md"
+  },
+  {
+    "id": "before-after",
+    "title": "Before and After",
+    "description": "Show visible change in a service, repair or design comparison.",
+    "url": "../../components/before-after/before-after.md"
+  },
+  {
     "id": "bento-grid",
     "title": "Bento Grid",
     "description": "Arrange an intro and unevenly spanning feature panels.",
     "url": "../../components/bento-grid/bento-grid.md"
+  },
+  {
+    "id": "block-editor",
+    "title": "Content Block Editor",
+    "description": "Use Block Editor for bounded portable content blocks and Rich Text Editor within complex text block integrations.",
+    "url": "../../components/block-editor/block-editor.md"
   },
   {
     "id": "bottom-navigation",
@@ -60,6 +138,12 @@
     "url": "../../components/breadcrumbs/breadcrumbs.md"
   },
   {
+    "id": "business-hours",
+    "title": "Business Hours",
+    "description": "Publish a location's ordinary, overnight and holiday operating periods.",
+    "url": "../../components/business-hours/business-hours.md"
+  },
+  {
     "id": "button",
     "title": "Button",
     "description": "Trigger an action using a native button, or style a navigation anchor.",
@@ -72,6 +156,18 @@
     "url": "../../components/button-group/button-group.md"
   },
   {
+    "id": "calculator-panel",
+    "title": "Calculator Panel",
+    "description": "Estimate a bounded quantity using explicit numeric fields and assumptions.",
+    "url": "../../components/calculator-panel/calculator-panel.md"
+  },
+  {
+    "id": "calendar",
+    "title": "Calendar",
+    "description": "Present all-day and timed schedules from consumer data.",
+    "url": "../../components/calendar/calendar.md"
+  },
+  {
     "id": "card",
     "title": "Card",
     "description": "Group a heading, explanatory body and actions in a framed section.",
@@ -82,6 +178,18 @@
     "title": "Carousel",
     "description": "Browse a scrollable card series with optional previous/next controls.",
     "url": "../../components/carousel/carousel.md"
+  },
+  {
+    "id": "case-study-card",
+    "title": "Case Study Card",
+    "description": "Summarize a referenceable project and lead readers to its case study.",
+    "url": "../../components/case-study-card/case-study-card.md"
+  },
+  {
+    "id": "changelog",
+    "title": "Changelog",
+    "description": "Publish chronological software, product or operational release changes.",
+    "url": "../../components/changelog/changelog.md"
   },
   {
     "id": "checkbox",
@@ -120,10 +228,28 @@
     "url": "../../components/combobox/combobox.md"
   },
   {
+    "id": "command-palette",
+    "title": "Command Palette",
+    "description": "Offer a quick route to commands or destinations from anywhere in an application workspace.",
+    "url": "../../components/command-palette/command-palette.md"
+  },
+  {
     "id": "command-strip",
     "title": "Command Strip",
     "description": "Display compact single-line metadata cells in a responsive strip.",
     "url": "../../components/command-strip/command-strip.md"
+  },
+  {
+    "id": "comment-thread",
+    "title": "Comment Thread",
+    "description": "Use Comment Thread for an ongoing discussion anchored to a document or review. Use Message Thread for sequential conversation.",
+    "url": "../../components/comment-thread/comment-thread.md"
+  },
+  {
+    "id": "comparison-matrix",
+    "title": "Comparison Matrix",
+    "description": "Compare products, service tiers, or providers across the same features and dimensions.",
+    "url": "../../components/comparison-matrix/comparison-matrix.md"
   },
   {
     "id": "content-section",
@@ -132,10 +258,46 @@
     "url": "../../components/content-section/content-section.md"
   },
   {
+    "id": "context-menu",
+    "title": "Context Menu",
+    "description": "Offer actions specific to a document or record while keeping a visible fallback control.",
+    "url": "../../components/context-menu/context-menu.md"
+  },
+  {
+    "id": "countdown",
+    "title": "Countdown",
+    "description": "Communicate a real submission deadline, release window or event start.",
+    "url": "../../components/countdown/countdown.md"
+  },
+  {
+    "id": "coupon-input",
+    "title": "Coupon Input",
+    "description": "Use Coupon Input inside a checkout that can validate codes.",
+    "url": "../../components/coupon-input/coupon-input.md"
+  },
+  {
     "id": "cta",
     "title": "CTA",
     "description": "Group a call-to-action headline, supporting copy and action row.",
     "url": "../../components/cta/cta.md"
+  },
+  {
+    "id": "currency-input",
+    "title": "Currency Input",
+    "description": "Submit an exact currency amount with localized display.",
+    "url": "../../components/currency-input/currency-input.md"
+  },
+  {
+    "id": "data-list",
+    "title": "Data List",
+    "description": "Display labeled details for an application record.",
+    "url": "../../components/data-list/data-list.md"
+  },
+  {
+    "id": "data-table",
+    "title": "Data Table",
+    "description": "Present manageable lists with sortable fields, row selection and optional application-owned results.",
+    "url": "../../components/data-table/data-table.md"
   },
   {
     "id": "date-input",
@@ -148,6 +310,24 @@
     "title": "Date Picker",
     "description": "Choose one date in a Sunday-first en-US calendar with a native input fallback.",
     "url": "../../components/date-picker/date-picker.md"
+  },
+  {
+    "id": "date-range-picker",
+    "title": "Date Range Picker",
+    "description": "Choose both endpoints of a calendar interval.",
+    "url": "../../components/date-range-picker/date-range-picker.md"
+  },
+  {
+    "id": "diff-viewer",
+    "title": "Diff Viewer",
+    "description": "Use Diff Viewer for a supplied difference and Code Block for unchanged standalone source.",
+    "url": "../../components/diff-viewer/diff-viewer.md"
+  },
+  {
+    "id": "donut-chart",
+    "title": "Donut Chart",
+    "description": "Show positive contributions to a whole with a readable center total.",
+    "url": "../../components/donut-chart/donut-chart.md"
   },
   {
     "id": "drawer",
@@ -180,6 +360,18 @@
     "url": "../../components/error-state/error-state.md"
   },
   {
+    "id": "evidence-receipt",
+    "title": "Evidence Receipt",
+    "description": "Present an artifact reference, supplied hash, timestamp and known integrity metadata together.",
+    "url": "../../components/evidence-receipt/evidence-receipt.md"
+  },
+  {
+    "id": "execution-trace",
+    "title": "Execution Trace",
+    "description": "Use Execution Trace to inspect a run and Workflow Graph to describe the design of a workflow.",
+    "url": "../../components/execution-trace/execution-trace.md"
+  },
+  {
     "id": "feature-grid",
     "title": "Feature Grid",
     "description": "Arrange feature articles with marker boxes in an intrinsic grid.",
@@ -204,10 +396,22 @@
     "url": "../../components/file-upload/file-upload.md"
   },
   {
+    "id": "filter-builder",
+    "title": "Filter Builder",
+    "description": "Author nested, explicit conditions for application-managed filters.",
+    "url": "../../components/filter-builder/filter-builder.md"
+  },
+  {
     "id": "footer",
     "title": "Footer",
     "description": "Compose brand, links and legal text in a wrapping footer.",
     "url": "../../components/footer/footer.md"
+  },
+  {
+    "id": "footnotes",
+    "title": "Footnotes",
+    "description": "Carry source information or parenthetical explanations outside the main reading flow.",
+    "url": "../../components/footnotes/footnotes.md"
   },
   {
     "id": "form",
@@ -220,6 +424,18 @@
     "title": "Form Field",
     "description": "Associate a label, native control and help description.",
     "url": "../../components/form-field/form-field.md"
+  },
+  {
+    "id": "gantt-chart",
+    "title": "Gantt Chart",
+    "description": "Compare scheduled task intervals, completion and dependency relationships.",
+    "url": "../../components/gantt-chart/gantt-chart.md"
+  },
+  {
+    "id": "gauge-chart",
+    "title": "Gauge Chart",
+    "description": "Show one bounded capacity value with explicit normal, warning and critical thresholds.",
+    "url": "../../components/gauge-chart/gauge-chart.md"
   },
   {
     "id": "generator-panel",
@@ -240,6 +456,12 @@
     "url": "../../components/heading/heading.md"
   },
   {
+    "id": "heatmap",
+    "title": "Heatmap",
+    "description": "Compare activity density across two categorical axes.",
+    "url": "../../components/heatmap/heatmap.md"
+  },
+  {
     "id": "hero",
     "title": "Hero",
     "description": "Present a large centered heading, explanation and action row.",
@@ -258,6 +480,18 @@
     "url": "../../components/image/image.md"
   },
   {
+    "id": "json-viewer",
+    "title": "JSON Viewer",
+    "description": "Use JSON Viewer for nested structured values. Use Data List for a record with curated fields.",
+    "url": "../../components/json-viewer/json-viewer.md"
+  },
+  {
+    "id": "kanban-board",
+    "title": "Kanban Board",
+    "description": "Represent work items in configurable workflow lanes.",
+    "url": "../../components/kanban-board/kanban-board.md"
+  },
+  {
     "id": "kbd",
     "title": "Keyboard Shortcut",
     "description": "Represent a key, simultaneous chord, or ordered key sequence in instructions.",
@@ -268,6 +502,18 @@
     "title": "Label",
     "description": "Label an associated native form control.",
     "url": "../../components/label/label.md"
+  },
+  {
+    "id": "lightbox",
+    "title": "Lightbox",
+    "description": "Inspect authored images at a larger scale with native modal focus containment and zoom.",
+    "url": "../../components/lightbox/lightbox.md"
+  },
+  {
+    "id": "line-chart",
+    "title": "Line Chart",
+    "description": "Show changes across ordered dates; missing observations split the trend line.",
+    "url": "../../components/line-chart/line-chart.md"
   },
   {
     "id": "link",
@@ -282,16 +528,70 @@
     "url": "../../components/list/list.md"
   },
   {
+    "id": "location-card",
+    "title": "Location Card",
+    "description": "Help a visitor identify a physical location and plan how to get there.",
+    "url": "../../components/location-card/location-card.md"
+  },
+  {
+    "id": "log-viewer",
+    "title": "Log Viewer",
+    "description": "Use Log Viewer for structured records and Terminal Viewer for CLI output.",
+    "url": "../../components/log-viewer/log-viewer.md"
+  },
+  {
+    "id": "masked-input",
+    "title": "Masked Input",
+    "description": "Format a known consumer-owned string shape while retaining native text editing.",
+    "url": "../../components/masked-input/masked-input.md"
+  },
+  {
+    "id": "media-gallery",
+    "title": "Media Gallery",
+    "description": "Group visual or video assets in one publication or application.",
+    "url": "../../components/media-gallery/media-gallery.md"
+  },
+  {
     "id": "mega-menu",
     "title": "Mega Menu",
     "description": "Group related site destinations with contextual descriptions and optional featured content.",
     "url": "../../components/mega-menu/mega-menu.md"
   },
   {
+    "id": "mention-picker",
+    "title": "Mention Picker",
+    "description": "Use Mention Picker when selected entities need identity rather than plain nickname text.",
+    "url": "../../components/mention-picker/mention-picker.md"
+  },
+  {
+    "id": "menubar",
+    "title": "Menubar",
+    "description": "Group workspace commands in a desktop-style menubar.",
+    "url": "../../components/menubar/menubar.md"
+  },
+  {
+    "id": "message-composer",
+    "title": "Message Composer",
+    "description": "Use Message Composer to collect a message while preserving draft edits and native field semantics.",
+    "url": "../../components/message-composer/message-composer.md"
+  },
+  {
+    "id": "message-thread",
+    "title": "Message Thread",
+    "description": "Use Message Thread for sequential conversations. Use Comment Thread when replies are tied to parent records.",
+    "url": "../../components/message-thread/message-thread.md"
+  },
+  {
     "id": "metadata-panel",
     "title": "Metadata Panel",
     "description": "Present labeled key/value rows in a definition list.",
     "url": "../../components/metadata-panel/metadata-panel.md"
+  },
+  {
+    "id": "metric-card",
+    "title": "Metric Card",
+    "description": "Show one KPI with a comparison interval and explicit outcome.",
+    "url": "../../components/metric-card/metric-card.md"
   },
   {
     "id": "mobile-menu",
@@ -306,6 +606,12 @@
     "url": "../../components/modal/modal.md"
   },
   {
+    "id": "multi-select",
+    "title": "Multi Select",
+    "description": "Choose multiple available options in a form, with labeled groups, removal and filtered selection actions.",
+    "url": "../../components/multi-select/multi-select.md"
+  },
+  {
     "id": "navigation",
     "title": "Navigation",
     "description": "Display a wrapping set of primary navigation links.",
@@ -316,6 +622,30 @@
     "title": "Newsletter Signup",
     "description": "Compose email signup copy and an inline submission form.",
     "url": "../../components/newsletter-signup/newsletter-signup.md"
+  },
+  {
+    "id": "notification-center",
+    "title": "Notification Center",
+    "description": "Keep a notification history available for independent review.",
+    "url": "../../components/notification-center/notification-center.md"
+  },
+  {
+    "id": "order-history",
+    "title": "Order History",
+    "description": "Use Order History for multiple purchases and Order Tracking for a single shipment.",
+    "url": "../../components/order-history/order-history.md"
+  },
+  {
+    "id": "order-tracking",
+    "title": "Order Tracking",
+    "description": "Use Order Tracking for a shipment record. Use Timeline for non-commerce history.",
+    "url": "../../components/order-tracking/order-tracking.md"
+  },
+  {
+    "id": "otp-input",
+    "title": "OTP Input",
+    "description": "Enter one numeric or alphanumeric verification code.",
+    "url": "../../components/otp-input/otp-input.md"
   },
   {
     "id": "page-header",
@@ -336,10 +666,46 @@
     "url": "../../components/partners-strip/partners-strip.md"
   },
   {
+    "id": "password-input",
+    "title": "Password Input",
+    "description": "Collect a new or existing password in a normal form.",
+    "url": "../../components/password-input/password-input.md"
+  },
+  {
+    "id": "payment-method",
+    "title": "Payment Method",
+    "description": "Use Payment Method for existing saved methods. Use Address Form for contact details.",
+    "url": "../../components/payment-method/payment-method.md"
+  },
+  {
+    "id": "permission-matrix",
+    "title": "Permission Matrix",
+    "description": "Show role and capability relationships and accept explicit requested edits.",
+    "url": "../../components/permission-matrix/permission-matrix.md"
+  },
+  {
     "id": "popover",
     "title": "Popover",
     "description": "Toggle contextual nonmodal content next to a trigger.",
     "url": "../../components/popover/popover.md"
+  },
+  {
+    "id": "presence-indicator",
+    "title": "Presence Indicator",
+    "description": "Report the availability of a person or agent.",
+    "url": "../../components/presence-indicator/presence-indicator.md"
+  },
+  {
+    "id": "price-display",
+    "title": "Price Display",
+    "description": "Use Price Display for monetary amounts. Use Metric Card for a KPI.",
+    "url": "../../components/price-display/price-display.md"
+  },
+  {
+    "id": "pricing-calculator",
+    "title": "Pricing Calculator",
+    "description": "Show an itemized price estimate before the consumer's checkout or quote process.",
+    "url": "../../components/pricing-calculator/pricing-calculator.md"
   },
   {
     "id": "pricing-table",
@@ -348,10 +714,22 @@
     "url": "../../components/pricing-table/pricing-table.md"
   },
   {
+    "id": "process-steps",
+    "title": "Process Steps",
+    "description": "Explain in which order a service, onboarding sequence, or workflow takes place.",
+    "url": "../../components/process-steps/process-steps.md"
+  },
+  {
     "id": "product-card",
     "title": "Product Card",
     "description": "Present product title, description, price and actions beside media.",
     "url": "../../components/product-card/product-card.md"
+  },
+  {
+    "id": "product-detail",
+    "title": "Product Detail",
+    "description": "Use Product Detail on an item page and Product Card in a list.",
+    "url": "../../components/product-detail/product-detail.md"
   },
   {
     "id": "product-grid",
@@ -384,6 +762,12 @@
     "url": "../../components/promo-banner/promo-banner.md"
   },
   {
+    "id": "property-grid",
+    "title": "Property Grid",
+    "description": "Group configured settings and show editable and readonly fields in the same inspector.",
+    "url": "../../components/property-grid/property-grid.md"
+  },
+  {
     "id": "quote",
     "title": "Quote",
     "description": "Present a quotation with figure attribution.",
@@ -396,6 +780,12 @@
     "url": "../../components/radio-button/radio-button.md"
   },
   {
+    "id": "range-slider",
+    "title": "Range Slider",
+    "description": "Select both ends of an allowed numeric interval.",
+    "url": "../../components/range-slider/range-slider.md"
+  },
+  {
     "id": "rating",
     "title": "Rating",
     "description": "Render a static star rating with an accessible summary.",
@@ -406,6 +796,12 @@
     "title": "Recent Posts",
     "description": "Present authored article cards and metadata.",
     "url": "../../components/recent-posts/recent-posts.md"
+  },
+  {
+    "id": "resizable-panel",
+    "title": "Resizable Panel",
+    "description": "Allow users to allocate workspace between related panels.",
+    "url": "../../components/resizable-panel/resizable-panel.md"
   },
   {
     "id": "resource-links",
@@ -424,6 +820,12 @@
     "title": "Roadmap",
     "description": "Display an ordered milestone timeline with dates.",
     "url": "../../components/roadmap/roadmap.md"
+  },
+  {
+    "id": "scatter-plot",
+    "title": "Scatter Plot",
+    "description": "Show two-dimensional relationships and outliers without connecting observations.",
+    "url": "../../components/scatter-plot/scatter-plot.md"
   },
   {
     "id": "scroll-area",
@@ -456,6 +858,24 @@
     "url": "../../components/separator/separator.md"
   },
   {
+    "id": "service-card",
+    "title": "Service Card",
+    "description": "Help prospective customers understand one service and choose their next step.",
+    "url": "../../components/service-card/service-card.md"
+  },
+  {
+    "id": "share-bar",
+    "title": "Share Bar",
+    "description": "Give readers a direct way to share a public page or copy its link.",
+    "url": "../../components/share-bar/share-bar.md"
+  },
+  {
+    "id": "shopping-cart",
+    "title": "Shopping Cart",
+    "description": "Use Shopping Cart between product selection and checkout. Compose it in Drawer for an overlay.",
+    "url": "../../components/shopping-cart/shopping-cart.md"
+  },
+  {
     "id": "sidebar",
     "title": "Application Sidebar",
     "description": "Organize persistent application destinations with optional nested groups and a compact rail.",
@@ -478,6 +898,18 @@
     "title": "Slider",
     "description": "Capture a scalar through a native range control.",
     "url": "../../components/slider/slider.md"
+  },
+  {
+    "id": "sortable-list",
+    "title": "Sortable List",
+    "description": "Let people set the sequence of a native list.",
+    "url": "../../components/sortable-list/sortable-list.md"
+  },
+  {
+    "id": "sparkline",
+    "title": "Sparkline",
+    "description": "Give a brief inline trend with a nearby accessible data view.",
+    "url": "../../components/sparkline/sparkline.md"
   },
   {
     "id": "spinner",
@@ -510,6 +942,12 @@
     "url": "../../components/stepper/stepper.md"
   },
   {
+    "id": "subscription-manager",
+    "title": "Subscription Manager",
+    "description": "Use Subscription Manager for a current customer plan and Pricing Table to compare new plans.",
+    "url": "../../components/subscription-manager/subscription-manager.md"
+  },
+  {
     "id": "table",
     "title": "Table",
     "description": "Display captioned tabular data with scoped headers and overflow wrapper.",
@@ -528,10 +966,22 @@
     "url": "../../components/tabs/tabs.md"
   },
   {
+    "id": "tag-input",
+    "title": "Tag Input",
+    "description": "Collect a bounded list of individually editable labels or keywords in a form.",
+    "url": "../../components/tag-input/tag-input.md"
+  },
+  {
     "id": "team-grid",
     "title": "Team Grid",
     "description": "Arrange profile summaries in an intrinsic grid.",
     "url": "../../components/team-grid/team-grid.md"
+  },
+  {
+    "id": "terminal-viewer",
+    "title": "Terminal Viewer",
+    "description": "Use Terminal Viewer when viewing unactionable CLI output. Use Code Block for portable examples.",
+    "url": "../../components/terminal-viewer/terminal-viewer.md"
   },
   {
     "id": "testimonial-rail",
@@ -550,6 +1000,18 @@
     "title": "Textarea",
     "description": "Capture multiline native text with label and minimum height.",
     "url": "../../components/textarea/textarea.md"
+  },
+  {
+    "id": "time-picker",
+    "title": "Time Picker",
+    "description": "Request a local time with native min, max and step validation.",
+    "url": "../../components/time-picker/time-picker.md"
+  },
+  {
+    "id": "timeline",
+    "title": "Timeline",
+    "description": "Display a chronological or reverse chronological history.",
+    "url": "../../components/timeline/timeline.md"
   },
   {
     "id": "toast",
@@ -576,10 +1038,28 @@
     "url": "../../components/tooltip/tooltip.md"
   },
   {
+    "id": "transfer-list",
+    "title": "Transfer List",
+    "description": "Assign records from one enumerated collection to another.",
+    "url": "../../components/transfer-list/transfer-list.md"
+  },
+  {
+    "id": "tree-grid",
+    "title": "Tree Grid",
+    "description": "Display hierarchical data with several related columns and branch controls.",
+    "url": "../../components/tree-grid/tree-grid.md"
+  },
+  {
     "id": "tree-view",
     "title": "Tree View",
     "description": "Nested navigation with branch disclosure buttons. Tab visits native buttons and links; no ARIA tree widget.",
     "url": "../../components/tree-view/tree-view.md"
+  },
+  {
+    "id": "treemap",
+    "title": "Treemap",
+    "description": "Show size contributions grouped by a parent category.",
+    "url": "../../components/treemap/treemap.md"
   },
   {
     "id": "trust-strip",
@@ -588,15 +1068,51 @@
     "url": "../../components/trust-strip/trust-strip.md"
   },
   {
+    "id": "variant-selector",
+    "title": "Variant Selector",
+    "description": "Use Variant Selector for dependent options and Select for an independent choice.",
+    "url": "../../components/variant-selector/variant-selector.md"
+  },
+  {
+    "id": "verification-gate",
+    "title": "Verification Gate",
+    "description": "Show which verification checks are ready, unresolved or failed and link to their supporting evidence.",
+    "url": "../../components/verification-gate/verification-gate.md"
+  },
+  {
     "id": "video",
     "title": "Video",
     "description": "Display a captioned 16:9 media placeholder.",
     "url": "../../components/video/video.md"
   },
   {
+    "id": "virtual-list",
+    "title": "Virtual List",
+    "description": "Use Virtual List for large homogeneous rows without embedded interactive descendants. Use Data Table for interactive tabular collections.",
+    "url": "../../components/virtual-list/virtual-list.md"
+  },
+  {
     "id": "visually-hidden",
     "title": "Visually Hidden",
     "description": "Keep noninteractive descriptive text available to assistive technology.",
     "url": "../../components/visually-hidden/visually-hidden.md"
+  },
+  {
+    "id": "wizard",
+    "title": "Wizard",
+    "description": "Guide users across conditioned stages and a review before requesting submission.",
+    "url": "../../components/wizard/wizard.md"
+  },
+  {
+    "id": "workflow-graph",
+    "title": "Workflow Graph",
+    "description": "Use Workflow Graph to explain stages and branches and Execution Trace for actual run spans.",
+    "url": "../../components/workflow-graph/workflow-graph.md"
+  },
+  {
+    "id": "workspace-tabs",
+    "title": "Workspace Tabs",
+    "description": "Manage several already-open documents or records within one application workspace.",
+    "url": "../../components/workspace-tabs/workspace-tabs.md"
   }
 ]

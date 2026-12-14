@@ -1,7 +1,7 @@
 {
   "sitekitVersion": "1.2.0",
   "generatedAt": "2026-08-08",
-  "componentCount": 100,
+  "componentCount": 186,
   "components": [
     {
       "slug": "accordion",
@@ -10,6 +10,24 @@
         "faq",
         "compact"
       ],
+      "examples": 1
+    },
+    {
+      "slug": "activity-feed",
+      "name": "Activity Feed",
+      "variants": [],
+      "examples": 1
+    },
+    {
+      "slug": "address-form",
+      "name": "Address Form",
+      "variants": [],
+      "examples": 1
+    },
+    {
+      "slug": "agent-card",
+      "name": "Agent Card",
+      "variants": [],
       "examples": 1
     },
     {
@@ -34,6 +52,47 @@
       "examples": 2
     },
     {
+      "slug": "appointment-scheduler",
+      "name": "Appointment Scheduler",
+      "variants": [
+        "default"
+      ],
+      "examples": 1
+    },
+    {
+      "slug": "approval-panel",
+      "name": "Approval Panel",
+      "variants": [],
+      "examples": 1
+    },
+    {
+      "slug": "area-chart",
+      "name": "Area Chart",
+      "variants": [
+        "default",
+        "stacked"
+      ],
+      "examples": 2
+    },
+    {
+      "slug": "article-card",
+      "name": "Article Card",
+      "variants": [
+        "default",
+        "featured"
+      ],
+      "examples": 2
+    },
+    {
+      "slug": "article-metadata",
+      "name": "Article Metadata",
+      "variants": [
+        "inline",
+        "compact"
+      ],
+      "examples": 2
+    },
+    {
       "slug": "aspect-ratio",
       "name": "Aspect Ratio",
       "variants": [
@@ -41,6 +100,24 @@
         "square",
         "portrait",
         "custom"
+      ],
+      "examples": 2
+    },
+    {
+      "slug": "audio-player",
+      "name": "Audio Player",
+      "variants": [
+        "default",
+        "inline-transcript"
+      ],
+      "examples": 2
+    },
+    {
+      "slug": "author-bio",
+      "name": "Author Bio",
+      "variants": [
+        "default",
+        "short"
       ],
       "examples": 2
     },
@@ -76,6 +153,28 @@
       "examples": 4
     },
     {
+      "slug": "bar-chart",
+      "name": "Bar Chart",
+      "variants": [
+        "default",
+        "horizontal",
+        "stacked",
+        "proportional",
+        "horizontal-stacked",
+        "horizontal-proportional"
+      ],
+      "examples": 6
+    },
+    {
+      "slug": "before-after",
+      "name": "Before and After",
+      "variants": [
+        "horizontal",
+        "vertical"
+      ],
+      "examples": 2
+    },
+    {
       "slug": "bento-grid",
       "name": "Bento Grid",
       "variants": [
@@ -84,6 +183,12 @@
         "showcase",
         "dense"
       ],
+      "examples": 1
+    },
+    {
+      "slug": "block-editor",
+      "name": "Content Block Editor",
+      "variants": [],
       "examples": 1
     },
     {
@@ -103,6 +208,15 @@
         "compact"
       ],
       "examples": 1
+    },
+    {
+      "slug": "business-hours",
+      "name": "Business Hours",
+      "variants": [
+        "default",
+        "exception-hours"
+      ],
+      "examples": 2
     },
     {
       "slug": "button",
@@ -126,6 +240,23 @@
       "examples": 2
     },
     {
+      "slug": "calculator-panel",
+      "name": "Calculator Panel",
+      "variants": [
+        "default",
+        "product"
+      ],
+      "examples": 2
+    },
+    {
+      "slug": "calendar",
+      "name": "Calendar",
+      "variants": [
+        "default"
+      ],
+      "examples": 1
+    },
+    {
       "slug": "card",
       "name": "Card",
       "variants": [
@@ -143,6 +274,24 @@
         "compact"
       ],
       "examples": 1
+    },
+    {
+      "slug": "case-study-card",
+      "name": "Case Study Card",
+      "variants": [
+        "default",
+        "with-image"
+      ],
+      "examples": 2
+    },
+    {
+      "slug": "changelog",
+      "name": "Changelog",
+      "variants": [
+        "default",
+        "compact"
+      ],
+      "examples": 2
     },
     {
       "slug": "checkbox",
@@ -201,6 +350,15 @@
       "examples": 1
     },
     {
+      "slug": "command-palette",
+      "name": "Command Palette",
+      "variants": [
+        "grouped",
+        "shortcuts"
+      ],
+      "examples": 2
+    },
+    {
       "slug": "command-strip",
       "name": "Command Strip",
       "variants": [
@@ -209,6 +367,21 @@
         "four-up"
       ],
       "examples": 1
+    },
+    {
+      "slug": "comment-thread",
+      "name": "Comment Thread",
+      "variants": [],
+      "examples": 1
+    },
+    {
+      "slug": "comparison-matrix",
+      "name": "Comparison Matrix",
+      "variants": [
+        "default",
+        "detailed"
+      ],
+      "examples": 2
     },
     {
       "slug": "content-section",
@@ -222,6 +395,27 @@
       "examples": 2
     },
     {
+      "slug": "context-menu",
+      "name": "Context Menu",
+      "variants": [],
+      "examples": 1
+    },
+    {
+      "slug": "countdown",
+      "name": "Countdown",
+      "variants": [
+        "default",
+        "utc-deadline"
+      ],
+      "examples": 2
+    },
+    {
+      "slug": "coupon-input",
+      "name": "Coupon Input",
+      "variants": [],
+      "examples": 1
+    },
+    {
       "slug": "cta",
       "name": "CTA",
       "variants": [
@@ -230,6 +424,32 @@
         "stacked"
       ],
       "examples": 1
+    },
+    {
+      "slug": "currency-input",
+      "name": "Currency Input",
+      "variants": [
+        "default"
+      ],
+      "examples": 1
+    },
+    {
+      "slug": "data-list",
+      "name": "Data List",
+      "variants": [
+        "vertical",
+        "horizontal"
+      ],
+      "examples": 2
+    },
+    {
+      "slug": "data-table",
+      "name": "Data Table",
+      "variants": [
+        "client",
+        "external"
+      ],
+      "examples": 2
     },
     {
       "slug": "date-input",
@@ -248,6 +468,32 @@
         "compact"
       ],
       "examples": 1
+    },
+    {
+      "slug": "date-range-picker",
+      "name": "Date Range Picker",
+      "variants": [
+        "default"
+      ],
+      "examples": 1
+    },
+    {
+      "slug": "diff-viewer",
+      "name": "Diff Viewer",
+      "variants": [
+        "unified",
+        "split"
+      ],
+      "examples": 2
+    },
+    {
+      "slug": "donut-chart",
+      "name": "Donut Chart",
+      "variants": [
+        "default",
+        "pie"
+      ],
+      "examples": 2
     },
     {
       "slug": "drawer",
@@ -298,6 +544,18 @@
       "examples": 1
     },
     {
+      "slug": "evidence-receipt",
+      "name": "Evidence Receipt",
+      "variants": [],
+      "examples": 1
+    },
+    {
+      "slug": "execution-trace",
+      "name": "Execution Trace",
+      "variants": [],
+      "examples": 1
+    },
+    {
       "slug": "feature-grid",
       "name": "Feature Grid",
       "variants": [
@@ -335,6 +593,12 @@
       "examples": 1
     },
     {
+      "slug": "filter-builder",
+      "name": "Filter Builder",
+      "variants": [],
+      "examples": 2
+    },
+    {
       "slug": "footer",
       "name": "Footer",
       "variants": [
@@ -343,6 +607,15 @@
         "product"
       ],
       "examples": 1
+    },
+    {
+      "slug": "footnotes",
+      "name": "Footnotes",
+      "variants": [
+        "default",
+        "repeated-reference"
+      ],
+      "examples": 2
     },
     {
       "slug": "form",
@@ -363,6 +636,22 @@
         "checkbox"
       ],
       "examples": 4
+    },
+    {
+      "slug": "gantt-chart",
+      "name": "Gantt Chart",
+      "variants": [
+        "default"
+      ],
+      "examples": 1
+    },
+    {
+      "slug": "gauge-chart",
+      "name": "Gauge Chart",
+      "variants": [
+        "critical"
+      ],
+      "examples": 2
     },
     {
       "slug": "generator-panel",
@@ -391,6 +680,12 @@
         "section",
         "compact"
       ],
+      "examples": 1
+    },
+    {
+      "slug": "heatmap",
+      "name": "Heatmap",
+      "variants": [],
       "examples": 1
     },
     {
@@ -426,6 +721,18 @@
       "examples": 1
     },
     {
+      "slug": "json-viewer",
+      "name": "JSON Viewer",
+      "variants": [],
+      "examples": 1
+    },
+    {
+      "slug": "kanban-board",
+      "name": "Kanban Board",
+      "variants": [],
+      "examples": 1
+    },
+    {
       "slug": "kbd",
       "name": "Keyboard Shortcut",
       "variants": [
@@ -441,6 +748,21 @@
         "field",
         "compact"
       ],
+      "examples": 1
+    },
+    {
+      "slug": "lightbox",
+      "name": "Lightbox",
+      "variants": [
+        "default",
+        "single-image"
+      ],
+      "examples": 2
+    },
+    {
+      "slug": "line-chart",
+      "name": "Line Chart",
+      "variants": [],
       "examples": 1
     },
     {
@@ -462,11 +784,67 @@
       "examples": 1
     },
     {
+      "slug": "location-card",
+      "name": "Location Card",
+      "variants": [
+        "default",
+        "map-preview"
+      ],
+      "examples": 2
+    },
+    {
+      "slug": "log-viewer",
+      "name": "Log Viewer",
+      "variants": [],
+      "examples": 1
+    },
+    {
+      "slug": "masked-input",
+      "name": "Masked Input",
+      "variants": [
+        "default"
+      ],
+      "examples": 2
+    },
+    {
+      "slug": "media-gallery",
+      "name": "Media Gallery",
+      "variants": [
+        "grid",
+        "columns"
+      ],
+      "examples": 2
+    },
+    {
       "slug": "mega-menu",
       "name": "Mega Menu",
       "variants": [
         "default"
       ],
+      "examples": 1
+    },
+    {
+      "slug": "mention-picker",
+      "name": "Mention Picker",
+      "variants": [],
+      "examples": 1
+    },
+    {
+      "slug": "menubar",
+      "name": "Menubar",
+      "variants": [],
+      "examples": 1
+    },
+    {
+      "slug": "message-composer",
+      "name": "Message Composer",
+      "variants": [],
+      "examples": 1
+    },
+    {
+      "slug": "message-thread",
+      "name": "Message Thread",
+      "variants": [],
       "examples": 1
     },
     {
@@ -478,6 +856,16 @@
         "sidecar"
       ],
       "examples": 1
+    },
+    {
+      "slug": "metric-card",
+      "name": "Metric Card",
+      "variants": [
+        "positive",
+        "negative",
+        "neutral"
+      ],
+      "examples": 2
     },
     {
       "slug": "mobile-menu",
@@ -498,6 +886,15 @@
       "examples": 1
     },
     {
+      "slug": "multi-select",
+      "name": "Multi Select",
+      "variants": [
+        "grouped",
+        "filterable"
+      ],
+      "examples": 2
+    },
+    {
       "slug": "navigation",
       "name": "Navigation",
       "variants": [
@@ -514,6 +911,35 @@
         "boxed",
         "modal",
         "split"
+      ],
+      "examples": 2
+    },
+    {
+      "slug": "notification-center",
+      "name": "Notification Center",
+      "variants": [
+        "default"
+      ],
+      "examples": 1
+    },
+    {
+      "slug": "order-history",
+      "name": "Order History",
+      "variants": [],
+      "examples": 1
+    },
+    {
+      "slug": "order-tracking",
+      "name": "Order Tracking",
+      "variants": [],
+      "examples": 1
+    },
+    {
+      "slug": "otp-input",
+      "name": "OTP Input",
+      "variants": [
+        "numeric",
+        "alphanumeric"
       ],
       "examples": 2
     },
@@ -546,6 +972,28 @@
       "examples": 1
     },
     {
+      "slug": "password-input",
+      "name": "Password Input",
+      "variants": [
+        "default"
+      ],
+      "examples": 1
+    },
+    {
+      "slug": "payment-method",
+      "name": "Payment Method",
+      "variants": [],
+      "examples": 1
+    },
+    {
+      "slug": "permission-matrix",
+      "name": "Permission Matrix",
+      "variants": [
+        "default"
+      ],
+      "examples": 1
+    },
+    {
       "slug": "popover",
       "name": "Popover",
       "variants": [
@@ -553,6 +1001,32 @@
         "compact"
       ],
       "examples": 1
+    },
+    {
+      "slug": "presence-indicator",
+      "name": "Presence Indicator",
+      "variants": [
+        "default"
+      ],
+      "examples": 1
+    },
+    {
+      "slug": "price-display",
+      "name": "Price Display",
+      "variants": [
+        "sale",
+        "range"
+      ],
+      "examples": 2
+    },
+    {
+      "slug": "pricing-calculator",
+      "name": "Pricing Calculator",
+      "variants": [
+        "default",
+        "yearly"
+      ],
+      "examples": 2
     },
     {
       "slug": "pricing-table",
@@ -565,6 +1039,15 @@
       "examples": 1
     },
     {
+      "slug": "process-steps",
+      "name": "Process Steps",
+      "variants": [
+        "horizontal",
+        "vertical"
+      ],
+      "examples": 2
+    },
+    {
       "slug": "product-card",
       "name": "Product Card",
       "variants": [
@@ -572,6 +1055,12 @@
         "compact",
         "featured"
       ],
+      "examples": 1
+    },
+    {
+      "slug": "product-detail",
+      "name": "Product Detail",
+      "variants": [],
       "examples": 1
     },
     {
@@ -623,6 +1112,12 @@
       "examples": 1
     },
     {
+      "slug": "property-grid",
+      "name": "Property Grid",
+      "variants": [],
+      "examples": 1
+    },
+    {
       "slug": "quote",
       "name": "Quote",
       "variants": [
@@ -637,6 +1132,14 @@
       "variants": [
         "default",
         "compact"
+      ],
+      "examples": 1
+    },
+    {
+      "slug": "range-slider",
+      "name": "Range Slider",
+      "variants": [
+        "default"
       ],
       "examples": 1
     },
@@ -658,6 +1161,15 @@
         "featured"
       ],
       "examples": 1
+    },
+    {
+      "slug": "resizable-panel",
+      "name": "Resizable Panel",
+      "variants": [
+        "horizontal",
+        "vertical"
+      ],
+      "examples": 2
     },
     {
       "slug": "resource-links",
@@ -686,6 +1198,12 @@
         "compact",
         "release-plan"
       ],
+      "examples": 1
+    },
+    {
+      "slug": "scatter-plot",
+      "name": "Scatter Plot",
+      "variants": [],
       "examples": 1
     },
     {
@@ -735,6 +1253,30 @@
       "examples": 1
     },
     {
+      "slug": "service-card",
+      "name": "Service Card",
+      "variants": [
+        "default",
+        "with-icon"
+      ],
+      "examples": 2
+    },
+    {
+      "slug": "share-bar",
+      "name": "Share Bar",
+      "variants": [
+        "default",
+        "alternate-links"
+      ],
+      "examples": 2
+    },
+    {
+      "slug": "shopping-cart",
+      "name": "Shopping Cart",
+      "variants": [],
+      "examples": 1
+    },
+    {
       "slug": "sidebar",
       "name": "Application Sidebar",
       "variants": [
@@ -768,6 +1310,18 @@
         "default",
         "compact"
       ],
+      "examples": 1
+    },
+    {
+      "slug": "sortable-list",
+      "name": "Sortable List",
+      "variants": [],
+      "examples": 1
+    },
+    {
+      "slug": "sparkline",
+      "name": "Sparkline",
+      "variants": [],
       "examples": 1
     },
     {
@@ -817,6 +1371,12 @@
       "examples": 1
     },
     {
+      "slug": "subscription-manager",
+      "name": "Subscription Manager",
+      "variants": [],
+      "examples": 1
+    },
+    {
       "slug": "table",
       "name": "Table",
       "variants": [
@@ -845,6 +1405,15 @@
       "examples": 1
     },
     {
+      "slug": "tag-input",
+      "name": "Tag Input",
+      "variants": [
+        "free-form",
+        "suggested"
+      ],
+      "examples": 2
+    },
+    {
       "slug": "team-grid",
       "name": "Team Grid",
       "variants": [
@@ -852,6 +1421,12 @@
         "compact",
         "leadership"
       ],
+      "examples": 1
+    },
+    {
+      "slug": "terminal-viewer",
+      "name": "Terminal Viewer",
+      "variants": [],
       "examples": 1
     },
     {
@@ -880,6 +1455,21 @@
         "default",
         "compact"
       ],
+      "examples": 1
+    },
+    {
+      "slug": "time-picker",
+      "name": "Time Picker",
+      "variants": [
+        "12",
+        "24"
+      ],
+      "examples": 2
+    },
+    {
+      "slug": "timeline",
+      "name": "Timeline",
+      "variants": [],
       "examples": 1
     },
     {
@@ -919,12 +1509,35 @@
       "examples": 1
     },
     {
+      "slug": "transfer-list",
+      "name": "Transfer List",
+      "variants": [
+        "default"
+      ],
+      "examples": 1
+    },
+    {
+      "slug": "tree-grid",
+      "name": "Tree Grid",
+      "variants": [
+        "browse",
+        "select"
+      ],
+      "examples": 2
+    },
+    {
       "slug": "tree-view",
       "name": "Tree View",
       "variants": [
         "default",
         "compact"
       ],
+      "examples": 1
+    },
+    {
+      "slug": "treemap",
+      "name": "Treemap",
+      "variants": [],
       "examples": 1
     },
     {
@@ -938,12 +1551,30 @@
       "examples": 1
     },
     {
+      "slug": "variant-selector",
+      "name": "Variant Selector",
+      "variants": [],
+      "examples": 1
+    },
+    {
+      "slug": "verification-gate",
+      "name": "Verification Gate",
+      "variants": [],
+      "examples": 1
+    },
+    {
       "slug": "video",
       "name": "Video",
       "variants": [
         "embed",
         "compact"
       ],
+      "examples": 1
+    },
+    {
+      "slug": "virtual-list",
+      "name": "Virtual List",
+      "variants": [],
       "examples": 1
     },
     {
@@ -954,6 +1585,29 @@
         "compact"
       ],
       "examples": 1
+    },
+    {
+      "slug": "wizard",
+      "name": "Wizard",
+      "variants": [
+        "default"
+      ],
+      "examples": 1
+    },
+    {
+      "slug": "workflow-graph",
+      "name": "Workflow Graph",
+      "variants": [],
+      "examples": 1
+    },
+    {
+      "slug": "workspace-tabs",
+      "name": "Workspace Tabs",
+      "variants": [
+        "workspace",
+        "overflow"
+      ],
+      "examples": 2
     }
   ]
 }
