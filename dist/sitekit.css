@@ -1014,7 +1014,10 @@
     gap: var(--sk-space-2);
   }
 
-  .sk-calendar__controls > * { max-inline-size: 100%; min-inline-size: 0; }
+  .sk-calendar__field { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sk-space-1); }
+
+  .sk-calendar__controls > *,
+  .sk-calendar__field > * { max-inline-size: 100%; min-inline-size: 0; }
   .sk-calendar__render { min-inline-size: 0; }
   .sk-calendar__grid { overflow: auto; max-inline-size: 100%; }
 
@@ -2278,6 +2281,9 @@
     color: var(--sk-text-primary);
     background: var(--sk-surface-card);
   }
+
+  .sk-gantt-chart__data table { min-inline-size: calc(10 * var(--sk-size-control-lg)); }
+  .sk-gantt-chart__data time { white-space: nowrap; }
 
   .sk-gantt-chart__graphics > svg { max-inline-size: none; }
   .sk-gantt-chart__graphics text { fill: currentColor; font-family: var(--sk-font-mono); }

@@ -114,7 +114,8 @@
       });
       canvas.replaceChildren(grid);
       canvas.hidden = false;
-      status.textContent = missing ? missing + ' dependency links have no matching task.' : '';
+      status.textContent = missing === 1 ? '1 dependency link has no matching task.'
+        : missing > 1 ? missing + ' dependency links have no matching task.' : '';
     }
 
     controls.hidden = tasks.length === 0;

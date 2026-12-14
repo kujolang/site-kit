@@ -882,7 +882,7 @@
         "components/appointment-scheduler/appointment-scheduler.schema.json": "9fc337903410175ebcc861c4da122f5a8ae3aa17159337f6bb3c01ea227ccc96",
         "components/appointment-scheduler/appointment-scheduler.html": "76641142d0819bf15517036f8f26f1a312ffcce47fa25192fcf0b9cc659b0b6b",
         "components/appointment-scheduler/appointment-scheduler.css": "74d0c2ce6c0140b3b5625313a74692104c1d7d5fac021c40c04c59bc752f3b9e",
-        "components/appointment-scheduler/appointment-scheduler.md": "9a7d7690788a1e3ec600c29c1062ad3c563de38333c328b74c0bbb1841ed438b",
+        "components/appointment-scheduler/appointment-scheduler.md": "c26572204f1868d94d1d3064c64b8f68bbfa9b74d720c9733f2feb3888b2fe8a",
         "components/appointment-scheduler/examples.json": "5b562e1b1dd21037a6c97ac5ab63819e14f4361e739a41c0031a6b5d9bb14f9a",
         "components/appointment-scheduler/appointment-scheduler.js": "2de1a2882911541a59e1b7e1e1b41746a67e3526edf6aca59723a50b1be17157",
         "components/appointment-scheduler/example.html": "76641142d0819bf15517036f8f26f1a312ffcce47fa25192fcf0b9cc659b0b6b"
@@ -3976,12 +3976,12 @@
       },
       "sourceHashes": {
         "components/calendar/calendar.schema.json": "36337c59a6a5669fb7f06327e1763c075292d537153c47d2faaa55fb20dcf274",
-        "components/calendar/calendar.html": "426c4da5880fbbaad812f854a15d96d58f85f835d08d5df626e149196d35db24",
-        "components/calendar/calendar.css": "c17ca0535c9970ab04370376c271e8c80c4582eb573f34b5ac964dc1d6bd81b0",
+        "components/calendar/calendar.html": "8a93304355917b82546ee6548b7664471f087993e10a533b9d841d3c6cea912b",
+        "components/calendar/calendar.css": "7ef46e5d39e1cc7cba41e73acd1c0ad95d1bd56d00ac536362a629c898b897e3",
         "components/calendar/calendar.md": "2f3ff82ea788a0d98feaf6cf3201ac06e2ba5ec8724b83a2dc1271bf52ad7041",
         "components/calendar/examples.json": "0e1ae27af9a40e2d9a3152f91342b73ed00ebf2aff6ec232a732f8de116a98e6",
         "components/calendar/calendar.js": "c3ac252f970b53f018c27d1c8052152ffa389648a4365fdb38bb9972b39fb4b6",
-        "components/calendar/example.html": "426c4da5880fbbaad812f854a15d96d58f85f835d08d5df626e149196d35db24"
+        "components/calendar/example.html": "8a93304355917b82546ee6548b7664471f087993e10a533b9d841d3c6cea912b"
       },
       "properties": {
         "label": {
@@ -4060,6 +4060,7 @@
       "selectors": [
         ".sk-calendar",
         ".sk-calendar__controls",
+        ".sk-calendar__field",
         ".sk-calendar__render",
         ".sk-calendar__grid",
         ".sk-calendar__day-events"
@@ -4094,9 +4095,9 @@
       "tokenReferences": [
         "--sk-space-3",
         "--sk-space-2",
+        "--sk-space-1",
         "--sk-size-control-lg",
         "--sk-size-control-sm",
-        "--sk-space-1",
         "--sk-type-weight-bold"
       ],
       "examples": [
@@ -4110,7 +4111,7 @@
             "date": "2027-05-21"
           },
           "path": "components/calendar/example.html",
-          "html": "<section class=\"sk-calendar\" aria-labelledby=\"calendar-title\" data-locale=\"en-US\" data-week-start=\"1\">\n  <h3 id=\"calendar-title\">Field survey calendar</h3>\n  <div data-calendar-controls class=\"sk-calendar__controls\" hidden>\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-calendar-back>Previous period</button>\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-calendar-next>Next period</button>\n    <label for=\"calendar-date\">Date</label>\n    <input class=\"sk-date-input\" id=\"calendar-date\" type=\"date\" data-calendar-date value=\"2027-05-21\">\n    <label for=\"calendar-view\">View</label>\n    <select class=\"sk-select\" id=\"calendar-view\" data-calendar-view>\n      <option value=\"month\">Month</option><option value=\"week\">Week</option><option value=\"day\">Day</option><option value=\"agenda\">Agenda</option>\n    </select>\n    <label for=\"calendar-zone\">Time zone</label>\n    <select class=\"sk-select\" id=\"calendar-zone\" data-calendar-zone>\n      <option value=\"America/Detroit\">America/Detroit</option><option value=\"Europe/Paris\">Europe/Paris</option>\n    </select>\n  </div>\n  <div data-calendar-render class=\"sk-calendar__render\"></div>\n  <p data-calendar-status role=\"status\"></p>\n  <details data-calendar-source open>\n    <summary>Complete event list</summary>\n    <ol>\n      <li data-calendar-start=\"2027-05-21\"><span data-calendar-title>Coordinator availability</span> · <time datetime=\"2027-05-21\">May 21</time> · All day</li>\n      <li data-calendar-start=\"2027-05-21T13:00:00Z\" data-calendar-end=\"2027-05-21T14:00:00Z\"><a href=\"#calendar-event-details\" data-calendar-title>Door measurement</a> · <time datetime=\"2027-05-21T13:00:00Z\">May 21, 9:00 AM Detroit</time></li>\n      <li data-calendar-start=\"2027-05-23T22:30:00Z\" data-calendar-end=\"2027-05-24T01:00:00Z\"><span data-calendar-title>Evening survey</span> · <time datetime=\"2027-05-23T22:30:00Z\">May 23, 6:30 PM Detroit</time></li>\n    </ol>\n  </details>\n  <p id=\"calendar-event-details\">Door measurement takes place at the west entrance.</p>\n</section>\n"
+          "html": "<section class=\"sk-calendar\" aria-labelledby=\"calendar-title\" data-locale=\"en-US\" data-week-start=\"1\">\n  <h3 id=\"calendar-title\">Field survey calendar</h3>\n  <div data-calendar-controls class=\"sk-calendar__controls\" hidden>\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-calendar-back>Previous period</button>\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" data-calendar-next>Next period</button>\n    <label class=\"sk-calendar__field\" for=\"calendar-date\">Date\n      <input class=\"sk-date-input\" id=\"calendar-date\" type=\"date\" data-calendar-date value=\"2027-05-21\">\n    </label>\n    <label class=\"sk-calendar__field\" for=\"calendar-view\">View\n      <select class=\"sk-select\" id=\"calendar-view\" data-calendar-view>\n        <option value=\"month\">Month</option><option value=\"week\">Week</option><option value=\"day\">Day</option><option value=\"agenda\">Agenda</option>\n      </select>\n    </label>\n    <label class=\"sk-calendar__field\" for=\"calendar-zone\">Time zone\n      <select class=\"sk-select\" id=\"calendar-zone\" data-calendar-zone>\n        <option value=\"America/Detroit\">America/Detroit</option><option value=\"Europe/Paris\">Europe/Paris</option>\n      </select>\n    </label>\n  </div>\n  <div data-calendar-render class=\"sk-calendar__render\"></div>\n  <p data-calendar-status role=\"status\"></p>\n  <details data-calendar-source open>\n    <summary>Complete event list</summary>\n    <ol>\n      <li data-calendar-start=\"2027-05-21\"><span data-calendar-title>Coordinator availability</span> · <time datetime=\"2027-05-21\">May 21</time> · All day</li>\n      <li data-calendar-start=\"2027-05-21T13:00:00Z\" data-calendar-end=\"2027-05-21T14:00:00Z\"><a href=\"#calendar-event-details\" data-calendar-title>Door measurement</a> · <time datetime=\"2027-05-21T13:00:00Z\">May 21, 9:00 AM Detroit</time></li>\n      <li data-calendar-start=\"2027-05-23T22:30:00Z\" data-calendar-end=\"2027-05-24T01:00:00Z\"><span data-calendar-title>Evening survey</span> · <time datetime=\"2027-05-23T22:30:00Z\">May 23, 6:30 PM Detroit</time></li>\n    </ol>\n  </details>\n  <p id=\"calendar-event-details\">Door measurement takes place at the west entrance.</p>\n</section>\n"
         }
       ]
     },
@@ -7066,7 +7067,7 @@
         "components/currency-input/currency-input.schema.json": "63e3cf356c8dcc59626f5a52927ccb401003aa9ca0a99e546f50b0147ce3e476",
         "components/currency-input/currency-input.html": "91924f63a08103a61791987c1d24d5a7701061b7e6f37102d0383f4cc1793c76",
         "components/currency-input/currency-input.css": "b90d9d9879a63d0301b6ebfa69613bce48a27f098e4876a687a2a1bb733c8267",
-        "components/currency-input/currency-input.md": "428beba5ec7998fa7e9b90d303f2d54e26e981d2deddcf44142d85c0b07fabb4",
+        "components/currency-input/currency-input.md": "c0866b6a14df2ac95169a9ce6776267916af7967a754969fc92cfb0e30087be9",
         "components/currency-input/examples.json": "94ad2afa40572726b7d068c3ed7bd3f825ef40fd8a189c1304216366f49514b6",
         "components/currency-input/currency-input.js": "8b5e4dcbf404a7d11440dee83e2b23baa410c401b238261b6064457b6afcb5f8",
         "components/currency-input/example.html": "91924f63a08103a61791987c1d24d5a7701061b7e6f37102d0383f4cc1793c76"
@@ -7900,7 +7901,7 @@
         "components/date-range-picker/date-range-picker.schema.json": "76cfc164c46c879416eba6be5b019df650ee03bb1b5b67d5b7cef4ef0517c857",
         "components/date-range-picker/date-range-picker.html": "9d3a5dc9704552758eb95f367c2ce98128ec801235e0a315195c4b059b2556d6",
         "components/date-range-picker/date-range-picker.css": "25d0601f47f2ba4d3a6afadfdd2a9dba05cd511948eef4fa9f9a5f78cc00963a",
-        "components/date-range-picker/date-range-picker.md": "55fb8e38f8680a4df0b5e35f2389b39a5c7d9a1bdb74b785605e24f6cb371f60",
+        "components/date-range-picker/date-range-picker.md": "87d503936582aaf10c97b1447a9ed6ed5ae620ccdbc5eaddc203d0e73f8a3125",
         "components/date-range-picker/examples.json": "f6f73ef0bfbdf3432a8ae225428ea01cd9ca6aa585a12c12e1322038f0d8f386",
         "components/date-range-picker/date-range-picker.js": "c029894c2cd25d7dd1fbe871363fd0bc0653969a4ca80943953addff401e774a",
         "components/date-range-picker/example.html": "9d3a5dc9704552758eb95f367c2ce98128ec801235e0a315195c4b059b2556d6"
@@ -10901,12 +10902,12 @@
         "behavior": "components/gantt-chart/gantt-chart.js"
       },
       "sourceHashes": {
-        "components/gantt-chart/gantt-chart.schema.json": "9e0d3021e8cf5d3698189ebd83a9f5812405e4e60fbd470c0cf95b47e85863c0",
+        "components/gantt-chart/gantt-chart.schema.json": "9dadd808545383ffe3cbe79b14d31db19c4b201e87288079ea7702144d480a9d",
         "components/gantt-chart/gantt-chart.html": "4784f20454944c6a9ca749fa3e8878e1fe450e7a65bac1003db1adc43bd3bd4c",
-        "components/gantt-chart/gantt-chart.css": "306ea7dc977322838b381273b0eeec1ee73ea622239d577d0108a579961256ed",
-        "components/gantt-chart/gantt-chart.md": "eb53214fb0cb598651ed73f0e557128c896fd935e26ccac036a36eb409a6a52b",
+        "components/gantt-chart/gantt-chart.css": "66044e6555a78256bffb8e9281e570c54daabfe938f6fdd37dedeb0224d41f53",
+        "components/gantt-chart/gantt-chart.md": "ec1fc826bdead249a19ca198fdbbfbbd95f07392e88d86e1e851d19d34fe7c87",
         "components/gantt-chart/examples.json": "a673a7a0bef9d7e97abaf9e9b29aa6daec44e3b3bacdec70065834d69e4cd947",
-        "components/gantt-chart/gantt-chart.js": "c26941733a00afb7e9cffef63572cb7d4b6d8987deaa70541247662d94803bd4",
+        "components/gantt-chart/gantt-chart.js": "d6db66a2eda44d13febcda03d86347acbaabede7f499ff4bf05358c90f38ef73",
         "components/gantt-chart/example.html": "4784f20454944c6a9ca749fa3e8878e1fe450e7a65bac1003db1adc43bd3bd4c"
       },
       "properties": {
@@ -11010,6 +11011,7 @@
         "--sk-border-default",
         "--sk-text-primary",
         "--sk-surface-card",
+        "--sk-size-control-lg",
         "--sk-font-mono",
         "--sk-surface-subtle",
         "--sk-text-link"
@@ -13740,7 +13742,7 @@
         "components/masked-input/masked-input.schema.json": "b6bf8b974e184f51fd76eac199d0d938e124b1f4e554f9faffe0197b6281ad5a",
         "components/masked-input/masked-input.html": "ea597afa1f905a1b4670f8460918e6ec83cce950e3c16b0ddcb979ad99c9eb2d",
         "components/masked-input/masked-input.css": "f8f5be27535ff5d050a67966615539e416cd61d0fb2565b279b69769cfc06c89",
-        "components/masked-input/masked-input.md": "8822e8f4319024c5f153bffe71386c8f626197f6453804e65d041f198e9a3f92",
+        "components/masked-input/masked-input.md": "1141d9af07c2138e76c74e37132745709a0defdd78228a3c7c47aa060a607aea",
         "components/masked-input/examples.json": "3f9187da804981659eb69d9756bab5e4c671266ec2df82891e954d7eaaf3d706",
         "components/masked-input/masked-input.js": "1e34a770868a7dfed59f327ccee014228612500d133bc380bbf2be5c377bc9d2",
         "components/masked-input/example.html": "ea597afa1f905a1b4670f8460918e6ec83cce950e3c16b0ddcb979ad99c9eb2d",
@@ -15810,7 +15812,7 @@
         "components/notification-center/notification-center.schema.json": "154d702923c62cb861ff2e2c990a6e129d84aec26db358795e72cf201415e52f",
         "components/notification-center/notification-center.html": "ff1fe174226e98cbdd184f64e94eb50f5c6797fe3cd900db0e44c2e439580d86",
         "components/notification-center/notification-center.css": "be0051230998156b0a7ed668d11c6ba2e247bfbaaa569581e8b6f5816f22d122",
-        "components/notification-center/notification-center.md": "2c4f4d24829a27970f6aef13eecd679dd3c8892d49888b04f3a828eb14777652",
+        "components/notification-center/notification-center.md": "94a058eae188ec64f72c48c1a929061f34b143ae98e2ba61f3afaeb504004280",
         "components/notification-center/examples.json": "caf201272f77b66fcad1cca810addfedbd925ffd57a6ec3e38f0a388d8a4df4e",
         "components/notification-center/notification-center.js": "c21f4aeb42e36bfbc91e1a134872a9d43ae0d89b8defad2db0ac69837f7befae",
         "components/notification-center/example.html": "ff1fe174226e98cbdd184f64e94eb50f5c6797fe3cd900db0e44c2e439580d86"
@@ -16138,7 +16140,7 @@
         "components/otp-input/otp-input.schema.json": "fbe2ca253a9fcde8c874c0796ab408701b5abeebba1aa1471c16208563bfdb5c",
         "components/otp-input/otp-input.html": "9a41d685d9e91e49d78c35b588b9a5fc65493f9f095a90fce998f7a6212f2aae",
         "components/otp-input/otp-input.css": "8b192c0dc175b012757a0630c2fe314f0648f13c30bd9c2578c0142ddb9579b2",
-        "components/otp-input/otp-input.md": "b938353dc629cf6689a56543f2690eb28d7b81ebf7a7c627c12fa78d06d1bf6a",
+        "components/otp-input/otp-input.md": "370f64fe39e33cad48a537da13788f98d4bad76bbf26a80dca88f74fd7b165df",
         "components/otp-input/examples.json": "e3e26155323f58dd26a35ddc29da12df2764701359505ca80f5817a9b1a9a6b6",
         "components/otp-input/otp-input.js": "c6186a6d52567f44fe00a68f5ff812c4f68766b3d2eb4225a1300a27f698a41b",
         "components/otp-input/example.html": "9a41d685d9e91e49d78c35b588b9a5fc65493f9f095a90fce998f7a6212f2aae",
@@ -16729,7 +16731,7 @@
         "components/password-input/password-input.schema.json": "419376e3eaa5dff9cfc39e55fde3f3d7d046a881d5d9ddcc8e4209ee80a6ec75",
         "components/password-input/password-input.html": "ba55377ac32f7a91d8efd7e0f2b4e5cdb62458055ac5937305ef2f06b33f8049",
         "components/password-input/password-input.css": "c4648ce48d5b68b9919d2800be380355253e59840feb0b59cb6872466059b895",
-        "components/password-input/password-input.md": "a41bf46247ead134afa828f38130969f715534d2b091c495d3b6ecab98cb5cd5",
+        "components/password-input/password-input.md": "cbe46beddeca6c3c75e15116686fd5abd2cb380565b964b04217cd17cabf6bd1",
         "components/password-input/examples.json": "555fecc0204956cc96265dc3185a86cda07af8f1f3b5a55b4a2a0a79a597d4b4",
         "components/password-input/password-input.js": "762c3798dd779022c6879f779f444e3e22599c56a5001265c6f6b80f32d695ba",
         "components/password-input/example.html": "ba55377ac32f7a91d8efd7e0f2b4e5cdb62458055ac5937305ef2f06b33f8049"
@@ -16984,7 +16986,7 @@
         "components/permission-matrix/permission-matrix.schema.json": "4626ff60cb82ac95e70345e068e46b35e7a854ad1864ca73ab1e45067b48c8c7",
         "components/permission-matrix/permission-matrix.html": "7c2ed7961060d32b847d68c679cc60a16ff3a31b0831e8fdee34be207fcd1e65",
         "components/permission-matrix/permission-matrix.css": "cd859307771c1aacbd0d76dec380ab24617442f41fff3d24d6328406752c9c5c",
-        "components/permission-matrix/permission-matrix.md": "99d5a2dd6efe0578fc512897aca8d52f28c68d74a46efb96c92ac64ac876d15b",
+        "components/permission-matrix/permission-matrix.md": "c273e613a9331fb1275fdff28ca890c69ac15b5b285b5ce673f89967b5211c4e",
         "components/permission-matrix/examples.json": "c4220f49566ff230f93d4c990e5228a87627248515a05a7b6860688ffe67466c",
         "components/permission-matrix/permission-matrix.js": "10eca1b65732833e8c4e4360a3cdb6877205b3576e1ea2bda34ccbd445cba372",
         "components/permission-matrix/example.html": "7c2ed7961060d32b847d68c679cc60a16ff3a31b0831e8fdee34be207fcd1e65"
@@ -19456,7 +19458,7 @@
         "components/range-slider/range-slider.schema.json": "5b6ef017ee15a3d09dd3d319db4092952bc908eb88a6b28fa8bfdacce212c769",
         "components/range-slider/range-slider.html": "5797d49e000decd7ab578fb1ca51a3931b7f0215fb62d631c2c8994f091c63e8",
         "components/range-slider/range-slider.css": "b3888b4f0c8a29219493e6613b5d88d6a1e22c5713d3fb0cd883b219c467686e",
-        "components/range-slider/range-slider.md": "a048a7d4c058b469b42ee0d6639c7339c28c8ac530cc1340aeee1878598e27c5",
+        "components/range-slider/range-slider.md": "3e73fe33a1d261263aa82ee66cc554d9011e82a95aeb1f916aff0bda36c9fbee",
         "components/range-slider/examples.json": "1cb19cd13bf4e50a855d36fa6604945377e781b1ca8bacd5a89ba95dd9b6f12c",
         "components/range-slider/range-slider.js": "54f8c85508961453e6dc47f662a6eb5f196a146bbc3c4bcb9425a29223f4aa39",
         "components/range-slider/example.html": "5797d49e000decd7ab578fb1ca51a3931b7f0215fb62d631c2c8994f091c63e8"
@@ -19925,7 +19927,7 @@
         "components/resizable-panel/resizable-panel.schema.json": "92be721f82bba6e13cbd85a9f1d69a0595da8abc6aade477166c61319722a2d1",
         "components/resizable-panel/resizable-panel.html": "0a0937905a05dc206735373fc01397fe914c3a34603d42147aadf41511cf7e25",
         "components/resizable-panel/resizable-panel.css": "dc6c48cdf340f33ff66ea5c56ec17b2d4794d881130158deffac735d8255403d",
-        "components/resizable-panel/resizable-panel.md": "5f62a4b3b7b9d3e475417ee7aa1c9899400533641c3593861cd48e2f98995586",
+        "components/resizable-panel/resizable-panel.md": "3234736a4bcf49a988206f9fde7f955c74777318d04ae211d83dbcf13bc831dc",
         "components/resizable-panel/examples.json": "177b4f0624d46a8a5dc6f7c31ced6146825f4ea13730278604cccb6bc678f9de",
         "components/resizable-panel/resizable-panel.js": "701f340149cb4f5555d8650ee5b9e70d1794c502f93537c4333c8dc496493e09",
         "components/resizable-panel/example.html": "0a0937905a05dc206735373fc01397fe914c3a34603d42147aadf41511cf7e25",
@@ -24787,7 +24789,7 @@
         "components/time-picker/time-picker.schema.json": "2830b88ce8b0087779542152ee5bdc7269bddc797559eedd08ffdd5de7e7d061",
         "components/time-picker/time-picker.html": "64c75a47a0d14021fb1b5fc32594cc5ee9a7d1929b5a7bea8e506bbcbb82fba2",
         "components/time-picker/time-picker.css": "285001e4bd25cf357630b3b79c06e2b4bd52be99002fb9e9b0a848a593461814",
-        "components/time-picker/time-picker.md": "135d63136f17191f814270beba6863af76191a15990be0f836583c7a0a7b4ae8",
+        "components/time-picker/time-picker.md": "933fb5111cc617f232bfe8afbb688967c7b5de62df04994ecf201f9723c01590",
         "components/time-picker/examples.json": "4e4f8575c1f10944b73c1e4ca2c9dd28f4b2c0b5e8503f390e4775cd79334e98",
         "components/time-picker/time-picker.js": "a8e8520362b28fc5e983a03b3fc87fb44cc7aac16a94482687ff5e7532d58b13",
         "components/time-picker/example.html": "64c75a47a0d14021fb1b5fc32594cc5ee9a7d1929b5a7bea8e506bbcbb82fba2",
@@ -25640,7 +25642,7 @@
         "components/transfer-list/transfer-list.schema.json": "21978635dec52c7be4a4d8a4e088f32735a594787110051503ac48caea648860",
         "components/transfer-list/transfer-list.html": "401063744b89047540d31f6ee8bc3a0547b090c4ad37d4ad2ccde6c67d496c94",
         "components/transfer-list/transfer-list.css": "3748c815eef00e7562ec85d375795037db46173212a1a16748fae1b67f6503a2",
-        "components/transfer-list/transfer-list.md": "a687e75141c227428cecae801660337a0c30d8f839e91bd9c8450003692805e4",
+        "components/transfer-list/transfer-list.md": "c15df86f6b52d7ba5cf196481dcaa56fcb69c5acf7e949bed1e09a4e2a6b3159",
         "components/transfer-list/examples.json": "28e20fbc2249597e0eeca33179c309c12e0378813e40c55620ed3dcbf0b8103c",
         "components/transfer-list/transfer-list.js": "70455dbe9d7598857c5f8eb1ca8691e1bb001121f2b30095ad60634369bd1324",
         "components/transfer-list/example.html": "401063744b89047540d31f6ee8bc3a0547b090c4ad37d4ad2ccde6c67d496c94"

@@ -2093,6 +2093,7 @@
         "empty-state",
         "feature-grid",
         "file",
+        "gantt-chart",
         "icon",
         "kanban-board",
         "masked-input",
