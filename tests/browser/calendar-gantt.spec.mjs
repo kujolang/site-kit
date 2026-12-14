@@ -68,7 +68,7 @@ test('Gantt Chart draws inclusive ranges, progress, milestones and bounded depen
   await expect(tasks.first().locator('.sk-gantt-chart__progress')).toHaveAttribute('width', '106.5');
   await expect(graphic.locator('.sk-gantt-chart__milestone')).toHaveCount(1);
   await expect(graphic.locator('.sk-gantt-chart__dependency')).toHaveCount(2);
-  await expect(page.locator('[data-gantt-status]')).toHaveText('1 dependency links have no matching task.');
+  await expect(page.locator('[data-gantt-status]')).toHaveText('1 dependency link has no matching task.');
   const oldWidth = Number(await graphic.getAttribute('width'));
   await page.getByRole('combobox', { name: 'Date scale' }).selectOption('day');
   expect(Number(await graphic.getAttribute('width'))).toBeGreaterThan(oldWidth);

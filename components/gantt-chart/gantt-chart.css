@@ -19,6 +19,9 @@
     background: var(--sk-surface-card);
   }
 
+  .sk-gantt-chart__data table { min-inline-size: calc(10 * var(--sk-size-control-lg)); }
+  .sk-gantt-chart__data time { white-space: nowrap; }
+
   .sk-gantt-chart__graphics > svg { max-inline-size: none; }
   .sk-gantt-chart__graphics text { fill: currentColor; font-family: var(--sk-font-mono); }
   .sk-gantt-chart__gridline { stroke: var(--sk-border-default); stroke-dasharray: 2 4; }
