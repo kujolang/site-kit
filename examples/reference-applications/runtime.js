@@ -1,7 +1,7 @@
 'use strict';
 
 const fixtures = {
-  'approval-panel': { decide: async ({ decision }) => ({ state: decision === 'approve' ? 'approved' : 'rejected' }) },
+  'approval-panel': { canDecide: true, decide: async ({ decision }) => ({ state: decision === 'approve' ? 'approved' : 'rejected' }) },
   'coupon-input': { change: async ({ action, code }) => action === 'remove'
     ? { state: 'removed', message: 'Preview discount removed.' }
     : code === 'FIELDWORK' ? { state: 'applied', message: 'Fixture code recognized.' } : { state: 'invalid', message: 'Try the local fixture code FIELDWORK.' } },

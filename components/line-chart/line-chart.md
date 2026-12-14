@@ -10,7 +10,7 @@ Provide observations in authored source order. A missing value breaks a line, an
 
 ## Optional rendering
 
-Load the shared classic script `modules/line-chart.js` and call the `line-chart` initializer on `SiteKitModules` with the figure root. The optional second argument accepts a locale and a trusted number-formatting function. Neither data nor strings are evaluated as code. The module reads up to 120 rows and four series and never removes the source table. Larger datasets need aggregation or paging in the application. Invalid, missing and out-of-range numbers do not produce nonfinite SVG coordinates.
+Load the shared classic script `modules/line-chart.js` and call the `line-chart` initializer on `SiteKitModules` with the figure root. The optional second argument accepts a locale and a trusted number-formatting function. The module renders up to 120 rows and four series. Above those limits it displays a notice and leaves the original plot and full table in place. Aggregate or page larger datasets in the application. Compact axis ticks leave room for scale labels, and the inspector and data table retain precise values.
 
 The chart uses a responsive SVG and semantic colors from the active theme. The keyboard inspector is a native range with a text result. The caption and table supply meaning independent of shape, color and input method. The cleanup function restores the authored static plot, and consumers can reinitialize after replacing the source rows. The module does not submit or fetch data.
 

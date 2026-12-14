@@ -25,11 +25,12 @@
   }
 
   function readTable(table) {
-    const headers = Array.from(table.tHead?.rows[0]?.cells || []).slice(1, 5).map((cell) => cell.textContent.trim());
+    const columns = table.tHead?.rows[0]?.cells || [];
+    if (columns.length > 5 || Array.from(table.tBodies).reduce((count, body) => count + body.rows.length, 0) > 120) return null;
+    const headers = Array.from(columns).slice(1).map((cell) => cell.textContent.trim());
     const rows = [];
     for (const section of table.tBodies) {
       for (const row of section.rows) {
-        if (rows.length === 120) return { headers, rows };
         const [head, ...cells] = row.cells;
         if (!head || !cells.length) continue;
         rows.push({
@@ -118,7 +119,7 @@
     const stacks = stacked ? stackValues(rows, false) : undefined;
     const range = stacks ? domain(stacks.flat().flat()) : domain(rows.flatMap((row) => row.values), area);
     const x = scale([0, Math.max(1, rows.length - 1)], left, right);
-    const y = sparkline ? scale(range, bottom, top) : grid(svg, range, settings.format);
+    const y = sparkline ? scale(range, bottom, top) : grid(svg, range, settings.formatAxis);
     if (!sparkline) categories(svg, rows, x);
     const baseline = Math.max(0, range[0]);
     headers.forEach((name, series) => {
@@ -156,7 +157,7 @@
     const stacked = proportional || settings.variant.endsWith('stacked');
     const stacks = stacked ? stackValues(rows, proportional) : undefined;
     const range = stacks ? domain(stacks.flat().flat()) : domain(rows.flatMap((row) => row.values));
-    const axis = grid(svg, range, proportional ? Intl.NumberFormat(settings.locale, { style: 'percent' }).format : settings.format, horizontal);
+    const axis = grid(svg, range, proportional ? Intl.NumberFormat(settings.locale, { style: 'percent' }).format : settings.formatAxis, horizontal);
     const band = (horizontal ? bottom - top : right - left) / Math.max(1, rows.length);
     const bar = band * .8 / (stacked ? 1 : headers.length);
     if (!horizontal) categories(svg, rows, (index) => left + band * (index + .5));
@@ -178,10 +179,10 @@
     const xs = rows.map((row) => value(row.key));
     const xRange = domain(xs, false);
     const x = scale(xRange, left, right);
-    const y = grid(svg, domain(rows.flatMap((row) => row.values), false), settings.format);
+    const y = grid(svg, domain(rows.flatMap((row) => row.values), false), settings.formatAxis);
     for (let step = 0; step <= 4; step++) {
       const amount = xRange[0] + (xRange[1] - xRange[0]) * step / 4;
-      label(svg, x(amount), bottom + 22, settings.format(amount));
+      label(svg, x(amount), bottom + 22, settings.formatAxis(amount));
     }
     rows.forEach((row, index) => {
       if (xs[index] === null) return;
@@ -214,9 +215,9 @@
   function drawDonut(svg, rows, _headers, settings, add) {
     const total = rows.reduce((sum, row) => sum + Math.max(0, row.values[0] ?? 0), 0);
     if (!total) return;
-    svg.append(element('circle', { cx: 320, cy: 140, r: 102, 'stroke-width': settings.variant === 'pie' ? 102 : 42, class: 'sk-chart__segment sk-chart__track' }));
-    let start = 0;
     const pie = settings.variant === 'pie';
+    if (!pie) svg.append(element('circle', { cx: 320, cy: 140, r: 102, 'stroke-width': 42, class: 'sk-chart__segment sk-chart__track' }));
+    let start = 0;
     rows.forEach((row, index) => {
       const amount = row.values[0];
       if (!(amount > 0)) return;
@@ -309,7 +310,20 @@
     const output = inspector.querySelector('output');
     if (!range || !output) return () => {};
 
-    const { headers, rows } = readTable(table);
+    const data = readTable(table);
+    if (!data) {
+      const note = document.createElement('p');
+      note.textContent = 'The interactive chart supports up to 120 rows and four series. See the full data table below.';
+      plot.after(note);
+      const cleanup = () => {
+        if (plots.get(root) !== cleanup) return;
+        note.remove();
+        plots.delete(root);
+      };
+      plots.set(root, cleanup);
+      return cleanup;
+    }
+    const { headers, rows } = data;
     if (!headers.length) return () => {};
     const settings = {
       type,
@@ -327,6 +341,13 @@
       numbers = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
     }
     settings.format = typeof options.format === 'function' ? (amount) => String(options.format(amount)) : numbers.format;
+    const compact = new Intl.NumberFormat(settings.locale, { notation: 'compact', maximumFractionDigits: 1 });
+    settings.formatAxis = (amount) => {
+      const formatted = settings.format(amount);
+      if (formatted.length <= 5) return formatted;
+      const abbreviated = compact.format(amount);
+      return abbreviated.length <= 5 ? abbreviated : amount.toExponential(0);
+    };
     const svg = element('svg', { viewBox: `0 0 ${chartWidth} ${chartHeight}`, 'aria-hidden': 'true', focusable: 'false' });
     const xLabel = root.dataset.xLabel;
     const yLabel = root.dataset.yLabel;

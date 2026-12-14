@@ -36,17 +36,57 @@ test('verification gate refuses missing checks and reflects authoritative approv
     const gate = document.querySelector('.sk-verification-gate');
     window.SiteKitModules['verification-gate'](gate, { requiredIds: ['links', 'absent'] });
     window.SiteKitModules['approval-panel'](document.querySelector('.sk-approval-panel'), {
+      canDecide: true,
       decide: async ({ decision }) => ({ state: decision === 'approve' ? 'approved' : 'rejected' }),
     });
     for (const check of gate.querySelectorAll('[data-sk-check]')) check.dataset.status = 'passed';
   });
   await expect(page.locator('[data-sk-gate-result]')).toHaveText('Unknown');
-  await page.locator('.sk-verification-gate [data-sk-check="review"]').evaluate((row) => { row.dataset.skCheck = 'absent'; });
+  await page.locator('.sk-verification-gate [data-sk-check="review"]').evaluate((row) => {
+    const missing = row.cloneNode(true);
+    missing.dataset.skCheck = 'absent';
+    row.after(missing);
+  });
   await expect(page.locator('[data-sk-gate-result]')).toHaveText('Passed');
+  await expect(page.locator('[data-sk-check="browser"] [data-sk-check-status]')).toHaveText('Passed');
+  await page.locator('.sk-verification-gate [data-sk-check="review"]').evaluate((row) => row.remove());
+  await expect(page.locator('[data-sk-gate-result]')).toHaveText('Unknown');
   await page.getByRole('textbox', { name: 'Reason' }).fill('Reviewed the supplied evidence.');
   await page.getByRole('button', { name: 'Preview rejection' }).click();
   await expect(page.locator('[data-sk-approval-status]')).toHaveText('Rejected by the application.');
+  await expect(page.locator('[data-sk-approval-badge]')).toHaveText('Rejected');
   await expect(page.getByRole('button', { name: 'Preview approval' })).toBeDisabled();
+});
+
+test('approval requires explicit activation and locks while a decision is pending', async ({ page }) => {
+  await fixture(page, ['approval-panel']);
+  await page.addScriptTag({ url: '/dist/modules/approval-panel.js' });
+  await page.evaluate(() => {
+    const root = document.querySelector('.sk-approval-panel');
+    window.SiteKitModules['approval-panel'](root, { decide: async () => ({ state: 'approved' }) });
+  });
+  await expect(page.getByRole('button', { name: 'Preview approval' })).toBeDisabled();
+  await page.evaluate(() => {
+    const root = document.querySelector('.sk-approval-panel');
+    window.decisions = [];
+    window.SiteKitModules['approval-panel'](root, {
+      canDecide: true,
+      decide: ({ decision }) => new Promise((resolve) => {
+        window.decisions.push(decision);
+        window.completeDecision = resolve;
+      }),
+    });
+  });
+  await page.getByRole('textbox', { name: 'Reason' }).fill('Reviewed the supplied evidence.');
+  await page.locator('.sk-approval-panel form').evaluate((form) => form.requestSubmit());
+  expect(await page.evaluate(() => window.decisions)).toEqual([]);
+  await page.getByRole('button', { name: 'Preview approval' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Preview rejection' })).toBeDisabled();
+  await page.evaluate(() => window.completeDecision({ state: 'pending' }));
+  await expect(page.locator('[data-sk-approval-status]')).toHaveText('Decision pending.');
+  await expect(page.getByRole('button', { name: 'Preview approval' })).toBeDisabled();
+  expect(await page.evaluate(() => window.decisions)).toEqual(['approve']);
 });
 
 test('block edits, undo and canonical mention selection stay inside their instances', async ({ page }) => {
@@ -83,11 +123,12 @@ test('log, JSON and terminal surfaces render outside data as literal text', asyn
     });
     window.SiteKitModules['json-viewer'](document.querySelector('.sk-json-viewer'));
     window.SiteKitModules['terminal-viewer'](document.querySelector('.sk-terminal-viewer'), {
-      text: '\x1b[31mError\x1b[0m ' + hostileText,
+      text: '\x9dhidden title\x9c\x90hidden device payload\x9c\x1b[31mError\x1b[0m ' + hostileText,
     });
   });
   await expect(page.locator('.sk-log-viewer li')).toContainText('<img src=missing alt=sentinel>');
   await expect(page.locator('.sk-terminal-viewer [data-ansi-tone="danger"]')).toHaveText('Error');
+  await expect(page.locator('[data-sk-terminal-output]')).toHaveText('Error <img src=missing alt=sentinel>');
   await expect(page.locator('.sk-terminal-viewer img,.sk-log-viewer img')).toHaveCount(0);
   const search = page.getByRole('searchbox', { name: 'Search keys' });
   await search.fill('checked');

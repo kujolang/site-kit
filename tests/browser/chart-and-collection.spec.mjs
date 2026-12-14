@@ -36,6 +36,8 @@ test('authored charts render offline data and one script enhances every plot fam
     expect(await chart.locator('[data-sk-chart-plot] svg').evaluate((svg) => svg.outerHTML)).not.toMatch(/NaN|Infinity/);
   }
   const trend = page.locator('.sk-line-chart');
+  await expect(page.locator('.sk-donut-chart [data-chart-selected]')).toHaveCSS('stroke-width', '42px');
+  await expect(page.locator('.sk-gauge-chart [data-chart-selected]')).toHaveCSS('stroke-width', '36px');
   const start = await trend.locator('output').textContent();
   await trend.getByRole('slider').focus();
   await page.keyboard.press('ArrowRight');
@@ -44,6 +46,25 @@ test('authored charts render offline data and one script enhances every plot fam
   await page.evaluate(() => window.chartDisposers.forEach((dispose) => dispose()));
   await expect(trend.getByRole('slider')).toHaveCount(0);
   await expect(trend.locator('table')).toBeVisible();
+});
+
+test('oversized chart data keeps the authored plot and complete table', async ({ page }) => {
+  await fixture(page, example('line-chart'));
+  await page.addScriptTag({ url: '/dist/modules/line-chart.js' });
+  const chart = page.locator('.sk-line-chart');
+  expect(await chart.evaluate((root) => {
+    const rows = root.querySelector('tbody');
+    const rest = Array.from({ length: 115 }, () => rows.rows[0].cloneNode(true));
+    rows.append(...rest);
+    const initialPlot = root.querySelector('svg');
+    window.disposeChart = window.SiteKitModules['line-chart'](root);
+    return root.querySelector('svg') === initialPlot;
+  })).toBe(true);
+  await expect(chart.getByText('The interactive chart supports', { exact: false })).toBeVisible();
+  await expect(chart.locator('tbody tr')).toHaveCount(121);
+  await expect(chart.getByRole('slider')).toHaveCount(0);
+  await page.evaluate(() => window.disposeChart());
+  await expect(chart.getByText('The interactive chart supports', { exact: false })).toHaveCount(0);
 });
 
 test('bounded chart rendering distinguishes negative and missing observations', async ({ page }) => {

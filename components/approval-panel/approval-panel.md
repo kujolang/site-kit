@@ -8,6 +8,6 @@ Copy the [workspace reference](example.html) and load the SiteKit stylesheet. Ke
 
 ## Integration
 
-The initial form remains disabled until the consuming application supplies a decision handler. For an application integration load `modules/approval-panel.js` and initialize it with a trusted asynchronous `decide` function in the options. The function receives decision, reason and an abort signal and returns an application-confirmed approved, rejected or pending state. Check authentication, authorization, scope and freshness on the application side and perform authoritative effects there. The module does not auto-approve.
+Load `modules/approval-panel.js` and enable the form by supplying both `canDecide: true` for the presented proposal and a trusted asynchronous `decide` function. Native buttons with `type="button"`, name `decision` and value `approve` or `reject` invoke the handler on activation. The handler receives decision, reason and an abort signal, and returns an application-confirmed approved, rejected or pending state. The fieldset locks during the request and stays locked after a confirmed result. To show a fresh request, dispose and render a new panel from the application state. Check authentication, authorization, scope and freshness on the application side and perform authoritative effects there.
 
 Tab reaches evidence, reason and both decisions. Native validation identifies required reasons.

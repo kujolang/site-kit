@@ -1,5 +1,5 @@
 <section class="sk-approval-panel" aria-labelledby="approval-heading" data-state="pending">
-  <header><h2 id="approval-heading">Review the documentation rename</h2><span class="sk-badge" data-variant="neutral">Awaiting decision</span></header>
+  <header><h2 id="approval-heading">Review the documentation rename</h2><span class="sk-badge" data-variant="neutral" data-sk-approval-badge>Awaiting decision</span></header>
   <dl>
     <div><dt>Requested action</dt><dd>Rename two locally drafted pages.</dd></div>
     <div><dt>Scope</dt><dd>Onboarding documentation in the preview workspace.</dd></div>
@@ -12,8 +12,8 @@
       <label for="approval-reason">Reason</label>
       <textarea id="approval-reason" name="reason" rows="2" required></textarea>
       <div class="sk-approval-panel__actions">
-        <button class="sk-button" name="decision" value="approve">Preview approval</button>
-        <button class="sk-button" data-variant="secondary" name="decision" value="reject">Preview rejection</button>
+        <button type="button" class="sk-button" name="decision" value="approve">Preview approval</button>
+        <button type="button" class="sk-button" data-variant="secondary" name="decision" value="reject">Preview rejection</button>
       </div>
     </fieldset>
   </form>

@@ -8,6 +8,6 @@ Copy the [workspace reference](example.html) and load the SiteKit stylesheet. Ke
 
 ## Integration
 
-With CSS alone the authored status remains authoritative. To derive it from DOM check records load `modules/verification-gate.js`. Use unique data-sk-check identifiers, data-status and the data-required flag. Pass an explicit requiredIds array when some checks may be absent. Missing, duplicate or malformed checks prevent a passing overall result. The trusted allowSkipped callback may explicitly authorize a skipped required check. The widget reports failed, blocked, running, pending, unknown or skipped before success and never executes checks.
+With CSS alone the authored status remains authoritative. To derive it from DOM check records load `modules/verification-gate.js`. Use unique data-sk-check identifiers, data-status and the data-required flag. Pass an explicit requiredIds array for checks that may be absent when the gate initializes. Required records seen during the gate lifecycle remain required when their rows disappear. Dispose the gate and initialize it again when applying a new check policy. Missing, duplicate or malformed checks prevent a passing overall result. The trusted allowSkipped callback may explicitly authorize a skipped required check. The widget reports failed, blocked, running, pending, unknown or skipped before success and never executes checks.
 
-Tab reaches individual evidence links while the overall status is announced when it changes.
+Keep a `data-sk-check-status` span for each row so its visible status follows the same value as the aggregate. Tab reaches individual evidence links while the overall status is announced when it changes.
