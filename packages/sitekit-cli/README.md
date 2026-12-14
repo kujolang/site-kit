@@ -88,3 +88,21 @@ Kujo wraps results in its standard workflow report (`--json` is handled by Kujo)
 From the repository root, run `npm run test:cli`. Set `KUJO` to an absolute Kujo executable path to include real namespace-routing verification. CI tests the engine on Linux, macOS and Windows. The package is separate from the private root asset package; publishing the CLI does not release new CSS/JS assets.
 
 Publish from this directory with `npm publish --access public` only after the CLI gates and package-install smoke pass and npm organization access is configured. Root asset release tags and workflows do not publish this package.
+
+## Discover components offline
+
+```bash
+sitekit components list --category navigation --json
+sitekit components search "workspace"
+sitekit components show app-shell --json
+sitekit components example toolbar
+sitekit components schema app-shell
+sitekit components dependencies button-group
+kujo sitekit components list --json
+```
+
+Commands read the generated `component-manifest.json` from the working directory, `dist/`, the source checkout, or an adopted SiteKit installation. Pass `--registry <file>` when the registry lives elsewhere. Example results include runnable HTML fragments. Schema results require the source checkout corresponding to the registry.
+
+The `--static-only` filter selects contracts classified as static primitives and compositions. The `--requires-js` filter selects contracts with a documented JavaScript enhancement or runtime. Progressively enhanced components can still provide a native fallback. The unfiltered list includes legacy contracts whose classification is unavailable.
+
+Projects with an older optional Kujo adapter can update the project-local pack by following its existing reinstall steps.

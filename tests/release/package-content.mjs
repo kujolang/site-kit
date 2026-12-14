@@ -30,6 +30,7 @@ const expectedArchiveEntries = [
   `${prefix}/dist/icons/README.md`,
   `${prefix}/dist/README.md`,
   `${prefix}/dist/sitekit-manifest.json`,
+  `${prefix}/dist/component-manifest.json`,
   `${prefix}/dist/sitekit.css`,
   `${prefix}/dist/sitekit.js`,
   `${prefix}/dist/fonts/DepartureMono-LICENSE.txt`,

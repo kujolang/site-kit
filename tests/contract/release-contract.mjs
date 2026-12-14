@@ -16,6 +16,7 @@ assert.equal(pkg.engines.node, '>=22.23.5 <23 || >=24.22.3 <25 || >=26.13.1');
 assert.equal(pkg.style, 'dist/sitekit.css');
 assert.equal(pkg.exports['./sitekit.css'], './dist/sitekit.css');
 assert.equal(pkg.exports['./sitekit.js'], './dist/sitekit.js');
+assert.equal(pkg.exports['./component-manifest.json'], './dist/component-manifest.json');
 assert.equal(pkg.main, undefined, 'do not invent a JavaScript main entry for the CSS-first distribution');
 assert.match(read('LICENSE'), /including without limitation the rights[\s\S]*THE SOFTWARE IS PROVIDED "AS IS"/);
 assert.ok(fs.existsSync(path.join(root, 'fonts/DepartureMono-LICENSE.txt')));
@@ -25,6 +26,12 @@ assert.ok(fs.existsSync(path.join(root, 'dist/LICENSE')));
 const manifest = json('dist/sitekit-manifest.json');
 assert.equal(manifest.version, pkg.version);
 assert.equal(manifest.distribution, 'source-vendored');
+assert.equal(manifest.entrypoints.components, 'component-manifest.json');
+assert.equal(
+  read('dist/component-manifest.json'),
+  read('docs/sitekit-gap-closure/component-manifest.json'),
+  'vendored registry differs from generated source registry',
+);
 for (const [file, expected] of Object.entries(manifest.files)) {
   assert.equal(hash(`dist/${file}`), expected, `distribution hash mismatch: ${file}`);
 }

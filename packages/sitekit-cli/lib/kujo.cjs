@@ -10,8 +10,9 @@ function install(cwd) {
   fs.mkdirSync(path.join(dest, 'cli'));
   for (const name of ['lib', 'bin', 'package.json', 'LICENSE']) fs.cpSync(path.join(source, name), path.join(dest, 'cli', name), { recursive: true, errorOnExist: true, force: false });
   let manifest = 'id: sitekit-cli-extension\nnamespace: sitekit\nname: SiteKit\nversion: 0.1.0\ndescription: Optional standalone SiteKit CLI adapter\ncommands:\n';
-  for (const command of ['init', 'status', 'upgrade', 'rollback', 'recover']) {
-    manifest += `  - name: ${command}\n    summary: SiteKit ${command}\n    entry: ${command}.kujo\n    safe: ${command === 'status'}\n    writes_files: ${command !== 'status'}\n    runs_processes: true\n    requires_network: ${command === 'upgrade'}\n`;
+  for (const command of ['init', 'status', 'upgrade', 'rollback', 'recover', 'components']) {
+    const readOnly = ['status', 'components'].includes(command);
+    manifest += `  - name: ${command}\n    summary: SiteKit ${command}\n    entry: ${command}.kujo\n    safe: ${readOnly}\n    writes_files: ${!readOnly}\n    runs_processes: true\n    requires_network: ${command === 'upgrade'}\n`;
     const script = `argv := ["node", ".kujo/packs/sitekit/cli/bin/sitekit.cjs", "${command}", "--kujo"]\nincoming := args()\nif len(incoming) == 2 && incoming[1] == "--" { incoming = [] }\nfor arg in incoming { argv = push(argv, arg) }\nlet result := spawn_process(argv, {"timeout_ms": 25000})\nif result.timed_out || result.stdout_truncated || trim(result.stdout) == "" {\n    print(to_json(${JSON.stringify(report(command, null, new Error("SiteKit subprocess failed or timed out; run sitekit status/recover directly")))}))\n} else { print(result.stdout) }\n`;
     fs.writeFileSync(path.join(dest, command + '.kujo'), script, { flag: 'wx' });
   }

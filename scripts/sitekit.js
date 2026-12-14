@@ -95,6 +95,9 @@ The optional \`compat/bzby.css\` palette requires an explicit consumer opt-in. S
     },
     files: Object.fromEntries(files.map((file) => [file, hash(fs.readFileSync(path.join(dist, file)))])),
   };
+  fs.copyFileSync(path.join(root, 'docs/sitekit-gap-closure/component-manifest.json'), path.join(dist, 'component-manifest.json'));
+  manifest.entrypoints.components = 'component-manifest.json';
+  manifest.files['component-manifest.json'] = hash(fs.readFileSync(path.join(dist, 'component-manifest.json')));
   fs.writeFileSync(path.join(dist, 'sitekit-manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
   console.log('generated dist/sitekit.css and dist/sitekit.js');
 }

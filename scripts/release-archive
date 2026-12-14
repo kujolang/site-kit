@@ -22,6 +22,7 @@ const payload = [
   'dist/icons/README.md',
   'dist/README.md',
   'dist/sitekit-manifest.json',
+  'dist/component-manifest.json',
   'dist/sitekit.css',
   'dist/sitekit.js',
   'dist/fonts/DepartureMono-LICENSE.txt',

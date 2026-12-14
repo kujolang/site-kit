@@ -141,6 +141,31 @@ test('CLI errors are machine readable and optional pack invokes shared engine', 
     assert.match(human, /SiteKit|sitekit/);
   }
 });
+test('component discovery reads local metadata and forwards through the Kujo adapter', t => {
+  const { root } = fixture(t);
+  const components = [
+    { slug: 'keycap', name: 'Keycap', category: 'Foundations', description: 'Keyboard notation', classification: 'static-primitive', examples: [{ html: '<kbd>Esc</kbd>' }], dependencies: [] },
+    { slug: 'palette', name: 'Palette', category: 'Navigation', description: 'Keyboard command search', classification: 'stateful-widget', examples: [], dependencies: ['sk-modal'] },
+    { slug: 'legacy', name: 'Legacy', category: 'Navigation', description: 'Older component', examples: [], dependencies: [] },
+  ];
+  fs.writeFileSync(path.join(root, 'component-manifest.json'), JSON.stringify({ schemaVersion: 2, libraryVersion: '1.2.0', components }));
+  const invoke = (...args) => JSON.parse(execFileSync(process.execPath, [cli, 'components', ...args, '--json'], { cwd: root, encoding: 'utf8' }));
+  assert.equal(invoke('list').count, 3);
+  assert.deepEqual(invoke('list', '--category', 'navigation', '--requires-js').components.map(({ slug }) => slug), ['palette']);
+  assert.deepEqual(invoke('search', 'keyboard', '--static-only').components.map(({ slug }) => slug), ['keycap']);
+  assert.equal(invoke('example', 'keycap').examples[0].html, '<kbd>Esc</kbd>');
+  assert.deepEqual(invoke('dependencies', 'palette').dependencies, ['sk-modal']);
+  assert.equal(invoke('show', 'legacy').component.slug, 'legacy');
+  const unknown = spawnSync(process.execPath, [cli, 'components', 'show', '../outside', '--json'], { cwd: root, encoding: 'utf8' });
+  assert.equal(unknown.status, 1);
+  assert.match(JSON.parse(unknown.stdout).error, /Unknown SiteKit component/);
+  execFileSync(process.execPath, [cli, 'kujo', 'install'], { cwd: root });
+  if (process.env.KUJO) {
+    const report = JSON.parse(execFileSync(process.env.KUJO, ['sitekit', 'components', 'list', '--json'], { cwd: root, encoding: 'utf8' }));
+    assert.equal(report.status, 'pass');
+    assert.equal(JSON.parse(report.checks[0].observed).count, 3);
+  }
+});
 test('concurrent recovery after process exit restores the absent target exactly once', async t => {
   const { root } = fixture(t); engine.init(root);
   const candidate = payload('1.2.0');

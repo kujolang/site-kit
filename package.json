@@ -16,6 +16,7 @@
   "exports": {
     "./sitekit.css": "./dist/sitekit.css",
     "./sitekit.js": "./dist/sitekit.js",
+    "./component-manifest.json": "./dist/component-manifest.json",
     "./fonts/*": "./dist/fonts/*",
     "./package.json": "./package.json",
     "./icons/*": "./dist/icons/*",
