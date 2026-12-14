@@ -397,7 +397,7 @@
       "identifier": "collapsible",
       "name": "Collapsible",
       "category": "Feedback",
-      "classification": "progressively-enhanced",
+      "classification": "static-primitive",
       "wave": 1,
       "proposedDependencies": [],
       "assignedImplementationAgent": "wave-1-shell",

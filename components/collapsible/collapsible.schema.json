@@ -3,7 +3,7 @@
   "name": "Collapsible",
   "description": "A native disclosure for showing and hiding one independent section of content.",
   "category": "Feedback",
-  "classification": "progressively-enhanced",
+  "classification": "static-primitive",
   "accessibility": {
     "semantics": "Use native details and summary together. The browser exposes the disclosure state.",
     "keyboard": "Interactive summary: use Enter or Space to toggle, then Tab to reach links or controls in the open content.",

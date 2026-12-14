@@ -2906,7 +2906,7 @@
       "name": "Collapsible",
       "category": "Feedback",
       "description": "A native disclosure for showing and hiding one independent section of content.",
-      "classification": "progressively-enhanced",
+      "classification": "static-primitive",
       "version": "1.2.0",
       "guidance": {
         "use": "Offer optional content behind one independent, native disclosure.",
@@ -2920,7 +2920,7 @@
         "examples": "components/collapsible/examples.json"
       },
       "sourceHashes": {
-        "components/collapsible/collapsible.schema.json": "05e492ce70d633e321a1a63a384ff8a06f12d699fafb8a846e153358263fc6d3",
+        "components/collapsible/collapsible.schema.json": "22e3e86b970a23cb688fa25e6c73b547485ae0975de13b36d701da4d6fa35c3f",
         "components/collapsible/collapsible.html": "bd50308d1b076b53c3f53167d89948192e54ecf96e0252c3e6ef00241bc6e230",
         "components/collapsible/collapsible.css": "1d23da3d1142e728adb0dd2b3ed682364a8861bf8550b295b867fdd701fafe7c",
         "components/collapsible/collapsible.md": "a3d0baa20758b6a1a91a5cc8d01b61d98029444fd2aa28962829fdc95acda0dd",
