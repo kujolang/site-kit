@@ -1,6 +1,6 @@
 # Initiative progress
 
-Generated from [tracker.json](tracker.json) by `render-progress.cjs`.
+Generated from [tracker.json](tracker.json) by `render-progress.cjs`. See the [prospective acceptance scenarios](acceptance-scenarios.json) for component-specific checks.
 
 | Status | Components |
 | --- | ---: |

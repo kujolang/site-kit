@@ -1,0 +1,430 @@
+{
+  "kind": "prospective-acceptance-scenarios",
+  "evidenceStatus": "These are proposed test cases. No execution or acceptance is implied.",
+  "baselineCommit": "5071639871d2dd8c198067125b753e0ab7fc98ac",
+  "components": {
+    "resizable-panel": [
+      "Resize horizontal and vertical splits by pointer, touch, and arrow keys. Assert separator name, orientation, and current value.",
+      "Enforce both sibling size bounds; collapse and reset to the authored dimensions.",
+      "Resize a nested group while a sibling instance stays unchanged. Reload opt-in persistence and verify no storage when omitted.",
+      "Disable JavaScript and narrow the page; verify all panel content stacks and remains reachable."
+    ],
+    "sidebar": [
+      "Toggle expanded and icon rail modes by keyboard; measure released shell width and preserve link names and active marker.",
+      "Expand nested groups and verify visible headers, footer, badges, and unique navigation labels.",
+      "At mobile width, use the Drawer opener, Escape and focus restoration; disable its script and follow the inline links.",
+      "Reload with a stored compact preference and deny storage access; verify component still operates."
+    ],
+    "app-shell": [
+      "Render top navigation, main, primary and secondary regions, footer and Status Bar with exactly one page main landmark.",
+      "Check source order and skip-link focus at desktop and narrow widths; omit any optional region without leaving a blank track.",
+      "Scroll each bounded desktop region while other positions and footer remain stable; verify single-page scroll on narrow/short screens."
+    ],
+    "toolbar": [
+      "Tab enters a labeled toolbar once; arrows traverse applicable controls and skip disabled actions; Tab leaves.",
+      "Activate icon, toggle and overflow actions and observe names, pressed states and restored focus.",
+      "Narrow the toolbar; verify accessible wrapping or overflow with all enabled actions reachable."
+    ],
+    "button-group": [
+      "Verify attached horizontal and vertical actions, mixed variants, enabled keyboard order and disabled controls.",
+      "Run the split action with and without the enhancement; use the primary action and reach the alternate action after disposal.",
+      "Narrow or enlarge text; verify wrapping and an unobscured focus ring at shared borders."
+    ],
+    "aspect-ratio": [
+      "Measure default, preset and custom ratios at several widths for image, video and embed fixtures.",
+      "Verify contain and cover behavior, intrinsic size fallback and meaningful image alternatives or embed titles."
+    ],
+    "scroll-area": [
+      "Use keyboard to scroll vertical, horizontal and both-axis regions; verify names and no trapped focus.",
+      "Check overflow indicators appear only when applicable and disappear when content fits; disable enhancement and use native scrollbars.",
+      "Scroll with sticky content and focus the first/last descendant without obscuring the focused element."
+    ],
+    "collapsible": [
+      "Use Enter, Space and pointer to toggle a named native disclosure without JavaScript; verify closed content is not tabbable.",
+      "Set open state externally and observe native state/events; preserve separate and nested instances.",
+      "Close while focus is inside, restore focus to summary, and verify equivalent states with reduced motion."
+    ],
+    "avatar-group": [
+      "Render overlapping, stacked, compact and default layouts while preserving member names and readable focus.",
+      "Set an authored overflow count, expand optional member details and verify members and count match fixture data.",
+      "Exercise empty and long-name fixtures at narrow widths and check no clipping of meaningful names."
+    ],
+    "kbd": [
+      "Render native kbd for single keys, combinations and sequences with understandable separators.",
+      "Provide Windows/Linux and macOS notation for the same action and verify readable order when text wraps or changes direction."
+    ],
+    "otp-input": [
+      "Enter, paste and edit numeric and alphanumeric codes of configured lengths; verify keyboard movement and invalid input feedback.",
+      "Use a named input with one-time-code autocomplete and one serialized form value; verify disabled and no-JavaScript handling."
+    ],
+    "tag-input": [
+      "Create, edit and remove tags using keyboard and pointer; reorder when enabled and verify serialized order.",
+      "Reject duplicates, invalid text and additions beyond the limit without losing focus or current values.",
+      "Select a suggestion, test empty results and verify independent instances and native form submission."
+    ],
+    "transfer-list": [
+      "Search and select in both collections; transfer individually and in bulk by keyboard; verify counts, ordering and selected values.",
+      "Check disabled items never move, empty states render correctly, and limits or blocked transfers leave both lists consistent."
+    ],
+    "multi-select": [
+      "Search options across named groups and use keyboard to select, remove and clear items.",
+      "Select all within the documented scope, enforce selection limits and verify disabled options remain unchanged.",
+      "Verify native multiple-value submission and preserve selected values on filtering and external updates."
+    ],
+    "password-input": [
+      "Show and hide a named password without losing value or cursor; verify masking resets as documented.",
+      "Check native password autocomplete and paste; confirm optional strength, requirements and validation work without exposing the value in events."
+    ],
+    "time-picker": [
+      "Choose times with min/max and step constraints, including boundaries and off-step input.",
+      "Verify native fallback value and intended 12-hour/24-hour presentation across representative locales and pointer/keyboard input."
+    ],
+    "date-range-picker": [
+      "Choose start/end via native inputs and calendar; highlight range consistently and validate end-before-start.",
+      "Apply presets and disabled days across month/year boundaries; verify locale labels and no-JavaScript field submission."
+    ],
+    "range-slider": [
+      "Adjust both handles independently with pointer and keyboard, respecting ordering, endpoints and step.",
+      "Edit the equivalent numeric controls and verify values, labels, and submitted minimum/maximum stay synchronized."
+    ],
+    "masked-input": [
+      "Type, replace, paste and delete in the middle of a formatted string; verify caret position around separators.",
+      "Use IME composition and locale-specific masks; verify raw submission and rejected input without silent corruption."
+    ],
+    "currency-input": [
+      "Enter currencies in locales with different group and decimal separators and test negative-value policy.",
+      "Serialize exact decimal strings at configured precision, including large amounts and rounding boundaries, and retain native form access."
+    ],
+    "line-chart": [
+      "Render multiple time series with negative values and missing intervals; gaps must remain visually distinct from zero.",
+      "Verify formatted axes, legend, data alternative and optional point details by keyboard and pointer."
+    ],
+    "bar-chart": [
+      "Compare horizontal, vertical, grouped, stacked and proportional geometry against known fixtures including negative series.",
+      "Verify accessible values, series labels, formatting and empty/all-zero handling without invalid SVG geometry."
+    ],
+    "donut-chart": [
+      "Verify segment ratios and center total against data; check pie variant and empty/all-zero behavior.",
+      "Reach segment detail with keyboard and ensure legend, labels and data alternative communicate values without relying on color."
+    ],
+    "heatmap": [
+      "Render known matrix scales and distinguish zero, missing and extreme values visually and textually.",
+      "Reach individual cell values and headings by keyboard or the accessible data alternative; verify dense data remains bounded and readable."
+    ],
+    "area-chart": [
+      "Verify filled geometry and baseline with positive, negative, missing and multiple series in stacked and independent modes.",
+      "Ensure formatting, legend and data table expose same data at narrow width and without motion."
+    ],
+    "gauge-chart": [
+      "Render below-range, at-boundary, above-range and missing values with the documented clamping policy.",
+      "Verify threshold meaning, current value and configurable units remain available as text without color."
+    ],
+    "sparkline": [
+      "Render a small trend within a table and card with negative/missing values and no loss of nearby content.",
+      "Expose concise trend and data text equivalent, and verify empty data and small viewport behavior."
+    ],
+    "metric-card": [
+      "Verify unit, comparison period and timestamp/description are present; distinguish neutral, favorable and unfavorable changes.",
+      "Render optional Sparkline, no-sparkline, missing metric and negative change fixtures with readable labels."
+    ],
+    "scatter-plot": [
+      "Plot paired numeric data on correctly labeled axes and test multiple series and explicit outliers.",
+      "Use keyboard to inspect or read exact values through an accessible alternative; verify missing inputs do not distort scaling."
+    ],
+    "treemap": [
+      "Test hierarchy with known weights and compare child proportions and parent containment.",
+      "Verify labels, nested categories and accessible hierarchy; handle zero or missing weights and large input within documented limits."
+    ],
+    "data-table": [
+      "Sort, filter, change pages and columns; preserve semantic scoped headers, alignment, focus, and sticky behavior.",
+      "Select rows, execute a test bulk action, expand a row and verify selection state across pagination.",
+      "For external data, emit requested state without rewriting consumer data; cover loading, empty, error and stale responses."
+    ],
+    "kanban-board": [
+      "Move a card by pointer drag, keyboard and explicit move control, producing equivalent events and counts.",
+      "Move cards between empty/occupied columns and reject unavailable moves without losing focus.",
+      "Use multiple boards and verify state changes remain local unless the consumer records them."
+    ],
+    "filter-builder": [
+      "Create and edit nested groups with AND/OR and validate field/operator/value compatibility.",
+      "Serialize and round-trip a tree; submit invalid group depth or incompatible operands and confirm bounded, descriptive errors.",
+      "Treat expressions as data; verify no code execution and no automatic evaluation against consumer data."
+    ],
+    "data-list": [
+      "Render grouped description-list records, actions and empty values with semantic terms/descriptions.",
+      "Switch responsive orientation and verify long values and actions wrap without clipping or changing reading order."
+    ],
+    "timeline": [
+      "Render events of mixed status with machine-readable timestamps and documented ordering.",
+      "Expand details by keyboard, distinguish completed/current/unknown events, and retain chronological context for sparse dates."
+    ],
+    "activity-feed": [
+      "Render actor/action/object, timestamps and related links; verify visible grouping and human-readable text.",
+      "Filter activities without disturbing surrounding state; verify empty and long history presentations."
+    ],
+    "sortable-list": [
+      "Reorder by drag, keyboard and explicit movement controls and compare resulting order/events.",
+      "Verify focus stays with moved items, endpoints disallow invalid movement, and separate lists do not share state."
+    ],
+    "virtual-list": [
+      "Scroll a large collection and verify render-window and overscan limits, stable position and reachable interaction targets.",
+      "Change data near the viewport and preserve the anchored item where documented; verify a complete accessible alternative is available."
+    ],
+    "property-grid": [
+      "Edit text, number, toggles, selections and colors within expandable categories; validate and export typed values.",
+      "Reject invalid edits, keep read-only fields noneditable, and preserve focus and state when collapsing/reopening groups."
+    ],
+    "tree-grid": [
+      "Navigate expandable hierarchy with documented keys and verify multi-column row, hierarchy and selection semantics.",
+      "Expand/collapse a branch containing focus or selected descendants; verify deterministic focus recovery and empty tree handling."
+    ],
+    "command-palette": [
+      "Activate using documented shortcut or ordinary opener; search across groups and choose a command by keyboard.",
+      "Test provider loading, empty, stale results and recents; confirm dismissal restores focus and state remains instance-scoped."
+    ],
+    "mega-menu": [
+      "Open named sections with native disclosure controls and reach descriptive, grouped and featured links by keyboard.",
+      "Verify narrow layout stacks panels and no-JavaScript navigation remains functional with ordinary link semantics."
+    ],
+    "workspace-tabs": [
+      "Open, select, close, reorder and pin documents; update active panel and focus deterministically.",
+      "Distinguish dirty tabs and overflow using text and keyboard cues; verify close policy remains consumer-owned.",
+      "Exercise repeated close/reopen, disabled actions and several independent workspaces."
+    ],
+    "context-menu": [
+      "Invoke via context click and keyboard; navigate nested groups and disabled items and restore focus on dismissal.",
+      "Open near each viewport edge and after scroll/resize; verify menu positioning remains within viewport and events identify target."
+    ],
+    "menubar": [
+      "Move between top-level application menus and navigate submenus using documented keys; test Escape and disabled actions.",
+      "Verify shortcut annotations, grouped actions, selection and focus restoration without overriding unrelated browser shortcuts."
+    ],
+    "bottom-navigation": [
+      "Render visible labels, decorative icons, meaningful counters and active destination in narrow widths.",
+      "Verify direct navigation by keyboard and pointer, safe-area padding and sticky mode without covering focused page content."
+    ],
+    "table-of-contents": [
+      "Follow nested fragment links by keyboard; verify correct heading destinations and no-JavaScript operation.",
+      "At desktop, verify sticky placement does not hide destinations; at mobile verify inline usability and length bounds.",
+      "When tracking is enabled, scroll, follow an anchor and go back; update only the intended current-location marker."
+    ],
+    "page-header": [
+      "Render title, description, breadcrumb, metadata and contextual actions with correct heading level.",
+      "Check narrow wrapping, large text and optional empty slots while retaining action order and focus visibility."
+    ],
+    "status-bar": [
+      "Render connectivity, environment and task state with text equivalents and optional links/actions.",
+      "Change asynchronous status once and verify a concise announcement; repeated irrelevant changes should not flood announcements."
+    ],
+    "wizard": [
+      "Move back/next through valid stages, with invalid fields identified and focused; test conditional inclusion and step numbering.",
+      "Review entered values and submit via consumer callback; verify pending and error states preserve values and prevent double-submit.",
+      "Verify Progress Indicator and Form integration and no accidental state loss after alternate-path navigation."
+    ],
+    "case-study-card": [
+      "Render client, challenge, solution, result and industry fields with optional imagery and real destination.",
+      "Verify long copy, optional fields and accessible visual/text outcomes at narrow and wide widths."
+    ],
+    "before-after": [
+      "Adjust horizontal and vertical dividers via keyboard, touch and pointer; retain labels and visible focus.",
+      "Disable enhancement and verify both separately captioned images remain visible and equivalent."
+    ],
+    "calculator-panel": [
+      "Enter values and verify known results, assumptions and breakdowns; identify invalid/out-of-bounds inputs.",
+      "Trigger calculation through a registered consumer function or declarative rule and reject executable strings.",
+      "Change values rapidly and verify bounded announcements, no stale results and no network dependency."
+    ],
+    "service-card": [
+      "Render with and without icon, image and price; preserve benefits, heading and accessible conversion link in all layouts.",
+      "Verify pricing qualifiers and long text wrap and check real CTA focus and navigation."
+    ],
+    "process-steps": [
+      "Render sequential steps with optional icons, links and descriptions in horizontal and vertical layouts.",
+      "Verify reading order, native list semantics, and narrow layout with long or omitted content."
+    ],
+    "comparison-matrix": [
+      "Render groups, text and availability values for multiple options with captioned table and scoped headers.",
+      "At narrow width, preserve comparison meaning and keyboard access; distinguish availability without reliance on color."
+    ],
+    "pricing-calculator": [
+      "Change quantity, period, add-ons, tiers and discounts and compare line items and totals to exact-decimal fixtures.",
+      "Compose Currency Input and Calculator Panel and check invalid choices, unavailable pricing and estimates remaining non-authoritative."
+    ],
+    "countdown": [
+      "Compare two fixed timestamps with injected clock and zone fixtures; verify correct remaining units at boundary.",
+      "When expired, render the documented outcome without resetting; no-JavaScript fallback states the real deadline."
+    ],
+    "business-hours": [
+      "Test ordinary, split and overnight hours in the named time zone across date boundaries.",
+      "Test holidays and special-hour precedence, display a truthful open/closed/unknown state and retain the static schedule."
+    ],
+    "location-card": [
+      "Render semantic address and optional contact, accessibility details, map and directions with safe links.",
+      "Omit map and optional fields without layout gaps; verify local preview and no dependence on a mapping service."
+    ],
+    "lightbox": [
+      "Open a linked image/video, navigate with buttons and keyboard, dismiss with Escape and restore opener focus.",
+      "Verify captions, zoom bounds when enabled, and ordinary direct-media links when the module is unavailable."
+    ],
+    "media-gallery": [
+      "Render correctly captioned responsive images/videos in supported layouts and filter by category if enabled.",
+      "Verify accessible reading order, empty filter state and Lightbox or native media fallback without external requests."
+    ],
+    "audio-player": [
+      "Play/pause, seek and change volume/speed using native or enhanced controls with a local audio fixture.",
+      "Verify total/current time, transcript access, no-JavaScript controls and unloaded/error behavior."
+    ],
+    "article-card": [
+      "Render headline, excerpt, category, publication time, author, reading time and optional image with descriptive alternative.",
+      "Open the correct article and test missing fields and lengthy text in a narrow card."
+    ],
+    "author-bio": [
+      "Render credited author, credentials, avatar, biography and safe website/social links.",
+      "Verify long and missing bios, explicit avatar naming and keyboard access to all destinations."
+    ],
+    "article-metadata": [
+      "Render distinct machine-readable published and updated times with named authors and categories.",
+      "Check optional reading time and editorial status at narrow width and across locale formats."
+    ],
+    "footnotes": [
+      "Follow numbered citations to definitions, then return to the exact originating reference.",
+      "Verify repeated references, unique instance IDs and readable labels with JavaScript disabled."
+    ],
+    "share-bar": [
+      "Exercise native share success, cancellation and fallback, and copy URL with explicit success/denial feedback.",
+      "Verify regular share links remain available without permission, tracking scripts, or library code."
+    ],
+    "changelog": [
+      "Render dated versions and categorized changes in intended order with related links.",
+      "Filter when enabled, announce empty results and verify all entries remain readable without JavaScript."
+    ],
+    "block-editor": [
+      "Register trusted block types and insert, remove, duplicate and reorder blocks with keyboard and pointer.",
+      "Edit supported settings and Rich Text content, undo/redo structural edits, validate and round-trip typed serialization.",
+      "Verify read-only preview and unknown/malformed types remain bounded and inert; no application code is inferred from content."
+    ],
+    "shopping-cart": [
+      "Change quantities/remove rows, show discounts and subtotal from consumer state, and handle empty and pending cases.",
+      "Exercise inline/Drawer presentation and verify duplicate checkout actions cannot imply order completion without callback."
+    ],
+    "product-detail": [
+      "Render images, description, price, variant availability and quantity with accessible actions.",
+      "Change variant and verify display and payload reflect available combinations; blocked purchase remains non-authoritative."
+    ],
+    "order-tracking": [
+      "Render chronological parcel milestones, carrier, tracking and estimate with distinct delivered, pending and exception textual states.",
+      "Verify safe outbound links and unknown delivery dates or multi-shipment fixtures remain understandable."
+    ],
+    "variant-selector": [
+      "Choose size/color/material using native controls and verify valid and unavailable combinations.",
+      "Ensure swatches have text names and availability states; reject invalid selection or update according to documented policy."
+    ],
+    "price-display": [
+      "Render regular, sale, range, unit and subscription prices in representative localized currencies.",
+      "Expose current/previous discount meaning without relying on strike-through or color and preserve exact authored amounts."
+    ],
+    "coupon-input": [
+      "Apply/remove a code through a consumer handler; verify pending, applied and rejection feedback and stale request handling.",
+      "Confirm input is usable by keyboard and no code changes authoritative subtotal until a result is supplied."
+    ],
+    "address-form": [
+      "Render different country address fields and order with shipping/billing autocomplete tokens.",
+      "Submit valid non-US and optional-line fixtures; show accessible errors without requiring universal state/ZIP formats."
+    ],
+    "payment-method": [
+      "Render masked instruments, expiry metadata, provider choice and optional hosted input slot.",
+      "Verify source, DOM and events never collect raw card data; disabled/unavailable or missing instruments have truthful states."
+    ],
+    "order-history": [
+      "Render distinct dates, statuses, totals, invoice links and actions for previous orders.",
+      "Verify responsive table fallback and empty/error state; invoices and actions identify their order."
+    ],
+    "subscription-manager": [
+      "Display current plan, renewal, interval and usage plus configured plan-change/cancel actions.",
+      "Verify request/pending/canceled states and that UI actions never change authoritative subscription without consumer data."
+    ],
+    "calendar": [
+      "Navigate month, week, day and agenda views by keyboard; select dates and verify navigation or agenda fallback.",
+      "Render all-day and timed events in locale/time zone including daylight-saving boundaries; compare to agenda alternative.",
+      "Check overlapping events and narrow width without hiding time, title or actions."
+    ],
+    "appointment-scheduler": [
+      "Render only supplied valid slots and display timezone, duration and a matching summary.",
+      "Select a slot and submit a booking request; verify pending/rejected or newly unavailable slots never display an unconfirmed booking."
+    ],
+    "comment-thread": [
+      "Render nested authors, timestamps, mentions and replies; test keyboard editing and resolved presentation.",
+      "Verify consumer-owned navigation/actions and limit recursion or display volume with deeply nested input."
+    ],
+    "gantt-chart": [
+      "Plot known date spans, milestones, dependencies and progress against a defined scale.",
+      "Check time zone/year boundaries, dependency references and an accessible task list with identical dates and status."
+    ],
+    "notification-center": [
+      "Filter categories or unread state; mark one/all as read and verify counts and accessible timestamps.",
+      "Retain notifications and state through consumer refresh; check empty and failure states without discarding unread items."
+    ],
+    "message-thread": [
+      "Render chronological messages with grouped authors, local attachments, dates and delivery states.",
+      "Append a streaming update while scrolled away from the end and verify no focus/scroll jump or loss of message."
+    ],
+    "message-composer": [
+      "Type multiline content, add/remove attachments and choose a mention; test send shortcut and ordinary action.",
+      "Verify drafts, pending, errors and empty-input handling with exactly one consumer send event per activation."
+    ],
+    "presence-indicator": [
+      "Render online, offline, away, busy and unknown with distinct accessible labels and non-color cues.",
+      "Change state while icon-only and in forced colors; check assistive equivalents and safe unknown fallback."
+    ],
+    "mention-picker": [
+      "Search consumer-supplied entities with the documented trigger and keyboard behavior; test loading/no results.",
+      "Insert the selected entity into the bookmarked range without deleting neighboring text and ignore late or incompatible results."
+    ],
+    "permission-matrix": [
+      "Render roles and capabilities with inherited, explicit, indeterminate, readonly and editable controls.",
+      "Attempt an edit and emit only a proposal; verify rendered state never grants authorization and externally managed roles stay authoritative."
+    ],
+    "diff-viewer": [
+      "Display additions, deletions, context and line numbers in unified and side-by-side modes with narrow fallback.",
+      "Expand context and copy exact source while blank lines, Unicode and whitespace mode remain faithful.",
+      "Render untrusted diff text literally and expose accessible change descriptions."
+    ],
+    "log-viewer": [
+      "Render timestamp, severity, source and expandable details; apply combined search and filter on bounded records.",
+      "Append streaming records with follow-tail off/on and verify scroll/focus policy.",
+      "Render HTML-like content as plain text and honor visible record or byte limits."
+    ],
+    "workflow-graph": [
+      "Render bounded directed dependencies, branches and execution states, and verify zoom/viewport with a textual equivalent.",
+      "Handle cycles, missing edges and extreme node counts using documented behavior without executing any workflow."
+    ],
+    "terminal-viewer": [
+      "Render command and read-only output separately with exact copied text, bounded scrolling and streaming updates.",
+      "Accept documented ANSI colors and treat unsupported controls, markup and embedded URL sequences as inert text."
+    ],
+    "json-viewer": [
+      "Expand typed object and array nodes, find keys, and copy selected values with stable representation.",
+      "Verify depth and node limits and malformed or large input handling; rendering never executes embedded content or treats it as trusted HTML."
+    ],
+    "agent-card": [
+      "Render identity, role, provider/model, capabilities, workload, metrics and consumer-supplied status.",
+      "Verify optional fields and unknown/offline state are truthful; contextual actions emit intent only."
+    ],
+    "execution-trace": [
+      "Render nested span hierarchy and timeline from known parent IDs, durations and provenance.",
+      "Display inputs, outputs and errors safely and handle missing/unknown/incomplete information without inventing a successful state."
+    ],
+    "approval-panel": [
+      "Display proposed effects, scopes, supporting evidence and decision history; activate approval or rejection only via explicit authorized consumer flow.",
+      "Verify pending actions are not duplicated, unknown authority prevents success, and opening/closing never auto-approves."
+    ],
+    "evidence-receipt": [
+      "Render identifier, algorithm/hash, provenance, timestamps, artifact references and optional export.",
+      "Check verified, unverified, failed and unknown states; merely providing a hash must never imply verified integrity."
+    ],
+    "verification-gate": [
+      "Render passed, failed, pending, running, skipped, blocked and unknown checks with evidence links and blockers.",
+      "Supply missing or unresolved required checks and verify overall success is fail-closed unless explicit valid consumer policy permits it."
+    ]
+  }
+}

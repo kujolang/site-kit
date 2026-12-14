@@ -2,6 +2,8 @@
 
 ## Per component
 
+Use the [prospective scenario inventory](acceptance-scenarios.json) for the behavior and state checks applicable to each identifier. Record observed results separately in the tracker.
+
 - Validate the schema, canonical identifier, props, required fields, configuration defaults, examples and variants. Source files and generated records agree.
 - Provide semantic HTML, documented keyboard behavior, token-based CSS, and representative default, empty, invalid, busy, disabled, and long-content fixtures where relevant.
 - Verify touch and keyboard operation, native focus, correct names and states, accessible errors, and no competing listeners across repeated initialization, nested roots, and multiple instances.
