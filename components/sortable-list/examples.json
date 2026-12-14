@@ -1,0 +1,10 @@
+[
+  {
+    "id": "sortable-list-example",
+    "name": "Review sequence",
+    "props": {
+      "label": "Review sequence"
+    },
+    "htmlFile": "example.html"
+  }
+]

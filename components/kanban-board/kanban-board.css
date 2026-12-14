@@ -1,0 +1,53 @@
+@layer components {
+  .sk-kanban-board {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .sk-kanban-board__columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sk-breakpoint-sm) / 2), 1fr));
+    gap: var(--sk-space-3);
+  }
+
+  .sk-kanban-board__lane {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    padding: var(--sk-space-3);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    background: var(--sk-surface-subtle);
+  }
+
+  .sk-kanban-board__lane header,
+  .sk-kanban-board__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--sk-space-2);
+  }
+
+  .sk-kanban-board__lane header {
+    justify-content: space-between;
+  }
+
+  .sk-kanban-board__cards {
+    display: grid;
+    align-content: start;
+    flex: 1;
+    min-block-size: var(--sk-size-control-lg);
+    gap: var(--sk-space-3);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .sk-kanban-board__lane [data-sk-reorder-empty] {
+    margin-block: var(--sk-space-2) 0;
+  }
+
+  .sk-kanban-board button:focus-visible {
+    outline: var(--sk-focus-width) solid var(--sk-focus-ring);
+    outline-offset: var(--sk-focus-offset);
+  }
+}

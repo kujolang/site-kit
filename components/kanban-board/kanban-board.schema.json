@@ -1,0 +1,97 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Kanban Board",
+  "category": "Data Display",
+  "classification": "advanced-optional-module",
+  "description": "A workflow board with named lanes, counts, and optional pointer and keyboard movement.",
+  "optionalModuleOwner": "sortable-list",
+  "props": {
+    "label": "string required"
+  },
+  "requiredFields": [
+    "label"
+  ],
+  "variants": [],
+  "slots": [
+    "columns",
+    "cards",
+    "controls",
+    "status"
+  ],
+  "tokenDependencies": [
+    "space.2",
+    "space.3",
+    "breakpoint.sm",
+    "size.control.lg",
+    "border.1",
+    "border.default",
+    "surface.subtle",
+    "focus.width",
+    "focus.offset",
+    "focus.ring"
+  ],
+  "accessibility": {
+    "semantics": "Use named native lists, an explicit section name, and real movement buttons.",
+    "keyboard": "Alt with arrows moves a focused handle. Explicit buttons provide an equivalent movement path.",
+    "focus": "Return focus to the moved item and announce the new position through the status region.",
+    "notes": [
+      "Drag is one way to move an item. Keep explicit button alternatives visible.",
+      "Provide an authored native list fallback and name every control."
+    ]
+  },
+  "responsive": {
+    "strategy": "Columns wrap and then stack. Each column is a named section in DOM reading order.",
+    "breakpoints": []
+  },
+  "examples": [
+    {
+      "id": "kanban-board-example",
+      "name": "Publishing workflow",
+      "props": {
+        "label": "Publishing board"
+      },
+      "htmlFile": "example.html"
+    }
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-kanban-board",
+        "html": "Use aria-label or aria-labelledby to name the root."
+      },
+      "stateOwner": "consumer",
+      "example": "Publishing board"
+    }
+  },
+  "variantContracts": {},
+  "slotContracts": {
+    "columns": {
+      "owner": "consumer",
+      "content": "Named workflow sections with unique list IDs, optional counts and empty copy.",
+      "example": "example.html"
+    },
+    "cards": {
+      "owner": "consumer",
+      "content": "Native list items with globally unique card IDs and semantic content.",
+      "example": "example.html"
+    },
+    "controls": {
+      "owner": "consumer",
+      "content": "A handle and labeled vertical or column movement actions.",
+      "example": "example.html"
+    },
+    "status": {
+      "owner": "consumer",
+      "content": "A polite status for completed moves.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Represent work items in configurable workflow lanes.",
+    "avoid": "Use Sortable List for a single list or Data Table for sortable field comparisons."
+  }
+}

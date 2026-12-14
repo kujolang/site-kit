@@ -1,0 +1,10 @@
+[
+  {
+    "id": "kanban-board-example",
+    "name": "Publishing workflow",
+    "props": {
+      "label": "Publishing board"
+    },
+    "htmlFile": "example.html"
+  }
+]

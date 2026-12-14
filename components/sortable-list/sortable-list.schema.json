@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Sortable List",
+  "category": "Data Display",
+  "classification": "advanced-optional-module",
+  "description": "An ordered collection with opt-in drag, keyboard and explicit movement controls.",
+  "props": {
+    "label": "string required"
+  },
+  "requiredFields": [
+    "label"
+  ],
+  "variants": [],
+  "slots": [
+    "items",
+    "controls",
+    "status"
+  ],
+  "tokenDependencies": [
+    "space.2",
+    "space.3",
+    "space.6",
+    "border.1",
+    "border.2",
+    "border.default",
+    "surface.card",
+    "focus.width",
+    "focus.offset",
+    "focus.ring"
+  ],
+  "accessibility": {
+    "semantics": "Use named native lists, an explicit section name, and real movement buttons.",
+    "keyboard": "Alt with arrows moves a focused handle. Explicit buttons provide an equivalent movement path.",
+    "focus": "Return focus to the moved item and announce the new position through the status region.",
+    "notes": [
+      "Drag is one way to move an item. Keep explicit button alternatives visible.",
+      "Provide an authored native list fallback and name every control."
+    ]
+  },
+  "responsive": {
+    "strategy": "The ordered list and controls wrap in document order.",
+    "breakpoints": []
+  },
+  "examples": [
+    {
+      "id": "sortable-list-example",
+      "name": "Review sequence",
+      "props": {
+        "label": "Review sequence"
+      },
+      "htmlFile": "example.html"
+    }
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-sortable-list",
+        "html": "Use aria-label or aria-labelledby to name the root."
+      },
+      "stateOwner": "consumer",
+      "example": "Review sequence"
+    }
+  },
+  "variantContracts": {},
+  "slotContracts": {
+    "items": {
+      "owner": "consumer",
+      "content": "A native ordered list with stable item IDs and optional readable names.",
+      "example": "example.html"
+    },
+    "controls": {
+      "owner": "consumer",
+      "content": "A Move handle and labeled Up or Down controls for each item.",
+      "example": "example.html"
+    },
+    "status": {
+      "owner": "consumer",
+      "content": "A polite status for completed moves.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Let people set the sequence of a native list.",
+    "avoid": "Use a simple list for read-only content and Kanban Board for multiple workflow lanes."
+  }
+}

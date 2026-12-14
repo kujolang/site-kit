@@ -1,0 +1,56 @@
+@layer components {
+  .sk-sortable-list {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .sk-sortable-list__items {
+    display: grid;
+    gap: var(--sk-space-3);
+    margin-block: 0 var(--sk-space-3);
+    padding-inline-start: var(--sk-space-6);
+  }
+
+  .sk-sortable-list [data-sk-reorder-item] {
+    padding: var(--sk-space-3);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    background: var(--sk-surface-card);
+  }
+
+  .sk-sortable-list__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sk-space-2);
+  }
+
+  :is(.sk-sortable-list, .sk-kanban-board) [data-sk-reorder-handle]:enabled {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  :is(.sk-sortable-list, .sk-kanban-board) [data-sk-dragging] [data-sk-reorder-handle] {
+    cursor: grabbing;
+  }
+
+  :is(.sk-sortable-list, .sk-kanban-board) [data-sk-drop-target="before"] {
+    border-block-start-color: var(--sk-focus-ring);
+    border-block-start-style: dashed;
+    border-block-start-width: var(--sk-border-2);
+  }
+
+  :is(.sk-sortable-list, .sk-kanban-board) [data-sk-drop-target="after"] {
+    border-block-end-color: var(--sk-focus-ring);
+    border-block-end-style: dashed;
+    border-block-end-width: var(--sk-border-2);
+  }
+
+  :is(.sk-sortable-list, .sk-kanban-board) [data-sk-drop-target="empty"] {
+    outline: var(--sk-focus-width) dashed var(--sk-focus-ring);
+    outline-offset: calc(-1 * var(--sk-focus-width));
+  }
+
+  .sk-sortable-list button:focus-visible {
+    outline: var(--sk-focus-width) solid var(--sk-focus-ring);
+    outline-offset: var(--sk-focus-offset);
+  }
+}
