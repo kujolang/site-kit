@@ -21,7 +21,7 @@ Use one `main` on the page. If embedding a workspace in an existing `main`, use 
 | Footer | Optional `footer.sk-app-shell__footer` after the workspace |
 | Status | Optional `.sk-app-shell__status` in the footer. Add `role="status"` on the specific text that changes. |
 
-The shell supports page flow and viewport modes. Page flow is the default and is suitable for embedded and standalone workspaces. The workspace stacks in source order below the core medium width. Above it, the primary content takes most of the width, and the optional side regions occupy columns only when present.
+The shell supports page flow and viewport modes. Page flow is the default and is suitable for embedded and standalone workspaces. The workspace stacks in source order below the core medium width. Above it, the primary content takes most of the width, and the optional side regions occupy columns only when present. For an [Application Sidebar](../sidebar/sidebar.md), use both `.sk-app-shell__primary` and `.sk-sidebar` on the same direct workspace child. Its compact mode gives the released column width to the workspace.
 
 Set `data-variant="viewport"` on the standalone shell to give each workspace region its own scrollbar on sufficiently wide and tall screens. The header and footer remain in view. Give each scrolling region `tabindex="0"` and a visible focus indicator so people can scroll with the keyboard. When using ordinary page flow, put `tabindex="-1"` on the skip target so it can receive focus without introducing another Tab stop.
 

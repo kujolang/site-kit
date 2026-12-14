@@ -3,7 +3,7 @@
   "name": "Mega Menu",
   "description": "Responsive site navigation with disclosure panels that organize related links, descriptions and featured content.",
   "category": "Navigation",
-  "classification": "progressively-enhanced",
+  "classification": "static-composition",
   "accessibility": {
     "semantics": "Use normal site-navigation links inside native details/summary. Name the nav and give visibly grouped links their own headings.",
     "keyboard": "Interactive summaries use Enter and Space to open and close panels; Tab reaches visible links in order.",

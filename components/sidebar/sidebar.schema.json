@@ -3,7 +3,7 @@
   "name": "Application Sidebar",
   "description": "A workspace navigation sidebar with nested groups, current links, optional counters and a compact icon rail.",
   "category": "Navigation",
-  "classification": "progressively-enhanced",
+  "classification": "static-composition",
   "accessibility": {
     "semantics": "Use a named nav with list groups and ordinary links. Set aria-current=page on the actual current destination.",
     "keyboard": "Interactive controls use normal Tab order. Space toggles the compact checkbox; Enter or Space toggle a native summary.",

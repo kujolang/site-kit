@@ -72,3 +72,38 @@ for (const theme of ['kujo-light', 'kujo-dark', 'personal-dark']) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
   });
 }
+
+test('App Shell gives compact Sidebar width back to primary content', async ({ page }) => {
+  const shell = readFileSync('components/app-shell/example.html', 'utf8');
+  const navEnd = sidebar.indexOf('</nav>') + '</nav>'.length;
+  const primary = sidebar.slice(0, navEnd).replace('class="sk-sidebar"', 'class="sk-sidebar sk-app-shell__primary"');
+  const embedded = shell.replace(/<nav class="sk-app-shell__primary sk-navigation"[\s\S]*?<\/nav>/, primary);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await loadWorkspace(page, embedded + sidebar.slice(navEnd), 'kujo-light');
+  const nav = page.getByRole('navigation', { name: 'Project' });
+  const workspace = page.locator('.sk-app-shell__workspace');
+  const content = page.locator('.sk-app-shell__content');
+  const checkbox = nav.getByRole('checkbox', { name: 'Compact' });
+
+  const expanded = await content.boundingBox();
+  await checkbox.check();
+  const compact = await content.boundingBox();
+  expect(compact.width).toBeGreaterThan(expanded.width);
+  expect(compact.x).toBeLessThan(expanded.x);
+
+  await nav.evaluate((element) => { element.dataset.variant = 'rail'; });
+  await checkbox.uncheck();
+  const compactRail = await content.boundingBox();
+  expect(compactRail.width).toBeCloseTo(compact.width);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect((await content.boundingBox()).width).toBeCloseTo((await workspace.boundingBox()).width);
+  await checkbox.check();
+  expect((await content.boundingBox()).width).toBeCloseTo((await workspace.boundingBox()).width);
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await nav.evaluate((element) => element.remove());
+  const withoutSidebar = await content.boundingBox();
+  expect(withoutSidebar.x).toBeCloseTo((await workspace.boundingBox()).x);
+  expect(withoutSidebar.width).toBeGreaterThan(compact.width);
+});

@@ -4,7 +4,7 @@ Application Sidebar provides named, persistent navigation for a workspace. Use [
 
 ## Use in a workspace
 
-Load `dist/sitekit.css` and copy the [expanded example](example.html). Place the sidebar in the primary region of [Application Shell](../app-shell/app-shell.md), or use it independently. Prefix destination IDs and their fragment links when repeating an example on a page.
+Load `dist/sitekit.css` and copy the [expanded example](example.html). Use the sidebar independently, or give the sidebar’s own `nav` both `.sk-app-shell__primary` and `.sk-sidebar` as a direct child of an [Application Shell](../app-shell/app-shell.md) workspace. This lets the shell reclaim space when the sidebar is compact. Prefix destination IDs and their fragment links when repeating an example on a page.
 
 The default variant shows full labels. To let a user switch to compact mode, place a visible checkbox label with class `.sk-sidebar__mode` in the header. Space toggles the checkbox; CSS updates the current instance. The [rail example](example-rail.html) is always compact via `data-variant="rail"`. In a compact sidebar, a label only becomes visually hidden when the item has an icon. Its text remains available as the link's accessible name. Use distinctive icons and provide a visible alternative for people who do not recognize them. Rail links use the pinned [Tabler sprite](../../icons/README.md); the standalone example inlines glyphs from it so it also works off disk.
 

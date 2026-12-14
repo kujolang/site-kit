@@ -23,6 +23,7 @@
   "tokenDependencies": [
     "border.1",
     "border.default",
+    "breakpoint.sm",
     "focus.ring",
     "focus.width",
     "space.3",
