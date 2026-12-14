@@ -12,7 +12,10 @@ test('generated check catches untracked, staged, modified and nondeterministic o
   const check = () => spawnSync(process.execPath, ['scripts/check-generated'], { cwd: directory, encoding: 'utf8' });
   try {
     fs.mkdirSync(path.join(directory, 'scripts')); fs.mkdirSync(path.join(directory, 'dist'));
+    fs.mkdirSync(path.join(directory, 'examples/reference-applications'), { recursive: true });
     fs.copyFileSync(path.join(root, 'scripts/check-generated'), path.join(directory, 'scripts/check-generated'));
+    fs.writeFileSync(path.join(directory, 'examples/reference-applications/reference-data.json'), '[{"id":"fixture"}]\n');
+    fs.writeFileSync(path.join(directory, 'examples/reference-applications/fixture.html'), '<main>Baseline</main>');
     fs.writeFileSync(path.join(directory, 'scripts/build'), "require('node:fs').writeFileSync('dist/bundle.css', 'stable');\n");
     fs.writeFileSync(path.join(directory, 'scripts/snapshot-components'), '// fixture has no snapshot\n');
     fs.writeFileSync(path.join(directory, 'dist/bundle.css'), 'stable');
@@ -21,6 +24,11 @@ test('generated check catches untracked, staged, modified and nondeterministic o
     assert.equal(check().status, 0);
     fs.writeFileSync(path.join(directory, 'unrelated.txt'), 'unrelated');
     assert.equal(check().status, 0, 'unrelated changes are not generated drift');
+    fs.writeFileSync(path.join(directory, 'examples/reference-applications/fixture.html'), '<main>Changed</main>');
+    const referenceDrift = check();
+    assert.notEqual(referenceDrift.status, 0);
+    assert.match(referenceDrift.stderr, /examples\/reference-applications\/fixture\.html/);
+    git('restore', 'examples/reference-applications/fixture.html');
     fs.writeFileSync(path.join(directory, 'dist/ignored.tmp'), 'ignored');
     assert.notEqual(check().status, 0, 'ignored generated files must not evade drift detection');
     fs.unlinkSync(path.join(directory, 'dist/ignored.tmp'));
