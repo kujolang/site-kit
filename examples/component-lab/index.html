@@ -153,7 +153,7 @@
         <div class="lab-card__body">
           <h2>${component.name}</h2>
           <p>${component.description}</p>
-          <div class="sk-cluster" aria-label="${component.name} variants">${renderBadges(component.variants)}</div>
+          ${component.variants.length ? `<div class="sk-cluster" role="group" aria-label="${component.name} variants">${renderBadges(component.variants)}</div>` : ''}
           <details><summary>Accessibility notes</summary><p>${component.keyboard}</p></details>
         </div>
         <div class="lab-card__action">

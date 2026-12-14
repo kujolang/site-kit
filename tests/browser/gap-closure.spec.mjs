@@ -146,6 +146,8 @@ test('carousel boundaries, dismissal and clipboard failure',async({page})=>{
   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{throw Error('denied');}}}));await page.getByRole('button',{name:'Copy',exact:true}).focus();await page.keyboard.press('Enter');await expect(page.locator('.sk-code-block [role=status]')).toContainText('Copy unavailable');await expect(page.getByRole('button',{name:'Copy',exact:true})).toBeFocused();
 });
 
+const registry = JSON.parse(fs.readFileSync('dist/component-manifest.json', 'utf8'));
+const optionalModules = new Map(registry.components.map(({ slug, optionalModule }) => [slug, optionalModule]));
 for(const slug of fs.readdirSync('components').filter(s=>fs.existsSync(`components/${s}/example.html`))) {
  const schema=JSON.parse(fs.readFileSync(`components/${slug}/${slug}.schema.json`));
  for(const variant of Object.values(schema.variantContracts).filter(v=>v.example)) {
@@ -153,7 +155,15 @@ for(const slug of fs.readdirSync('components').filter(s=>fs.existsSync(`componen
   test(`variant contract ${record.id}`,async({page,browserName})=>{
     test.skip(browserName!=='chromium','Representative variant matrix; interaction families run all engines.');
     await fixture(page,fs.readFileSync(`components/${slug}/${record.htmlFile}`,'utf8'),1100);
-    if(variant.kind==='implemented')await expect(page.locator(variant.binding).first()).toBeAttached();
+    if (variant.kind === 'implemented') {
+      const binding = page.locator(variant.binding).first();
+      const optionalModule = optionalModules.get(slug);
+      if (optionalModule && !(await binding.count())) {
+        await page.addScriptTag({ url: `/dist/${optionalModule}` });
+        await page.locator(`.sk-${slug}`).first().evaluate((root, name) => window.SiteKitModules[name](root), slug);
+      }
+      await expect(binding).toBeAttached();
+    }
     expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([]);
   });
  }
