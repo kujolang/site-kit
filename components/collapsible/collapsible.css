@@ -35,4 +35,22 @@
   .sk-collapsible__content > :last-child {
     margin-block-end: 0;
   }
+
+  summary.sk-disclosure-trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--sk-space-2);
+    min-inline-size: 0;
+    list-style: none;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+
+  summary.sk-disclosure-trigger::-webkit-details-marker { display: none; }
+  summary.sk-disclosure-trigger > .sk-glyph { margin-inline-start: auto; }
+  details[open] > summary.sk-disclosure-trigger > .sk-glyph { transform: rotate(180deg); }
+
+  summary.sk-disclosure-trigger.sk-button {
+    display: inline-flex;
+  }
 }

@@ -13,19 +13,21 @@
   <script src="runtime.js" defer></script>
 </head>
 <body>
-<div class="sk-app-shell"><a class="sk-skip-link" href="#reference-main">Skip to application</a><header class="sk-header sk-app-shell__header"><div class="sk-header__inner"><a href="index.html">SiteKit applications</a><label>Theme <select class="sk-select" data-sk-theme-select><option value="kujo-light">Light</option><option value="kujo-dark">Dark</option><option value="personal-dark">Personal dark</option></select></label></div></header><div class="sk-app-shell__workspace"><nav class="sk-app-shell__primary sk-sidebar" aria-label="Workspace"><div class="sk-sidebar__body"><ul class="sk-sidebar__list" role="list"><li><a class="sk-sidebar__item" href="#reference-main" aria-current="page">Overview</a></li><li><a class="sk-sidebar__item" href="index.html">All applications</a></li></ul></div></nav><main id="reference-main" tabindex="-1" class="sk-app-shell__content sk-stack"><h1>Analytics dashboard</h1><p>An operations analyst reviews service metrics, workload, and dated records for the reporting period.</p><div data-sk-reference="page-header"><header class="sk-page-header" data-density="default">
-  <nav class="sk-breadcrumbs" aria-label="Breadcrumbs"><ol><li><a href="#example-1-billing-records">Billing</a></li><li aria-current="page">Invoices</li></ol></nav>
-  <div class="sk-page-header__row">
-    <div class="sk-page-header__heading">
-      <h2>Invoices</h2>
-      <p>Review billed services and download past invoices.</p>
-      <div class="sk-page-header__meta"><span class="sk-badge" data-variant="neutral">Updated today</span></div>
+<div class="sk-app-shell"><a class="sk-skip-link" href="#reference-main">Skip to application</a><header class="sk-header sk-app-shell__header"><div class="sk-header__inner"><a href="index.html">SiteKit applications</a><label class="sk-select"><span>Theme</span><select data-sk-theme-select><option value="kujo-light">Light</option><option value="kujo-dark">Dark</option><option value="personal-dark">Personal dark</option></select></label></div></header><div class="sk-app-shell__workspace"><nav class="sk-app-shell__primary sk-sidebar" aria-label="Workspace"><div class="sk-sidebar__body"><ul class="sk-sidebar__list" role="list"><li><a class="sk-sidebar__item" href="#reference-main" aria-current="page">Overview</a></li><li><a class="sk-sidebar__item" href="index.html">All applications</a></li></ul></div></nav><main id="reference-main" tabindex="-1" class="sk-app-shell__content sk-stack"><h1>Analytics dashboard</h1><p>An operations analyst reviews service metrics, workload, and dated records for the reporting period.</p><div data-sk-reference="page-header"><div class="sk-stack">
+  <header class="sk-page-header" data-density="default">
+    <nav class="sk-breadcrumbs" aria-label="Breadcrumbs"><ol><li><a href="#example-1-billing-records">Billing</a></li><li aria-current="page">Invoices</li></ol></nav>
+    <div class="sk-page-header__row">
+      <div class="sk-page-header__heading">
+        <h2>Invoices</h2>
+        <p>Review billed services and download past invoices.</p>
+        <div class="sk-page-header__meta"><span class="sk-badge" data-variant="neutral">Updated today</span></div>
+      </div>
+      <div class="sk-page-header__actions"><a class="sk-button" href="#example-1-billing-records">Browse invoices</a></div>
     </div>
-    <div class="sk-page-header__actions"><a class="sk-button" href="#example-1-billing-records">Browse invoices</a></div>
-  </div>
-</header>
-<h3 id="example-1-billing-records">Invoice records</h3>
-<p>November statement · Paid</p>
+  </header>
+  <h3 id="example-1-billing-records">Invoice records</h3>
+  <p>November statement · Paid</p>
+</div>
 </div>
 <div data-sk-reference="date-range-picker" data-sk-reference-module="modules/date-range-picker.js"><fieldset class="sk-date-range-picker" data-locale="en-GB">
   <legend>Survey period</legend>
@@ -165,9 +167,9 @@
   <div class="sk-data-table__controls" data-sk-table-controls hidden>
     <label class="sk-text-input">Filter assignments<input type="search" data-sk-table-query></label>
     <details>
-      <summary>Visible columns</summary>
-      <label><input type="checkbox" data-sk-table-column-toggle="owner" checked> Owner</label>
-      <label><input type="checkbox" data-sk-table-column-toggle="estimate" checked> Estimate</label>
+      <summary class="sk-disclosure-trigger">Visible columns <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary>
+      <label><input class="sk-checkbox__input" type="checkbox" data-sk-table-column-toggle="owner" checked> Owner</label>
+      <label><input class="sk-checkbox__input" type="checkbox" data-sk-table-column-toggle="estimate" checked> Estimate</label>
     </details>
     <button class="sk-button" data-variant="secondary" type="button" data-sk-table-bulk="clear">Clear selection</button>
   </div>
@@ -176,24 +178,24 @@
     <table>
       <caption>Open project assignments</caption>
       <thead><tr>
-        <th scope="col" data-sk-table-controls hidden><input type="checkbox" data-sk-table-select-page aria-label="Select the visible assignments"></th>
+        <th scope="col" data-sk-table-controls hidden><input class="sk-checkbox__input" type="checkbox" data-sk-table-select-page aria-label="Select the visible assignments"></th>
         <th scope="col" data-sk-table-column="assignment">Assignment <button class="sk-button" data-variant="ghost" type="button" data-sk-table-sort aria-label="Sort by assignment" data-sk-table-controls hidden>Sort</button></th>
         <th scope="col" data-sk-table-column="owner">Owner <button class="sk-button" data-variant="ghost" type="button" data-sk-table-sort aria-label="Sort by owner" data-sk-table-controls hidden>Sort</button></th>
         <th scope="col" data-sk-table-column="estimate" data-sort-type="number" data-align="end">Estimate <button class="sk-button" data-variant="ghost" type="button" data-sk-table-sort aria-label="Sort by estimate" data-sk-table-controls hidden>Sort</button></th>
       </tr></thead>
       <tbody>
         <tr data-sk-table-row="forms">
-          <td data-sk-table-controls hidden><input type="checkbox" data-sk-table-select-row aria-label="Select form review"></td>
-          <th scope="row" data-sk-table-column="assignment" data-sort-value="Form review"><details><summary>Form review</summary><p>Check labels before handoff.</p></details></th>
+          <td data-sk-table-controls hidden><input class="sk-checkbox__input" type="checkbox" data-sk-table-select-row aria-label="Select form review"></td>
+          <th scope="row" data-sk-table-column="assignment" data-sort-value="Form review"><details><summary class="sk-disclosure-trigger">Form review <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary><p>Check labels before handoff.</p></details></th>
           <td data-sk-table-column="owner">Design</td><td data-sk-table-column="estimate" data-align="end" data-sort-value="12">12 hours</td>
         </tr>
         <tr data-sk-table-row="inventory">
-          <td data-sk-table-controls hidden><input type="checkbox" data-sk-table-select-row aria-label="Select inventory checks"></td>
+          <td data-sk-table-controls hidden><input class="sk-checkbox__input" type="checkbox" data-sk-table-select-row aria-label="Select inventory checks"></td>
           <th scope="row" data-sk-table-column="assignment">Inventory checks</th>
           <td data-sk-table-column="owner">Operations</td><td data-sk-table-column="estimate" data-align="end" data-sort-value="2">2 hours</td>
         </tr>
         <tr data-sk-table-row="docs">
-          <td data-sk-table-controls hidden><input type="checkbox" data-sk-table-select-row aria-label="Select documentation updates"></td>
+          <td data-sk-table-controls hidden><input class="sk-checkbox__input" type="checkbox" data-sk-table-select-row aria-label="Select documentation updates"></td>
           <th scope="row" data-sk-table-column="assignment">Documentation updates</th>
           <td data-sk-table-column="owner">Design</td><td data-sk-table-column="estimate" data-align="end" data-sort-value="6">6 hours</td>
         </tr>
@@ -205,6 +207,6 @@
     <button class="sk-button" data-variant="secondary" type="button" data-sk-table-page="1">Next</button>
   </nav>
 </section>
-</div></main></div><footer class="sk-app-shell__footer"><div class="sk-status-bar" role="group" aria-label="Workspace status"><p>Local fixture workspace</p></div></footer></div>
+</div></main></div><footer class="sk-app-shell__footer"><div class="sk-status-bar" data-density="compact" role="group" aria-label="Workspace status"><ul class="sk-status-bar__items" role="list"><li>Environment <span class="sk-badge" data-variant="neutral">Local preview</span></li></ul></div></footer></div>
 </body>
 </html>

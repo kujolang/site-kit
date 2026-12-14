@@ -22,7 +22,7 @@ Copy the markup from the [basic example](example.html) or the [advanced example]
 
 ## States and events
 
-The active destination has an underline, weight change and aria-current. Optional badges carry consumer-supplied numeric values and contextual text.
+The active destination has a tinted surface, underline, weight change and `aria-current`. Use the bundled glyph class for consistently sized icons and Badge for consumer-supplied counts with contextual text. Keep the badge alongside the label so it does not change the icon’s vertical alignment.
 
 The component defines no custom events. Use native DOM events and the documented contracts of composed components.
 

@@ -36,6 +36,12 @@
     border-block-start: var(--sk-border-1) solid var(--sk-border-default);
   }
 
+  .sk-app-shell__footer:has(> .sk-status-bar:only-child) {
+    display: block;
+    padding: var(--sk-space-0);
+    border-block-start: 0;
+  }
+
   .sk-app-shell__footer,
   .sk-app-shell__status {
     display: flex;

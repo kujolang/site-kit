@@ -1,5 +1,7 @@
 # Checkbox
 
+Add `sk-checkbox__input` directly to a native checkbox when composing a compact toolbar, field, or table cell. Keep a labeled native input. The standalone control supports checked, unchecked, mixed, disabled, and forced-color states.
+
 ## Purpose
 
 A binary input that can be checked or unchecked.

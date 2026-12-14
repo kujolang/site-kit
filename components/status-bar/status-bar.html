@@ -1,10 +1,14 @@
-<div class="sk-status-bar" data-density="default" role="group" aria-label="Workspace status">
-  <ul class="sk-status-bar__items" role="list">
-    <li><strong>Connection:</strong> Online</li>
-    <li><strong>Environment:</strong> Preview</li>
-    <li><span role="status">All changes saved</span></li>
-  </ul>
-  <div class="sk-status-bar__actions"><a class="sk-button" data-variant="secondary" href="#status-details">View status details</a></div>
+<div class="sk-stack">
+  <div class="sk-status-bar" data-density="default" role="group" aria-label="Workspace status">
+    <ul class="sk-status-bar__items" role="list">
+      <li><span>Connection</span> <span class="sk-badge" data-variant="success">Online</span></li>
+      <li><span>Environment</span> <span class="sk-badge" data-variant="neutral">Preview</span></li>
+      <li><span class="sk-status-bar__message" role="status"><svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5l10 -10"/></svg><span>All changes saved</span></span></li>
+    </ul>
+    <div class="sk-status-bar__actions"><a class="sk-button" data-variant="secondary" href="#status-details"><svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></svg> Status details</a></div>
+  </div>
+  <section aria-labelledby="status-details">
+    <h2 id="status-details">Status details</h2>
+    <p>The preview is connected and has no pending updates.</p>
+  </section>
 </div>
-<h2 id="status-details">Status details</h2>
-<p>The preview is connected and has no pending updates.</p>

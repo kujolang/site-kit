@@ -54,6 +54,7 @@
         const group = option.parentElement?.tagName === "OPTGROUP" ? option.parentElement : null;
         const control = document.createElement("input");
         control.type = "checkbox";
+        control.className = "sk-checkbox__input";
         control.dataset.skMultiOption = String(index);
         const row = document.createElement("label");
         row.className = "sk-multi-select__option";

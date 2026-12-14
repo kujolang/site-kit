@@ -943,7 +943,11 @@
         "kujo-light": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
         "personal-dark": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
       },
-      "consumers": []
+      "consumers": [
+        "bottom-navigation",
+        "status-bar",
+        "toolbar"
+      ]
     },
     {
       "id": "font.sans",
@@ -1119,6 +1123,7 @@
         "personal-dark": "0.875rem"
       },
       "consumers": [
+        "bottom-navigation",
         "button",
         "code-block",
         "content-section",
@@ -1133,7 +1138,9 @@
         "pricing-table",
         "property-grid",
         "sidebar",
+        "status-bar",
         "testimonial-rail",
+        "toolbar",
         "tooltip",
         "tree-grid",
         "workflow-graph"
@@ -1346,7 +1353,9 @@
         "kujo-light": "520",
         "personal-dark": "520"
       },
-      "consumers": []
+      "consumers": [
+        "status-bar"
+      ]
     },
     {
       "id": "type.weight.bold",
@@ -1419,7 +1428,9 @@
         "kujo-light": "0",
         "personal-dark": "0"
       },
-      "consumers": []
+      "consumers": [
+        "app-shell"
+      ]
     },
     {
       "id": "space.1",
@@ -1442,7 +1453,9 @@
         "presence-indicator",
         "rating",
         "spinner",
-        "toggle"
+        "status-bar",
+        "toggle",
+        "toolbar"
       ]
     },
     {
@@ -1528,6 +1541,7 @@
         "progress-indicator",
         "promo-banner",
         "property-grid",
+        "radio-button",
         "range-slider",
         "resizable-panel",
         "rich-text-editor",
@@ -1586,6 +1600,7 @@
         "author-bio",
         "before-after",
         "block-editor",
+        "bottom-navigation",
         "business-hours",
         "button-group",
         "calculator-panel",
@@ -1690,6 +1705,7 @@
         "timeline",
         "toast",
         "toggle",
+        "toolbar",
         "tooltip",
         "transfer-list",
         "tree-grid",
@@ -1722,6 +1738,7 @@
         "approval-panel",
         "audio-player",
         "bento-grid",
+        "bottom-navigation",
         "business-hours",
         "button",
         "calculator-panel",
@@ -1819,9 +1836,11 @@
         "article-metadata",
         "bento-grid",
         "block-editor",
+        "bottom-navigation",
         "button-group",
         "carousel",
         "changelog",
+        "checkbox",
         "command-palette",
         "comment-thread",
         "content-section",
@@ -1849,6 +1868,7 @@
         "product-grid",
         "product-showcase",
         "quote",
+        "radio-button",
         "recent-posts",
         "rich-text-editor",
         "roadmap",
@@ -1897,8 +1917,7 @@
       "consumers": [
         "file-upload",
         "generator-panel",
-        "select",
-        "toolbar"
+        "select"
       ]
     },
     {
@@ -1943,7 +1962,8 @@
         "personal-dark": "4rem"
       },
       "consumers": [
-        "property-grid"
+        "property-grid",
+        "status-bar"
       ]
     },
     {
@@ -1983,7 +2003,9 @@
         "kujo-light": "42rem",
         "personal-dark": "42rem"
       },
-      "consumers": []
+      "consumers": [
+        "toolbar"
+      ]
     },
     {
       "id": "size.content.md",
@@ -2342,6 +2364,7 @@
       },
       "consumers": [
         "alert",
+        "checkbox",
         "error-state",
         "range-slider",
         "roadmap"
@@ -2429,7 +2452,11 @@
         "kujo-light": "4px",
         "personal-dark": "4px"
       },
-      "consumers": []
+      "consumers": [
+        "bottom-navigation",
+        "status-bar",
+        "toolbar"
+      ]
     },
     {
       "id": "radius.3",
@@ -2589,6 +2616,7 @@
         "menubar",
         "popover",
         "skip-link",
+        "toolbar",
         "tooltip"
       ]
     },
@@ -2650,6 +2678,7 @@
         "app-shell",
         "avatar",
         "bento-grid",
+        "bottom-navigation",
         "breadcrumbs",
         "button",
         "card",
@@ -2982,6 +3011,7 @@
         "avatar",
         "bento-grid",
         "carousel",
+        "checkbox",
         "command-palette",
         "date-picker",
         "feature-grid",
@@ -2995,11 +3025,13 @@
         "popover",
         "pricing-table",
         "property-grid",
+        "radio-button",
         "rich-text-editor",
         "skeleton",
         "spinner",
         "tabs",
         "toast",
+        "toolbar",
         "video"
       ]
     },
@@ -3476,6 +3508,7 @@
         "diff-viewer",
         "line-chart",
         "metric-card",
+        "status-bar",
         "terminal-viewer",
         "verification-gate"
       ]
@@ -3675,7 +3708,6 @@
         "badge",
         "bento-grid",
         "block-editor",
-        "bottom-navigation",
         "business-hours",
         "button-group",
         "calculator-panel",
@@ -3824,6 +3856,7 @@
         "personal-dark": "#a69f94"
       },
       "consumers": [
+        "bottom-navigation",
         "business-hours",
         "calculator-panel",
         "checkout-summary",
@@ -3833,7 +3866,8 @@
         "metadata-panel",
         "pricing-table",
         "skeleton",
-        "stats-bar"
+        "stats-bar",
+        "toolbar"
       ]
     },
     {
@@ -4191,7 +4225,8 @@
         "personal-dark": "2.5rem"
       },
       "consumers": [
-        "button"
+        "button",
+        "toolbar"
       ]
     },
     {

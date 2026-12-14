@@ -1,5 +1,7 @@
 # Radio Button
 
+Add `sk-radio-button__input` directly to a native radio in a custom choice layout. Keep the native label, name, and grouping fieldset so selection and keyboard behavior remain native.
+
 ## Purpose
 
 A single-choice input within a related option group.

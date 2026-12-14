@@ -1,32 +1,34 @@
-<section class="sk-notification-center" aria-labelledby="workspace-notification-title">
-  <h3 id="workspace-notification-title">Notifications</h3>
-  <div class="sk-notification-center__controls" data-notification-controls hidden>
-    <label for="notification-category">Category</label>
-    <select id="notification-category" data-notification-category>
-      <option value="">All categories</option><option value="reports">Reports</option><option value="team">Team</option>
-    </select>
-    <label><input type="checkbox" data-notification-unread> Unread only</label>
-    <button class="sk-button" type="button" data-variant="secondary" data-notification-read-all>Mark all as read</button>
-  </div>
-  <p data-notification-count>2 unread</p>
-  <ul class="sk-notification-center__entries" role="list">
-    <li data-notification-id="report-ready" data-notification-kind="reports" data-notification-state="unread">
-      <h4>April reports are ready</h4>
-      <p><time datetime="2027-04-30T16:00:00Z">April 30, 2027</time> <span data-notification-label>Unread</span></p>
-      <a href="#notification-report-details">Read April report details</a>
-      <button class="sk-button" type="button" data-variant="secondary" data-notification-read aria-label="Mark April reports as read" hidden>Mark as read</button>
-    </li>
-    <li data-notification-id="review-assigned" data-notification-kind="team" data-notification-state="unread">
-      <h4>New review assignment</h4>
-      <p><time datetime="2027-05-01T09:00:00Z">May 1, 2027</time> <span data-notification-label>Unread</span></p>
-      <a href="#notification-review-details">View assignment</a>
-      <button class="sk-button" type="button" data-variant="secondary" data-notification-read aria-label="Mark review assignment as read" hidden>Mark as read</button>
-    </li>
-  </ul>
-  <p data-notification-empty hidden>No notifications match.</p>
-  <p data-notification-status role="status"></p>
-</section>
-<section aria-label="Notification details">
-  <h4 id="notification-report-details">April report details</h4><p>Three reports are ready for review.</p>
-  <h4 id="notification-review-details">Assignment details</h4><p>The review is due Friday.</p>
-</section>
+<div class="sk-stack">
+  <section class="sk-notification-center" aria-labelledby="workspace-notification-title">
+    <h3 id="workspace-notification-title">Notifications</h3>
+    <div class="sk-notification-center__controls" data-notification-controls hidden>
+      <label for="notification-category">Category</label>
+      <select id="notification-category" data-notification-category>
+        <option value="">All categories</option><option value="reports">Reports</option><option value="team">Team</option>
+      </select>
+      <label><input class="sk-checkbox__input" type="checkbox" data-notification-unread> Unread only</label>
+      <button class="sk-button" type="button" data-variant="secondary" data-notification-read-all>Mark all as read</button>
+    </div>
+    <p data-notification-count>2 unread</p>
+    <ul class="sk-notification-center__entries" role="list">
+      <li data-notification-id="report-ready" data-notification-kind="reports" data-notification-state="unread">
+        <h4>April reports are ready</h4>
+        <p><time datetime="2027-04-30T16:00:00Z">April 30, 2027</time> <span data-notification-label>Unread</span></p>
+        <a href="#notification-report-details">Read April report details</a>
+        <button class="sk-button" type="button" data-variant="secondary" data-notification-read aria-label="Mark April reports as read" hidden>Mark as read</button>
+      </li>
+      <li data-notification-id="review-assigned" data-notification-kind="team" data-notification-state="unread">
+        <h4>New review assignment</h4>
+        <p><time datetime="2027-05-01T09:00:00Z">May 1, 2027</time> <span data-notification-label>Unread</span></p>
+        <a href="#notification-review-details">View assignment</a>
+        <button class="sk-button" type="button" data-variant="secondary" data-notification-read aria-label="Mark review assignment as read" hidden>Mark as read</button>
+      </li>
+    </ul>
+    <p data-notification-empty hidden>No notifications match.</p>
+    <p data-notification-status role="status"></p>
+  </section>
+  <section aria-label="Notification details">
+    <h4 id="notification-report-details">April report details</h4><p>Three reports are ready for review.</p>
+    <h4 id="notification-review-details">Assignment details</h4><p>The review is due Friday.</p>
+  </section>
+</div>

@@ -23,12 +23,12 @@ function scope(markup, prefix) {
 
 function shell(scenario, content) {
   const title = `<h1>${scenario.title}</h1><p>${scenario.intro}</p>`;
-  const header = '<header class="sk-header sk-app-shell__header"><div class="sk-header__inner"><a href="index.html">SiteKit applications</a><label>Theme <select class="sk-select" data-sk-theme-select><option value="kujo-light">Light</option><option value="kujo-dark">Dark</option><option value="personal-dark">Personal dark</option></select></label></div></header>';
+  const header = '<header class="sk-header sk-app-shell__header"><div class="sk-header__inner"><a href="index.html">SiteKit applications</a><label class="sk-select"><span>Theme</span><select data-sk-theme-select><option value="kujo-light">Light</option><option value="kujo-dark">Dark</option><option value="personal-dark">Personal dark</option></select></label></div></header>';
   const main = `<main id="reference-main" tabindex="-1" class="sk-app-shell__content sk-stack">${title}${content}</main>`;
   const skip = '<a class="sk-skip-link" href="#reference-main">Skip to application</a>';
   if (!scenario.app) return `${skip}${header}<div class="sk-container">${main}</div>`;
   const nav = '<nav class="sk-app-shell__primary sk-sidebar" aria-label="Workspace"><div class="sk-sidebar__body"><ul class="sk-sidebar__list" role="list"><li><a class="sk-sidebar__item" href="#reference-main" aria-current="page">Overview</a></li><li><a class="sk-sidebar__item" href="index.html">All applications</a></li></ul></div></nav>';
-  const footer = '<footer class="sk-app-shell__footer"><div class="sk-status-bar" role="group" aria-label="Workspace status"><p>Local fixture workspace</p></div></footer>';
+  const footer = '<footer class="sk-app-shell__footer"><div class="sk-status-bar" data-density="compact" role="group" aria-label="Workspace status"><ul class="sk-status-bar__items" role="list"><li>Environment <span class="sk-badge" data-variant="neutral">Local preview</span></li></ul></div></footer>';
   return `<div class="sk-app-shell">${skip}${header}<div class="sk-app-shell__workspace">${nav}${main}</div>${footer}</div>`;
 }
 

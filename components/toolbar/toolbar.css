@@ -1,13 +1,16 @@
 @layer components {
   .sk-toolbar {
+    container: sk-toolbar / inline-size;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--sk-space-2);
+    gap: var(--sk-space-3);
     min-inline-size: 0;
-    padding: var(--sk-space-2);
-    border: var(--sk-border-1) solid var(--sk-border-default);
+    padding: var(--sk-space-3);
+    border: var(--sk-border-1) solid var(--sk-border-subtle);
+    border-radius: var(--sk-radius-2);
     background: var(--sk-surface-card);
+    font-family: var(--sk-font-ui);
   }
 
   .sk-toolbar[data-orientation="vertical"] {
@@ -22,27 +25,85 @@
     min-inline-size: 0;
   }
 
+  .sk-toolbar__actions {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--sk-space-2);
+    min-inline-size: 0;
+  }
+
+  .sk-toolbar__actions > .sk-button,
+  .sk-toolbar__overflow > .sk-button {
+    border-color: var(--sk-border-default);
+    border-radius: var(--sk-radius-2);
+  }
+
+  .sk-toolbar__group.sk-checkbox > label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sk-space-2);
+    min-block-size: var(--sk-component-button-height);
+    padding: var(--sk-space-1) var(--sk-space-2);
+    font-size: var(--sk-type-size-sm);
+  }
+
+  .sk-toolbar__group input[type="checkbox"] {
+    --sitekit-choice-size: var(--sk-space-5);
+    --sitekit-choice-mark-size: var(--sk-space-2);
+  }
+
   .sk-toolbar__separator {
     align-self: stretch;
-    border-inline-start: var(--sk-border-1) solid var(--sk-border-default);
+    border-inline-start: var(--sk-border-1) solid var(--sk-border-subtle);
   }
 
   .sk-toolbar[data-orientation="vertical"] > .sk-toolbar__separator {
     border-inline-start: 0;
-    border-block-start: var(--sk-border-1) solid var(--sk-border-default);
+    border-block-start: var(--sk-border-1) solid var(--sk-border-subtle);
   }
 
   .sk-toolbar__overflow {
+    position: relative;
     max-inline-size: 100%;
   }
 
   .sk-toolbar__overflow-list {
-    margin-block: var(--sk-space-2) 0;
-    padding-inline-start: var(--sk-space-5);
+    display: grid;
+    width: max-content;
+    max-inline-size: 100%;
+    margin: var(--sk-space-2) 0 0;
+    padding: var(--sk-space-1);
+    border: var(--sk-border-1) solid var(--sk-border-subtle);
+    border-radius: var(--sk-radius-2);
+    background: var(--sk-surface-raised);
+    list-style: none;
   }
 
-  .sk-toolbar [data-sk-toolbar-item] {
-    min-block-size: var(--sk-space-8);
+  .sk-toolbar__overflow-list .sk-button { justify-content: start; inline-size: 100%; }
+
+  /* Size the action row against the toolbar, including when mounted in a narrow pane. */
+  @container sk-toolbar (width < 38rem) {
+    .sk-toolbar:not([data-orientation="vertical"]) > .sk-toolbar__separator:has(+ .sk-toolbar__actions) { display: none; }
+    .sk-toolbar:not([data-orientation="vertical"]) > .sk-toolbar__actions {
+      flex-basis: 100%;
+      border-block-start: var(--sk-border-1) solid var(--sk-border-subtle);
+      padding-block-start: var(--sk-space-3);
+    }
+  }
+
+  @container sk-toolbar (width >= 38rem) {
+    .sk-toolbar:not([data-orientation="vertical"]) .sk-toolbar__overflow-list {
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline-end: 0;
+      max-inline-size: min(75cqi, var(--sk-size-content-sm));
+      z-index: var(--sk-z-dropdown);
+    }
+  }
+
+  .sk-toolbar :is(a, button, summary)[data-sk-toolbar-item] {
+    min-block-size: var(--sk-component-button-height);
     overflow-wrap: anywhere;
   }
 

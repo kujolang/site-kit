@@ -12,6 +12,8 @@ Use Alert for prominent feedback that requires attention and Progress Bar for a 
 
 Copy the markup from the [basic example](example.html) or the [advanced example](example-advanced.html) into a semantic page that loads the SiteKit stylesheet.
 
+Use Badge to distinguish named values, Icon for supporting marks and Button for related actions. Use `sk-stack` to separate a standalone bar from following content.
+
 ## Variants and configuration
 
 - **density** accepts `default`, `compact`. Default `default`. Set data-density="compact" to reduce padding without shrinking actions.

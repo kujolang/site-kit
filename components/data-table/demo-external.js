@@ -20,6 +20,7 @@ if (window.SiteKitModules?.['data-table']) {
     selection.dataset.skTableControls = '';
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
+    checkbox.className = 'sk-checkbox__input';
     checkbox.dataset.skTableSelectRow = '';
     checkbox.setAttribute('aria-label', 'Select ' + record.assignment);
     selection.append(checkbox);

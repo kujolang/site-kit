@@ -13,66 +13,72 @@
   <script src="runtime.js" defer></script>
 </head>
 <body>
-<div class="sk-app-shell"><a class="sk-skip-link" href="#reference-main">Skip to application</a><header class="sk-header sk-app-shell__header"><div class="sk-header__inner"><a href="index.html">SiteKit applications</a><label>Theme <select class="sk-select" data-sk-theme-select><option value="kujo-light">Light</option><option value="kujo-dark">Dark</option><option value="personal-dark">Personal dark</option></select></label></div></header><div class="sk-app-shell__workspace"><nav class="sk-app-shell__primary sk-sidebar" aria-label="Workspace"><div class="sk-sidebar__body"><ul class="sk-sidebar__list" role="list"><li><a class="sk-sidebar__item" href="#reference-main" aria-current="page">Overview</a></li><li><a class="sk-sidebar__item" href="index.html">All applications</a></li></ul></div></nav><main id="reference-main" tabindex="-1" class="sk-app-shell__content sk-stack"><h1>Documentation workspace</h1><p>A maintainer navigates references, opens a workspace document, and checks changes to the setup guide.</p><div data-sk-reference="page-header"><header class="sk-page-header" data-density="default">
-  <nav class="sk-breadcrumbs" aria-label="Breadcrumbs"><ol><li><a href="#example-1-billing-records">Billing</a></li><li aria-current="page">Invoices</li></ol></nav>
-  <div class="sk-page-header__row">
-    <div class="sk-page-header__heading">
-      <h2>Invoices</h2>
-      <p>Review billed services and download past invoices.</p>
-      <div class="sk-page-header__meta"><span class="sk-badge" data-variant="neutral">Updated today</span></div>
+<div class="sk-app-shell"><a class="sk-skip-link" href="#reference-main">Skip to application</a><header class="sk-header sk-app-shell__header"><div class="sk-header__inner"><a href="index.html">SiteKit applications</a><label class="sk-select"><span>Theme</span><select data-sk-theme-select><option value="kujo-light">Light</option><option value="kujo-dark">Dark</option><option value="personal-dark">Personal dark</option></select></label></div></header><div class="sk-app-shell__workspace"><nav class="sk-app-shell__primary sk-sidebar" aria-label="Workspace"><div class="sk-sidebar__body"><ul class="sk-sidebar__list" role="list"><li><a class="sk-sidebar__item" href="#reference-main" aria-current="page">Overview</a></li><li><a class="sk-sidebar__item" href="index.html">All applications</a></li></ul></div></nav><main id="reference-main" tabindex="-1" class="sk-app-shell__content sk-stack"><h1>Documentation workspace</h1><p>A maintainer navigates references, opens a workspace document, and checks changes to the setup guide.</p><div data-sk-reference="page-header"><div class="sk-stack">
+  <header class="sk-page-header" data-density="default">
+    <nav class="sk-breadcrumbs" aria-label="Breadcrumbs"><ol><li><a href="#example-1-billing-records">Billing</a></li><li aria-current="page">Invoices</li></ol></nav>
+    <div class="sk-page-header__row">
+      <div class="sk-page-header__heading">
+        <h2>Invoices</h2>
+        <p>Review billed services and download past invoices.</p>
+        <div class="sk-page-header__meta"><span class="sk-badge" data-variant="neutral">Updated today</span></div>
+      </div>
+      <div class="sk-page-header__actions"><a class="sk-button" href="#example-1-billing-records">Browse invoices</a></div>
     </div>
-    <div class="sk-page-header__actions"><a class="sk-button" href="#example-1-billing-records">Browse invoices</a></div>
+  </header>
+  <h3 id="example-1-billing-records">Invoice records</h3>
+  <p>November statement · Paid</p>
+</div>
+</div>
+<div data-sk-reference="command-palette" data-sk-reference-module="modules/command-palette.js"><div class="sk-stack">
+  <div class="sk-command-palette">
+    <button class="sk-button" type="button" data-sk-palette-open aria-haspopup="dialog" aria-controls="example-2-report-palette" hidden>Find action <kbd class="sk-kbd">Ctrl</kbd> + <kbd class="sk-kbd">K</kbd></button>
+    <dialog class="sk-command-palette__dialog" id="example-2-report-palette" aria-labelledby="example-2-report-palette-title">
+      <header class="sk-command-palette__header">
+        <h2 id="example-2-report-palette-title">Find action</h2>
+        <button class="sk-button" type="button" data-variant="secondary" data-sk-palette-close>Close</button>
+      </header>
+      <div class="sk-text-input">
+        <label for="example-2-report-palette-input">Search commands</label>
+        <input id="example-2-report-palette-input" data-sk-palette-input type="search" role="combobox" aria-autocomplete="list" aria-controls="example-2-report-palette-results" aria-expanded="true" maxlength="160" autocomplete="off">
+      </div>
+      <p role="status" data-sk-palette-status></p>
+      <ul id="example-2-report-palette-results" role="listbox" aria-label="Matching commands" data-sk-palette-results></ul>
+    </dialog>
+    <nav data-sk-palette-fallback aria-label="Report commands">
+      <ul data-sk-command-category="Reports">
+        <li><a href="#example-2-report-list" data-sk-command-id="example-2-reports" data-sk-command-keywords="exports projects">Browse reports</a></li>
+        <li><a href="#example-2-report-history" data-sk-command-id="example-2-history">Review history</a></li>
+      </ul>
+      <ul data-sk-command-category="Workspace">
+        <li><a href="#example-2-report-settings" data-sk-command-id="example-2-settings" data-sk-command-shortcut="G then S">Workspace settings</a></li>
+      </ul>
+    </nav>
   </div>
-</header>
-<h3 id="example-1-billing-records">Invoice records</h3>
-<p>November statement · Paid</p>
+  <h2 id="example-2-report-list">Report list</h2>
+  <p>June field report and annual field review.</p>
+  <h2 id="example-2-report-history">Report history</h2>
+  <p>The June report was approved on July 2.</p>
+  <h2 id="example-2-report-settings">Report settings</h2>
+  <p>Review the reporting calendar and subscribers.</p>
 </div>
-<div data-sk-reference="command-palette" data-sk-reference-module="modules/command-palette.js"><div class="sk-command-palette">
-  <button class="sk-button" type="button" data-sk-palette-open aria-haspopup="dialog" aria-controls="example-2-report-palette" hidden>Find action <kbd class="sk-kbd">Ctrl</kbd> + <kbd class="sk-kbd">K</kbd></button>
-  <dialog class="sk-command-palette__dialog" id="example-2-report-palette" aria-labelledby="example-2-report-palette-title">
-    <header class="sk-command-palette__header">
-      <h2 id="example-2-report-palette-title">Find action</h2>
-      <button class="sk-button" type="button" data-variant="secondary" data-sk-palette-close>Close</button>
-    </header>
-    <div class="sk-text-input">
-      <label for="example-2-report-palette-input">Search commands</label>
-      <input id="example-2-report-palette-input" data-sk-palette-input type="search" role="combobox" aria-autocomplete="list" aria-controls="example-2-report-palette-results" aria-expanded="true" maxlength="160" autocomplete="off">
-    </div>
-    <p role="status" data-sk-palette-status></p>
-    <ul id="example-2-report-palette-results" role="listbox" aria-label="Matching commands" data-sk-palette-results></ul>
-  </dialog>
-  <nav data-sk-palette-fallback aria-label="Report commands">
-    <ul data-sk-command-category="Reports">
-      <li><a href="#example-2-report-list" data-sk-command-id="example-2-reports" data-sk-command-keywords="exports projects">Browse reports</a></li>
-      <li><a href="#example-2-report-history" data-sk-command-id="example-2-history">Review history</a></li>
-    </ul>
-    <ul data-sk-command-category="Workspace">
-      <li><a href="#example-2-report-settings" data-sk-command-id="example-2-settings" data-sk-command-shortcut="G then S">Workspace settings</a></li>
-    </ul>
+</div>
+<div data-sk-reference="table-of-contents"><div class="sk-stack">
+  <nav class="sk-table-of-contents" aria-label="On this page" data-placement="inline">
+    <h2>In this guide</h2>
+    <ol>
+      <li><a href="#example-3-setup-project">Set up the project</a>
+        <ol><li><a href="#example-3-setup-assets">Copy local assets</a></li></ol>
+      </li>
+      <li><a href="#example-3-setup-verify">Verify the result</a></li>
+    </ol>
   </nav>
+  <h2 id="example-3-setup-project">Set up the project</h2>
+  <p>Start from an existing HTML page.</p>
+  <h3 id="example-3-setup-assets">Copy local assets</h3>
+  <p>Keep the font directory beside the stylesheet.</p>
+  <h2 id="example-3-setup-verify">Verify the result</h2>
+  <p>Open the page and check each linked heading.</p>
 </div>
-<h2 id="example-2-report-list">Report list</h2>
-<p>June field report and annual field review.</p>
-<h2 id="example-2-report-history">Report history</h2>
-<p>The June report was approved on July 2.</p>
-<h2 id="example-2-report-settings">Report settings</h2>
-<p>Review the reporting calendar and subscribers.</p>
-</div>
-<div data-sk-reference="table-of-contents"><nav class="sk-table-of-contents" aria-label="On this page" data-placement="inline">
-  <h2>In this guide</h2>
-  <ol>
-    <li><a href="#example-3-setup-project">Set up the project</a>
-      <ol><li><a href="#example-3-setup-assets">Copy local assets</a></li></ol>
-    </li>
-    <li><a href="#example-3-setup-verify">Verify the result</a></li>
-  </ol>
-</nav>
-<h2 id="example-3-setup-project">Set up the project</h2>
-<p>Start from an existing HTML page.</p>
-<h3 id="example-3-setup-assets">Copy local assets</h3>
-<p>Keep the font directory beside the stylesheet.</p>
-<h2 id="example-3-setup-verify">Verify the result</h2>
-<p>Open the page and check each linked heading.</p>
 </div>
 <div data-sk-reference="code-block"><figure class="sk-code-block"><figcaption><span>HTML example</span><button type="button" data-copy-code>Copy</button></figcaption><pre><code>&lt;button class="sk-button" type="button"&gt;Save&lt;/button&gt;</code></pre></figure>
 </div>
@@ -118,31 +124,35 @@
   </div>
 </section>
 </div>
-<div data-sk-reference="footnotes"><p>Verify the clearance at the narrowest point on the route.<sup><a id="example-8-clearance-ref-1" class="sk-footnotes__ref" href="#example-8-clearance-footnote-1" aria-label="Footnote 1">1</a></sup></p>
-<section class="sk-footnotes" aria-labelledby="example-8-clearance-footnotes-title">
-  <h2 id="example-8-clearance-footnotes-title">Footnotes</h2>
-  <ol><li id="example-8-clearance-footnote-1" tabindex="-1">
-    <p>The narrowest point may be a turn or temporary obstruction. Record its location beside the measurement.</p>
-    <a class="sk-link" href="#example-8-clearance-ref-1">Return to footnote 1 reference</a>
-  </li></ol>
-</section>
+<div data-sk-reference="footnotes"><div class="sk-stack">
+  <p>Verify the clearance at the narrowest point on the route.<sup><a id="example-8-clearance-ref-1" class="sk-footnotes__ref" href="#example-8-clearance-footnote-1" aria-label="Footnote 1">1</a></sup></p>
+  <section class="sk-footnotes" aria-labelledby="example-8-clearance-footnotes-title">
+    <h2 id="example-8-clearance-footnotes-title">Footnotes</h2>
+    <ol><li id="example-8-clearance-footnote-1" tabindex="-1">
+      <p>The narrowest point may be a turn or temporary obstruction. Record its location beside the measurement.</p>
+      <a class="sk-link" href="#example-8-clearance-ref-1">Return to footnote 1 reference</a>
+    </li></ol>
+  </section>
 </div>
-<div data-sk-reference="changelog"><section class="sk-changelog" aria-labelledby="example-9-changelog-title">
-  <h2 id="example-9-changelog-title">Release history</h2>
-  <ol class="sk-changelog__entries">
-    <li><article id="example-9-release-1-4-0">
-      <header><h3>Version 1.4.0</h3><time datetime="2026-11-02">November 2, 2026</time></header>
-      <section data-change-category="added"><h4>Added</h4><ul><li>Export an inspection summary as a plain-text report.</li></ul></section>
-      <section data-change-category="fixed"><h4>Fixed</h4><ul><li>Retain the selected region after resetting filters.</li></ul></section>
-      <p><a class="sk-link" href="#example-9-release-upgrade">Upgrade notes</a></p>
-    </article></li>
-    <li><article id="example-9-release-1-3-0">
-      <header><h3>Version 1.3.0</h3><time datetime="2026-09-18">September 18, 2026</time></header>
-      <section data-change-category="changed"><h4>Changed</h4><ul><li>Grouped scheduled reviews in their own section.</li></ul></section>
-    </article></li>
-  </ol>
-</section>
-<section id="example-9-release-upgrade" tabindex="-1"><h2>Upgrade notes</h2><p>Existing report links keep their previous URLs.</p></section>
-</div></main></div><footer class="sk-app-shell__footer"><div class="sk-status-bar" role="group" aria-label="Workspace status"><p>Local fixture workspace</p></div></footer></div>
+</div>
+<div data-sk-reference="changelog"><div class="sk-stack">
+  <section class="sk-changelog" aria-labelledby="example-9-changelog-title">
+    <h2 id="example-9-changelog-title">Release history</h2>
+    <ol class="sk-changelog__entries">
+      <li><article id="example-9-release-1-4-0">
+        <header><h3>Version 1.4.0</h3><time datetime="2026-11-02">November 2, 2026</time></header>
+        <section data-change-category="added"><h4>Added</h4><ul><li>Export an inspection summary as a plain-text report.</li></ul></section>
+        <section data-change-category="fixed"><h4>Fixed</h4><ul><li>Retain the selected region after resetting filters.</li></ul></section>
+        <p><a class="sk-link" href="#example-9-release-upgrade">Upgrade notes</a></p>
+      </article></li>
+      <li><article id="example-9-release-1-3-0">
+        <header><h3>Version 1.3.0</h3><time datetime="2026-09-18">September 18, 2026</time></header>
+        <section data-change-category="changed"><h4>Changed</h4><ul><li>Grouped scheduled reviews in their own section.</li></ul></section>
+      </article></li>
+    </ol>
+  </section>
+  <section id="example-9-release-upgrade" tabindex="-1"><h2>Upgrade notes</h2><p>Existing report links keep their previous URLs.</p></section>
+</div>
+</div></main></div><footer class="sk-app-shell__footer"><div class="sk-status-bar" data-density="compact" role="group" aria-label="Workspace status"><ul class="sk-status-bar__items" role="list"><li>Environment <span class="sk-badge" data-variant="neutral">Local preview</span></li></ul></div></footer></div>
 </body>
 </html>

@@ -1,30 +1,32 @@
-<div class="sk-command-palette">
-  <button class="sk-button" type="button" data-sk-palette-open aria-haspopup="dialog" aria-controls="quick-palette" hidden>Find action <kbd class="sk-kbd">Ctrl</kbd> + <kbd class="sk-kbd">K</kbd></button>
-  <dialog class="sk-command-palette__dialog" id="quick-palette" aria-labelledby="quick-palette-title">
-    <header class="sk-command-palette__header">
-      <h2 id="quick-palette-title">Find action</h2>
-      <button class="sk-button" type="button" data-variant="secondary" data-sk-palette-close>Close</button>
-    </header>
-    <div class="sk-text-input">
-      <label for="quick-palette-input">Search commands</label>
-      <input id="quick-palette-input" data-sk-palette-input type="search" role="combobox" aria-autocomplete="list" aria-controls="quick-palette-results" aria-expanded="true" maxlength="160" autocomplete="off">
-    </div>
-    <p role="status" data-sk-palette-status></p>
-    <ul id="quick-palette-results" role="listbox" aria-label="Matching commands" data-sk-palette-results></ul>
-  </dialog>
-  <nav data-sk-palette-fallback aria-label="Report commands">
-    <ul data-sk-command-category="Reports">
-      <li><a href="#report-list" data-sk-command-id="reports" data-sk-command-keywords="exports projects" data-sk-command-shortcut="G then R">Open report index</a></li>
-      <li><a href="#report-history" data-sk-command-id="history" data-sk-command-shortcut="G then H">Open approval history</a></li>
-    </ul>
-    <ul data-sk-command-category="Workspace">
-      <li><a href="#report-settings" data-sk-command-id="settings" data-sk-command-shortcut="G then S">Workspace settings</a></li>
-    </ul>
-  </nav>
+<div class="sk-stack">
+  <div class="sk-command-palette">
+    <button class="sk-button" type="button" data-sk-palette-open aria-haspopup="dialog" aria-controls="quick-palette" hidden>Find action <kbd class="sk-kbd">Ctrl</kbd> + <kbd class="sk-kbd">K</kbd></button>
+    <dialog class="sk-command-palette__dialog" id="quick-palette" aria-labelledby="quick-palette-title">
+      <header class="sk-command-palette__header">
+        <h2 id="quick-palette-title">Find action</h2>
+        <button class="sk-button" type="button" data-variant="secondary" data-sk-palette-close>Close</button>
+      </header>
+      <div class="sk-text-input">
+        <label for="quick-palette-input">Search commands</label>
+        <input id="quick-palette-input" data-sk-palette-input type="search" role="combobox" aria-autocomplete="list" aria-controls="quick-palette-results" aria-expanded="true" maxlength="160" autocomplete="off">
+      </div>
+      <p role="status" data-sk-palette-status></p>
+      <ul id="quick-palette-results" role="listbox" aria-label="Matching commands" data-sk-palette-results></ul>
+    </dialog>
+    <nav data-sk-palette-fallback aria-label="Report commands">
+      <ul data-sk-command-category="Reports">
+        <li><a href="#report-list" data-sk-command-id="reports" data-sk-command-keywords="exports projects" data-sk-command-shortcut="G then R">Open report index</a></li>
+        <li><a href="#report-history" data-sk-command-id="history" data-sk-command-shortcut="G then H">Open approval history</a></li>
+      </ul>
+      <ul data-sk-command-category="Workspace">
+        <li><a href="#report-settings" data-sk-command-id="settings" data-sk-command-shortcut="G then S">Workspace settings</a></li>
+      </ul>
+    </nav>
+  </div>
+  <h2 id="report-list">Report list</h2>
+  <p>June field report and annual field review.</p>
+  <h2 id="report-history">Report history</h2>
+  <p>The June report was approved on July 2.</p>
+  <h2 id="report-settings">Report settings</h2>
+  <p>Review the reporting calendar and subscribers.</p>
 </div>
-<h2 id="report-list">Report list</h2>
-<p>June field report and annual field review.</p>
-<h2 id="report-history">Report history</h2>
-<p>The June report was approved on July 2.</p>
-<h2 id="report-settings">Report settings</h2>
-<p>Review the reporting calendar and subscribers.</p>

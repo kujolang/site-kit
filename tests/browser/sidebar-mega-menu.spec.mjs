@@ -75,11 +75,13 @@ for (const theme of ['kujo-light', 'kujo-dark', 'personal-dark']) {
 
 test('App Shell gives compact Sidebar width back to primary content', async ({ page }) => {
   const shell = readFileSync('components/app-shell/example.html', 'utf8');
+  const navStart = sidebar.indexOf('<nav ');
   const navEnd = sidebar.indexOf('</nav>') + '</nav>'.length;
-  const primary = sidebar.slice(0, navEnd).replace('class="sk-sidebar"', 'class="sk-sidebar sk-app-shell__primary"');
+  const destinations = sidebar.match(/<section[\s\S]*?<\/section>/)[0];
+  const primary = sidebar.slice(navStart, navEnd).replace('class="sk-sidebar"', 'class="sk-sidebar sk-app-shell__primary"');
   const embedded = shell.replace(/<nav class="sk-app-shell__primary sk-navigation"[\s\S]*?<\/nav>/, primary);
   await page.setViewportSize({ width: 1440, height: 900 });
-  await loadWorkspace(page, embedded + sidebar.slice(navEnd), 'kujo-light');
+  await loadWorkspace(page, embedded + destinations, 'kujo-light');
   const nav = page.getByRole('navigation', { name: 'Project' });
   const workspace = page.locator('.sk-app-shell__workspace');
   const content = page.locator('.sk-app-shell__content');

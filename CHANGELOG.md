@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Compose application controls and disclosures from the shared Checkbox, Radio Button, Button and Icon styles. Improve toolbar alignment, status-bar grouping, bottom navigation and spacing between example regions.
+
 - Refine the application component families with responsive panel spacing, clearer type and control hierarchy, and theme-aware surfaces and dividers.
 
 - Add 100 schema-backed components across application infrastructure, business workflows, visualization, publishing, commerce, scheduling, collaboration and agent operations, bringing the registry to 186.

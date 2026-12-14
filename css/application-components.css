@@ -35,6 +35,20 @@
     padding: var(--sk-panel-gutter);
   }
 
+  label:has(> :is(.sk-checkbox__input, .sk-radio-button__input)) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sk-space-2);
+    min-inline-size: 0;
+    min-block-size: var(--sk-size-control-sm);
+    color: var(--sk-text-primary);
+    line-height: var(--sk-type-line-normal);
+  }
+
+  label:has(> :is(.sk-checkbox__input, .sk-radio-button__input):disabled) {
+    color: var(--sk-text-muted);
+  }
+
   :is(
     .sk-resizable-panel, .sk-scroll-area,
     .sk-mega-menu, .sk-context-menu, .sk-menubar, .sk-table-of-contents,
@@ -126,7 +140,7 @@
     .sk-message-composer, .sk-mention-picker, .sk-approval-panel, .sk-block-editor,
     .sk-data-table, .sk-command-palette__dialog, .sk-media-gallery, .sk-audio-player,
     .sk-product-detail, .sk-shopping-cart, .sk-calendar, .sk-gantt-chart,
-    .sk-notification-center, .sk-log-viewer, .sk-json-viewer
+    .sk-notification-center, .sk-log-viewer, .sk-json-viewer, .sk-workspace-tabs
   ) :is(
     input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="hidden"], [type="submit"], [type="button"], [type="reset"], [type="image"]),
     select, textarea
@@ -142,6 +156,16 @@
     font-family: var(--sk-font-ui);
     font-size: var(--sk-type-size-md);
     line-height: var(--sk-type-line-normal);
+  }
+
+  :is(
+    .sk-multi-select, .sk-transfer-list, .sk-product-detail, .sk-calendar,
+    .sk-gantt-chart, .sk-notification-center, .sk-log-viewer, .sk-workspace-tabs,
+    .sk-media-gallery, .sk-audio-player, .sk-filter-builder, .sk-property-grid,
+    .sk-appointment-scheduler, .sk-pricing-calculator, .sk-address-form,
+    .sk-variant-selector
+  ) .sk-select select {
+    padding-inline-end: var(--sk-space-8);
   }
 
   :is(
@@ -211,9 +235,6 @@
   .sk-command-palette__dialog [role="option"] { padding-inline: var(--sk-space-3); border-radius: var(--sk-radius-2); }
   .sk-command-palette__dialog [role="option"][aria-selected="true"] { background: var(--sk-panel-inset); }
 
-  .sk-toolbar { padding: var(--sk-space-2); gap: var(--sk-space-2); }
-  .sk-bottom-navigation :is(a, button) { padding: var(--sk-space-2) var(--sk-space-3); }
-  .sk-status-bar { padding-block: var(--sk-space-2); }
   .sk-page-header { padding-block: var(--sk-space-5); }
   .sk-app-shell__content { min-inline-size: 0; }
   .sk-app-shell__workspace > .sk-sidebar { border-radius: var(--sk-radius-0); }

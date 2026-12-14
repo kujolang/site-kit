@@ -16,19 +16,21 @@
   <script src="runtime.js" defer></script>
 </head>
 <body>
-<div class="sk-app-shell"><a class="sk-skip-link" href="#reference-main">Skip to application</a><header class="sk-header sk-app-shell__header"><div class="sk-header__inner"><a href="index.html">SiteKit applications</a><label>Theme <select class="sk-select" data-sk-theme-select><option value="kujo-light">Light</option><option value="kujo-dark">Dark</option><option value="personal-dark">Personal dark</option></select></label></div></header><div class="sk-app-shell__workspace"><nav class="sk-app-shell__primary sk-sidebar" aria-label="Workspace"><div class="sk-sidebar__body"><ul class="sk-sidebar__list" role="list"><li><a class="sk-sidebar__item" href="#reference-main" aria-current="page">Overview</a></li><li><a class="sk-sidebar__item" href="index.html">All applications</a></li></ul></div></nav><main id="reference-main" tabindex="-1" class="sk-app-shell__content sk-stack"><h1>Collaborative project workspace</h1><p>A project team tracks planning, tasks and discussion with explicit messaging and permission boundaries.</p><div data-sk-reference="page-header"><header class="sk-page-header" data-density="default">
-  <nav class="sk-breadcrumbs" aria-label="Breadcrumbs"><ol><li><a href="#example-1-billing-records">Billing</a></li><li aria-current="page">Invoices</li></ol></nav>
-  <div class="sk-page-header__row">
-    <div class="sk-page-header__heading">
-      <h2>Invoices</h2>
-      <p>Review billed services and download past invoices.</p>
-      <div class="sk-page-header__meta"><span class="sk-badge" data-variant="neutral">Updated today</span></div>
+<div class="sk-app-shell"><a class="sk-skip-link" href="#reference-main">Skip to application</a><header class="sk-header sk-app-shell__header"><div class="sk-header__inner"><a href="index.html">SiteKit applications</a><label class="sk-select"><span>Theme</span><select data-sk-theme-select><option value="kujo-light">Light</option><option value="kujo-dark">Dark</option><option value="personal-dark">Personal dark</option></select></label></div></header><div class="sk-app-shell__workspace"><nav class="sk-app-shell__primary sk-sidebar" aria-label="Workspace"><div class="sk-sidebar__body"><ul class="sk-sidebar__list" role="list"><li><a class="sk-sidebar__item" href="#reference-main" aria-current="page">Overview</a></li><li><a class="sk-sidebar__item" href="index.html">All applications</a></li></ul></div></nav><main id="reference-main" tabindex="-1" class="sk-app-shell__content sk-stack"><h1>Collaborative project workspace</h1><p>A project team tracks planning, tasks and discussion with explicit messaging and permission boundaries.</p><div data-sk-reference="page-header"><div class="sk-stack">
+  <header class="sk-page-header" data-density="default">
+    <nav class="sk-breadcrumbs" aria-label="Breadcrumbs"><ol><li><a href="#example-1-billing-records">Billing</a></li><li aria-current="page">Invoices</li></ol></nav>
+    <div class="sk-page-header__row">
+      <div class="sk-page-header__heading">
+        <h2>Invoices</h2>
+        <p>Review billed services and download past invoices.</p>
+        <div class="sk-page-header__meta"><span class="sk-badge" data-variant="neutral">Updated today</span></div>
+      </div>
+      <div class="sk-page-header__actions"><a class="sk-button" href="#example-1-billing-records">Browse invoices</a></div>
     </div>
-    <div class="sk-page-header__actions"><a class="sk-button" href="#example-1-billing-records">Browse invoices</a></div>
-  </div>
-</header>
-<h3 id="example-1-billing-records">Invoice records</h3>
-<p>November statement · Paid</p>
+  </header>
+  <h3 id="example-1-billing-records">Invoice records</h3>
+  <p>November statement · Paid</p>
+</div>
 </div>
 <div data-sk-reference="kanban-board" data-sk-reference-module="modules/sortable-list.js"><section class="sk-kanban-board" data-sk-reorder aria-label="Publishing board">
   <h2>Publishing board</h2>
@@ -141,7 +143,7 @@
   <div data-calendar-render class="sk-calendar__render"></div>
   <p data-calendar-status role="status"></p>
   <details data-calendar-source open>
-    <summary>Complete event list</summary>
+    <summary class="sk-disclosure-trigger">Complete event list <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary>
     <ol>
       <li data-calendar-start="2027-05-21"><span data-calendar-title>Coordinator availability</span> · <time datetime="2027-05-21">May 21</time> · All day</li>
       <li data-calendar-start="2027-05-21T13:00:00Z" data-calendar-end="2027-05-21T14:00:00Z"><a href="#example-4-calendar-event-details" data-calendar-title>Door measurement</a> · <time datetime="2027-05-21T13:00:00Z">May 21, 9:00 AM Detroit</time></li>
@@ -160,7 +162,7 @@
       <li><article><h3>Jordan Reed</h3><time datetime="2026-06-12T13:15:00Z">13:15 UTC</time><p>Yes. I attached the summary for context.</p><p><a href="#example-5-thread-attachment">Review summary</a></p></article></li>
     </ol>
   </div>
-  <details class="sk-collapsible" id="example-5-thread-attachment"><summary>Review summary</summary><div class="sk-collapsible__content"><p>All examples were checked with the local runtime.</p></div></details>
+  <details class="sk-collapsible" id="example-5-thread-attachment"><summary class="sk-disclosure-trigger">Review summary <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary><div class="sk-collapsible__content"><p>All examples were checked with the local runtime.</p></div></details>
 </section>
 </div>
 <div data-sk-reference="message-composer" data-sk-reference-module="modules/message-composer.js"><form class="sk-message-composer sk-form" aria-label="Compose message" method="post">
@@ -199,7 +201,7 @@
   <ol role="list" data-sk-comment-list>
     <li><article data-sk-comment-id="example-9-note-1"><h3>Avery Morgan</h3><time datetime="2026-06-12T14:00:00Z">June 12, 14:00 UTC</time>
       <p>Could <a href="#example-9-comments-title">@Jordan</a> confirm the browser evidence?</p>
-      <details class="sk-collapsible"><summary>One reply</summary><div class="sk-collapsible__content"><ol role="list"><li><article><h4>Jordan Reed</h4><time datetime="2026-06-12T14:45:00Z">June 12, 14:45 UTC</time><p>The evidence links are ready for review.</p></article></li></ol></div></details>
+      <details class="sk-collapsible"><summary class="sk-disclosure-trigger">One reply <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary><div class="sk-collapsible__content"><ol role="list"><li><article><h4>Jordan Reed</h4><time datetime="2026-06-12T14:45:00Z">June 12, 14:45 UTC</time><p>The evidence links are ready for review.</p></article></li></ol></div></details>
       <button class="sk-button" type="button" data-sk-comment-reply hidden>Reply to Avery</button>
       <button class="sk-button" type="button" data-sk-comment-edit hidden>Edit comment</button>
     </article></li>
@@ -227,18 +229,18 @@
           <th scope="row">Publish reports</th>
           <td>
             <span data-permission-label>Allowed</span>
-            <label data-permission-edit hidden><input type="checkbox" data-role="editor" data-capability="publish" data-permission-state="allowed" checked> Editor can publish reports</label>
+            <label data-permission-edit hidden><input class="sk-checkbox__input" type="checkbox" data-role="editor" data-capability="publish" data-permission-state="allowed" checked> Editor can publish reports</label>
           </td>
           <td>
             <span data-permission-label>Denied</span>
-            <label data-permission-edit hidden><input type="checkbox" data-role="reviewer" data-capability="publish" data-permission-state="denied"> Reviewer can publish reports</label>
+            <label data-permission-edit hidden><input class="sk-checkbox__input" type="checkbox" data-role="reviewer" data-capability="publish" data-permission-state="denied"> Reviewer can publish reports</label>
           </td>
         </tr>
         <tr>
           <th scope="row">Edit archived reports</th>
           <td>
             <span data-permission-label>Mixed across report groups</span>
-            <label data-permission-edit hidden><input type="checkbox" data-role="editor" data-capability="edit-archive" data-permission-state="mixed"> Editor can edit every archived report</label>
+            <label data-permission-edit hidden><input class="sk-checkbox__input" type="checkbox" data-role="editor" data-capability="edit-archive" data-permission-state="mixed"> Editor can edit every archived report</label>
           </td>
           <td><span data-permission-label>Denied</span></td>
         </tr>
@@ -247,6 +249,6 @@
   </div>
   <p data-permission-status role="status"></p>
 </div>
-</div></main></div><footer class="sk-app-shell__footer"><div class="sk-status-bar" role="group" aria-label="Workspace status"><p>Local fixture workspace</p></div></footer></div>
+</div></main></div><footer class="sk-app-shell__footer"><div class="sk-status-bar" data-density="compact" role="group" aria-label="Workspace status"><ul class="sk-status-bar__items" role="list"><li>Environment <span class="sk-badge" data-variant="neutral">Local preview</span></li></ul></div></footer></div>
 </body>
 </html>

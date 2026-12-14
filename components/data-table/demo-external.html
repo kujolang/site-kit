@@ -16,9 +16,9 @@
   <div class="sk-data-table__controls" data-sk-table-controls hidden>
     <label class="sk-text-input">Filter assignments<input type="search" data-sk-table-query></label>
     <details>
-      <summary>Visible columns</summary>
-      <label><input type="checkbox" data-sk-table-column-toggle="owner" checked> Owner</label>
-      <label><input type="checkbox" data-sk-table-column-toggle="estimate" checked> Estimate</label>
+      <summary class="sk-disclosure-trigger">Visible columns <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary>
+      <label><input class="sk-checkbox__input" type="checkbox" data-sk-table-column-toggle="owner" checked> Owner</label>
+      <label><input class="sk-checkbox__input" type="checkbox" data-sk-table-column-toggle="estimate" checked> Estimate</label>
     </details>
     <button class="sk-button" data-variant="secondary" type="button" data-sk-table-bulk="clear">Clear selection</button>
   </div>
@@ -27,19 +27,19 @@
     <table>
       <caption>Open project assignments</caption>
       <thead><tr>
-        <th scope="col" data-sk-table-controls hidden><input type="checkbox" data-sk-table-select-page aria-label="Select the visible assignments"></th>
+        <th scope="col" data-sk-table-controls hidden><input class="sk-checkbox__input" type="checkbox" data-sk-table-select-page aria-label="Select the visible assignments"></th>
         <th scope="col" data-sk-table-column="assignment">Assignment <button class="sk-button" data-variant="ghost" type="button" data-sk-table-sort aria-label="Sort by assignment" data-sk-table-controls hidden>Sort</button></th>
         <th scope="col" data-sk-table-column="owner">Owner <button class="sk-button" data-variant="ghost" type="button" data-sk-table-sort aria-label="Sort by owner" data-sk-table-controls hidden>Sort</button></th>
         <th scope="col" data-sk-table-column="estimate" data-sort-type="number" data-align="end">Estimate <button class="sk-button" data-variant="ghost" type="button" data-sk-table-sort aria-label="Sort by estimate" data-sk-table-controls hidden>Sort</button></th>
       </tr></thead>
       <tbody>
         <tr data-sk-table-row="forms">
-          <td data-sk-table-controls hidden><input type="checkbox" data-sk-table-select-row aria-label="Select form review"></td>
-          <th scope="row" data-sk-table-column="assignment" data-sort-value="Form review"><details><summary>Form review</summary><p>Check labels before handoff.</p></details></th>
+          <td data-sk-table-controls hidden><input class="sk-checkbox__input" type="checkbox" data-sk-table-select-row aria-label="Select form review"></td>
+          <th scope="row" data-sk-table-column="assignment" data-sort-value="Form review"><details><summary class="sk-disclosure-trigger">Form review <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary><p>Check labels before handoff.</p></details></th>
           <td data-sk-table-column="owner">Design</td><td data-sk-table-column="estimate" data-align="end" data-sort-value="12">12 hours</td>
         </tr>
         <tr data-sk-table-row="inventory">
-          <td data-sk-table-controls hidden><input type="checkbox" data-sk-table-select-row aria-label="Select inventory checks"></td>
+          <td data-sk-table-controls hidden><input class="sk-checkbox__input" type="checkbox" data-sk-table-select-row aria-label="Select inventory checks"></td>
           <th scope="row" data-sk-table-column="assignment">Inventory checks</th>
           <td data-sk-table-column="owner">Operations</td><td data-sk-table-column="estimate" data-align="end" data-sort-value="2">2 hours</td>
         </tr>

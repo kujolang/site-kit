@@ -1,19 +1,26 @@
-<div class="sk-toolbar" role="group" aria-label="Report tools" data-sk-toolbar>
-  <div class="sk-toolbar__group" role="group" aria-label="Report columns">
-    <label><input type="checkbox" data-sk-toolbar-item checked> Totals</label>
-    <label><input type="checkbox" data-sk-toolbar-item> Notes</label>
-    <label><input type="checkbox" data-sk-toolbar-item disabled> Archived</label>
+<div class="sk-stack">
+  <div class="sk-toolbar" role="group" aria-label="Report tools" data-sk-toolbar>
+    <div class="sk-toolbar__group sk-checkbox" role="group" aria-label="Report columns">
+      <label><input class="sk-checkbox__input" type="checkbox" data-sk-toolbar-item checked> Totals</label>
+      <label><input class="sk-checkbox__input" type="checkbox" data-sk-toolbar-item> Notes</label>
+      <label><input class="sk-checkbox__input" type="checkbox" data-sk-toolbar-item disabled> Archived</label>
+    </div>
+    <span class="sk-toolbar__separator" aria-hidden="true"></span>
+    <div class="sk-toolbar__actions" role="group" aria-label="Report actions">
+      <a class="sk-button" data-variant="secondary" href="#toolbar-report" data-sk-toolbar-item aria-label="View report">
+        <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg>
+        View report
+      </a>
+      <details class="sk-toolbar__overflow">
+        <summary class="sk-disclosure-trigger sk-button" data-variant="secondary" data-sk-toolbar-item>More actions <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary>
+        <ul class="sk-toolbar__overflow-list">
+          <li><a class="sk-button" data-variant="ghost" href="#toolbar-notes">Read report notes</a></li>
+        </ul>
+      </details>
+    </div>
   </div>
-  <span class="sk-toolbar__separator" aria-hidden="true"></span>
-  <a class="sk-button" data-variant="secondary" href="#toolbar-report" data-sk-toolbar-item aria-label="View report">
-    <span class="sk-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M17 7l-10 10m0 -10h10v10"/></svg></span>
-  </a>
-  <details class="sk-toolbar__overflow">
-    <summary data-sk-toolbar-item>More actions</summary>
-    <ul class="sk-toolbar__overflow-list">
-      <li><a href="#toolbar-notes">Read report notes</a></li>
-    </ul>
-  </details>
+  <section aria-labelledby="toolbar-report">
+    <h2 id="toolbar-report">Quarterly report</h2>
+    <p id="toolbar-notes">Totals include locally recorded transactions.</p>
+  </section>
 </div>
-<h2 id="toolbar-report">Quarterly report</h2>
-<p id="toolbar-notes">Totals include locally recorded transactions.</p>

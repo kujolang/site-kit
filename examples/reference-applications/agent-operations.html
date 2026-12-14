@@ -15,19 +15,21 @@
   <script src="runtime.js" defer></script>
 </head>
 <body>
-<div class="sk-app-shell"><a class="sk-skip-link" href="#reference-main">Skip to application</a><header class="sk-header sk-app-shell__header"><div class="sk-header__inner"><a href="index.html">SiteKit applications</a><label>Theme <select class="sk-select" data-sk-theme-select><option value="kujo-light">Light</option><option value="kujo-dark">Dark</option><option value="personal-dark">Personal dark</option></select></label></div></header><div class="sk-app-shell__workspace"><nav class="sk-app-shell__primary sk-sidebar" aria-label="Workspace"><div class="sk-sidebar__body"><ul class="sk-sidebar__list" role="list"><li><a class="sk-sidebar__item" href="#reference-main" aria-current="page">Overview</a></li><li><a class="sk-sidebar__item" href="index.html">All applications</a></li></ul></div></nav><main id="reference-main" tabindex="-1" class="sk-app-shell__content sk-stack"><h1>Agent orchestration dashboard</h1><p>A reviewer inspects the agents, workflow, trace, approvals and evidence behind a proposed documentation release.</p><div data-sk-reference="page-header"><header class="sk-page-header" data-density="default">
-  <nav class="sk-breadcrumbs" aria-label="Breadcrumbs"><ol><li><a href="#example-1-billing-records">Billing</a></li><li aria-current="page">Invoices</li></ol></nav>
-  <div class="sk-page-header__row">
-    <div class="sk-page-header__heading">
-      <h2>Invoices</h2>
-      <p>Review billed services and download past invoices.</p>
-      <div class="sk-page-header__meta"><span class="sk-badge" data-variant="neutral">Updated today</span></div>
+<div class="sk-app-shell"><a class="sk-skip-link" href="#reference-main">Skip to application</a><header class="sk-header sk-app-shell__header"><div class="sk-header__inner"><a href="index.html">SiteKit applications</a><label class="sk-select"><span>Theme</span><select data-sk-theme-select><option value="kujo-light">Light</option><option value="kujo-dark">Dark</option><option value="personal-dark">Personal dark</option></select></label></div></header><div class="sk-app-shell__workspace"><nav class="sk-app-shell__primary sk-sidebar" aria-label="Workspace"><div class="sk-sidebar__body"><ul class="sk-sidebar__list" role="list"><li><a class="sk-sidebar__item" href="#reference-main" aria-current="page">Overview</a></li><li><a class="sk-sidebar__item" href="index.html">All applications</a></li></ul></div></nav><main id="reference-main" tabindex="-1" class="sk-app-shell__content sk-stack"><h1>Agent orchestration dashboard</h1><p>A reviewer inspects the agents, workflow, trace, approvals and evidence behind a proposed documentation release.</p><div data-sk-reference="page-header"><div class="sk-stack">
+  <header class="sk-page-header" data-density="default">
+    <nav class="sk-breadcrumbs" aria-label="Breadcrumbs"><ol><li><a href="#example-1-billing-records">Billing</a></li><li aria-current="page">Invoices</li></ol></nav>
+    <div class="sk-page-header__row">
+      <div class="sk-page-header__heading">
+        <h2>Invoices</h2>
+        <p>Review billed services and download past invoices.</p>
+        <div class="sk-page-header__meta"><span class="sk-badge" data-variant="neutral">Updated today</span></div>
+      </div>
+      <div class="sk-page-header__actions"><a class="sk-button" href="#example-1-billing-records">Browse invoices</a></div>
     </div>
-    <div class="sk-page-header__actions"><a class="sk-button" href="#example-1-billing-records">Browse invoices</a></div>
-  </div>
-</header>
-<h3 id="example-1-billing-records">Invoice records</h3>
-<p>November statement · Paid</p>
+  </header>
+  <h3 id="example-1-billing-records">Invoice records</h3>
+  <p>November statement · Paid</p>
+</div>
 </div>
 <div data-sk-reference="agent-card"><article class="sk-agent-card" aria-labelledby="example-2-agent-title">
   <header>
@@ -44,7 +46,7 @@
   </dl>
   <h3>Capabilities</h3>
   <ul class="sk-agent-card__capabilities" role="list"><li class="sk-badge" data-variant="neutral">Compare revisions</li><li class="sk-badge" data-variant="neutral">Flag missing citations</li></ul>
-  <details class="sk-collapsible" id="example-2-agent-work"><summary>Assigned work details</summary><div class="sk-collapsible__content"><p>Review the revised onboarding documentation for unsupported release claims.</p></div></details>
+  <details class="sk-collapsible" id="example-2-agent-work"><summary class="sk-disclosure-trigger">Assigned work details <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary><div class="sk-collapsible__content"><p>Review the revised onboarding documentation for unsupported release claims.</p></div></details>
 </article>
 </div>
 <div data-sk-reference="workflow-graph" data-sk-reference-module="modules/workflow-graph.js"><figure class="sk-workflow-graph" aria-labelledby="example-3-graph-title">
@@ -69,13 +71,13 @@
   <label data-sk-trace-controls hidden>Trace view <select class="sk-select"><option value="tree">Hierarchy</option><option value="timeline">Timeline</option></select></label>
   <div data-sk-trace-view="tree">
     <ol role="list">
-      <li><details class="sk-collapsible" open><summary>Check documentation · Passed · 840 ms</summary>
+      <li><details class="sk-collapsible" open><summary class="sk-disclosure-trigger">Check documentation · Passed · 840 ms <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary>
         <div class="sk-collapsible__content">
           <dl><dt>Span</dt><dd><code>run-214/check</code></dd><dt>Parent</dt><dd>None</dd><dt>Input</dt><dd>Documentation source</dd><dt>Output</dt><dd>Verified routes</dd><dt>Provenance</dt><dd><a href="#example-4-trace-receipt">Run receipt</a></dd></dl>
           <ol role="list"><li>Read source · Passed · 240 ms</li><li>Check anchors · Passed · 600 ms</li></ol>
         </div>
       </details></li>
-      <li><details class="sk-collapsible"><summary>Browser checks · Unknown duration</summary><div class="sk-collapsible__content"><p>Child spans were unavailable when the receipt was recorded.</p></div></details></li>
+      <li><details class="sk-collapsible"><summary class="sk-disclosure-trigger">Browser checks · Unknown duration <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary><div class="sk-collapsible__content"><p>Child spans were unavailable when the receipt was recorded.</p></div></details></li>
     </ol>
   </div>
   <div data-sk-trace-view="timeline">
@@ -96,7 +98,7 @@
     <div><dt>Scope</dt><dd>Onboarding documentation in the preview workspace.</dd></div>
     <div><dt>Expected effect</dt><dd>Existing links need updates before any production change.</dd></div>
   </dl>
-  <details class="sk-collapsible"><summary>Supporting evidence</summary><div class="sk-collapsible__content"><p>The run identified two stale page titles and their incoming links.</p></div></details>
+  <details class="sk-collapsible"><summary class="sk-disclosure-trigger">Supporting evidence <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary><div class="sk-collapsible__content"><p>The run identified two stale page titles and their incoming links.</p></div></details>
   <form class="sk-form" method="post">
     <fieldset class="sk-fieldset" data-sk-approval-controls disabled>
       <legend>Decision preview</legend>
@@ -109,7 +111,7 @@
     </fieldset>
   </form>
   <p id="example-5-approval-preview" role="status" data-sk-approval-status>Awaiting an application decision handler.</p>
-  <details class="sk-collapsible"><summary>Decision history</summary><div class="sk-collapsible__content"><ol><li><time datetime="2026-06-12T09:00:00Z">June 12, 09:00 UTC</time> · Request created.</li></ol></div></details>
+  <details class="sk-collapsible"><summary class="sk-disclosure-trigger">Decision history <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary><div class="sk-collapsible__content"><ol><li><time datetime="2026-06-12T09:00:00Z">June 12, 09:00 UTC</time> · Request created.</li></ol></div></details>
 </section>
 </div>
 <div data-sk-reference="evidence-receipt"><article class="sk-evidence-receipt" aria-labelledby="example-6-evidence-title" data-verification="unverified">
@@ -122,7 +124,7 @@
     <div><dt>Supplied checksum</dt><dd><code>7d0a694ee81dc843582d1b6f53bb14d1a4ba98098c8355a0f0acb0bfa88af065</code></dd></div>
     <div><dt>Algorithm</dt><dd>SHA-256</dd></div>
   </dl>
-  <details class="sk-collapsible" id="example-6-evidence-artifact"><summary>Artifact description</summary><div class="sk-collapsible__content"><p>The run recorded five checks. Independent verification is pending.</p></div></details>
+  <details class="sk-collapsible" id="example-6-evidence-artifact"><summary class="sk-disclosure-trigger">Artifact description <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary><div class="sk-collapsible__content"><p>The run recorded five checks. Independent verification is pending.</p></div></details>
 </article>
 </div>
 <div data-sk-reference="verification-gate" data-sk-reference-module="modules/verification-gate.js"><section class="sk-verification-gate" aria-labelledby="example-7-gate-title" data-sk-verification>
@@ -169,38 +171,40 @@
   <p id="example-8-activity-checklist">The launch checklist is visible to all workspace members.</p>
 </section>
 </div>
-<div data-sk-reference="notification-center" data-sk-reference-module="modules/notification-center.js"><section class="sk-notification-center" aria-labelledby="example-9-workspace-notification-title">
-  <h3 id="example-9-workspace-notification-title">Notifications</h3>
-  <div class="sk-notification-center__controls" data-notification-controls hidden>
-    <label for="example-9-notification-category">Category</label>
-    <select id="example-9-notification-category" data-notification-category>
-      <option value="">All categories</option><option value="reports">Reports</option><option value="team">Team</option>
-    </select>
-    <label><input type="checkbox" data-notification-unread> Unread only</label>
-    <button class="sk-button" type="button" data-variant="secondary" data-notification-read-all>Mark all as read</button>
-  </div>
-  <p data-notification-count>2 unread</p>
-  <ul class="sk-notification-center__entries" role="list">
-    <li data-notification-id="example-9-report-ready" data-notification-kind="reports" data-notification-state="unread">
-      <h4>April reports are ready</h4>
-      <p><time datetime="2027-04-30T16:00:00Z">April 30, 2027</time> <span data-notification-label>Unread</span></p>
-      <a href="#example-9-notification-report-details">Read April report details</a>
-      <button class="sk-button" type="button" data-variant="secondary" data-notification-read aria-label="Mark April reports as read" hidden>Mark as read</button>
-    </li>
-    <li data-notification-id="example-9-review-assigned" data-notification-kind="team" data-notification-state="unread">
-      <h4>New review assignment</h4>
-      <p><time datetime="2027-05-01T09:00:00Z">May 1, 2027</time> <span data-notification-label>Unread</span></p>
-      <a href="#example-9-notification-review-details">View assignment</a>
-      <button class="sk-button" type="button" data-variant="secondary" data-notification-read aria-label="Mark review assignment as read" hidden>Mark as read</button>
-    </li>
-  </ul>
-  <p data-notification-empty hidden>No notifications match.</p>
-  <p data-notification-status role="status"></p>
-</section>
-<section aria-label="Notification details">
-  <h4 id="example-9-notification-report-details">April report details</h4><p>Three reports are ready for review.</p>
-  <h4 id="example-9-notification-review-details">Assignment details</h4><p>The review is due Friday.</p>
-</section>
+<div data-sk-reference="notification-center" data-sk-reference-module="modules/notification-center.js"><div class="sk-stack">
+  <section class="sk-notification-center" aria-labelledby="example-9-workspace-notification-title">
+    <h3 id="example-9-workspace-notification-title">Notifications</h3>
+    <div class="sk-notification-center__controls" data-notification-controls hidden>
+      <label for="example-9-notification-category">Category</label>
+      <select id="example-9-notification-category" data-notification-category>
+        <option value="">All categories</option><option value="reports">Reports</option><option value="team">Team</option>
+      </select>
+      <label><input class="sk-checkbox__input" type="checkbox" data-notification-unread> Unread only</label>
+      <button class="sk-button" type="button" data-variant="secondary" data-notification-read-all>Mark all as read</button>
+    </div>
+    <p data-notification-count>2 unread</p>
+    <ul class="sk-notification-center__entries" role="list">
+      <li data-notification-id="example-9-report-ready" data-notification-kind="reports" data-notification-state="unread">
+        <h4>April reports are ready</h4>
+        <p><time datetime="2027-04-30T16:00:00Z">April 30, 2027</time> <span data-notification-label>Unread</span></p>
+        <a href="#example-9-notification-report-details">Read April report details</a>
+        <button class="sk-button" type="button" data-variant="secondary" data-notification-read aria-label="Mark April reports as read" hidden>Mark as read</button>
+      </li>
+      <li data-notification-id="example-9-review-assigned" data-notification-kind="team" data-notification-state="unread">
+        <h4>New review assignment</h4>
+        <p><time datetime="2027-05-01T09:00:00Z">May 1, 2027</time> <span data-notification-label>Unread</span></p>
+        <a href="#example-9-notification-review-details">View assignment</a>
+        <button class="sk-button" type="button" data-variant="secondary" data-notification-read aria-label="Mark review assignment as read" hidden>Mark as read</button>
+      </li>
+    </ul>
+    <p data-notification-empty hidden>No notifications match.</p>
+    <p data-notification-status role="status"></p>
+  </section>
+  <section aria-label="Notification details">
+    <h4 id="example-9-notification-report-details">April report details</h4><p>Three reports are ready for review.</p>
+    <h4 id="example-9-notification-review-details">Assignment details</h4><p>The review is due Friday.</p>
+  </section>
+</div>
 </div>
 <div data-sk-reference="metric-card"><article class="sk-metric-card" aria-labelledby="example-10-metric-title">
   <header><h2 id="example-10-metric-title">Median response time</h2><p>Support requests answered this week</p></header>
@@ -211,6 +215,6 @@
     <span class="sk-badge" data-variant="neutral">Improved</span>
   </p>
 </article>
-</div></main></div><footer class="sk-app-shell__footer"><div class="sk-status-bar" role="group" aria-label="Workspace status"><p>Local fixture workspace</p></div></footer></div>
+</div></main></div><footer class="sk-app-shell__footer"><div class="sk-status-bar" data-density="compact" role="group" aria-label="Workspace status"><ul class="sk-status-bar__items" role="list"><li>Environment <span class="sk-badge" data-variant="neutral">Local preview</span></li></ul></div></footer></div>
 </body>
 </html>
