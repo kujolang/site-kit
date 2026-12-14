@@ -1,0 +1,40 @@
+@layer components {
+  .sk-gantt-chart {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sk-space-3);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .sk-gantt-chart__graphics,
+  .sk-gantt-chart__data {
+    min-inline-size: 0;
+    overflow: auto;
+  }
+
+  .sk-gantt-chart__graphics {
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    color: var(--sk-text-primary);
+    background: var(--sk-surface-card);
+  }
+
+  .sk-gantt-chart__graphics > svg { max-inline-size: none; }
+  .sk-gantt-chart__graphics text { fill: currentColor; font-family: var(--sk-font-mono); }
+  .sk-gantt-chart__gridline { stroke: var(--sk-border-default); stroke-dasharray: 2 4; }
+  .sk-gantt-chart__bar { fill: var(--sk-surface-subtle); stroke: currentColor; }
+  .sk-gantt-chart__progress { fill: var(--sk-text-link); }
+  .sk-gantt-chart__milestone { fill: var(--sk-surface-card); stroke: currentColor; stroke-width: 2; }
+  .sk-gantt-chart__dependency { fill: none; stroke: currentColor; stroke-dasharray: 4 2; }
+  .sk-gantt-chart__arrow { fill: currentColor; }
+
+  .sk-gantt-chart [hidden],
+  .sk-gantt-chart [data-gantt-status]:empty { display: none; }
+
+  @media (forced-colors: active) {
+    .sk-gantt-chart__graphics text, .sk-gantt-chart__arrow { fill: CanvasText; }
+    .sk-gantt-chart__gridline, .sk-gantt-chart__dependency { stroke: CanvasText; }
+    .sk-gantt-chart__milestone, .sk-gantt-chart__bar { stroke: CanvasText; fill: Canvas; }
+    .sk-gantt-chart__progress { fill: Highlight; }
+  }
+}

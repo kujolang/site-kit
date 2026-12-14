@@ -1,0 +1,47 @@
+@layer components {
+  .sk-calendar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sk-space-3);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .sk-calendar__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sk-space-2);
+  }
+
+  .sk-calendar__controls > * { max-inline-size: 100%; min-inline-size: 0; }
+  .sk-calendar__render { min-inline-size: 0; }
+  .sk-calendar__grid { overflow: auto; max-inline-size: 100%; }
+
+  .sk-calendar__grid table {
+    table-layout: fixed;
+    min-inline-size: calc(7 * var(--sk-size-control-lg));
+  }
+
+  .sk-calendar__grid td { vertical-align: top; }
+
+  .sk-calendar__grid button {
+    min-block-size: var(--sk-size-control-sm);
+    padding: var(--sk-space-1);
+  }
+
+  .sk-calendar__grid button[aria-pressed="true"] {
+    font-weight: var(--sk-type-weight-bold);
+    text-decoration: underline;
+  }
+
+  .sk-calendar__day-events {
+    margin: 0;
+    padding: var(--sk-space-1);
+    list-style: none;
+  }
+
+  .sk-calendar [hidden],
+  .sk-calendar [data-calendar-status]:empty,
+  .sk-calendar [data-calendar-render]:empty { display: none; }
+}

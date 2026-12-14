@@ -1,0 +1,122 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Calendar",
+  "description": "A bounded schedule with month, week, day and agenda views, explicit calendar dates and locale-aware timed events.",
+  "category": "Data Display",
+  "classification": "advanced-optional-module",
+  "accessibility": {
+    "semantics": "Calendar grids are captioned tables with named day buttons, plus agenda and source-list alternatives.",
+    "keyboard": "Use native controls. Grid arrows move date focus and Home/End move within the week.",
+    "focus": "Roving Tab entry targets the selected day; ordinary links remain reachable.",
+    "notes": [
+      "Timed events retain their instant while all-day dates remain fixed."
+    ]
+  },
+  "responsive": {
+    "strategy": "Scroll bounded date tables and offer list-based day and agenda alternatives.",
+    "breakpoints": []
+  },
+  "tokenDependencies": [
+    "size.control.lg",
+    "size.control.sm",
+    "space.1",
+    "space.2",
+    "space.3",
+    "type.weight.bold"
+  ],
+  "variantContracts": {
+    "default": {
+      "kind": "composition",
+      "binding": null,
+      "example": "calendar-default"
+    }
+  },
+  "guidance": {
+    "use": "Present all-day and timed schedules from consumer data.",
+    "avoid": "Use Date Picker for choosing a single date or Appointment Scheduler for requests."
+  },
+  "examples": [
+    {
+      "id": "calendar-default",
+      "name": "Field survey calendar",
+      "htmlFile": "example.html",
+      "props": {
+        "label": "Field survey calendar",
+        "locale": "en-US",
+        "date": "2027-05-21"
+      }
+    }
+  ],
+  "props": {
+    "label": "string",
+    "locale": "string",
+    "date": "string"
+  },
+  "variants": [
+    "default"
+  ],
+  "requiredFields": [
+    "label",
+    "date"
+  ],
+  "slots": [
+    "controls",
+    "views",
+    "source"
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-calendar",
+        "html": "Name the calendar section."
+      },
+      "stateOwner": "consumer",
+      "example": "Field survey calendar"
+    },
+    "locale": {
+      "type": "string",
+      "required": false,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-calendar",
+        "html": "Set data-locale for localized display."
+      },
+      "stateOwner": "consumer",
+      "example": "en-US"
+    },
+    "date": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": "[data-calendar-date]",
+        "html": "Set the native date field value to an authored ISO date."
+      },
+      "stateOwner": "consumer",
+      "example": "2027-05-21"
+    }
+  },
+  "slotContracts": {
+    "controls": {
+      "owner": "consumer",
+      "content": "Native date, view and time-zone choices plus previous and next buttons.",
+      "example": "example.html"
+    },
+    "views": {
+      "owner": "consumer",
+      "content": "Optional month and week date tables, or day and agenda lists.",
+      "example": "example.html"
+    },
+    "source": {
+      "owner": "consumer",
+      "content": "Always available complete list of authored date and event fixtures.",
+      "example": "example.html"
+    }
+  }
+}

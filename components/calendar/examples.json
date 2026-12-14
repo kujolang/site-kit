@@ -1,0 +1,12 @@
+[
+  {
+    "id": "calendar-default",
+    "name": "Field survey calendar",
+    "htmlFile": "example.html",
+    "props": {
+      "label": "Field survey calendar",
+      "locale": "en-US",
+      "date": "2027-05-21"
+    }
+  }
+]

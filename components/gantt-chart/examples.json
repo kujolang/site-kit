@@ -1,0 +1,11 @@
+[
+  {
+    "id": "gantt-chart-default",
+    "name": "Report preparation schedule",
+    "htmlFile": "example.html",
+    "props": {
+      "label": "Report preparation schedule",
+      "locale": "en-GB"
+    }
+  }
+]

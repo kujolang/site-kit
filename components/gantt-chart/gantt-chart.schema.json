@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Gantt Chart",
+  "description": "A bounded day-based schedule with task ranges, milestones, progress and dependency visualization.",
+  "category": "Data Display",
+  "classification": "advanced-optional-module",
+  "accessibility": {
+    "semantics": "The semantic schedule table preserves all content shown by the optional SVG.",
+    "keyboard": "Tab to the scale selector and named scrolling regions, then scroll with native keyboard behavior.",
+    "focus": "No extra stops for purely visual bars or milestones.",
+    "notes": [
+      "Use readable dates and dependency labels in the table."
+    ]
+  },
+  "responsive": {
+    "strategy": "Contain the visual schedule and task table in independent keyboard-reachable scrolling regions.",
+    "breakpoints": []
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "font.mono",
+    "space.3",
+    "surface.card",
+    "surface.subtle",
+    "text.link",
+    "text.primary"
+  ],
+  "variantContracts": {
+    "default": {
+      "kind": "composition",
+      "binding": null,
+      "example": "gantt-chart-default"
+    }
+  },
+  "guidance": {
+    "use": "Compare scheduled task intervals, completion and dependency relationships.",
+    "avoid": "Use Timeline for chronological events with no schedule intervals."
+  },
+  "examples": [
+    {
+      "id": "gantt-chart-default",
+      "name": "Report preparation schedule",
+      "htmlFile": "example.html",
+      "props": {
+        "label": "Report preparation schedule",
+        "locale": "en-GB"
+      }
+    }
+  ],
+  "props": {
+    "label": "string",
+    "locale": "string"
+  },
+  "variants": [
+    "default"
+  ],
+  "requiredFields": [
+    "label"
+  ],
+  "slots": [
+    "scale",
+    "diagram",
+    "taskTable"
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-gantt-chart",
+        "html": "Name the schedule section."
+      },
+      "stateOwner": "consumer",
+      "example": "Report preparation schedule"
+    },
+    "locale": {
+      "type": "string",
+      "required": false,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-gantt-chart",
+        "html": "Set data-locale for date-axis labels."
+      },
+      "stateOwner": "consumer",
+      "example": "en-GB"
+    }
+  },
+  "slotContracts": {
+    "scale": {
+      "owner": "consumer",
+      "content": "Optional daily, weekly and monthly selector.",
+      "example": "example.html"
+    },
+    "diagram": {
+      "owner": "consumer",
+      "content": "Generated visual task and dependency timeline.",
+      "example": "example.html"
+    },
+    "taskTable": {
+      "owner": "consumer",
+      "content": "Visible captioned schedule and accessible source data with dates, progress and dependencies.",
+      "example": "example.html"
+    }
+  }
+}

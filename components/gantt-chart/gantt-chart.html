@@ -1,0 +1,31 @@
+<section class="sk-gantt-chart" aria-labelledby="gantt-title" data-locale="en-GB">
+  <h3 id="gantt-title">Report preparation schedule</h3>
+  <div data-gantt-controls hidden>
+    <label for="gantt-scale">Date scale</label>
+    <select class="sk-select" id="gantt-scale" data-gantt-scale>
+      <option value="day">Days</option><option value="week" selected>Weeks</option><option value="month">Months</option>
+    </select>
+  </div>
+  <div class="sk-gantt-chart__graphics" data-gantt-render role="region" aria-label="Visual task timeline" tabindex="0" hidden></div>
+  <p data-gantt-status role="status"></p>
+  <div class="sk-gantt-chart__data" role="region" aria-label="Task schedule table" tabindex="0">
+    <table class="sk-table">
+      <caption>Schedule, dependencies and completion</caption>
+      <thead><tr><th scope="col">Task</th><th scope="col">Start</th><th scope="col">Finish</th><th scope="col">Depends on</th><th scope="col">Status</th></tr></thead>
+      <tbody data-gantt-tasks>
+        <tr data-task-id="survey" data-start="2027-05-17" data-end="2027-05-22" data-progress="75">
+          <th scope="row">Collect site notes</th><td><time datetime="2027-05-17">May 17</time></td>
+          <td><time datetime="2027-05-22">May 22</time></td><td>None</td><td>75% complete</td>
+        </tr>
+        <tr data-task-id="verification" data-start="2027-05-23" data-end="2027-05-27" data-progress="25" data-depends-on="survey">
+          <th scope="row">Verify measurements</th><td><time datetime="2027-05-23">May 23</time></td>
+          <td><time datetime="2027-05-27">May 27</time></td><td>Collect site notes</td><td>25% complete</td>
+        </tr>
+        <tr data-task-id="handoff" data-start="2027-05-28" data-end="2027-05-28" data-progress="0" data-depends-on="verification" data-milestone>
+          <th scope="row">Send report</th><td><time datetime="2027-05-28">May 28</time></td>
+          <td><time datetime="2027-05-28">May 28</time></td><td>Verify measurements</td><td>Milestone pending</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
