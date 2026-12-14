@@ -1,0 +1,11 @@
+<form class="sk-message-composer sk-form" aria-label="Compose message" method="post">
+  <fieldset data-sk-composer-controls disabled>
+    <legend>Message</legend>
+    <label for="composer-text">Write a reply</label>
+    <textarea class="sk-textarea" id="composer-text" name="body" rows="4" maxlength="4000" required></textarea>
+    <label for="composer-files">Optional attachments</label><input id="composer-files" name="attachments" type="file" multiple>
+    <button class="sk-button" type="submit">Send</button>
+    <p>Use <kbd class="sk-kbd">Ctrl</kbd> + <kbd class="sk-kbd">Enter</kbd> or <kbd class="sk-kbd">Command</kbd> + <kbd class="sk-kbd">Enter</kbd> to send.</p>
+  </fieldset>
+  <p role="status" data-sk-composer-status>Connect an application to send this message.</p>
+</form>

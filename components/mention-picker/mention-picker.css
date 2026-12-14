@@ -1,0 +1,12 @@
+@layer components {
+  .sk-mention-picker { display: grid; gap: var(--sk-space-3); min-inline-size: 0; overflow-wrap: anywhere; }
+  .sk-mention-picker :is(textarea, input[type="search"]) { max-inline-size: 100%; inline-size: 100%; }
+  .sk-mention-picker [role="status"]:empty { display: none; }
+  .sk-mention-picker :is(ol, ul) { padding-inline-start: var(--sk-space-5); }
+}
+
+@layer components {
+  .sk-mention-picker [role="listbox"] { max-block-size: 15rem; overflow: auto; padding: var(--sk-space-2); list-style: none; border: var(--sk-border-1) solid var(--sk-border-default); }
+  .sk-mention-picker [role="option"] { cursor: pointer; padding: var(--sk-space-2); }
+  .sk-mention-picker [aria-selected="true"] { outline: var(--sk-focus-width) solid var(--sk-focus-ring); outline-offset: calc(-1 * var(--sk-focus-width)); }
+}

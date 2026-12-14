@@ -1,0 +1,10 @@
+[
+  {
+    "id": "mention-picker-default",
+    "name": "Workspace reference",
+    "props": {
+      "title": "Mention a reviewer"
+    },
+    "htmlFile": "example.html"
+  }
+]

@@ -1,0 +1,15 @@
+@layer components {
+  .sk-block-editor { display: grid; gap: var(--sk-space-3); min-inline-size: 0; overflow-wrap: anywhere; }
+  .sk-block-editor :is(textarea, input[type="search"]) { max-inline-size: 100%; inline-size: 100%; }
+  .sk-block-editor [role="status"]:empty { display: none; }
+  .sk-block-editor :is(ol, ul) { padding-inline-start: var(--sk-space-5); }
+}
+
+@layer components {
+  .sk-block-editor__toolbar,
+  .sk-block-editor__actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sk-space-2); }
+  .sk-block-editor__toolbar[hidden] { display: none; }
+  .sk-block-editor__blocks { display: grid; gap: var(--sk-space-3); }
+  .sk-block-editor__blocks > li { display: grid; gap: var(--sk-space-2); padding: var(--sk-space-3); border: var(--sk-border-1) solid var(--sk-border-default); }
+  .sk-block-editor__blocks :is(h3,p) { margin: 0; }
+}

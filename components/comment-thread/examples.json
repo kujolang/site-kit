@@ -1,0 +1,10 @@
+[
+  {
+    "id": "comment-thread-default",
+    "name": "Workspace reference",
+    "props": {
+      "title": "Checklist discussion"
+    },
+    "htmlFile": "example.html"
+  }
+]

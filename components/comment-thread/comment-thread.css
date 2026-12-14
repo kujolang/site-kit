@@ -1,0 +1,6 @@
+@layer components {
+  .sk-comment-thread { display: grid; gap: var(--sk-space-3); min-inline-size: 0; overflow-wrap: anywhere; }
+  .sk-comment-thread :is(textarea, input[type="search"]) { max-inline-size: 100%; inline-size: 100%; }
+  .sk-comment-thread [role="status"]:empty { display: none; }
+  .sk-comment-thread :is(ol, ul) { padding-inline-start: var(--sk-space-5); }
+}

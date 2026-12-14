@@ -1,0 +1,6 @@
+@layer components {
+  .sk-message-composer { display: grid; gap: var(--sk-space-3); min-inline-size: 0; overflow-wrap: anywhere; }
+  .sk-message-composer :is(textarea, input[type="search"]) { max-inline-size: 100%; inline-size: 100%; }
+  .sk-message-composer [role="status"]:empty { display: none; }
+  .sk-message-composer :is(ol, ul) { padding-inline-start: var(--sk-space-5); }
+}

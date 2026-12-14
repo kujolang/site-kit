@@ -1,0 +1,88 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Content Block Editor",
+  "category": "Content",
+  "classification": "advanced-optional-module",
+  "description": "Edit, duplicate, reorder, validate, serialize and preview structured content blocks.",
+  "props": {
+    "title": "string"
+  },
+  "requiredFields": [
+    "title"
+  ],
+  "variants": [],
+  "slots": [
+    "content",
+    "controls",
+    "status"
+  ],
+  "tokenDependencies": [
+    "space.2",
+    "space.3",
+    "space.5",
+    "border.1",
+    "border.default",
+    "focus.width",
+    "focus.ring"
+  ],
+  "accessibility": {
+    "semantics": "Named native forms, sections, ordered lists and options with labels.",
+    "keyboard": "Native controls remain in ordinary focus order; enhanced controls add documented shortcuts where supported.",
+    "focus": "Preserve visible focus on interactive descendants.",
+    "notes": [
+      "Consumer state and application-side authorization determine remote changes."
+    ]
+  },
+  "responsive": {
+    "strategy": "Content and controls wrap in semantic source order.",
+    "breakpoints": [
+      "md"
+    ]
+  },
+  "examples": [
+    {
+      "id": "block-editor-default",
+      "name": "Workspace reference",
+      "props": {
+        "title": "Edit the release notes"
+      },
+      "htmlFile": "example.html"
+    }
+  ],
+  "propertyContracts": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-block-editor",
+        "html": "Accessible name or visible heading"
+      },
+      "stateOwner": "consumer",
+      "example": "Edit the release notes"
+    }
+  },
+  "variantContracts": {},
+  "slotContracts": {
+    "content": {
+      "owner": "consumer",
+      "content": "Native semantic markup for the main content.",
+      "example": "example.html"
+    },
+    "controls": {
+      "owner": "consumer",
+      "content": "Application-owned or local interactive controls.",
+      "example": "example.html"
+    },
+    "status": {
+      "owner": "consumer",
+      "content": "Visible and announced runtime state.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Use Block Editor for bounded portable content blocks and Rich Text Editor within complex text block integrations.",
+    "avoid": "Use a smaller native pattern for simpler content."
+  }
+}

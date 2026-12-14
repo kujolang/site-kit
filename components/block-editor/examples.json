@@ -1,0 +1,10 @@
+[
+  {
+    "id": "block-editor-default",
+    "name": "Workspace reference",
+    "props": {
+      "title": "Edit the release notes"
+    },
+    "htmlFile": "example.html"
+  }
+]

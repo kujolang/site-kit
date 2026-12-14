@@ -1,0 +1,10 @@
+[
+  {
+    "id": "message-thread-default",
+    "name": "Workspace reference",
+    "props": {
+      "title": "Review conversation"
+    },
+    "htmlFile": "example.html"
+  }
+]

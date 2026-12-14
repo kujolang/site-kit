@@ -1,0 +1,10 @@
+<section class="sk-mention-picker" aria-labelledby="mention-title">
+  <h2 id="mention-title">Mention a reviewer</h2>
+  <label for="mention-draft">Draft</label><textarea class="sk-textarea" id="mention-draft" name="draft" rows="3" data-sk-mention-draft>Review requested from </textarea>
+  <div data-sk-mention-enhancement hidden>
+    <label for="mention-query">Search people or agents</label><input class="sk-search-input" id="mention-query" type="search" role="combobox" aria-expanded="false" aria-controls="mention-results" aria-autocomplete="list" autocomplete="off" data-sk-mention-query>
+    <ul id="mention-results" role="listbox" aria-label="Mention suggestions" hidden data-sk-mention-list></ul>
+    <p role="status" data-sk-mention-status></p>
+  </div>
+  <p data-sk-mention-fallback>Type a name in the draft when a picker is unavailable.</p>
+</section>

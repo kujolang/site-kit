@@ -1,0 +1,10 @@
+[
+  {
+    "id": "message-composer-default",
+    "name": "Workspace reference",
+    "props": {
+      "title": "Compose message"
+    },
+    "htmlFile": "example.html"
+  }
+]

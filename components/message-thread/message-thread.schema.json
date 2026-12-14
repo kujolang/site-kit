@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Message Thread",
+  "category": "Content",
+  "classification": "stateful-widget",
+  "optionalModuleOwner": "message-composer",
+  "description": "Present chronological messages with sender, time, attachments, and delivery states.",
+  "props": {
+    "title": "string"
+  },
+  "requiredFields": [
+    "title"
+  ],
+  "variants": [],
+  "slots": [
+    "content",
+    "controls",
+    "status"
+  ],
+  "tokenDependencies": [
+    "space.2",
+    "space.3",
+    "space.5",
+    "border.1",
+    "border.default",
+    "focus.width",
+    "focus.ring"
+  ],
+  "accessibility": {
+    "semantics": "Named native forms, sections, ordered lists and options with labels.",
+    "keyboard": "Native controls remain in ordinary focus order; enhanced controls add documented shortcuts where supported.",
+    "focus": "Preserve visible focus on interactive descendants.",
+    "notes": [
+      "Consumer state and application-side authorization determine remote changes."
+    ]
+  },
+  "responsive": {
+    "strategy": "Content and controls wrap in semantic source order.",
+    "breakpoints": [
+      "md"
+    ]
+  },
+  "examples": [
+    {
+      "id": "message-thread-default",
+      "name": "Workspace reference",
+      "props": {
+        "title": "Review conversation"
+      },
+      "htmlFile": "example.html"
+    }
+  ],
+  "propertyContracts": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-message-thread",
+        "html": "Accessible name or visible heading"
+      },
+      "stateOwner": "consumer",
+      "example": "Review conversation"
+    }
+  },
+  "variantContracts": {},
+  "slotContracts": {
+    "content": {
+      "owner": "consumer",
+      "content": "Native semantic markup for the main content.",
+      "example": "example.html"
+    },
+    "controls": {
+      "owner": "consumer",
+      "content": "Application-owned or local interactive controls.",
+      "example": "example.html"
+    },
+    "status": {
+      "owner": "consumer",
+      "content": "Visible and announced runtime state.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Use Message Thread for sequential conversations. Use Comment Thread when replies are tied to parent records.",
+    "avoid": "Use a smaller native pattern for simpler content."
+  }
+}
