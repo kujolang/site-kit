@@ -4,11 +4,11 @@ Generated from [tracker.json](tracker.json) by `render-progress.cjs`.
 
 | Status | Components |
 | --- | ---: |
-| Planned | 89 |
+| Planned | 86 |
 | Specified | 0 |
-| In implementation | 11 |
+| In implementation | 0 |
 | In review | 0 |
-| In verification | 0 |
+| In verification | 14 |
 | Blocked | 0 |
 | Remediation required | 0 |
 | Accepted | 0 |
@@ -22,24 +22,24 @@ Each row points to the components it may compose.
 | Identifier | Component | Status | Proposed dependencies |
 | --- | --- | --- | --- |
 | SK-001 | `resizable-panel` | Planned | — |
-| SK-002 | `sidebar` | Planned | `drawer`, `navigation` |
-| SK-003 | `app-shell` | In implementation | `sidebar`, `status-bar` |
-| SK-004 | `toolbar` | Planned | `button-group`, `dropdown-menu` |
-| SK-005 | `button-group` | In implementation | `button`, `dropdown-menu` |
-| SK-006 | `aspect-ratio` | In implementation | — |
-| SK-007 | `scroll-area` | In implementation | — |
-| SK-008 | `collapsible` | In implementation | — |
-| SK-009 | `avatar-group` | In implementation | `avatar` |
-| SK-010 | `kbd` | In implementation | — |
+| SK-002 | `sidebar` | In verification | `drawer`, `navigation` |
+| SK-003 | `app-shell` | In verification | `sidebar`, `status-bar` |
+| SK-004 | `toolbar` | In verification | `button-group`, `dropdown-menu` |
+| SK-005 | `button-group` | In verification | `button`, `dropdown-menu` |
+| SK-006 | `aspect-ratio` | In verification | — |
+| SK-007 | `scroll-area` | In verification | — |
+| SK-008 | `collapsible` | In verification | — |
+| SK-009 | `avatar-group` | In verification | `avatar` |
+| SK-010 | `kbd` | In verification | — |
 | SK-041 | `command-palette` | Planned | `modal`, `combobox`, `kbd` |
-| SK-042 | `mega-menu` | Planned | `navigation`, `collapsible` |
+| SK-042 | `mega-menu` | In verification | `navigation`, `collapsible` |
 | SK-043 | `workspace-tabs` | Planned | `tabs` |
 | SK-044 | `context-menu` | Planned | `dropdown-menu` |
 | SK-045 | `menubar` | Planned | `dropdown-menu`, `kbd` |
-| SK-046 | `bottom-navigation` | In implementation | — |
-| SK-047 | `table-of-contents` | In implementation | — |
-| SK-048 | `page-header` | In implementation | `breadcrumbs`, `button-group` |
-| SK-049 | `status-bar` | In implementation | — |
+| SK-046 | `bottom-navigation` | In verification | — |
+| SK-047 | `table-of-contents` | In verification | — |
+| SK-048 | `page-header` | In verification | `breadcrumbs`, `button-group` |
+| SK-049 | `status-bar` | In verification | — |
 | SK-050 | `wizard` | Planned | `form`, `progress-indicator` |
 
 ### Wave 2

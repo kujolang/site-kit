@@ -42,35 +42,69 @@
       "id": "SK-002",
       "identifier": "sidebar",
       "name": "Application Sidebar",
-      "category": "Application foundations",
-      "classification": "progressively-enhanced",
+      "category": "Navigation",
+      "classification": "static-composition",
       "wave": 1,
       "proposedDependencies": [
         "drawer",
         "navigation"
       ],
-      "assignedImplementationAgent": null,
-      "assignedReviewAgent": null,
-      "status": "Planned",
-      "sourcePaths": [],
-      "documentationPaths": [],
-      "testPaths": [],
-      "showcasePaths": [],
+      "assignedImplementationAgent": "wave-1-shell",
+      "assignedReviewAgent": "independent-review",
+      "status": "In verification",
+      "sourcePaths": [
+        "components/sidebar/sidebar.schema.json",
+        "components/sidebar/sidebar.html",
+        "components/sidebar/sidebar.css"
+      ],
+      "documentationPaths": [
+        "components/sidebar/sidebar.md"
+      ],
+      "testPaths": [
+        "tests/browser/sidebar-mega-menu.spec.mjs"
+      ],
+      "showcasePaths": [
+        "components/sidebar/example.html",
+        "components/sidebar/example-rail.html"
+      ],
       "acceptanceCriteria": {
         "common": "ACCEPTANCE.md",
         "component": "Workspace already includes navigation beside content. Reuse links and Drawer, and add desktop collapse, icon mode, grouped navigation and mobile handoff."
       },
-      "verificationResults": [],
-      "knownLimitations": [],
-      "performanceImpact": null,
-      "evidenceReferences": [],
-      "commitReferences": []
+      "verificationResults": [
+        {
+          "gate": "source and targeted browser review",
+          "status": "verified-candidate",
+          "evidence": "VERIFICATION.md"
+        },
+        {
+          "gate": "release acceptance",
+          "status": "open",
+          "evidence": "VERIFICATION.md"
+        }
+      ],
+      "knownLimitations": [
+        "Drawer and persistence integration are consumer-composed. Dedicated persistence coverage remains open."
+      ],
+      "performanceImpact": {
+        "scope": "integrated candidate",
+        "evidence": "evidence/candidate-performance.json",
+        "perComponentRendering": "unmeasured"
+      },
+      "evidenceReferences": [
+        "VERIFICATION.md"
+      ],
+      "commitReferences": [
+        "6b0d6f9",
+        "fe91dfe",
+        "126eb0e"
+      ]
     },
     {
       "id": "SK-003",
       "identifier": "app-shell",
       "name": "Application Shell",
-      "category": "Application foundations",
+      "category": "Navigation",
       "classification": "static-composition",
       "wave": 1,
       "proposedDependencies": [
@@ -79,54 +113,118 @@
       ],
       "assignedImplementationAgent": "wave-1-shell",
       "assignedReviewAgent": "independent-review",
-      "status": "In implementation",
-      "sourcePaths": [],
-      "documentationPaths": [],
-      "testPaths": [],
-      "showcasePaths": [],
+      "status": "In verification",
+      "sourcePaths": [
+        "components/app-shell/app-shell.schema.json",
+        "components/app-shell/app-shell.html",
+        "components/app-shell/app-shell.css"
+      ],
+      "documentationPaths": [
+        "components/app-shell/app-shell.md"
+      ],
+      "testPaths": [
+        "tests/browser/app-shell-collapsible.spec.mjs"
+      ],
+      "showcasePaths": [
+        "components/app-shell/example.html",
+        "components/app-shell/example-viewport.html"
+      ],
       "acceptanceCriteria": {
         "common": "ACCEPTANCE.md",
         "component": "The same-named layout demonstrates header, main and tabs only. Formalize shell regions, contextual panels, status/footer and independent region scrolling."
       },
-      "verificationResults": [],
+      "verificationResults": [
+        {
+          "gate": "source and targeted browser review",
+          "status": "verified-candidate",
+          "evidence": "VERIFICATION.md"
+        },
+        {
+          "gate": "release acceptance",
+          "status": "open",
+          "evidence": "VERIFICATION.md"
+        }
+      ],
       "knownLimitations": [],
-      "performanceImpact": null,
-      "evidenceReferences": [],
-      "commitReferences": []
+      "performanceImpact": {
+        "scope": "integrated candidate",
+        "evidence": "evidence/candidate-performance.json",
+        "perComponentRendering": "unmeasured"
+      },
+      "evidenceReferences": [
+        "VERIFICATION.md"
+      ],
+      "commitReferences": [
+        "85ddd39",
+        "c254d3b",
+        "126eb0e"
+      ]
     },
     {
       "id": "SK-004",
       "identifier": "toolbar",
       "name": "Toolbar",
-      "category": "Application foundations",
+      "category": "Actions",
       "classification": "progressively-enhanced",
       "wave": 1,
       "proposedDependencies": [
         "button-group",
         "dropdown-menu"
       ],
-      "assignedImplementationAgent": null,
-      "assignedReviewAgent": null,
-      "status": "Planned",
-      "sourcePaths": [],
-      "documentationPaths": [],
-      "testPaths": [],
-      "showcasePaths": [],
+      "assignedImplementationAgent": "integration",
+      "assignedReviewAgent": "independent-review",
+      "status": "In verification",
+      "sourcePaths": [
+        "components/toolbar/toolbar.schema.json",
+        "components/toolbar/toolbar.html",
+        "components/toolbar/toolbar.css"
+      ],
+      "documentationPaths": [
+        "components/toolbar/toolbar.md"
+      ],
+      "testPaths": [
+        "tests/browser/toolbar.spec.mjs"
+      ],
+      "showcasePaths": [
+        "components/toolbar/example.html",
+        "components/toolbar/example-vertical.html"
+      ],
       "acceptanceCriteria": {
         "common": "ACCEPTANCE.md",
         "component": "Compose controls into a labeled keyboard group with overflow and wrapping. Item 23 mentions density only."
       },
-      "verificationResults": [],
-      "knownLimitations": [],
-      "performanceImpact": null,
-      "evidenceReferences": [],
-      "commitReferences": []
+      "verificationResults": [
+        {
+          "gate": "source and targeted browser review",
+          "status": "verified-candidate",
+          "evidence": "VERIFICATION.md"
+        },
+        {
+          "gate": "release acceptance",
+          "status": "open",
+          "evidence": "VERIFICATION.md"
+        }
+      ],
+      "knownLimitations": [
+        "Secondary actions are authored inside a native disclosure. Prioritization on resize remains consumer-owned."
+      ],
+      "performanceImpact": {
+        "scope": "integrated candidate",
+        "evidence": "evidence/candidate-performance.json",
+        "perComponentRendering": "unmeasured"
+      },
+      "evidenceReferences": [
+        "VERIFICATION.md"
+      ],
+      "commitReferences": [
+        "5fa6a20"
+      ]
     },
     {
       "id": "SK-005",
       "identifier": "button-group",
       "name": "Button Group",
-      "category": "Application foundations",
+      "category": "Actions",
       "classification": "static-composition",
       "wave": 1,
       "proposedDependencies": [
@@ -135,101 +233,228 @@
       ],
       "assignedImplementationAgent": "wave-1-static",
       "assignedReviewAgent": "independent-review",
-      "status": "In implementation",
-      "sourcePaths": [],
-      "documentationPaths": [],
-      "testPaths": [],
-      "showcasePaths": [],
+      "status": "In verification",
+      "sourcePaths": [
+        "components/button-group/button-group.schema.json",
+        "components/button-group/button-group.html",
+        "components/button-group/button-group.css"
+      ],
+      "documentationPaths": [
+        "components/button-group/button-group.md"
+      ],
+      "testPaths": [
+        "tests/browser/workspace-static.spec.mjs"
+      ],
+      "showcasePaths": [
+        "components/button-group/example.html",
+        "components/button-group/example-advanced.html"
+      ],
       "acceptanceCriteria": {
         "common": "ACCEPTANCE.md",
         "component": "Compose separate action buttons, including a menu trigger. Segmented Control models selection rather than grouped independent actions."
       },
-      "verificationResults": [],
+      "verificationResults": [
+        {
+          "gate": "source and targeted browser review",
+          "status": "verified-candidate",
+          "evidence": "VERIFICATION.md"
+        },
+        {
+          "gate": "release acceptance",
+          "status": "open",
+          "evidence": "VERIFICATION.md"
+        }
+      ],
       "knownLimitations": [],
-      "performanceImpact": null,
-      "evidenceReferences": [],
-      "commitReferences": []
+      "performanceImpact": {
+        "scope": "integrated candidate",
+        "evidence": "evidence/candidate-performance.json",
+        "perComponentRendering": "unmeasured"
+      },
+      "evidenceReferences": [
+        "VERIFICATION.md"
+      ],
+      "commitReferences": [
+        "426141b",
+        "ae9f1a9",
+        "d0e72c9"
+      ]
     },
     {
       "id": "SK-006",
       "identifier": "aspect-ratio",
       "name": "Aspect Ratio",
-      "category": "Application foundations",
+      "category": "Foundations",
       "classification": "static-primitive",
       "wave": 1,
       "proposedDependencies": [],
       "assignedImplementationAgent": "wave-1-static",
       "assignedReviewAgent": "independent-review",
-      "status": "In implementation",
-      "sourcePaths": [],
-      "documentationPaths": [],
-      "testPaths": [],
-      "showcasePaths": [],
+      "status": "In verification",
+      "sourcePaths": [
+        "components/aspect-ratio/aspect-ratio.schema.json",
+        "components/aspect-ratio/aspect-ratio.html",
+        "components/aspect-ratio/aspect-ratio.css"
+      ],
+      "documentationPaths": [
+        "components/aspect-ratio/aspect-ratio.md"
+      ],
+      "testPaths": [
+        "tests/browser/workspace-static.spec.mjs"
+      ],
+      "showcasePaths": [
+        "components/aspect-ratio/example.html",
+        "components/aspect-ratio/example-advanced.html"
+      ],
       "acceptanceCriteria": {
         "common": "ACCEPTANCE.md",
         "component": "Media components contain their own 16:9 layout. Item 32 requests explicit media ratios. Extract a consumer-facing sizing and fit contract without changing media defaults."
       },
-      "verificationResults": [],
+      "verificationResults": [
+        {
+          "gate": "source and targeted browser review",
+          "status": "verified-candidate",
+          "evidence": "VERIFICATION.md"
+        },
+        {
+          "gate": "release acceptance",
+          "status": "open",
+          "evidence": "VERIFICATION.md"
+        }
+      ],
       "knownLimitations": [],
-      "performanceImpact": null,
-      "evidenceReferences": [],
-      "commitReferences": []
+      "performanceImpact": {
+        "scope": "integrated candidate",
+        "evidence": "evidence/candidate-performance.json",
+        "perComponentRendering": "unmeasured"
+      },
+      "evidenceReferences": [
+        "VERIFICATION.md"
+      ],
+      "commitReferences": [
+        "426141b"
+      ]
     },
     {
       "id": "SK-007",
       "identifier": "scroll-area",
       "name": "Scroll Area",
-      "category": "Application foundations",
-      "classification": "progressively-enhanced",
+      "category": "Foundations",
+      "classification": "static-primitive",
       "wave": 1,
       "proposedDependencies": [],
       "assignedImplementationAgent": "wave-1-static",
       "assignedReviewAgent": "independent-review",
-      "status": "In implementation",
-      "sourcePaths": [],
-      "documentationPaths": [],
-      "testPaths": [],
-      "showcasePaths": [],
+      "status": "In verification",
+      "sourcePaths": [
+        "components/scroll-area/scroll-area.schema.json",
+        "components/scroll-area/scroll-area.html",
+        "components/scroll-area/scroll-area.css"
+      ],
+      "documentationPaths": [
+        "components/scroll-area/scroll-area.md"
+      ],
+      "testPaths": [
+        "tests/browser/workspace-static.spec.mjs"
+      ],
+      "showcasePaths": [
+        "components/scroll-area/example.html",
+        "components/scroll-area/example-advanced.html"
+      ],
       "acceptanceCriteria": {
         "common": "ACCEPTANCE.md",
         "component": "Existing surfaces use scrollbar styling and scoped overflow. Provide a standalone focusable region with both axes, sticky slots and overflow state."
       },
-      "verificationResults": [],
-      "knownLimitations": [],
-      "performanceImpact": null,
-      "evidenceReferences": [],
-      "commitReferences": []
+      "verificationResults": [
+        {
+          "gate": "source and targeted browser review",
+          "status": "verified-candidate",
+          "evidence": "VERIFICATION.md"
+        },
+        {
+          "gate": "release acceptance",
+          "status": "open",
+          "evidence": "VERIFICATION.md"
+        }
+      ],
+      "knownLimitations": [
+        "Native scrollbar cues depend on platform settings."
+      ],
+      "performanceImpact": {
+        "scope": "integrated candidate",
+        "evidence": "evidence/candidate-performance.json",
+        "perComponentRendering": "unmeasured"
+      },
+      "evidenceReferences": [
+        "VERIFICATION.md"
+      ],
+      "commitReferences": [
+        "426141b"
+      ]
     },
     {
       "id": "SK-008",
       "identifier": "collapsible",
       "name": "Collapsible",
-      "category": "Application foundations",
+      "category": "Feedback",
       "classification": "progressively-enhanced",
       "wave": 1,
       "proposedDependencies": [],
       "assignedImplementationAgent": "wave-1-shell",
       "assignedReviewAgent": "independent-review",
-      "status": "In implementation",
-      "sourcePaths": [],
-      "documentationPaths": [],
-      "testPaths": [],
-      "showcasePaths": [],
+      "status": "In verification",
+      "sourcePaths": [
+        "components/collapsible/collapsible.schema.json",
+        "components/collapsible/collapsible.html",
+        "components/collapsible/collapsible.css"
+      ],
+      "documentationPaths": [
+        "components/collapsible/collapsible.md"
+      ],
+      "testPaths": [
+        "tests/browser/app-shell-collapsible.spec.mjs"
+      ],
+      "showcasePaths": [
+        "components/collapsible/example.html",
+        "components/collapsible/example-quiet.html"
+      ],
       "acceptanceCriteria": {
         "common": "ACCEPTANCE.md",
         "component": "Native disclosure already appears in Accordion. Add an independent arbitrary-content disclosure contract with controlled state and native fallback."
       },
-      "verificationResults": [],
-      "knownLimitations": [],
-      "performanceImpact": null,
-      "evidenceReferences": [],
-      "commitReferences": []
+      "verificationResults": [
+        {
+          "gate": "source and targeted browser review",
+          "status": "verified-candidate",
+          "evidence": "VERIFICATION.md"
+        },
+        {
+          "gate": "release acceptance",
+          "status": "open",
+          "evidence": "VERIFICATION.md"
+        }
+      ],
+      "knownLimitations": [
+        "Optional disclosure animation remains open."
+      ],
+      "performanceImpact": {
+        "scope": "integrated candidate",
+        "evidence": "evidence/candidate-performance.json",
+        "perComponentRendering": "unmeasured"
+      },
+      "evidenceReferences": [
+        "VERIFICATION.md"
+      ],
+      "commitReferences": [
+        "85ddd39",
+        "c254d3b"
+      ]
     },
     {
       "id": "SK-009",
       "identifier": "avatar-group",
       "name": "Avatar Group",
-      "category": "Application foundations",
+      "category": "Data Display",
       "classification": "static-composition",
       "wave": 1,
       "proposedDependencies": [
@@ -237,45 +462,107 @@
       ],
       "assignedImplementationAgent": "wave-1-static",
       "assignedReviewAgent": "independent-review",
-      "status": "In implementation",
-      "sourcePaths": [],
-      "documentationPaths": [],
-      "testPaths": [],
-      "showcasePaths": [],
+      "status": "In verification",
+      "sourcePaths": [
+        "components/avatar-group/avatar-group.schema.json",
+        "components/avatar-group/avatar-group.html",
+        "components/avatar-group/avatar-group.css"
+      ],
+      "documentationPaths": [
+        "components/avatar-group/avatar-group.md"
+      ],
+      "testPaths": [
+        "tests/browser/workspace-static.spec.mjs"
+      ],
+      "showcasePaths": [
+        "components/avatar-group/example.html",
+        "components/avatar-group/example-advanced.html"
+      ],
       "acceptanceCriteria": {
         "common": "ACCEPTANCE.md",
         "component": "Compose named avatars, overflow counts and optional member disclosures in a compact group. Team Grid represents detailed profiles."
       },
-      "verificationResults": [],
+      "verificationResults": [
+        {
+          "gate": "source and targeted browser review",
+          "status": "verified-candidate",
+          "evidence": "VERIFICATION.md"
+        },
+        {
+          "gate": "release acceptance",
+          "status": "open",
+          "evidence": "VERIFICATION.md"
+        }
+      ],
       "knownLimitations": [],
-      "performanceImpact": null,
-      "evidenceReferences": [],
-      "commitReferences": []
+      "performanceImpact": {
+        "scope": "integrated candidate",
+        "evidence": "evidence/candidate-performance.json",
+        "perComponentRendering": "unmeasured"
+      },
+      "evidenceReferences": [
+        "VERIFICATION.md"
+      ],
+      "commitReferences": [
+        "426141b",
+        "ae9f1a9"
+      ]
     },
     {
       "id": "SK-010",
       "identifier": "kbd",
       "name": "Keyboard Shortcut",
-      "category": "Application foundations",
+      "category": "Foundations",
       "classification": "static-primitive",
       "wave": 1,
       "proposedDependencies": [],
       "assignedImplementationAgent": "wave-1-static",
       "assignedReviewAgent": "independent-review",
-      "status": "In implementation",
-      "sourcePaths": [],
-      "documentationPaths": [],
-      "testPaths": [],
-      "showcasePaths": [],
+      "status": "In verification",
+      "sourcePaths": [
+        "components/kbd/kbd.schema.json",
+        "components/kbd/kbd.html",
+        "components/kbd/kbd.css"
+      ],
+      "documentationPaths": [
+        "components/kbd/kbd.md"
+      ],
+      "testPaths": [
+        "tests/browser/workspace-static.spec.mjs"
+      ],
+      "showcasePaths": [
+        "components/kbd/example.html",
+        "components/kbd/example-advanced.html",
+        "components/kbd/example-sequence.html"
+      ],
       "acceptanceCriteria": {
         "common": "ACCEPTANCE.md",
         "component": "Define semantic keycap markup for chords, sequences and separately authored platform strings."
       },
-      "verificationResults": [],
+      "verificationResults": [
+        {
+          "gate": "source and targeted browser review",
+          "status": "verified-candidate",
+          "evidence": "VERIFICATION.md"
+        },
+        {
+          "gate": "release acceptance",
+          "status": "open",
+          "evidence": "VERIFICATION.md"
+        }
+      ],
       "knownLimitations": [],
-      "performanceImpact": null,
-      "evidenceReferences": [],
-      "commitReferences": []
+      "performanceImpact": {
+        "scope": "integrated candidate",
+        "evidence": "evidence/candidate-performance.json",
+        "perComponentRendering": "unmeasured"
+      },
+      "evidenceReferences": [
+        "VERIFICATION.md"
+      ],
+      "commitReferences": [
+        "426141b"
+      ]
     },
     {
       "id": "SK-011",
@@ -1088,29 +1375,59 @@
       "id": "SK-042",
       "identifier": "mega-menu",
       "name": "Mega Menu",
-      "category": "Navigation and workspaces",
-      "classification": "progressively-enhanced",
+      "category": "Navigation",
+      "classification": "static-composition",
       "wave": 1,
       "proposedDependencies": [
         "navigation",
         "collapsible"
       ],
-      "assignedImplementationAgent": null,
-      "assignedReviewAgent": null,
-      "status": "Planned",
-      "sourcePaths": [],
-      "documentationPaths": [],
-      "testPaths": [],
-      "showcasePaths": [],
+      "assignedImplementationAgent": "wave-1-shell",
+      "assignedReviewAgent": "independent-review",
+      "status": "In verification",
+      "sourcePaths": [
+        "components/mega-menu/mega-menu.schema.json",
+        "components/mega-menu/mega-menu.html",
+        "components/mega-menu/mega-menu.css"
+      ],
+      "documentationPaths": [
+        "components/mega-menu/mega-menu.md"
+      ],
+      "testPaths": [
+        "tests/browser/sidebar-mega-menu.spec.mjs"
+      ],
+      "showcasePaths": [
+        "components/mega-menu/example.html"
+      ],
       "acceptanceCriteria": {
         "common": "ACCEPTANCE.md",
         "component": "Define labeled disclosure groups with links, descriptions and mobile fallback. Do not give ordinary site links desktop menu semantics."
       },
-      "verificationResults": [],
+      "verificationResults": [
+        {
+          "gate": "source and targeted browser review",
+          "status": "verified-candidate",
+          "evidence": "VERIFICATION.md"
+        },
+        {
+          "gate": "release acceptance",
+          "status": "open",
+          "evidence": "VERIFICATION.md"
+        }
+      ],
       "knownLimitations": [],
-      "performanceImpact": null,
-      "evidenceReferences": [],
-      "commitReferences": []
+      "performanceImpact": {
+        "scope": "integrated candidate",
+        "evidence": "evidence/candidate-performance.json",
+        "perComponentRendering": "unmeasured"
+      },
+      "evidenceReferences": [
+        "VERIFICATION.md"
+      ],
+      "commitReferences": [
+        "6b0d6f9",
+        "126eb0e"
+      ]
     },
     {
       "id": "SK-043",
@@ -1198,57 +1515,119 @@
       "id": "SK-046",
       "identifier": "bottom-navigation",
       "name": "Bottom Navigation",
-      "category": "Navigation and workspaces",
+      "category": "Navigation",
       "classification": "static-composition",
       "wave": 1,
       "proposedDependencies": [],
       "assignedImplementationAgent": "wave-1-static",
       "assignedReviewAgent": "independent-review",
-      "status": "In implementation",
-      "sourcePaths": [],
-      "documentationPaths": [],
-      "testPaths": [],
-      "showcasePaths": [],
+      "status": "In verification",
+      "sourcePaths": [
+        "components/bottom-navigation/bottom-navigation.schema.json",
+        "components/bottom-navigation/bottom-navigation.html",
+        "components/bottom-navigation/bottom-navigation.css"
+      ],
+      "documentationPaths": [
+        "components/bottom-navigation/bottom-navigation.md"
+      ],
+      "testPaths": [
+        "tests/browser/workspace-static.spec.mjs"
+      ],
+      "showcasePaths": [
+        "components/bottom-navigation/example.html",
+        "components/bottom-navigation/example-advanced.html"
+      ],
       "acceptanceCriteria": {
         "common": "ACCEPTANCE.md",
         "component": "Add mobile safe-area geometry and icon/label/counter contracts around ordinary current-page links."
       },
-      "verificationResults": [],
+      "verificationResults": [
+        {
+          "gate": "source and targeted browser review",
+          "status": "verified-candidate",
+          "evidence": "VERIFICATION.md"
+        },
+        {
+          "gate": "release acceptance",
+          "status": "open",
+          "evidence": "VERIFICATION.md"
+        }
+      ],
       "knownLimitations": [],
-      "performanceImpact": null,
-      "evidenceReferences": [],
-      "commitReferences": []
+      "performanceImpact": {
+        "scope": "integrated candidate",
+        "evidence": "evidence/candidate-performance.json",
+        "perComponentRendering": "unmeasured"
+      },
+      "evidenceReferences": [
+        "VERIFICATION.md"
+      ],
+      "commitReferences": [
+        "426141b"
+      ]
     },
     {
       "id": "SK-047",
       "identifier": "table-of-contents",
       "name": "Table of Contents",
-      "category": "Navigation and workspaces",
-      "classification": "progressively-enhanced",
+      "category": "Navigation",
+      "classification": "static-composition",
       "wave": 1,
       "proposedDependencies": [],
       "assignedImplementationAgent": "wave-1-static",
       "assignedReviewAgent": "independent-review",
-      "status": "In implementation",
-      "sourcePaths": [],
-      "documentationPaths": [],
-      "testPaths": [],
-      "showcasePaths": [],
+      "status": "In verification",
+      "sourcePaths": [
+        "components/table-of-contents/table-of-contents.schema.json",
+        "components/table-of-contents/table-of-contents.html",
+        "components/table-of-contents/table-of-contents.css"
+      ],
+      "documentationPaths": [
+        "components/table-of-contents/table-of-contents.md"
+      ],
+      "testPaths": [
+        "tests/browser/workspace-static.spec.mjs"
+      ],
+      "showcasePaths": [
+        "components/table-of-contents/example.html",
+        "components/table-of-contents/example-advanced.html"
+      ],
       "acceptanceCriteria": {
         "common": "ACCEPTANCE.md",
         "component": "Existing reference markup includes a details-wrapped named outline and an optional documented workspace outline. Promote nested anchors, responsive placement and nonessential active tracking."
       },
-      "verificationResults": [],
-      "knownLimitations": [],
-      "performanceImpact": null,
-      "evidenceReferences": [],
-      "commitReferences": []
+      "verificationResults": [
+        {
+          "gate": "source and targeted browser review",
+          "status": "verified-candidate",
+          "evidence": "VERIFICATION.md"
+        },
+        {
+          "gate": "release acceptance",
+          "status": "open",
+          "evidence": "VERIFICATION.md"
+        }
+      ],
+      "knownLimitations": [
+        "Current-section state is consumer-supplied. Automatic tracking remains open."
+      ],
+      "performanceImpact": {
+        "scope": "integrated candidate",
+        "evidence": "evidence/candidate-performance.json",
+        "perComponentRendering": "unmeasured"
+      },
+      "evidenceReferences": [
+        "VERIFICATION.md"
+      ],
+      "commitReferences": [
+        "426141b"
+      ]
     },
     {
       "id": "SK-048",
       "identifier": "page-header",
       "name": "Page Header",
-      "category": "Navigation and workspaces",
+      "category": "Content",
       "classification": "static-composition",
       "wave": 1,
       "proposedDependencies": [
@@ -1257,45 +1636,105 @@
       ],
       "assignedImplementationAgent": "wave-1-static",
       "assignedReviewAgent": "independent-review",
-      "status": "In implementation",
-      "sourcePaths": [],
-      "documentationPaths": [],
-      "testPaths": [],
-      "showcasePaths": [],
+      "status": "In verification",
+      "sourcePaths": [
+        "components/page-header/page-header.schema.json",
+        "components/page-header/page-header.html",
+        "components/page-header/page-header.css"
+      ],
+      "documentationPaths": [
+        "components/page-header/page-header.md"
+      ],
+      "testPaths": [
+        "tests/browser/workspace-static.spec.mjs"
+      ],
+      "showcasePaths": [
+        "components/page-header/example.html",
+        "components/page-header/example-advanced.html"
+      ],
       "acceptanceCriteria": {
         "common": "ACCEPTANCE.md",
         "component": "Site Header covers navigation. Establish contextual page heading, breadcrumbs, metadata and action placement."
       },
-      "verificationResults": [],
+      "verificationResults": [
+        {
+          "gate": "source and targeted browser review",
+          "status": "verified-candidate",
+          "evidence": "VERIFICATION.md"
+        },
+        {
+          "gate": "release acceptance",
+          "status": "open",
+          "evidence": "VERIFICATION.md"
+        }
+      ],
       "knownLimitations": [],
-      "performanceImpact": null,
-      "evidenceReferences": [],
-      "commitReferences": []
+      "performanceImpact": {
+        "scope": "integrated candidate",
+        "evidence": "evidence/candidate-performance.json",
+        "perComponentRendering": "unmeasured"
+      },
+      "evidenceReferences": [
+        "VERIFICATION.md"
+      ],
+      "commitReferences": [
+        "426141b"
+      ]
     },
     {
       "id": "SK-049",
       "identifier": "status-bar",
       "name": "Status Bar",
-      "category": "Navigation and workspaces",
+      "category": "Feedback",
       "classification": "static-composition",
       "wave": 1,
       "proposedDependencies": [],
       "assignedImplementationAgent": "wave-1-static",
       "assignedReviewAgent": "independent-review",
-      "status": "In implementation",
-      "sourcePaths": [],
-      "documentationPaths": [],
-      "testPaths": [],
-      "showcasePaths": [],
+      "status": "In verification",
+      "sourcePaths": [
+        "components/status-bar/status-bar.schema.json",
+        "components/status-bar/status-bar.html",
+        "components/status-bar/status-bar.css"
+      ],
+      "documentationPaths": [
+        "components/status-bar/status-bar.md"
+      ],
+      "testPaths": [
+        "tests/browser/workspace-static.spec.mjs"
+      ],
+      "showcasePaths": [
+        "components/status-bar/example.html",
+        "components/status-bar/example-advanced.html"
+      ],
       "acceptanceCriteria": {
         "common": "ACCEPTANCE.md",
         "component": "Item 23 describes status density. Add persistent application status slots and a bounded dynamic announcement strategy."
       },
-      "verificationResults": [],
+      "verificationResults": [
+        {
+          "gate": "source and targeted browser review",
+          "status": "verified-candidate",
+          "evidence": "VERIFICATION.md"
+        },
+        {
+          "gate": "release acceptance",
+          "status": "open",
+          "evidence": "VERIFICATION.md"
+        }
+      ],
       "knownLimitations": [],
-      "performanceImpact": null,
-      "evidenceReferences": [],
-      "commitReferences": []
+      "performanceImpact": {
+        "scope": "integrated candidate",
+        "evidence": "evidence/candidate-performance.json",
+        "perComponentRendering": "unmeasured"
+      },
+      "evidenceReferences": [
+        "VERIFICATION.md"
+      ],
+      "commitReferences": [
+        "426141b"
+      ]
     },
     {
       "id": "SK-050",

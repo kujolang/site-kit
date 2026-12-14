@@ -1,0 +1,131 @@
+{
+  "source": "f081a0f",
+  "schemaCount": 100,
+  "methodology": "Node 24.22.3 on Darwin/x86_64. Raw, gzip level 9 and Node default Brotli sizes use generated distribution bytes. Timing follows the baseline commands in a RAM-volume checkout. Concurrent browser verification adds load, so time deltas are descriptive and do not establish a performance regression or threshold.",
+  "assets": [
+    {
+      "path": "sitekit.css",
+      "rawBytes": 146948,
+      "gzipBytes": 17274,
+      "brotliBytes": 14016,
+      "deltaRawBytes": 19290,
+      "deltaGzipBytes": 2638
+    },
+    {
+      "path": "sitekit.js",
+      "rawBytes": 44911,
+      "gzipBytes": 10962,
+      "brotliBytes": 9655,
+      "deltaRawBytes": 3469,
+      "deltaGzipBytes": 761
+    },
+    {
+      "path": "compat/bzby.css",
+      "rawBytes": 720,
+      "gzipBytes": 259,
+      "brotliBytes": 212,
+      "deltaRawBytes": 0,
+      "deltaGzipBytes": 0
+    },
+    {
+      "path": "recipes/example.js",
+      "rawBytes": 948,
+      "gzipBytes": 497,
+      "brotliBytes": 410,
+      "deltaRawBytes": 0,
+      "deltaGzipBytes": 0
+    },
+    {
+      "path": "recipes/recipes.css",
+      "rawBytes": 4805,
+      "gzipBytes": 1232,
+      "brotliBytes": 1025,
+      "deltaRawBytes": 0,
+      "deltaGzipBytes": 0
+    },
+    {
+      "path": "recipes/recipes.js",
+      "rawBytes": 6361,
+      "gzipBytes": 2059,
+      "brotliBytes": 1742,
+      "deltaRawBytes": 0,
+      "deltaGzipBytes": 0
+    },
+    {
+      "path": "recipes/url-adapter.js",
+      "rawBytes": 1386,
+      "gzipBytes": 639,
+      "brotliBytes": 544,
+      "deltaRawBytes": 0,
+      "deltaGzipBytes": 0
+    },
+    {
+      "path": "component-manifest.json",
+      "rawBytes": 644647,
+      "gzipBytes": 84910,
+      "brotliBytes": 61072,
+      "deltaRawBytes": null,
+      "deltaGzipBytes": null
+    }
+  ],
+  "build": {
+    "seconds": 5.42,
+    "peakResidentBytes": 62263296
+  },
+  "validation": {
+    "seconds": 19.27,
+    "peakResidentBytes": 58675200
+  },
+  "contractGeneration": {
+    "node": "v24.22.3",
+    "runs": [
+      {
+        "milliseconds": 708.460673,
+        "reads": 646,
+        "uniqueFiles": 646,
+        "bytes": 866448,
+        "maxReads": 1,
+        "maxRSS": 58676
+      },
+      {
+        "milliseconds": 894.9963070000001,
+        "reads": 646,
+        "uniqueFiles": 646,
+        "bytes": 866448,
+        "maxReads": 1,
+        "maxRSS": 58420
+      },
+      {
+        "milliseconds": 1264.474267,
+        "reads": 646,
+        "uniqueFiles": 646,
+        "bytes": 866448,
+        "maxReads": 1,
+        "maxRSS": 57816
+      },
+      {
+        "milliseconds": 718.5518480000001,
+        "reads": 646,
+        "uniqueFiles": 646,
+        "bytes": 866448,
+        "maxReads": 1,
+        "maxRSS": 58224
+      },
+      {
+        "milliseconds": 618.960779,
+        "reads": 646,
+        "uniqueFiles": 646,
+        "bytes": 866448,
+        "maxReads": 1,
+        "maxRSS": 58788
+      }
+    ],
+    "medianMilliseconds": 718.5518480000001
+  },
+  "releaseArchive": {
+    "rawBytes": 180955,
+    "sha256": "07d555e6882c21ce4600288d7f5ab9ac10add99214e09edfb591c20583b45c02",
+    "fileCount": 25
+  },
+  "deterministicGenerationSha256": "ed1e97d739bad265bab36c21a5205ef1c5bf8c7adb48caa616cd56499e59b016"
+}
