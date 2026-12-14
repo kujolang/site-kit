@@ -13,6 +13,8 @@ test('release hashes the exact payload buffers, reads once, and fails before pub
     for (const name of ['dist', 'LICENSE', 'package.json']) fs.cpSync(path.join(root, name), path.join(temporary, name), { recursive: true });
     fs.mkdirSync(path.join(temporary, 'scripts'));
     for (const file of ['release-archive', 'recipe-files.cjs']) fs.copyFileSync(path.join(root, 'scripts', file), path.join(temporary, 'scripts', file));
+    const distribution = JSON.parse(fs.readFileSync(path.join(temporary, 'dist/sitekit-manifest.json')));
+    const expectedNames = ['LICENSE', 'dist/sitekit-manifest.json', ...Object.keys(distribution.files).map(file => `dist/${file}`)].sort();
     execFileSync(process.execPath, ['-e', `
       const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
       const original = fs.readFileSync, reads = new Map();
@@ -25,7 +27,7 @@ test('release hashes the exact payload buffers, reads once, and fails before pub
         return original.call(this, file, ...args);
       };
       require('./scripts/release-archive');
-      assert.equal(reads.size, 23);
+      assert.deepEqual([...reads.keys()].map(file => file.split(path.sep).join('/')).sort(), ${JSON.stringify(expectedNames)});
     `], { cwd: temporary, stdio: 'pipe' });
     const version = JSON.parse(fs.readFileSync(path.join(temporary, 'package.json'))).version;
     const prefix = `sitekit-v${version}`, archive = path.join(temporary, 'artifacts/release', `${prefix}.tar.gz`);
@@ -33,7 +35,7 @@ test('release hashes the exact payload buffers, reads once, and fails before pub
     execFileSync('tar', ['-xzf', archive, '-C', temporary]);
     const extracted = path.join(temporary, prefix);
     const manifest = JSON.parse(fs.readFileSync(path.join(extracted, 'release-manifest.json')));
-    assert.equal(Object.keys(manifest.files).length, 23);
+    assert.deepEqual(Object.keys(manifest.files).sort(), expectedNames);
     for (const [file, expected] of Object.entries(manifest.files)) {
       const data = fs.readFileSync(path.join(extracted, file));
       assert.equal(crypto.createHash('sha256').update(data).digest('hex'), expected, file);

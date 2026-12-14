@@ -10,35 +10,48 @@ const registryName = 'component-manifest.json';
 const slugPattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 
 function findRegistry(cwd, requested) {
-  if (requested) return path.resolve(cwd, requested);
-  const candidates = [registryName, 'dist/' + registryName, sourceRegistry].map((file) => path.join(cwd, file));
-  const local = candidates.find(exists);
-  if (local) return local;
-  const installed = project(cwd);
+  if (requested) return { file: path.resolve(cwd, requested) };
+  const installed = project(cwd, { optional: true });
+  if (!installed) {
+    const candidates = [registryName, 'dist/' + registryName, sourceRegistry].map((file) => path.join(cwd, file));
+    const local = candidates.find(exists);
+    if (local) return { file: local };
+    throw new Error('No local component registry found. Pass --registry with a generated component-manifest.json.');
+  }
   const file = safePath(installed.root, installed.config.directory + '/' + registryName);
-  if (exists(file)) return file;
-  throw new Error('Installation has no component registry. Pass --registry with a generated component-manifest.json.');
+  if (!exists(file)) throw new Error('Installation has no component registry. Pass --registry with a generated component-manifest.json.');
+  const lock = readJson(installed.lock);
+  if (lock?.schemaVersion !== 1 || lock.directory !== installed.config.directory || !/^[0-9a-f]{64}$/.test(lock.manifestSha256 || '')) {
+    throw new Error('Invalid SiteKit installation lock');
+  }
+  const fileManifest = safePath(installed.root, installed.config.directory + '/sitekit-manifest.json');
+  const manifest = readJson(fileManifest, lock.manifestSha256);
+  const digest = manifest?.files?.[registryName];
+  if (manifest?.version !== lock.version || !/^[0-9a-f]{64}$/.test(digest || '')) throw new Error('Adopted SiteKit registry is missing from its integrity manifest');
+  return { file, digest, version: lock.version };
 }
 
 function readJson(file, expectedHash) {
   const info = fs.lstatSync(file);
   if (!info.isFile() || info.size > 4 * 1024 * 1024) throw new Error('Invalid or oversized component metadata file');
   const bytes = fs.readFileSync(file);
-  if (expectedHash && hash(bytes) !== expectedHash) throw new Error('Source schema differs from the registry; rebuild before rediscovery');
+  if (expectedHash && hash(bytes) !== expectedHash) throw new Error(`Component metadata integrity check failed: ${path.basename(file)}`);
   return JSON.parse(bytes);
 }
 
 function registry(cwd, requested) {
-  const file = findRegistry(cwd, requested);
-  const data = readJson(file);
-  if (data.schemaVersion !== 2 || !Array.isArray(data.components) || typeof data.libraryVersion !== 'string') {
+  const { file, digest, version } = findRegistry(cwd, requested);
+  const data = readJson(file, digest);
+  if (data?.schemaVersion !== 2 || !Array.isArray(data.components) || typeof data.libraryVersion !== 'string' || (version && version !== data.libraryVersion)) {
     throw new Error('Unsupported component registry');
   }
   const slugs = new Set();
   for (const component of data.components) {
-    if (!component || !slugPattern.test(component.slug || '') || slugs.has(component.slug) ||
+    if (!component || typeof component.slug !== 'string' || !slugPattern.test(component.slug) || slugs.has(component.slug) ||
         !['name', 'category', 'description'].every((key) => typeof component[key] === 'string') ||
-        !Array.isArray(component.examples) || !Array.isArray(component.dependencies)) {
+        (Object.hasOwn(component, 'classification') && !['static-primitive', 'static-composition', 'progressively-enhanced', 'stateful-widget', 'advanced-optional-module'].includes(component.classification)) ||
+        !Array.isArray(component.examples) || !component.examples.every((example) => typeof example?.html === 'string') ||
+        !Array.isArray(component.dependencies) || !component.dependencies.every((dependency) => typeof dependency === 'string' && slugPattern.test(dependency))) {
       throw new Error('Invalid or duplicate component record');
     }
     slugs.add(component.slug);

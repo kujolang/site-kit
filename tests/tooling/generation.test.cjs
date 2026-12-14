@@ -9,7 +9,7 @@ const root = path.resolve(__dirname, '../..');
 test('generation reads each source once, preserves bytes, and reloads between invocations', () => {
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'sitekit-generation-'));
   try {
-    for (const name of ['components', 'tokens', 'package.json']) fs.cpSync(path.join(root, name), path.join(temporary, name), { recursive: true });
+    for (const name of ['components', 'schemas', 'tokens', 'package.json']) fs.cpSync(path.join(root, name), path.join(temporary, name), { recursive: true });
     for (const name of ['scripts', 'docs/sitekit-gap-closure', 'examples/component-lab']) fs.mkdirSync(path.join(temporary, name), { recursive: true });
     fs.copyFileSync(path.join(root, 'scripts/generate-contracts'), path.join(temporary, 'scripts/generate-contracts'));
     fs.copyFileSync(path.join(root, 'scripts/sitekit-behavior.js'), path.join(temporary, 'scripts/sitekit-behavior.js'));

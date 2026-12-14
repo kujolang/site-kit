@@ -142,7 +142,7 @@ test('CLI errors are machine readable and optional pack invokes shared engine', 
   }
 });
 test('component discovery reads local metadata and forwards through the Kujo adapter', t => {
-  const { root } = fixture(t);
+  const { root, dir } = fixture(t);
   const components = [
     { slug: 'keycap', name: 'Keycap', category: 'Foundations', description: 'Keyboard notation', classification: 'static-primitive', examples: [{ html: '<kbd>Esc</kbd>' }], dependencies: [] },
     { slug: 'palette', name: 'Palette', category: 'Navigation', description: 'Keyboard command search', classification: 'stateful-widget', examples: [], dependencies: ['sk-modal'] },
@@ -165,6 +165,27 @@ test('component discovery reads local metadata and forwards through the Kujo ada
     assert.equal(report.status, 'pass');
     assert.equal(JSON.parse(report.checks[0].observed).count, 3);
   }
+  const localRegistry = path.join(root, 'component-manifest.json');
+  const registry = path.join(dir, 'component-manifest.json');
+  fs.renameSync(localRegistry, registry);
+  const manifestFile = path.join(dir, 'sitekit-manifest.json');
+  const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
+  manifest.version = '1.2.0';
+  manifest.files['component-manifest.json'] = hash(fs.readFileSync(registry));
+  fs.writeFileSync(manifestFile, JSON.stringify(manifest));
+  engine.init(root);
+  assert.equal(invoke('list').count, 3);
+  fs.writeFileSync(registry, JSON.stringify({ schemaVersion: 2, libraryVersion: '1.2.0', components: [] }));
+  const modified = spawnSync(process.execPath, [cli, 'components', 'list', '--json'], { cwd: root, encoding: 'utf8' });
+  assert.equal(modified.status, 1);
+  assert.match(JSON.parse(modified.stdout).error, /integrity check failed/);
+  const nested = spawnSync(process.execPath, [cli, 'components', 'list', '--json'], { cwd: dir, encoding: 'utf8' });
+  assert.equal(nested.status, 1);
+  assert.match(JSON.parse(nested.stdout).error, /integrity check failed/);
+  fs.writeFileSync(localRegistry, JSON.stringify({ schemaVersion: 2, libraryVersion: '1.2.0', components: [{ ...components[0], slug: ['keycap'] }] }));
+  const malformed = spawnSync(process.execPath, [cli, 'components', 'list', '--registry', localRegistry, '--json'], { cwd: root, encoding: 'utf8' });
+  assert.equal(malformed.status, 1);
+  assert.match(JSON.parse(malformed.stdout).error, /Invalid or duplicate component record/);
 });
 test('concurrent recovery after process exit restores the absent target exactly once', async t => {
   const { root } = fixture(t); engine.init(root);

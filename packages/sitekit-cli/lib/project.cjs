@@ -30,11 +30,14 @@ function write(file, value, exclusive = false) {
     else fs.renameSync(tmp, file);
   } finally { if (exists(tmp)) fs.unlinkSync(tmp); }
 }
-function project(cwd) {
+function project(cwd, { optional = false } = {}) {
   let root = fs.realpathSync(cwd);
   while (!exists(path.join(root, CONFIG))) {
     const parent = path.dirname(root);
-    if (parent === root) throw new Error('No sitekit.json found. Run sitekit init [asset-directory] first.');
+    if (parent === root) {
+      if (optional) return null;
+      throw new Error('No sitekit.json found. Run sitekit init [asset-directory] first.');
+    }
     root = parent;
   }
   const config = read(safePath(root, CONFIG));
