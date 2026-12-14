@@ -1,0 +1,21 @@
+@layer components {
+  .sk-date-range-picker {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sk-space-3);
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--sk-space-4);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    overflow-wrap: anywhere;
+  }
+
+  .sk-date-range-picker__dates { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sk-space-2); }
+  .sk-date-range-picker__dates input { min-inline-size: 0; max-inline-size: 100%; }
+  .sk-date-range-picker__presets { display: flex; flex-wrap: wrap; gap: var(--sk-space-2); }
+  .sk-date-range-picker__presets button { max-inline-size: 100%; white-space: normal; }
+
+  .sk-date-range-picker [hidden],
+  .sk-date-range-picker [data-date-range-error]:empty { display: none; }
+  .sk-date-range-picker p { margin: 0; }
+}

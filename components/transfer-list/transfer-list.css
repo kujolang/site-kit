@@ -1,0 +1,38 @@
+@layer components {
+  .sk-transfer-list {
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--sk-space-4);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    overflow-wrap: anywhere;
+  }
+
+  .sk-transfer-list__layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(4 * var(--sk-size-control-lg))), 1fr));
+    align-items: start;
+    gap: var(--sk-space-3);
+  }
+
+  .sk-transfer-list__layout > section,
+  .sk-transfer-list__moves,
+  .sk-transfer-list [data-transfer-fallback] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sk-space-2);
+    min-inline-size: 0;
+  }
+
+  .sk-transfer-list :is(select, input) {
+    min-inline-size: 0;
+    inline-size: 100%;
+    padding: var(--sk-space-2);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    background: var(--sk-surface-card);
+    color: var(--sk-text-primary);
+  }
+
+  .sk-transfer-list button { white-space: normal; overflow-wrap: anywhere; }
+  .sk-transfer-list p { margin: 0; }
+  .sk-transfer-list [hidden], .sk-transfer-list [data-transfer-status]:empty { display: none; }
+}

@@ -1,0 +1,22 @@
+@layer components {
+  .sk-currency-input {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sk-space-2);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .sk-currency-input input[type="text"] {
+    min-inline-size: 0;
+    inline-size: min(100%, calc(8 * var(--sk-size-control-sm)));
+    min-block-size: var(--sk-size-control-lg);
+    padding: var(--sk-space-2);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    background: var(--sk-surface-card);
+    color: var(--sk-text-primary);
+  }
+
+  .sk-currency-input p { margin: 0; }
+  .sk-currency-input [data-currency-error]:empty { display: none; }
+}

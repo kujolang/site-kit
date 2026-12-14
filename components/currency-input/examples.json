@@ -1,0 +1,13 @@
+[
+  {
+    "id": "currency-input-default",
+    "name": "EUR travel allowance",
+    "props": {
+      "label": "Travel allowance (EUR)",
+      "currency": "EUR",
+      "locale": "de-DE",
+      "precision": 2
+    },
+    "htmlFile": "example.html"
+  }
+]

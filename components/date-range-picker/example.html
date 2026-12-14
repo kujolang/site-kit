@@ -1,0 +1,15 @@
+<fieldset class="sk-date-range-picker" data-locale="en-GB">
+  <legend>Survey period</legend>
+  <div class="sk-date-range-picker__dates">
+    <label for="survey-start">Start date</label>
+    <input class="sk-date-input" id="survey-start" data-date-range-start name="start" type="date" min="2027-01-01" max="2027-12-31" required>
+    <label for="survey-end">End date</label>
+    <input class="sk-date-input" id="survey-end" data-date-range-end name="end" type="date" min="2027-01-01" max="2027-12-31" required>
+  </div>
+  <div class="sk-date-range-picker__presets" data-date-range-presets aria-label="Preset periods" role="group" hidden>
+    <button class="sk-button" data-variant="secondary" type="button" data-date-from="2027-04-01" data-date-to="2027-04-07">April survey week</button>
+    <button class="sk-button" data-variant="secondary" type="button" data-date-from="2027-05-01" data-date-to="2027-05-31">May surveys</button>
+  </div>
+  <p data-date-range-error role="status"></p>
+  <output data-date-range-summary aria-live="off" hidden></output>
+</fieldset>

@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Date Range Picker",
+  "description": "Two native calendar inputs with a localized interval, presets, and inclusive date validation.",
+  "category": "Forms",
+  "classification": "advanced-optional-module",
+  "variantContracts": {
+    "default": {
+      "kind": "composition",
+      "binding": null,
+      "example": "date-range-picker-default"
+    }
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "space.2",
+    "space.3",
+    "space.4"
+  ],
+  "responsive": {
+    "strategy": "Native controls and labels stack in source order and wrap inside the parent.",
+    "breakpoints": []
+  },
+  "guidance": {
+    "use": "Choose both endpoints of a calendar interval.",
+    "avoid": "Use Date Input for a single endpoint."
+  },
+  "accessibility": {
+    "semantics": "Use a native fieldset, two named date fields, and actual preset buttons.",
+    "keyboard": "Tab through the controls; calendar interaction is browser-native.",
+    "focus": "Native focus stays on the selected endpoint or preset button.",
+    "notes": [
+      "Native calendar unavailable days are validated after entry."
+    ]
+  },
+  "examples": [
+    {
+      "id": "date-range-picker-default",
+      "name": "Survey period presets",
+      "props": {
+        "label": "Survey period",
+        "locale": "en-GB"
+      },
+      "htmlFile": "example.html"
+    }
+  ],
+  "props": {
+    "label": "string",
+    "locale": "string"
+  },
+  "variants": [
+    "default"
+  ],
+  "requiredFields": [
+    "label"
+  ],
+  "slots": [
+    "label",
+    "dates",
+    "presets",
+    "summary",
+    "error"
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": "legend",
+        "html": "Visible interval name."
+      },
+      "stateOwner": "consumer",
+      "example": "Survey period"
+    },
+    "locale": {
+      "type": "string",
+      "required": false,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-date-range-picker",
+        "html": "Set data-locale for the optional range display."
+      },
+      "stateOwner": "consumer",
+      "example": "en-GB"
+    }
+  },
+  "slotContracts": {
+    "label": {
+      "owner": "consumer",
+      "content": "Named fieldset.",
+      "example": "example.html"
+    },
+    "dates": {
+      "owner": "consumer",
+      "content": "Two distinct, labeled native date inputs.",
+      "example": "example.html"
+    },
+    "presets": {
+      "owner": "consumer",
+      "content": "Optional explicitly dated preset buttons.",
+      "example": "example.html"
+    },
+    "summary": {
+      "owner": "consumer",
+      "content": "Optional formatted range display.",
+      "example": "example.html"
+    },
+    "error": {
+      "owner": "consumer",
+      "content": "Concise status for an invalid period.",
+      "example": "example.html"
+    }
+  }
+}

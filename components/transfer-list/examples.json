@@ -1,0 +1,10 @@
+[
+  {
+    "id": "transfer-list-default",
+    "name": "Assign report sections",
+    "props": {
+      "label": "Assign report sections"
+    },
+    "htmlFile": "example.html"
+  }
+]

@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Transfer List",
+  "description": "Two native choice lists for moving options with independent filtering, focus handling and form submission.",
+  "category": "Forms",
+  "classification": "advanced-optional-module",
+  "variantContracts": {
+    "default": {
+      "kind": "composition",
+      "binding": null,
+      "example": "transfer-list-default"
+    }
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "size.control.lg",
+    "space.2",
+    "space.3",
+    "space.4",
+    "surface.card",
+    "text.primary"
+  ],
+  "responsive": {
+    "strategy": "Native controls and labels stack in source order and wrap inside the parent.",
+    "breakpoints": []
+  },
+  "guidance": {
+    "use": "Assign records from one enumerated collection to another.",
+    "avoid": "Use a native Select when a single choice list serves the task."
+  },
+  "accessibility": {
+    "semantics": "Use labeled native multiple-select controls with ordinary buttons and a live status.",
+    "keyboard": "Browser-native multiple selection and Tab to move controls.",
+    "focus": "Returns to list when a move makes the focused control unavailable.",
+    "notes": [
+      "Users can move enabled items without dragging."
+    ]
+  },
+  "examples": [
+    {
+      "id": "transfer-list-default",
+      "name": "Assign report sections",
+      "props": {
+        "label": "Assign report sections"
+      },
+      "htmlFile": "example.html"
+    }
+  ],
+  "props": {
+    "label": "string"
+  },
+  "variants": [
+    "default"
+  ],
+  "requiredFields": [
+    "label"
+  ],
+  "slots": [
+    "fallback",
+    "available",
+    "chosen",
+    "actions",
+    "status"
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": "legend",
+        "html": "Visible context for the assignment control."
+      },
+      "stateOwner": "consumer",
+      "example": "Assign report sections"
+    }
+  },
+  "slotContracts": {
+    "fallback": {
+      "owner": "consumer",
+      "content": "Named native multiple select containing all source options.",
+      "example": "example.html"
+    },
+    "available": {
+      "owner": "consumer",
+      "content": "Search and list of assignable values.",
+      "example": "example.html"
+    },
+    "chosen": {
+      "owner": "consumer",
+      "content": "Search and list of assigned values.",
+      "example": "example.html"
+    },
+    "actions": {
+      "owner": "consumer",
+      "content": "Named individual and bulk move buttons.",
+      "example": "example.html"
+    },
+    "status": {
+      "owner": "consumer",
+      "content": "Concise move and validation updates.",
+      "example": "example.html"
+    }
+  }
+}

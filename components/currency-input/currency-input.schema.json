@@ -1,0 +1,136 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Currency Input",
+  "description": "A locale-aware monetary field preserving exact decimal submission.",
+  "category": "Forms",
+  "classification": "progressively-enhanced",
+  "variantContracts": {
+    "default": {
+      "kind": "composition",
+      "binding": null,
+      "example": "currency-input-default"
+    }
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "size.control.lg",
+    "size.control.sm",
+    "space.2",
+    "surface.card",
+    "text.primary"
+  ],
+  "responsive": {
+    "strategy": "Native controls and labels stack in source order and wrap inside the parent.",
+    "breakpoints": []
+  },
+  "guidance": {
+    "use": "Submit an exact currency amount with localized display.",
+    "avoid": "Use a native number input for a unitless measurement."
+  },
+  "accessibility": {
+    "semantics": "Use a normal labeled text field with a visible currency name and relevant error text.",
+    "keyboard": "Native keyboard editing, paste and decimal input mode.",
+    "focus": "The default SiteKit ring highlights the amount field.",
+    "notes": [
+      "The formatter switches between editable and display strings across focus changes."
+    ]
+  },
+  "examples": [
+    {
+      "id": "currency-input-default",
+      "name": "EUR travel allowance",
+      "props": {
+        "label": "Travel allowance (EUR)",
+        "currency": "EUR",
+        "locale": "de-DE",
+        "precision": 2
+      },
+      "htmlFile": "example.html"
+    }
+  ],
+  "props": {
+    "label": "string",
+    "currency": "string",
+    "locale": "string",
+    "precision": "number"
+  },
+  "variants": [
+    "default"
+  ],
+  "requiredFields": [
+    "label"
+  ],
+  "slots": [
+    "label",
+    "input",
+    "description"
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": "label",
+        "html": "Visible amount label including currency."
+      },
+      "stateOwner": "consumer",
+      "example": "Travel allowance (EUR)"
+    },
+    "currency": {
+      "type": "string",
+      "required": false,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-currency-input",
+        "html": "Set data-currency to the chosen currency."
+      },
+      "stateOwner": "consumer",
+      "example": "EUR"
+    },
+    "locale": {
+      "type": "string",
+      "required": false,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-currency-input",
+        "html": "Set data-locale to the chosen locale."
+      },
+      "stateOwner": "consumer",
+      "example": "de-DE"
+    },
+    "precision": {
+      "type": "number",
+      "required": false,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-currency-input",
+        "html": "Set data-precision for a custom fraction length."
+      },
+      "stateOwner": "consumer",
+      "example": 2
+    }
+  },
+  "slotContracts": {
+    "label": {
+      "owner": "consumer",
+      "content": "Visible amount and currency label.",
+      "example": "example.html"
+    },
+    "input": {
+      "owner": "consumer",
+      "content": "Named text field enhanced to local decimal entry.",
+      "example": "example.html"
+    },
+    "description": {
+      "owner": "consumer",
+      "content": "Decimal instruction and explicit validation status.",
+      "example": "example.html"
+    }
+  }
+}

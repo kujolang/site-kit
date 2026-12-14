@@ -1,0 +1,38 @@
+<fieldset class="sk-transfer-list">
+  <legend>Assign report sections</legend>
+  <div data-transfer-fallback>
+    <label for="report-sections">Report sections</label>
+    <select id="report-sections" name="sections" multiple size="5" data-transfer-source>
+      <option value="overview" selected>Overview</option>
+      <option value="inspection">Inspection</option>
+      <option value="accessibility">Accessibility</option>
+      <option value="materials">Materials</option>
+      <option value="archive" disabled>Archived sections</option>
+    </select>
+  </div>
+  <div class="sk-transfer-list__layout" data-transfer-enhancement hidden>
+    <section aria-labelledby="available-sections">
+      <h3 id="available-sections">Available sections</h3>
+      <label for="available-filter">Search available sections</label>
+      <input id="available-filter" type="search" data-transfer-search="available" maxlength="100">
+      <label for="available-items">Available</label>
+      <select id="available-items" data-transfer-view="available" multiple size="5"></select>
+      <p data-transfer-count="available"></p>
+    </section>
+    <div class="sk-transfer-list__moves" aria-label="Move sections" role="group">
+      <button class="sk-button" type="button" data-transfer-from="available">Add selected</button>
+      <button class="sk-button" type="button" data-variant="secondary" data-transfer-from="available" data-transfer-all>Add all shown</button>
+      <button class="sk-button" type="button" data-transfer-from="chosen">Remove selected</button>
+      <button class="sk-button" type="button" data-variant="secondary" data-transfer-from="chosen" data-transfer-all>Remove all shown</button>
+    </div>
+    <section aria-labelledby="chosen-sections">
+      <h3 id="chosen-sections">Selected sections</h3>
+      <label for="chosen-filter">Search selected sections</label>
+      <input id="chosen-filter" type="search" data-transfer-search="chosen" maxlength="100">
+      <label for="chosen-items">Selected</label>
+      <select id="chosen-items" data-transfer-view="chosen" multiple size="5"></select>
+      <p data-transfer-count="chosen"></p>
+    </section>
+  </div>
+  <p data-transfer-status role="status"></p>
+</fieldset>

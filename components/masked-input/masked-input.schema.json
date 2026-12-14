@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Masked Input",
+  "description": "A configurable text field with bounded mask formatting and unformatted form values.",
+  "category": "Forms",
+  "classification": "progressively-enhanced",
+  "variantContracts": {
+    "default": {
+      "kind": "composition",
+      "binding": null,
+      "example": "masked-input-default"
+    }
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "size.control.lg",
+    "size.control.sm",
+    "space.2",
+    "surface.card",
+    "text.primary"
+  ],
+  "responsive": {
+    "strategy": "Native controls and labels stack in source order and wrap inside the parent.",
+    "breakpoints": []
+  },
+  "guidance": {
+    "use": "Format a known consumer-owned string shape while retaining native text editing.",
+    "avoid": "Use Text Input for open-ended or globally variable formatting."
+  },
+  "accessibility": {
+    "semantics": "Keep one labeled native text field and an understandable format instruction.",
+    "keyboard": "Normal keyboard editing and paste; deletion can cross literal separators.",
+    "focus": "Native input retains focus and a logical caret position after formatting.",
+    "notes": [
+      "Use a mask only when the expected format is known."
+    ]
+  },
+  "examples": [
+    {
+      "id": "masked-input-default",
+      "name": "Letter-and-digit reference",
+      "props": {
+        "label": "Report reference",
+        "mask": "AA-####"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "masked-input-digits",
+      "name": "Grouped inventory code",
+      "htmlFile": "example-digits.html",
+      "props": {
+        "label": "Inventory code",
+        "mask": "## ## ##"
+      }
+    }
+  ],
+  "props": {
+    "label": "string",
+    "mask": "string"
+  },
+  "variants": [
+    "default"
+  ],
+  "requiredFields": [
+    "label",
+    "mask"
+  ],
+  "slots": [
+    "label",
+    "input",
+    "instructions",
+    "error"
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": "label",
+        "html": "Visible field label."
+      },
+      "stateOwner": "consumer",
+      "example": "Report reference"
+    },
+    "mask": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-masked-input",
+        "html": "Set data-mask to the documented placeholders and literals."
+      },
+      "stateOwner": "consumer",
+      "example": "AA-####"
+    }
+  },
+  "slotContracts": {
+    "label": {
+      "owner": "consumer",
+      "content": "Visible field label.",
+      "example": "example.html"
+    },
+    "input": {
+      "owner": "consumer",
+      "content": "One ordinary named text field with a formatting contract.",
+      "example": "example.html"
+    },
+    "instructions": {
+      "owner": "consumer",
+      "content": "Format and example shown beside the control.",
+      "example": "example.html"
+    },
+    "error": {
+      "owner": "consumer",
+      "content": "Incomplete-value status.",
+      "example": "example.html"
+    }
+  }
+}

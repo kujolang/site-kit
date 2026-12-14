@@ -1,0 +1,11 @@
+[
+  {
+    "id": "date-range-picker-default",
+    "name": "Survey period presets",
+    "props": {
+      "label": "Survey period",
+      "locale": "en-GB"
+    },
+    "htmlFile": "example.html"
+  }
+]

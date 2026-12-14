@@ -1,0 +1,20 @@
+[
+  {
+    "id": "masked-input-default",
+    "name": "Letter-and-digit reference",
+    "props": {
+      "label": "Report reference",
+      "mask": "AA-####"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "masked-input-digits",
+    "name": "Grouped inventory code",
+    "htmlFile": "example-digits.html",
+    "props": {
+      "label": "Inventory code",
+      "mask": "## ## ##"
+    }
+  }
+]
