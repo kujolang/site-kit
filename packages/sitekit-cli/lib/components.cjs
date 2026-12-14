@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { exists, project, safePath } = require('./project.cjs');
-const { hash } = require('./release.cjs');
+const { hash, version: stableVersion } = require('./release.cjs');
 
 const sourceRegistry = 'docs/sitekit-gap-closure/component-manifest.json';
 const registryName = 'component-manifest.json';
@@ -45,6 +45,7 @@ function registry(cwd, requested) {
   if (data?.schemaVersion !== 2 || !Array.isArray(data.components) || typeof data.libraryVersion !== 'string' || (version && version !== data.libraryVersion)) {
     throw new Error('Unsupported component registry');
   }
+  if (stableVersion(data.libraryVersion) !== data.libraryVersion) throw new Error('Unsupported component registry version');
   const slugs = new Set();
   for (const component of data.components) {
     if (!component || typeof component.slug !== 'string' || !slugPattern.test(component.slug) || slugs.has(component.slug) ||
