@@ -58,6 +58,17 @@ test('verification gate refuses missing checks and reflects authoritative approv
   await expect(page.getByRole('button', { name: 'Preview approval' })).toBeDisabled();
 });
 
+test('a gate with no required manifest cannot infer successful verification', async ({ page }) => {
+  await fixture(page, ['verification-gate']);
+  await page.addScriptTag({ url: '/dist/modules/verification-gate.js' });
+  await page.evaluate(() => {
+    const root = document.querySelector('.sk-verification-gate');
+    for (const check of root.querySelectorAll('[data-sk-check]')) check.dataset.status = 'passed';
+    window.SiteKitModules['verification-gate'](root);
+  });
+  await expect(page.locator('[data-sk-gate-result]')).toHaveText('Unknown');
+});
+
 test('approval requires explicit activation and locks while a decision is pending', async ({ page }) => {
   await fixture(page, ['approval-panel']);
   await page.addScriptTag({ url: '/dist/modules/approval-panel.js' });
