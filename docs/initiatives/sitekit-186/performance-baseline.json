@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "commit": "5071639871d2dd8c198067125b753e0ab7fc98ac",
+  "methodology": "Darwin x86_64, Node v24.22.3. Core assets and optional executable/style assets measured at baseline Git bytes. Gzip level 9 and Node default Brotli. Generation is five fresh Node processes on a RAM volume. Build and validation are single runs timed with /usr/bin/time -lp on the same volume. Browser data is hosted Linux CI at the exact baseline commit and measures a different environment.",
+  "schemaCount": 86,
+  "assets": [
+    {
+      "path": "sitekit.css",
+      "rawBytes": 127658,
+      "gzipBytes": 14636,
+      "brotliBytes": 11891
+    },
+    {
+      "path": "sitekit.js",
+      "rawBytes": 41442,
+      "gzipBytes": 10201,
+      "brotliBytes": 9016
+    },
+    {
+      "path": "compat/bzby.css",
+      "rawBytes": 720,
+      "gzipBytes": 259,
+      "brotliBytes": 212
+    },
+    {
+      "path": "recipes/example.js",
+      "rawBytes": 948,
+      "gzipBytes": 497,
+      "brotliBytes": 410
+    },
+    {
+      "path": "recipes/recipes.css",
+      "rawBytes": 4805,
+      "gzipBytes": 1232,
+      "brotliBytes": 1025
+    },
+    {
+      "path": "recipes/recipes.js",
+      "rawBytes": 6361,
+      "gzipBytes": 2059,
+      "brotliBytes": 1742
+    },
+    {
+      "path": "recipes/url-adapter.js",
+      "rawBytes": 1386,
+      "gzipBytes": 639,
+      "brotliBytes": 544
+    }
+  ],
+  "build": {
+    "seconds": 0.8,
+    "peakResidentBytes": 58888192
+  },
+  "validation": {
+    "seconds": 3.61,
+    "peakResidentBytes": 57266176
+  },
+  "contractGeneration": {
+    "residentSizeUnit": "KiB",
+    "node": "v24.22.3",
+    "runs": [
+      {
+        "milliseconds": 156.526292,
+        "reads": 547,
+        "uniqueFiles": 547,
+        "bytes": 720444,
+        "maxReads": 1,
+        "maxRSS": 56096
+      },
+      {
+        "milliseconds": 131.863425,
+        "reads": 547,
+        "uniqueFiles": 547,
+        "bytes": 720444,
+        "maxReads": 1,
+        "maxRSS": 56036
+      },
+      {
+        "milliseconds": 132.636681,
+        "reads": 547,
+        "uniqueFiles": 547,
+        "bytes": 720444,
+        "maxReads": 1,
+        "maxRSS": 56092
+      },
+      {
+        "milliseconds": 131.086959,
+        "reads": 547,
+        "uniqueFiles": 547,
+        "bytes": 720444,
+        "maxReads": 1,
+        "maxRSS": 56020
+      },
+      {
+        "milliseconds": 130.96814500000002,
+        "reads": 547,
+        "uniqueFiles": 547,
+        "bytes": 720444,
+        "maxReads": 1,
+        "maxRSS": 56088
+      }
+    ],
+    "medianMilliseconds": 131.863425
+  },
+  "browser": {
+    "url": "https://github.com/kujolang/site-kit/actions/runs/49032151822/job/150818434786",
+    "reportArtifact": 16643165879,
+    "startTime": "2026-12-12T22:32:45.732Z",
+    "duration": 325510.919,
+    "expected": 681,
+    "skipped": 72,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "deterministicGenerationSha256": "ae8e51e23ecad7f16e66d0d037d0787b00200c7921ed6ce9d60f71ea61e49859",
+  "releaseArchive": {
+    "darwinSha256": "8a4356cf492df5bdc2c5fe4b580bdd3418feab7a7da658a63374756fa184065e",
+    "fileCount": 24,
+    "linuxSha256": "1981b2f2c324ccc2d7c29add3d956fdfc8e3f24d2793228413b1844b037dbb52",
+    "tarSha256": "f3a468a9ea3932d61f1316c7d0b2d7fa33c1d14225e9b2f4b4def0890650fc15"
+  }
+}

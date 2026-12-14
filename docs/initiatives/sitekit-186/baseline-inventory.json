@@ -1,0 +1,1735 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "repository": "kujolang/site-kit",
+    "branch": "main",
+    "commit": "5071639871d2dd8c198067125b753e0ab7fc98ac",
+    "version": "1.2.0"
+  },
+  "components": [
+    {
+      "slug": "accordion",
+      "name": "Accordion",
+      "category": "Feedback",
+      "source": {
+        "schema": "components/accordion/accordion.schema.json",
+        "template": "components/accordion/accordion.html",
+        "css": "components/accordion/accordion.css",
+        "documentation": "components/accordion/accordion.md",
+        "examples": "components/accordion/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "alert",
+      "name": "Alert",
+      "category": "Feedback",
+      "source": {
+        "schema": "components/alert/alert.schema.json",
+        "template": "components/alert/alert.html",
+        "css": "components/alert/alert.css",
+        "documentation": "components/alert/alert.md",
+        "examples": "components/alert/examples.json"
+      },
+      "dependencies": [],
+      "hooks": [
+        "data-variant"
+      ]
+    },
+    {
+      "slug": "avatar",
+      "name": "Avatar",
+      "category": "Data Display",
+      "source": {
+        "schema": "components/avatar/avatar.schema.json",
+        "template": "components/avatar/avatar.html",
+        "css": "components/avatar/avatar.css",
+        "documentation": "components/avatar/avatar.md",
+        "examples": "components/avatar/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "badge",
+      "name": "Badge",
+      "category": "Data Display",
+      "source": {
+        "schema": "components/badge/badge.schema.json",
+        "template": "components/badge/badge.html",
+        "css": "components/badge/badge.css",
+        "documentation": "components/badge/badge.md",
+        "examples": "components/badge/examples.json"
+      },
+      "dependencies": [],
+      "hooks": [
+        "data-variant"
+      ]
+    },
+    {
+      "slug": "bento-grid",
+      "name": "Bento Grid",
+      "category": "Content",
+      "source": {
+        "schema": "components/bento-grid/bento-grid.schema.json",
+        "template": "components/bento-grid/bento-grid.html",
+        "css": "components/bento-grid/bento-grid.css",
+        "documentation": "components/bento-grid/bento-grid.md",
+        "examples": "components/bento-grid/examples.json"
+      },
+      "dependencies": [
+        "badge"
+      ],
+      "hooks": [
+        "data-variant",
+        "data-span"
+      ]
+    },
+    {
+      "slug": "breadcrumbs",
+      "name": "Breadcrumbs",
+      "category": "Navigation",
+      "source": {
+        "schema": "components/breadcrumbs/breadcrumbs.schema.json",
+        "template": "components/breadcrumbs/breadcrumbs.html",
+        "css": "components/breadcrumbs/breadcrumbs.css",
+        "documentation": "components/breadcrumbs/breadcrumbs.md",
+        "examples": "components/breadcrumbs/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "button",
+      "name": "Button",
+      "category": "Actions",
+      "source": {
+        "schema": "components/button/button.schema.json",
+        "template": "components/button/button.html",
+        "css": "components/button/button.css",
+        "documentation": "components/button/button.md",
+        "examples": "components/button/examples.json"
+      },
+      "dependencies": [],
+      "hooks": [
+        "data-variant"
+      ]
+    },
+    {
+      "slug": "card",
+      "name": "Card",
+      "category": "Content",
+      "source": {
+        "schema": "components/card/card.schema.json",
+        "template": "components/card/card.html",
+        "css": "components/card/card.css",
+        "documentation": "components/card/card.md",
+        "examples": "components/card/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "carousel",
+      "name": "Carousel",
+      "category": "Data Display",
+      "source": {
+        "schema": "components/carousel/carousel.schema.json",
+        "template": "components/carousel/carousel.html",
+        "css": "components/carousel/carousel.css",
+        "documentation": "components/carousel/carousel.md",
+        "examples": "components/carousel/examples.json"
+      },
+      "dependencies": [
+        "button"
+      ],
+      "hooks": [
+        "data-variant",
+        "data-carousel-prev",
+        "data-carousel-next"
+      ]
+    },
+    {
+      "slug": "checkbox",
+      "name": "Checkbox",
+      "category": "Forms",
+      "source": {
+        "schema": "components/checkbox/checkbox.schema.json",
+        "template": "components/checkbox/checkbox.html",
+        "css": "components/checkbox/checkbox.css",
+        "documentation": "components/checkbox/checkbox.md",
+        "examples": "components/checkbox/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "checkout-summary",
+      "name": "Checkout Summary",
+      "category": "Commerce",
+      "source": {
+        "schema": "components/checkout-summary/checkout-summary.schema.json",
+        "template": "components/checkout-summary/checkout-summary.html",
+        "css": "components/checkout-summary/checkout-summary.css",
+        "documentation": "components/checkout-summary/checkout-summary.md",
+        "examples": "components/checkout-summary/examples.json"
+      },
+      "dependencies": [
+        "button"
+      ],
+      "hooks": [
+        "data-total",
+        "data-variant"
+      ]
+    },
+    {
+      "slug": "code-block",
+      "name": "Code Block",
+      "category": "Data Display",
+      "source": {
+        "schema": "components/code-block/code-block.schema.json",
+        "template": "components/code-block/code-block.html",
+        "css": "components/code-block/code-block.css",
+        "documentation": "components/code-block/code-block.md",
+        "examples": "components/code-block/examples.json"
+      },
+      "dependencies": [],
+      "hooks": [
+        "data-copy-code"
+      ]
+    },
+    {
+      "slug": "color-picker",
+      "name": "Color Picker",
+      "category": "Forms",
+      "source": {
+        "schema": "components/color-picker/color-picker.schema.json",
+        "template": "components/color-picker/color-picker.html",
+        "css": "components/color-picker/color-picker.css",
+        "documentation": "components/color-picker/color-picker.md",
+        "examples": "components/color-picker/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "combobox",
+      "name": "Combobox",
+      "category": "Forms",
+      "source": {
+        "schema": "components/combobox/combobox.schema.json",
+        "template": "components/combobox/combobox.html",
+        "css": "components/combobox/combobox.css",
+        "documentation": "components/combobox/combobox.md",
+        "examples": "components/combobox/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "command-strip",
+      "name": "Command Strip",
+      "category": "Data Display",
+      "source": {
+        "schema": "components/command-strip/command-strip.schema.json",
+        "template": "components/command-strip/command-strip.html",
+        "css": "components/command-strip/command-strip.css",
+        "documentation": "components/command-strip/command-strip.md",
+        "examples": "components/command-strip/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "content-section",
+      "name": "Content Section",
+      "category": "Content",
+      "source": {
+        "schema": "components/content-section/content-section.schema.json",
+        "template": "components/content-section/content-section.html",
+        "css": "components/content-section/content-section.css",
+        "documentation": "components/content-section/content-section.md",
+        "examples": "components/content-section/examples.json"
+      },
+      "dependencies": [
+        "badge",
+        "button"
+      ],
+      "hooks": [
+        "data-variant"
+      ]
+    },
+    {
+      "slug": "cta",
+      "name": "CTA",
+      "category": "Content",
+      "source": {
+        "schema": "components/cta/cta.schema.json",
+        "template": "components/cta/cta.html",
+        "css": "components/cta/cta.css",
+        "documentation": "components/cta/cta.md",
+        "examples": "components/cta/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "date-input",
+      "name": "Date Input",
+      "category": "Forms",
+      "source": {
+        "schema": "components/date-input/date-input.schema.json",
+        "template": "components/date-input/date-input.html",
+        "css": "components/date-input/date-input.css",
+        "documentation": "components/date-input/date-input.md",
+        "examples": "components/date-input/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "date-picker",
+      "name": "Date Picker",
+      "category": "Forms",
+      "source": {
+        "schema": "components/date-picker/date-picker.schema.json",
+        "template": "components/date-picker/date-picker.html",
+        "css": "components/date-picker/date-picker.css",
+        "documentation": "components/date-picker/date-picker.md",
+        "examples": "components/date-picker/examples.json"
+      },
+      "dependencies": [],
+      "hooks": [
+        "data-weekdays"
+      ]
+    },
+    {
+      "slug": "drawer",
+      "name": "Drawer",
+      "category": "Overlays",
+      "source": {
+        "schema": "components/drawer/drawer.schema.json",
+        "template": "components/drawer/drawer.html",
+        "css": "components/drawer/drawer.css",
+        "documentation": "components/drawer/drawer.md",
+        "examples": "components/drawer/examples.json"
+      },
+      "dependencies": [
+        "button"
+      ],
+      "hooks": [
+        "data-sk-drawer-open",
+        "data-sk-drawer",
+        "data-variant",
+        "data-sk-drawer-close"
+      ]
+    },
+    {
+      "slug": "dropdown-menu",
+      "name": "Dropdown Menu",
+      "category": "Actions",
+      "source": {
+        "schema": "components/dropdown-menu/dropdown-menu.schema.json",
+        "template": "components/dropdown-menu/dropdown-menu.html",
+        "css": "components/dropdown-menu/dropdown-menu.css",
+        "documentation": "components/dropdown-menu/dropdown-menu.md",
+        "examples": "components/dropdown-menu/examples.json"
+      },
+      "dependencies": [
+        "button"
+      ],
+      "hooks": []
+    },
+    {
+      "slug": "ecosystem-map",
+      "name": "Ecosystem Map",
+      "category": "Data Display",
+      "source": {
+        "schema": "components/ecosystem-map/ecosystem-map.schema.json",
+        "template": "components/ecosystem-map/ecosystem-map.html",
+        "css": "components/ecosystem-map/ecosystem-map.css",
+        "documentation": "components/ecosystem-map/ecosystem-map.md",
+        "examples": "components/ecosystem-map/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "empty-state",
+      "name": "Empty State",
+      "category": "Feedback",
+      "source": {
+        "schema": "components/empty-state/empty-state.schema.json",
+        "template": "components/empty-state/empty-state.html",
+        "css": "components/empty-state/empty-state.css",
+        "documentation": "components/empty-state/empty-state.md",
+        "examples": "components/empty-state/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "error-state",
+      "name": "Error State",
+      "category": "Feedback",
+      "source": {
+        "schema": "components/error-state/error-state.schema.json",
+        "template": "components/error-state/error-state.html",
+        "css": "components/error-state/error-state.css",
+        "documentation": "components/error-state/error-state.md",
+        "examples": "components/error-state/examples.json"
+      },
+      "dependencies": [],
+      "hooks": [
+        "data-error-code"
+      ]
+    },
+    {
+      "slug": "feature-grid",
+      "name": "Feature Grid",
+      "category": "Content",
+      "source": {
+        "schema": "components/feature-grid/feature-grid.schema.json",
+        "template": "components/feature-grid/feature-grid.html",
+        "css": "components/feature-grid/feature-grid.css",
+        "documentation": "components/feature-grid/feature-grid.md",
+        "examples": "components/feature-grid/examples.json"
+      },
+      "dependencies": [],
+      "hooks": [
+        "data-feature-icon"
+      ]
+    },
+    {
+      "slug": "fieldset",
+      "name": "Fieldset",
+      "category": "Forms",
+      "source": {
+        "schema": "components/fieldset/fieldset.schema.json",
+        "template": "components/fieldset/fieldset.html",
+        "css": "components/fieldset/fieldset.css",
+        "documentation": "components/fieldset/fieldset.md",
+        "examples": "components/fieldset/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "file",
+      "name": "File",
+      "category": "Forms",
+      "source": {
+        "schema": "components/file/file.schema.json",
+        "template": "components/file/file.html",
+        "css": "components/file/file.css",
+        "documentation": "components/file/file.md",
+        "examples": "components/file/examples.json"
+      },
+      "dependencies": [
+        "button"
+      ],
+      "hooks": [
+        "data-variant"
+      ]
+    },
+    {
+      "slug": "file-upload",
+      "name": "File Upload",
+      "category": "Forms",
+      "source": {
+        "schema": "components/file-upload/file-upload.schema.json",
+        "template": "components/file-upload/file-upload.html",
+        "css": "components/file-upload/file-upload.css",
+        "documentation": "components/file-upload/file-upload.md",
+        "examples": "components/file-upload/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "footer",
+      "name": "Footer",
+      "category": "Content",
+      "source": {
+        "schema": "components/footer/footer.schema.json",
+        "template": "components/footer/footer.html",
+        "css": "components/footer/footer.css",
+        "documentation": "components/footer/footer.md",
+        "examples": "components/footer/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "form",
+      "name": "Form",
+      "category": "Forms",
+      "source": {
+        "schema": "components/form/form.schema.json",
+        "template": "components/form/form.html",
+        "css": "components/form/form.css",
+        "documentation": "components/form/form.md",
+        "examples": "components/form/examples.json"
+      },
+      "dependencies": [
+        "button"
+      ],
+      "hooks": []
+    },
+    {
+      "slug": "form-field",
+      "name": "Form Field",
+      "category": "Forms",
+      "source": {
+        "schema": "components/form-field/form-field.schema.json",
+        "template": "components/form-field/form-field.html",
+        "css": "components/form-field/form-field.css",
+        "documentation": "components/form-field/form-field.md",
+        "examples": "components/form-field/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "generator-panel",
+      "name": "Generator Panel",
+      "category": "Tools",
+      "source": {
+        "schema": "components/generator-panel/generator-panel.schema.json",
+        "template": "components/generator-panel/generator-panel.html",
+        "css": "components/generator-panel/generator-panel.css",
+        "documentation": "components/generator-panel/generator-panel.md",
+        "examples": "components/generator-panel/examples.json"
+      },
+      "dependencies": [
+        "button"
+      ],
+      "hooks": []
+    },
+    {
+      "slug": "header",
+      "name": "Header",
+      "category": "Navigation",
+      "source": {
+        "schema": "components/header/header.schema.json",
+        "template": "components/header/header.html",
+        "css": "components/header/header.css",
+        "documentation": "components/header/header.md",
+        "examples": "components/header/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "heading",
+      "name": "Heading",
+      "category": "Foundations",
+      "source": {
+        "schema": "components/heading/heading.schema.json",
+        "template": "components/heading/heading.html",
+        "css": "components/heading/heading.css",
+        "documentation": "components/heading/heading.md",
+        "examples": "components/heading/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "hero",
+      "name": "Hero",
+      "category": "Content",
+      "source": {
+        "schema": "components/hero/hero.schema.json",
+        "template": "components/hero/hero.html",
+        "css": "components/hero/hero.css",
+        "documentation": "components/hero/hero.md",
+        "examples": "components/hero/examples.json"
+      },
+      "dependencies": [],
+      "hooks": [
+        "data-sk-hero-slots"
+      ]
+    },
+    {
+      "slug": "icon",
+      "name": "Icon",
+      "category": "Foundations",
+      "source": {
+        "schema": "components/icon/icon.schema.json",
+        "template": "components/icon/icon.html",
+        "css": "components/icon/icon.css",
+        "documentation": "components/icon/icon.md",
+        "examples": "components/icon/examples.json"
+      },
+      "dependencies": [],
+      "hooks": [
+        "data-icon-name"
+      ]
+    },
+    {
+      "slug": "image",
+      "name": "Image",
+      "category": "Data Display",
+      "source": {
+        "schema": "components/image/image.schema.json",
+        "template": "components/image/image.html",
+        "css": "components/image/image.css",
+        "documentation": "components/image/image.md",
+        "examples": "components/image/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "label",
+      "name": "Label",
+      "category": "Forms",
+      "source": {
+        "schema": "components/label/label.schema.json",
+        "template": "components/label/label.html",
+        "css": "components/label/label.css",
+        "documentation": "components/label/label.md",
+        "examples": "components/label/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "link",
+      "name": "Link",
+      "category": "Foundations",
+      "source": {
+        "schema": "components/link/link.schema.json",
+        "template": "components/link/link.html",
+        "css": "components/link/link.css",
+        "documentation": "components/link/link.md",
+        "examples": "components/link/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "list",
+      "name": "List",
+      "category": "Data Display",
+      "source": {
+        "schema": "components/list/list.schema.json",
+        "template": "components/list/list.html",
+        "css": "components/list/list.css",
+        "documentation": "components/list/list.md",
+        "examples": "components/list/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "metadata-panel",
+      "name": "Metadata Panel",
+      "category": "Data Display",
+      "source": {
+        "schema": "components/metadata-panel/metadata-panel.schema.json",
+        "template": "components/metadata-panel/metadata-panel.html",
+        "css": "components/metadata-panel/metadata-panel.css",
+        "documentation": "components/metadata-panel/metadata-panel.md",
+        "examples": "components/metadata-panel/examples.json"
+      },
+      "dependencies": [],
+      "hooks": [
+        "data-panel"
+      ]
+    },
+    {
+      "slug": "mobile-menu",
+      "name": "Mobile Menu",
+      "category": "Navigation",
+      "source": {
+        "schema": "components/mobile-menu/mobile-menu.schema.json",
+        "template": "components/mobile-menu/mobile-menu.html",
+        "css": "components/mobile-menu/mobile-menu.css",
+        "documentation": "components/mobile-menu/mobile-menu.md",
+        "examples": "components/mobile-menu/examples.json"
+      },
+      "dependencies": [
+        "button",
+        "modal"
+      ],
+      "hooks": [
+        "data-sk-modal-open",
+        "data-sk-modal",
+        "data-sk-modal-close"
+      ]
+    },
+    {
+      "slug": "modal",
+      "name": "Modal",
+      "category": "Overlays",
+      "source": {
+        "schema": "components/modal/modal.schema.json",
+        "template": "components/modal/modal.html",
+        "css": "components/modal/modal.css",
+        "documentation": "components/modal/modal.md",
+        "examples": "components/modal/examples.json"
+      },
+      "dependencies": [
+        "button"
+      ],
+      "hooks": [
+        "data-sk-modal-open",
+        "data-sk-modal",
+        "data-sk-modal-close",
+        "data-variant"
+      ]
+    },
+    {
+      "slug": "navigation",
+      "name": "Navigation",
+      "category": "Navigation",
+      "source": {
+        "schema": "components/navigation/navigation.schema.json",
+        "template": "components/navigation/navigation.html",
+        "css": "components/navigation/navigation.css",
+        "documentation": "components/navigation/navigation.md",
+        "examples": "components/navigation/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "newsletter-signup",
+      "name": "Newsletter Signup",
+      "category": "Content",
+      "source": {
+        "schema": "components/newsletter-signup/newsletter-signup.schema.json",
+        "template": "components/newsletter-signup/newsletter-signup.html",
+        "css": "components/newsletter-signup/newsletter-signup.css",
+        "documentation": "components/newsletter-signup/newsletter-signup.md",
+        "examples": "components/newsletter-signup/examples.json"
+      },
+      "dependencies": [
+        "badge",
+        "button"
+      ],
+      "hooks": [
+        "data-variant"
+      ]
+    },
+    {
+      "slug": "pagination",
+      "name": "Pagination",
+      "category": "Actions",
+      "source": {
+        "schema": "components/pagination/pagination.schema.json",
+        "template": "components/pagination/pagination.html",
+        "css": "components/pagination/pagination.css",
+        "documentation": "components/pagination/pagination.md",
+        "examples": "components/pagination/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "partners-strip",
+      "name": "Partners Strip",
+      "category": "Content",
+      "source": {
+        "schema": "components/partners-strip/partners-strip.schema.json",
+        "template": "components/partners-strip/partners-strip.html",
+        "css": "components/partners-strip/partners-strip.css",
+        "documentation": "components/partners-strip/partners-strip.md",
+        "examples": "components/partners-strip/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "popover",
+      "name": "Popover",
+      "category": "Overlays",
+      "source": {
+        "schema": "components/popover/popover.schema.json",
+        "template": "components/popover/popover.html",
+        "css": "components/popover/popover.css",
+        "documentation": "components/popover/popover.md",
+        "examples": "components/popover/examples.json"
+      },
+      "dependencies": [
+        "button"
+      ],
+      "hooks": []
+    },
+    {
+      "slug": "pricing-table",
+      "name": "Pricing Table",
+      "category": "Commerce",
+      "source": {
+        "schema": "components/pricing-table/pricing-table.schema.json",
+        "template": "components/pricing-table/pricing-table.html",
+        "css": "components/pricing-table/pricing-table.css",
+        "documentation": "components/pricing-table/pricing-table.md",
+        "examples": "components/pricing-table/examples.json"
+      },
+      "dependencies": [],
+      "hooks": [
+        "data-price"
+      ]
+    },
+    {
+      "slug": "product-card",
+      "name": "Product Card",
+      "category": "Commerce",
+      "source": {
+        "schema": "components/product-card/product-card.schema.json",
+        "template": "components/product-card/product-card.html",
+        "css": "components/product-card/product-card.css",
+        "documentation": "components/product-card/product-card.md",
+        "examples": "components/product-card/examples.json"
+      },
+      "dependencies": [],
+      "hooks": [
+        "data-product-media"
+      ]
+    },
+    {
+      "slug": "product-grid",
+      "name": "Product Grid",
+      "category": "Commerce",
+      "source": {
+        "schema": "components/product-grid/product-grid.schema.json",
+        "template": "components/product-grid/product-grid.html",
+        "css": "components/product-grid/product-grid.css",
+        "documentation": "components/product-grid/product-grid.md",
+        "examples": "components/product-grid/examples.json"
+      },
+      "dependencies": [
+        "button"
+      ],
+      "hooks": [
+        "data-product-media"
+      ]
+    },
+    {
+      "slug": "product-showcase",
+      "name": "Product Showcase",
+      "category": "Commerce",
+      "source": {
+        "schema": "components/product-showcase/product-showcase.schema.json",
+        "template": "components/product-showcase/product-showcase.html",
+        "css": "components/product-showcase/product-showcase.css",
+        "documentation": "components/product-showcase/product-showcase.md",
+        "examples": "components/product-showcase/examples.json"
+      },
+      "dependencies": [
+        "badge",
+        "button"
+      ],
+      "hooks": [
+        "data-variant"
+      ]
+    },
+    {
+      "slug": "progress-bar",
+      "name": "Progress Bar",
+      "category": "Feedback",
+      "source": {
+        "schema": "components/progress-bar/progress-bar.schema.json",
+        "template": "components/progress-bar/progress-bar.html",
+        "css": "components/progress-bar/progress-bar.css",
+        "documentation": "components/progress-bar/progress-bar.md",
+        "examples": "components/progress-bar/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "progress-indicator",
+      "name": "Progress Indicator",
+      "category": "Feedback",
+      "source": {
+        "schema": "components/progress-indicator/progress-indicator.schema.json",
+        "template": "components/progress-indicator/progress-indicator.html",
+        "css": "components/progress-indicator/progress-indicator.css",
+        "documentation": "components/progress-indicator/progress-indicator.md",
+        "examples": "components/progress-indicator/examples.json"
+      },
+      "dependencies": [],
+      "hooks": [
+        "data-complete",
+        "data-current"
+      ]
+    },
+    {
+      "slug": "promo-banner",
+      "name": "Promo Banner",
+      "category": "Commerce",
+      "source": {
+        "schema": "components/promo-banner/promo-banner.schema.json",
+        "template": "components/promo-banner/promo-banner.html",
+        "css": "components/promo-banner/promo-banner.css",
+        "documentation": "components/promo-banner/promo-banner.md",
+        "examples": "components/promo-banner/examples.json"
+      },
+      "dependencies": [],
+      "hooks": [
+        "data-sk-dismiss"
+      ]
+    },
+    {
+      "slug": "quote",
+      "name": "Quote",
+      "category": "Content",
+      "source": {
+        "schema": "components/quote/quote.schema.json",
+        "template": "components/quote/quote.html",
+        "css": "components/quote/quote.css",
+        "documentation": "components/quote/quote.md",
+        "examples": "components/quote/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "radio-button",
+      "name": "Radio Button",
+      "category": "Forms",
+      "source": {
+        "schema": "components/radio-button/radio-button.schema.json",
+        "template": "components/radio-button/radio-button.html",
+        "css": "components/radio-button/radio-button.css",
+        "documentation": "components/radio-button/radio-button.md",
+        "examples": "components/radio-button/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "rating",
+      "name": "Rating",
+      "category": "Data Display",
+      "source": {
+        "schema": "components/rating/rating.schema.json",
+        "template": "components/rating/rating.html",
+        "css": "components/rating/rating.css",
+        "documentation": "components/rating/rating.md",
+        "examples": "components/rating/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "recent-posts",
+      "name": "Recent Posts",
+      "category": "Content",
+      "source": {
+        "schema": "components/recent-posts/recent-posts.schema.json",
+        "template": "components/recent-posts/recent-posts.html",
+        "css": "components/recent-posts/recent-posts.css",
+        "documentation": "components/recent-posts/recent-posts.md",
+        "examples": "components/recent-posts/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "resource-links",
+      "name": "Resource Links",
+      "category": "Content",
+      "source": {
+        "schema": "components/resource-links/resource-links.schema.json",
+        "template": "components/resource-links/resource-links.html",
+        "css": "components/resource-links/resource-links.css",
+        "documentation": "components/resource-links/resource-links.md",
+        "examples": "components/resource-links/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "rich-text-editor",
+      "name": "Rich Text Editor",
+      "category": "Forms",
+      "source": {
+        "schema": "components/rich-text-editor/rich-text-editor.schema.json",
+        "template": "components/rich-text-editor/rich-text-editor.html",
+        "css": "components/rich-text-editor/rich-text-editor.css",
+        "documentation": "components/rich-text-editor/rich-text-editor.md",
+        "examples": "components/rich-text-editor/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "roadmap",
+      "name": "Roadmap",
+      "category": "Data Display",
+      "source": {
+        "schema": "components/roadmap/roadmap.schema.json",
+        "template": "components/roadmap/roadmap.html",
+        "css": "components/roadmap/roadmap.css",
+        "documentation": "components/roadmap/roadmap.md",
+        "examples": "components/roadmap/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "search-input",
+      "name": "Search Input",
+      "category": "Forms",
+      "source": {
+        "schema": "components/search-input/search-input.schema.json",
+        "template": "components/search-input/search-input.html",
+        "css": "components/search-input/search-input.css",
+        "documentation": "components/search-input/search-input.md",
+        "examples": "components/search-input/examples.json"
+      },
+      "dependencies": [
+        "button"
+      ],
+      "hooks": []
+    },
+    {
+      "slug": "segmented-control",
+      "name": "Segmented Control",
+      "category": "Actions",
+      "source": {
+        "schema": "components/segmented-control/segmented-control.schema.json",
+        "template": "components/segmented-control/segmented-control.html",
+        "css": "components/segmented-control/segmented-control.css",
+        "documentation": "components/segmented-control/segmented-control.md",
+        "examples": "components/segmented-control/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "select",
+      "name": "Select",
+      "category": "Forms",
+      "source": {
+        "schema": "components/select/select.schema.json",
+        "template": "components/select/select.html",
+        "css": "components/select/select.css",
+        "documentation": "components/select/select.md",
+        "examples": "components/select/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "separator",
+      "name": "Separator",
+      "category": "Foundations",
+      "source": {
+        "schema": "components/separator/separator.schema.json",
+        "template": "components/separator/separator.html",
+        "css": "components/separator/separator.css",
+        "documentation": "components/separator/separator.md",
+        "examples": "components/separator/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "skeleton",
+      "name": "Skeleton",
+      "category": "Feedback",
+      "source": {
+        "schema": "components/skeleton/skeleton.schema.json",
+        "template": "components/skeleton/skeleton.html",
+        "css": "components/skeleton/skeleton.css",
+        "documentation": "components/skeleton/skeleton.md",
+        "examples": "components/skeleton/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "skip-link",
+      "name": "Skip Link",
+      "category": "Foundations",
+      "source": {
+        "schema": "components/skip-link/skip-link.schema.json",
+        "template": "components/skip-link/skip-link.html",
+        "css": "components/skip-link/skip-link.css",
+        "documentation": "components/skip-link/skip-link.md",
+        "examples": "components/skip-link/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "slider",
+      "name": "Slider",
+      "category": "Forms",
+      "source": {
+        "schema": "components/slider/slider.schema.json",
+        "template": "components/slider/slider.html",
+        "css": "components/slider/slider.css",
+        "documentation": "components/slider/slider.md",
+        "examples": "components/slider/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "spinner",
+      "name": "Spinner",
+      "category": "Feedback",
+      "source": {
+        "schema": "components/spinner/spinner.schema.json",
+        "template": "components/spinner/spinner.html",
+        "css": "components/spinner/spinner.css",
+        "documentation": "components/spinner/spinner.md",
+        "examples": "components/spinner/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "stack",
+      "name": "Stack",
+      "category": "Content",
+      "source": {
+        "schema": "components/stack/stack.schema.json",
+        "template": "components/stack/stack.html",
+        "css": "components/stack/stack.css",
+        "documentation": "components/stack/stack.md",
+        "examples": "components/stack/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "stats-bar",
+      "name": "Stats Bar",
+      "category": "Data Display",
+      "source": {
+        "schema": "components/stats-bar/stats-bar.schema.json",
+        "template": "components/stats-bar/stats-bar.html",
+        "css": "components/stats-bar/stats-bar.css",
+        "documentation": "components/stats-bar/stats-bar.md",
+        "examples": "components/stats-bar/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "stepper",
+      "name": "Stepper",
+      "category": "Forms",
+      "source": {
+        "schema": "components/stepper/stepper.schema.json",
+        "template": "components/stepper/stepper.html",
+        "css": "components/stepper/stepper.css",
+        "documentation": "components/stepper/stepper.md",
+        "examples": "components/stepper/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "table",
+      "name": "Table",
+      "category": "Data Display",
+      "source": {
+        "schema": "components/table/table.schema.json",
+        "template": "components/table/table.html",
+        "css": "components/table/table.css",
+        "documentation": "components/table/table.md",
+        "examples": "components/table/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "tabs",
+      "name": "Tabs",
+      "category": "Navigation",
+      "source": {
+        "schema": "components/tabs/tabs.schema.json",
+        "template": "components/tabs/tabs.html",
+        "css": "components/tabs/tabs.css",
+        "documentation": "components/tabs/tabs.md",
+        "examples": "components/tabs/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "team-grid",
+      "name": "Team Grid",
+      "category": "Content",
+      "source": {
+        "schema": "components/team-grid/team-grid.schema.json",
+        "template": "components/team-grid/team-grid.html",
+        "css": "components/team-grid/team-grid.css",
+        "documentation": "components/team-grid/team-grid.md",
+        "examples": "components/team-grid/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "testimonial-rail",
+      "name": "Testimonial Rail",
+      "category": "Content",
+      "source": {
+        "schema": "components/testimonial-rail/testimonial-rail.schema.json",
+        "template": "components/testimonial-rail/testimonial-rail.html",
+        "css": "components/testimonial-rail/testimonial-rail.css",
+        "documentation": "components/testimonial-rail/testimonial-rail.md",
+        "examples": "components/testimonial-rail/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "text-input",
+      "name": "Text Input",
+      "category": "Forms",
+      "source": {
+        "schema": "components/text-input/text-input.schema.json",
+        "template": "components/text-input/text-input.html",
+        "css": "components/text-input/text-input.css",
+        "documentation": "components/text-input/text-input.md",
+        "examples": "components/text-input/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "textarea",
+      "name": "Textarea",
+      "category": "Forms",
+      "source": {
+        "schema": "components/textarea/textarea.schema.json",
+        "template": "components/textarea/textarea.html",
+        "css": "components/textarea/textarea.css",
+        "documentation": "components/textarea/textarea.md",
+        "examples": "components/textarea/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "toast",
+      "name": "Toast",
+      "category": "Feedback",
+      "source": {
+        "schema": "components/toast/toast.schema.json",
+        "template": "components/toast/toast.html",
+        "css": "components/toast/toast.css",
+        "documentation": "components/toast/toast.md",
+        "examples": "components/toast/examples.json"
+      },
+      "dependencies": [],
+      "hooks": [
+        "data-sk-dismiss"
+      ]
+    },
+    {
+      "slug": "toggle",
+      "name": "Toggle",
+      "category": "Forms",
+      "source": {
+        "schema": "components/toggle/toggle.schema.json",
+        "template": "components/toggle/toggle.html",
+        "css": "components/toggle/toggle.css",
+        "documentation": "components/toggle/toggle.md",
+        "examples": "components/toggle/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "tooltip",
+      "name": "Tooltip",
+      "category": "Overlays",
+      "source": {
+        "schema": "components/tooltip/tooltip.schema.json",
+        "template": "components/tooltip/tooltip.html",
+        "css": "components/tooltip/tooltip.css",
+        "documentation": "components/tooltip/tooltip.md",
+        "examples": "components/tooltip/examples.json"
+      },
+      "dependencies": [
+        "button"
+      ],
+      "hooks": []
+    },
+    {
+      "slug": "tree-view",
+      "name": "Tree View",
+      "category": "Navigation",
+      "source": {
+        "schema": "components/tree-view/tree-view.schema.json",
+        "template": "components/tree-view/tree-view.html",
+        "css": "components/tree-view/tree-view.css",
+        "documentation": "components/tree-view/tree-view.md",
+        "examples": "components/tree-view/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "trust-strip",
+      "name": "Trust Strip",
+      "category": "Commerce",
+      "source": {
+        "schema": "components/trust-strip/trust-strip.schema.json",
+        "template": "components/trust-strip/trust-strip.html",
+        "css": "components/trust-strip/trust-strip.css",
+        "documentation": "components/trust-strip/trust-strip.md",
+        "examples": "components/trust-strip/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "video",
+      "name": "Video",
+      "category": "Data Display",
+      "source": {
+        "schema": "components/video/video.schema.json",
+        "template": "components/video/video.html",
+        "css": "components/video/video.css",
+        "documentation": "components/video/video.md",
+        "examples": "components/video/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    },
+    {
+      "slug": "visually-hidden",
+      "name": "Visually Hidden",
+      "category": "Foundations",
+      "source": {
+        "schema": "components/visually-hidden/visually-hidden.schema.json",
+        "template": "components/visually-hidden/visually-hidden.html",
+        "css": "components/visually-hidden/visually-hidden.css",
+        "documentation": "components/visually-hidden/visually-hidden.md",
+        "examples": "components/visually-hidden/examples.json"
+      },
+      "dependencies": [],
+      "hooks": []
+    }
+  ],
+  "recipes": [
+    {
+      "path": "recipes/blog-index.json",
+      "$schema": "../schemas/recipe.schema.json",
+      "name": "Blog Index",
+      "description": "Composable blog index recipe.",
+      "layout": "blog.html",
+      "components": [
+        "header",
+        "badge",
+        "card",
+        "navigation",
+        "footer"
+      ],
+      "accessibility": [
+        "Article lists need headings."
+      ]
+    },
+    {
+      "path": "recipes/catalog-filtering.json",
+      "$schema": "../schemas/recipe.schema.json",
+      "name": "Catalog Filtering",
+      "description": "Optional source-vendored catalog filtering composition with readable static HTML.",
+      "layout": "docs.html",
+      "components": [
+        "search-input",
+        "select",
+        "button",
+        "card",
+        "empty-state"
+      ],
+      "accessibility": [
+        "Preserve landmarks, labels and native semantics.",
+        "Keep content available without JavaScript; announce result and copy status.",
+        "Verify keyboard navigation, both themes and 320px layouts."
+      ],
+      "example": "dist/recipes/catalog-filtering.html",
+      "documentation": "docs/documentation-recipes.md"
+    },
+    {
+      "path": "recipes/dashboard-page.json",
+      "$schema": "../schemas/recipe.schema.json",
+      "name": "Source of Truth Dashboard",
+      "description": "Composable operational dashboard recipe for repository metadata, status, filters, and source links.",
+      "layout": "app-shell.html",
+      "components": [
+        "header",
+        "navigation",
+        "icon",
+        "dropdown-menu",
+        "table",
+        "badge",
+        "metadata-panel",
+        "drawer",
+        "modal",
+        "popover",
+        "tooltip",
+        "footer"
+      ],
+      "accessibility": [
+        "Keep repository data in a captioned table with scoped headers.",
+        "Use visible labels for filters and accessible names for icon-only controls.",
+        "Load optional behavior only after semantic markup is complete."
+      ]
+    },
+    {
+      "path": "recipes/docs-home.json",
+      "$schema": "../schemas/recipe.schema.json",
+      "name": "Docs Home",
+      "description": "Composable documentation home recipe.",
+      "layout": "docs.html",
+      "components": [
+        "header",
+        "navigation",
+        "hero",
+        "code-block",
+        "card",
+        "footer"
+      ],
+      "accessibility": [
+        "Preserve landmarks and heading order."
+      ]
+    },
+    {
+      "path": "recipes/documentation-code-panel.json",
+      "$schema": "../schemas/recipe.schema.json",
+      "name": "Documentation Code Panel",
+      "description": "Optional source-vendored documentation code panel composition with readable static HTML.",
+      "layout": "docs.html",
+      "components": [
+        "code-block",
+        "button"
+      ],
+      "accessibility": [
+        "Preserve landmarks, labels and native semantics.",
+        "Keep content available without JavaScript; announce result and copy status.",
+        "Verify keyboard navigation, both themes and 320px layouts."
+      ],
+      "example": "dist/recipes/code-panel.html",
+      "documentation": "docs/documentation-recipes.md"
+    },
+    {
+      "path": "recipes/documentation-workspace.json",
+      "$schema": "../schemas/recipe.schema.json",
+      "name": "Documentation Workspace",
+      "description": "Optional source-vendored documentation workspace composition with readable static HTML.",
+      "layout": "docs.html",
+      "components": [
+        "navigation",
+        "search-input",
+        "code-block",
+        "table",
+        "link"
+      ],
+      "accessibility": [
+        "Preserve landmarks, labels and native semantics.",
+        "Keep content available without JavaScript; announce result and copy status.",
+        "Verify keyboard navigation, both themes and 320px layouts."
+      ],
+      "example": "dist/recipes/documentation-workspace.html",
+      "documentation": "docs/documentation-recipes.md"
+    },
+    {
+      "path": "recipes/ecommerce-page.json",
+      "$schema": "../schemas/recipe.schema.json",
+      "name": "Ecommerce Page",
+      "description": "Composable ecommerce recipe.",
+      "layout": "ecommerce.html",
+      "components": [
+        "header",
+        "promo-banner",
+        "product-grid",
+        "product-card",
+        "checkout-summary",
+        "trust-strip",
+        "accordion",
+        "footer"
+      ],
+      "accessibility": [
+        "Prices, availability, and action labels must be explicit."
+      ]
+    },
+    {
+      "path": "recipes/ecosystem-page.json",
+      "$schema": "../schemas/recipe.schema.json",
+      "name": "Ecosystem Page",
+      "description": "Composable ecosystem map recipe.",
+      "layout": "landing.html",
+      "components": [
+        "header",
+        "hero",
+        "ecosystem-map",
+        "card",
+        "navigation",
+        "footer"
+      ],
+      "accessibility": [
+        "Relationships need readable labels."
+      ]
+    },
+    {
+      "path": "recipes/launch-page.json",
+      "$schema": "../schemas/recipe.schema.json",
+      "name": "Launch Page",
+      "description": "Composable launch page recipe using SiteKit components.",
+      "layout": "landing.html",
+      "components": [
+        "header",
+        "hero",
+        "badge",
+        "button",
+        "feature-grid",
+        "cta",
+        "footer"
+      ],
+      "accessibility": [
+        "Preserve landmarks and heading order.",
+        "Use native controls."
+      ]
+    },
+    {
+      "path": "recipes/pricing-page.json",
+      "$schema": "../schemas/recipe.schema.json",
+      "name": "Pricing Page",
+      "description": "Composable pricing page recipe.",
+      "layout": "landing.html",
+      "components": [
+        "header",
+        "hero",
+        "pricing-table",
+        "table",
+        "accordion",
+        "cta",
+        "footer"
+      ],
+      "accessibility": [
+        "Tables need captions and scopes."
+      ]
+    },
+    {
+      "path": "recipes/product-page.json",
+      "$schema": "../schemas/recipe.schema.json",
+      "name": "Product Page",
+      "description": "Composable product page recipe.",
+      "layout": "landing.html",
+      "components": [
+        "header",
+        "hero",
+        "product-card",
+        "feature-grid",
+        "trust-strip",
+        "cta",
+        "footer"
+      ],
+      "accessibility": [
+        "Use explicit product names and actions."
+      ]
+    },
+    {
+      "path": "recipes/token-reference.json",
+      "$schema": "../schemas/recipe.schema.json",
+      "name": "Token Reference",
+      "description": "Optional source-vendored token reference composition with readable static HTML.",
+      "layout": "docs.html",
+      "components": [
+        "table",
+        "button",
+        "search-input"
+      ],
+      "accessibility": [
+        "Preserve landmarks, labels and native semantics.",
+        "Keep content available without JavaScript; announce result and copy status.",
+        "Verify keyboard navigation, both themes and 320px layouts."
+      ],
+      "example": "dist/recipes/token-reference.html",
+      "documentation": "docs/documentation-recipes.md"
+    }
+  ],
+  "layouts": [
+    {
+      "path": "layouts/app-shell.html",
+      "sha256": "25ea4064830bbebd9f0c8fbb98f8221226a1c0e9d7b3ac433ebb73338caae4b3"
+    },
+    {
+      "path": "layouts/blog.html",
+      "sha256": "a850e2482a9b5e58f6a55373bf4d0cf1ce8c8229cda31fc92b9944694f8d477e"
+    },
+    {
+      "path": "layouts/changelog.html",
+      "sha256": "6533a5dcbc6cb90755496089c3f70cf05e5fdd7cd8aae2c1a5fc16fe80fe1ec6"
+    },
+    {
+      "path": "layouts/docs.html",
+      "sha256": "56682fedd2cdd0a6c42505cee3641980147546eb222739e5aa5acc7a25d9a9e3"
+    },
+    {
+      "path": "layouts/ecommerce.html",
+      "sha256": "60eb814dcc3ce2b999b70882ab48d01f04b447bbe301725bd427b1fd1bb94101"
+    },
+    {
+      "path": "layouts/landing.html",
+      "sha256": "10afdfe26f278627bc6bd9e794385dbc3523ece9e763a69aaf65e5cd115872f1"
+    }
+  ],
+  "behavior": [
+    {
+      "path": "scripts/sitekit-behavior.js",
+      "sha256": "5536ed9ad974b09ba39fcfd7462a8a571e81e439290c0fd3632c9e8edf2f23c1",
+      "attributeHooks": [
+        "data-date",
+        "data-sk-dismiss",
+        "data-sk-drawer",
+        "data-sk-drawer-close",
+        "data-sk-drawer-dismiss",
+        "data-sk-drawer-open",
+        "data-sk-drawer-scrim",
+        "data-sk-format",
+        "data-sk-legacy-bzby",
+        "data-sk-modal",
+        "data-sk-modal-close",
+        "data-sk-modal-dismiss",
+        "data-sk-modal-open",
+        "data-sk-popover-panel",
+        "data-sk-status",
+        "data-sk-theme-select",
+        "data-sk-theme-toggle",
+        "data-sk-value",
+        "data-toast-dismiss"
+      ],
+      "datasetMembers": [
+        "activation",
+        "date",
+        "skFormat",
+        "skStatus",
+        "theme",
+        "value"
+      ],
+      "classHooks": [
+        ".sk-button",
+        ".sk-carousel",
+        ".sk-carousel__track",
+        ".sk-code-block",
+        ".sk-combobox",
+        ".sk-date-picker",
+        ".sk-drawer-scrim",
+        ".sk-drawer-shell",
+        ".sk-dropdown-menu",
+        ".sk-modal",
+        ".sk-popover",
+        ".sk-promo-banner",
+        ".sk-rich-text-editor",
+        ".sk-segmented-control",
+        ".sk-stepper",
+        ".sk-tabs",
+        ".sk-toast",
+        ".sk-tooltip",
+        ".sk-tree-view"
+      ],
+      "emittedEvents": [
+        "sk:change"
+      ],
+      "publicApi": [
+        "SiteKit",
+        "SiteKit.dispose",
+        "SiteKit.enhance",
+        "SiteKit.prefixIds",
+        "SiteKit.serializeEditor"
+      ]
+    },
+    {
+      "path": "recipes/documentation/recipes.js",
+      "sha256": "fe1b3a246ee2034989d7f2de3348621fcb3b50c956525c728ac390732e2b619a",
+      "attributeHooks": [],
+      "datasetMembers": [
+        "category",
+        "copyValue",
+        "language",
+        "search",
+        "source"
+      ],
+      "classHooks": [],
+      "emittedEvents": [],
+      "publicApi": [
+        "SiteKitRecipes"
+      ]
+    },
+    {
+      "path": "recipes/documentation/url-adapter.js",
+      "sha256": "637c2d2f67c449a31eb7ccd9f5c2f357ef09f1894e5a7e631beeafd60dc31de2",
+      "attributeHooks": [],
+      "datasetMembers": [],
+      "classHooks": [],
+      "emittedEvents": [],
+      "publicApi": []
+    },
+    {
+      "path": "recipes/documentation/example.js",
+      "sha256": "a14cdb7e9546877b1106e8d048984c99c03438a1eabd3ad3b9bd0fe77b3349f7",
+      "attributeHooks": [],
+      "datasetMembers": [],
+      "classHooks": [],
+      "emittedEvents": [],
+      "publicApi": [
+        "SiteKitRecipes.enhance"
+      ]
+    }
+  ],
+  "optionalDistribution": [
+    "compat/bzby.css",
+    "recipes/README.md",
+    "recipes/catalog-filtering.html",
+    "recipes/code-panel.html",
+    "recipes/documentation-reference.html",
+    "recipes/documentation-workspace.html",
+    "recipes/example.js",
+    "recipes/recipes.css",
+    "recipes/recipes.js",
+    "recipes/token-reference.html",
+    "recipes/url-adapter.js"
+  ],
+  "themes": [
+    "tokens/compat/bzby.json",
+    "tokens/themes/kujo-dark.json",
+    "tokens/themes/kujo-light.json",
+    "tokens/themes/personal-dark.json"
+  ],
+  "distribution": {
+    "entrypoints": {
+      "css": "sitekit.css",
+      "javascript": "sitekit.js",
+      "fonts": "fonts/",
+      "recipes": "recipes/"
+    },
+    "files": {
+      "compat/bzby.css": "7849fc12bb0c6f35d24bba7bcaa46bc0741c679cd443ffc706d79896ca81da8d",
+      "icons/tabler.svg": "51a6536d1d8542c8f363432bc95c49c5881f9cddf6652d5654645c2fcf19b2f4",
+      "icons/LICENSE.txt": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db",
+      "icons/README.md": "c4c2651a66188f3815695e7754dda5e760019a2d6e079191fac03ed0efdde004",
+      "LICENSE": "9c6cac5c32d816ad842f9a412ba4c5c862611e5df7816f9bf0d0780beea00e79",
+      "README.md": "d1db3b299885cb60ca15192e1c82cf18ae3de96caca4afb49fd7dffe862e4b26",
+      "sitekit.css": "5fe3724b982f029f6488d0e20bd58a10ff8a9155557c505cf156415cbaa4335d",
+      "sitekit.js": "5536ed9ad974b09ba39fcfd7462a8a571e81e439290c0fd3632c9e8edf2f23c1",
+      "fonts/DepartureMono-LICENSE.txt": "b65e42750f3cb65437a97f4dfd781c58f199259949db2341012be60e32500e83",
+      "fonts/DepartureMono-Regular.woff": "8ede4e8a40475d440389d1bb44201bd3067129a62c718158921b111ceb52fca5",
+      "fonts/DepartureMono-Regular.woff2": "5b4fed1daa90708aa9c6ee1190abca9dc22164a1c1def0020386e46b61038cfb",
+      "recipes/recipes.css": "c89672146d1a9afab15130e5268811a194ddf0c774e0392eec2b8b813074f4a4",
+      "recipes/recipes.js": "fe1b3a246ee2034989d7f2de3348621fcb3b50c956525c728ac390732e2b619a",
+      "recipes/example.js": "a14cdb7e9546877b1106e8d048984c99c03438a1eabd3ad3b9bd0fe77b3349f7",
+      "recipes/url-adapter.js": "637c2d2f67c449a31eb7ccd9f5c2f357ef09f1894e5a7e631beeafd60dc31de2",
+      "recipes/code-panel.html": "7e840d3f758cf4ff74be564b94c92d56995c89f8048ad9552753c0ff2dd0119e",
+      "recipes/catalog-filtering.html": "de69b263badbd0ff2291f0ed9d484bbaa0aa32f3a839c791c352e4a15d17f0a0",
+      "recipes/documentation-workspace.html": "cd03e206589f330beb931a7916ae439dc8d904a9cd44996a77c1ed473b8db9ab",
+      "recipes/documentation-reference.html": "8c49b02a1be52578a3bd32007e80d689998c18c6bb68cde561048bb130602fc6",
+      "recipes/token-reference.html": "e0ee4fc6a2cf7f09b3b8d5273a69fe52eb7672fb63ec6018888d35a0fb64488c",
+      "recipes/README.md": "e613c0d10d1bfbee2755cb0f588184558aadc40fc31059cedf4a0987966fa1aa"
+    }
+  }
+}

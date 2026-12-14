@@ -1,0 +1,1511 @@
+{
+  "baselineCommit": "5071639871d2dd8c198067125b753e0ab7fc98ac",
+  "baselineSchemaCount": 86,
+  "scope": "SiteKit source schemas, component contracts, recipes, layouts and reference fixtures; classifications are proposed",
+  "components": [
+    {
+      "id": "SK-001",
+      "identifier": "resizable-panel",
+      "name": "Resizable Panel",
+      "classification": "advanced optional module",
+      "batch": "A",
+      "wave": 1,
+      "disposition": "new standalone",
+      "existingSchema": false,
+      "evidence": [
+        "layouts/app-shell.html",
+        "docs/roadmap-inventory.md"
+      ],
+      "gap": "The shell demo and item 20 identify panel layout only. A splitter must own sizing, input methods, responsive behavior, persistence and nested groups."
+    },
+    {
+      "id": "SK-002",
+      "identifier": "sidebar",
+      "name": "Application Sidebar",
+      "classification": "progressively enhanced component",
+      "batch": "A",
+      "wave": 1,
+      "disposition": "promote recipe pattern",
+      "existingSchema": false,
+      "evidence": [
+        "recipes/documentation/documentation-workspace.html",
+        "components/navigation/navigation.md",
+        "components/drawer/drawer.md"
+      ],
+      "gap": "Workspace already includes navigation beside content. Reuse links and Drawer, and add desktop collapse, icon mode, grouped navigation and mobile handoff."
+    },
+    {
+      "id": "SK-003",
+      "identifier": "app-shell",
+      "name": "Application Shell",
+      "classification": "static composition",
+      "batch": "A",
+      "wave": 1,
+      "disposition": "promote layout",
+      "existingSchema": false,
+      "evidence": [
+        "layouts/app-shell.html",
+        "recipes/dashboard-page.json"
+      ],
+      "gap": "The same-named layout demonstrates header, main and tabs only. Formalize shell regions, contextual panels, status/footer and independent region scrolling."
+    },
+    {
+      "id": "SK-004",
+      "identifier": "toolbar",
+      "name": "Toolbar",
+      "classification": "progressively enhanced component",
+      "batch": "A",
+      "wave": 1,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/button/button.md",
+        "components/separator/separator.md",
+        "components/segmented-control/segmented-control.md",
+        "docs/roadmap-inventory.md"
+      ],
+      "gap": "Compose controls into a labeled keyboard group with overflow and wrapping. Item 23 mentions density only."
+    },
+    {
+      "id": "SK-005",
+      "identifier": "button-group",
+      "name": "Button Group",
+      "classification": "static composition",
+      "batch": "A",
+      "wave": 1,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/button/button.md",
+        "components/dropdown-menu/dropdown-menu.md",
+        "components/segmented-control/segmented-control.md"
+      ],
+      "gap": "Compose separate action buttons, including a menu trigger. Segmented Control models selection rather than grouped independent actions."
+    },
+    {
+      "id": "SK-006",
+      "identifier": "aspect-ratio",
+      "name": "Aspect Ratio",
+      "classification": "static primitive",
+      "batch": "A",
+      "wave": 1,
+      "disposition": "formalize undocumented pattern",
+      "existingSchema": false,
+      "evidence": [
+        "components/image/image.css",
+        "components/video/video.css",
+        "docs/roadmap-inventory.md"
+      ],
+      "gap": "Media components contain their own 16:9 layout. Item 32 requests explicit media ratios. Extract a consumer-facing sizing and fit contract without changing media defaults."
+    },
+    {
+      "id": "SK-007",
+      "identifier": "scroll-area",
+      "name": "Scroll Area",
+      "classification": "progressively enhanced component",
+      "batch": "A",
+      "wave": 1,
+      "disposition": "formalize undocumented pattern",
+      "existingSchema": false,
+      "evidence": [
+        "css/base.css",
+        "components/code-block/code-block.css",
+        "components/table/table.md",
+        "docs/roadmap-inventory.md"
+      ],
+      "gap": "Existing surfaces use scrollbar styling and scoped overflow. Provide a standalone focusable region with both axes, sticky slots and overflow state."
+    },
+    {
+      "id": "SK-008",
+      "identifier": "collapsible",
+      "name": "Collapsible",
+      "classification": "progressively enhanced component",
+      "batch": "A",
+      "wave": 1,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/accordion/accordion.md",
+        "examples/reference-compositions/index.html"
+      ],
+      "gap": "Native disclosure already appears in Accordion. Add an independent arbitrary-content disclosure contract with controlled state and native fallback."
+    },
+    {
+      "id": "SK-009",
+      "identifier": "avatar-group",
+      "name": "Avatar Group",
+      "classification": "static composition",
+      "batch": "A",
+      "wave": 1,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/avatar/avatar.md",
+        "components/team-grid/team-grid.md"
+      ],
+      "gap": "Compose named avatars, overflow counts and optional member disclosures in a compact group. Team Grid represents detailed profiles."
+    },
+    {
+      "id": "SK-010",
+      "identifier": "kbd",
+      "name": "Keyboard Shortcut",
+      "classification": "static primitive",
+      "batch": "A",
+      "wave": 1,
+      "disposition": "new standalone",
+      "existingSchema": false,
+      "evidence": [],
+      "gap": "Define semantic keycap markup for chords, sequences and separately authored platform strings."
+    },
+    {
+      "id": "SK-011",
+      "identifier": "otp-input",
+      "name": "OTP Input",
+      "classification": "progressively enhanced component",
+      "batch": "B",
+      "wave": 2,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/text-input/text-input.md",
+        "components/form-field/form-field.md"
+      ],
+      "gap": "Compose a single labeled form value, with code length, normalization, one-time-code autocomplete and optional visual cells."
+    },
+    {
+      "id": "SK-012",
+      "identifier": "tag-input",
+      "name": "Tag Input",
+      "classification": "advanced optional module",
+      "batch": "B",
+      "wave": 2,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/combobox/combobox.md",
+        "components/badge/badge.md"
+      ],
+      "gap": "Combobox supplies suggestions and Badge presentation. Add creating/editing/removing/reordering, limits and form serialization."
+    },
+    {
+      "id": "SK-013",
+      "identifier": "transfer-list",
+      "name": "Transfer List",
+      "classification": "advanced optional module",
+      "batch": "B",
+      "wave": 2,
+      "disposition": "new standalone",
+      "existingSchema": false,
+      "evidence": [
+        "components/list/list.md",
+        "components/search-input/search-input.md"
+      ],
+      "gap": "Compose list and search presentation around a two-collection transfer model with disabled entries, counts and bulk actions."
+    },
+    {
+      "id": "SK-014",
+      "identifier": "multi-select",
+      "name": "Multi Select",
+      "classification": "advanced optional module",
+      "batch": "B",
+      "wave": 2,
+      "disposition": "extend existing primitive",
+      "existingSchema": false,
+      "evidence": [
+        "components/select/select.md",
+        "components/combobox/combobox.md"
+      ],
+      "gap": "Native Select and existing Combobox cover parts of the interaction. Specify grouped searchable selection, limits and native form synchronization."
+    },
+    {
+      "id": "SK-015",
+      "identifier": "password-input",
+      "name": "Password Input",
+      "classification": "progressively enhanced component",
+      "batch": "B",
+      "wave": 2,
+      "disposition": "extend existing primitive",
+      "existingSchema": false,
+      "evidence": [
+        "components/text-input/text-input.md",
+        "components/form-field/form-field.md"
+      ],
+      "gap": "Build on native password markup, adding visibility, contextual requirements and optional strength feedback without replacing native submission."
+    },
+    {
+      "id": "SK-016",
+      "identifier": "time-picker",
+      "name": "Time Picker",
+      "classification": "progressively enhanced component",
+      "batch": "B",
+      "wave": 2,
+      "disposition": "new standalone",
+      "existingSchema": false,
+      "evidence": [
+        "components/date-input/date-input.md",
+        "components/stepper/stepper.md"
+      ],
+      "gap": "Coordinate native time entry with locale presentation, time bounds and increments."
+    },
+    {
+      "id": "SK-017",
+      "identifier": "date-range-picker",
+      "name": "Date Range Picker",
+      "classification": "advanced optional module",
+      "batch": "B",
+      "wave": 2,
+      "disposition": "extend existing primitive",
+      "existingSchema": false,
+      "evidence": [
+        "components/date-picker/date-picker.md",
+        "components/date-input/date-input.md"
+      ],
+      "gap": "Existing Date Picker explicitly excludes ranges and localization. Compose two named dates, range semantics, presets and calendar validation."
+    },
+    {
+      "id": "SK-018",
+      "identifier": "range-slider",
+      "name": "Range Slider",
+      "classification": "progressively enhanced component",
+      "batch": "B",
+      "wave": 2,
+      "disposition": "extend existing primitive",
+      "existingSchema": false,
+      "evidence": [
+        "components/slider/slider.md"
+      ],
+      "gap": "Existing Slider represents one value. Coordinate two native values, order constraints and numeric alternatives."
+    },
+    {
+      "id": "SK-019",
+      "identifier": "masked-input",
+      "name": "Masked Input",
+      "classification": "progressively enhanced component",
+      "batch": "B",
+      "wave": 2,
+      "disposition": "extend existing primitive",
+      "existingSchema": false,
+      "evidence": [
+        "components/text-input/text-input.md"
+      ],
+      "gap": "Add format/raw value coordination and caret-safe editing with locale-independent consumer formats."
+    },
+    {
+      "id": "SK-020",
+      "identifier": "currency-input",
+      "name": "Currency Input",
+      "classification": "progressively enhanced component",
+      "batch": "B",
+      "wave": 2,
+      "disposition": "extend existing primitive",
+      "existingSchema": false,
+      "evidence": [
+        "components/text-input/text-input.md",
+        "components/form-field/form-field.md"
+      ],
+      "gap": "Add exact decimal submission and locale-aware display. Keep numeric/business policy outside generic Text Input."
+    },
+    {
+      "id": "SK-021",
+      "identifier": "line-chart",
+      "name": "Line Chart",
+      "classification": "advanced optional module",
+      "batch": "C",
+      "wave": 3,
+      "disposition": "new standalone",
+      "existingSchema": false,
+      "evidence": [
+        "components/table/table.md"
+      ],
+      "gap": "Use shared chart model for series gaps, axes and optional point inspection. Existing Table can serve as data alternative."
+    },
+    {
+      "id": "SK-022",
+      "identifier": "bar-chart",
+      "name": "Bar Chart",
+      "classification": "advanced optional module",
+      "batch": "C",
+      "wave": 3,
+      "disposition": "new standalone",
+      "existingSchema": false,
+      "evidence": [
+        "components/table/table.md"
+      ],
+      "gap": "Implement categorical comparison, orientation, grouping and stacking through shared chart model."
+    },
+    {
+      "id": "SK-023",
+      "identifier": "donut-chart",
+      "name": "Donut Chart",
+      "classification": "advanced optional module",
+      "batch": "C",
+      "wave": 3,
+      "disposition": "new standalone",
+      "existingSchema": false,
+      "evidence": [
+        "components/table/table.md"
+      ],
+      "gap": "Implement part-to-whole rendering with labels and textual values through shared chart architecture."
+    },
+    {
+      "id": "SK-024",
+      "identifier": "heatmap",
+      "name": "Heatmap",
+      "classification": "advanced optional module",
+      "batch": "C",
+      "wave": 3,
+      "disposition": "new standalone",
+      "existingSchema": false,
+      "evidence": [
+        "components/table/table.md"
+      ],
+      "gap": "Add matrix/scale visualization anchored by a semantic data-table alternative."
+    },
+    {
+      "id": "SK-025",
+      "identifier": "area-chart",
+      "name": "Area Chart",
+      "classification": "advanced optional module",
+      "batch": "C",
+      "wave": 3,
+      "disposition": "new standalone",
+      "existingSchema": false,
+      "evidence": [
+        "components/table/table.md"
+      ],
+      "gap": "Share continuous coordinates and formatting with Line Chart. Add area baseline and signed stacking semantics."
+    },
+    {
+      "id": "SK-026",
+      "identifier": "gauge-chart",
+      "name": "Gauge Chart",
+      "classification": "advanced optional module",
+      "batch": "C",
+      "wave": 3,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/progress-bar/progress-bar.md"
+      ],
+      "gap": "Progress Bar shows task progress. A gauge displays a domain measurement with thresholds and capacity semantics."
+    },
+    {
+      "id": "SK-027",
+      "identifier": "sparkline",
+      "name": "Sparkline",
+      "classification": "static composition",
+      "batch": "C",
+      "wave": 3,
+      "disposition": "new standalone",
+      "existingSchema": false,
+      "evidence": [
+        "components/stats-bar/stats-bar.md"
+      ],
+      "gap": "Supply an inline trend contract with textual equivalent and shared static chart geometry."
+    },
+    {
+      "id": "SK-028",
+      "identifier": "metric-card",
+      "name": "Metric Card",
+      "classification": "static composition",
+      "batch": "C",
+      "wave": 3,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/stats-bar/stats-bar.md",
+        "components/card/card.md"
+      ],
+      "gap": "Stats Bar presents grouped values. Establish a standalone metric with unit, comparison period, trend interpretation and optional sparkline."
+    },
+    {
+      "id": "SK-029",
+      "identifier": "scatter-plot",
+      "name": "Scatter Plot",
+      "classification": "advanced optional module",
+      "batch": "C",
+      "wave": 3,
+      "disposition": "new standalone",
+      "existingSchema": false,
+      "evidence": [
+        "components/table/table.md"
+      ],
+      "gap": "Use shared axes and series formatting with paired numeric samples and outlier/detail semantics."
+    },
+    {
+      "id": "SK-030",
+      "identifier": "treemap",
+      "name": "Treemap",
+      "classification": "advanced optional module",
+      "batch": "C",
+      "wave": 3,
+      "disposition": "new standalone",
+      "existingSchema": false,
+      "evidence": [
+        "components/tree-view/tree-view.md"
+      ],
+      "gap": "Use chart architecture for hierarchical proportional rectangles and reuse semantic hierarchy for an alternative."
+    },
+    {
+      "id": "SK-031",
+      "identifier": "data-table",
+      "name": "Data Table",
+      "classification": "advanced optional module",
+      "batch": "D",
+      "wave": 2,
+      "disposition": "extend existing primitive",
+      "existingSchema": false,
+      "evidence": [
+        "components/table/table.md",
+        "examples/consumer-dashboard/index.html",
+        "recipes/catalog-filtering.json"
+      ],
+      "gap": "Table explicitly excludes sortable/filterable data grids. Preserve semantic markup and add coordinated query, selection, actions, expansion and data modes."
+    },
+    {
+      "id": "SK-032",
+      "identifier": "kanban-board",
+      "name": "Kanban Board",
+      "classification": "advanced optional module",
+      "batch": "D",
+      "wave": 2,
+      "disposition": "new standalone",
+      "existingSchema": false,
+      "evidence": [
+        "components/card/card.md",
+        "components/bento-grid/bento-grid.md"
+      ],
+      "gap": "Add durable column identity and bounded move semantics over cards with pointer and explicit keyboard-accessible movement."
+    },
+    {
+      "id": "SK-033",
+      "identifier": "filter-builder",
+      "name": "Filter Builder",
+      "classification": "advanced optional module",
+      "batch": "D",
+      "wave": 2,
+      "disposition": "new standalone",
+      "existingSchema": false,
+      "evidence": [
+        "recipes/catalog-filtering.json",
+        "components/form-field/form-field.md"
+      ],
+      "gap": "Catalog filtering consumes flat local query/category controls. Build validated structured condition groups for external query execution."
+    },
+    {
+      "id": "SK-034",
+      "identifier": "data-list",
+      "name": "Data List",
+      "classification": "static composition",
+      "batch": "D",
+      "wave": 2,
+      "disposition": "extend existing primitive",
+      "existingSchema": false,
+      "evidence": [
+        "components/metadata-panel/metadata-panel.html"
+      ],
+      "gap": "Metadata Panel houses a description list in an aside. Reuse row concepts with labeled groups, orientation and inline actions for primary content."
+    },
+    {
+      "id": "SK-035",
+      "identifier": "timeline",
+      "name": "Timeline",
+      "classification": "static composition",
+      "batch": "D",
+      "wave": 2,
+      "disposition": "extend existing primitive",
+      "existingSchema": false,
+      "evidence": [
+        "components/roadmap/roadmap.html"
+      ],
+      "gap": "Roadmap models future product milestones. Reuse time/ordered-list structure for generic chronological events with status and disclosures."
+    },
+    {
+      "id": "SK-036",
+      "identifier": "activity-feed",
+      "name": "Activity Feed",
+      "classification": "progressively enhanced component",
+      "batch": "D",
+      "wave": 2,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/list/list.md",
+        "components/avatar/avatar.md",
+        "docs/roadmap-inventory.md"
+      ],
+      "gap": "Item 21 describes bounded activity as a gap. Define actor/action/object event structure, grouping and filtering."
+    },
+    {
+      "id": "SK-037",
+      "identifier": "sortable-list",
+      "name": "Sortable List",
+      "classification": "advanced optional module",
+      "batch": "D",
+      "wave": 2,
+      "disposition": "extend existing primitive",
+      "existingSchema": false,
+      "evidence": [
+        "components/list/list.md"
+      ],
+      "gap": "Add managed order and event contract plus drag and explicit movement controls."
+    },
+    {
+      "id": "SK-038",
+      "identifier": "virtual-list",
+      "name": "Virtual List",
+      "classification": "advanced optional module",
+      "batch": "D",
+      "wave": 2,
+      "disposition": "new standalone",
+      "existingSchema": false,
+      "evidence": [
+        "components/list/list.md"
+      ],
+      "gap": "Add bounded DOM rendering, scroll preservation and accessible complete-list mode."
+    },
+    {
+      "id": "SK-039",
+      "identifier": "property-grid",
+      "name": "Property Grid",
+      "classification": "advanced optional module",
+      "batch": "D",
+      "wave": 2,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/metadata-panel/metadata-panel.md",
+        "components/form-field/form-field.md",
+        "components/accordion/accordion.md"
+      ],
+      "gap": "Compose grouped property labels, native editors and validation into a structured editable inspector."
+    },
+    {
+      "id": "SK-040",
+      "identifier": "tree-grid",
+      "name": "Tree Grid",
+      "classification": "advanced optional module",
+      "batch": "D",
+      "wave": 2,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/tree-view/tree-view.md",
+        "components/table/table.md"
+      ],
+      "gap": "Use the existing tree and table as separate references. Establish hierarchical multi-column semantics with a tested keyboard and selection model."
+    },
+    {
+      "id": "SK-041",
+      "identifier": "command-palette",
+      "name": "Command Palette",
+      "classification": "advanced optional module",
+      "batch": "E",
+      "wave": 1,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/command-strip/command-strip.md",
+        "components/modal/modal.md",
+        "components/combobox/combobox.md"
+      ],
+      "gap": "Command Strip explicitly excludes launchers. Compose modal/focus mechanics with provider search, recents, shortcuts and action selection."
+    },
+    {
+      "id": "SK-042",
+      "identifier": "mega-menu",
+      "name": "Mega Menu",
+      "classification": "progressively enhanced component",
+      "batch": "E",
+      "wave": 1,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/navigation/navigation.md",
+        "components/mobile-menu/mobile-menu.md",
+        "components/popover/popover.md"
+      ],
+      "gap": "Define labeled disclosure groups with links, descriptions and mobile fallback. Do not give ordinary site links desktop menu semantics."
+    },
+    {
+      "id": "SK-043",
+      "identifier": "workspace-tabs",
+      "name": "Workspace Tabs",
+      "classification": "advanced optional module",
+      "batch": "E",
+      "wave": 1,
+      "disposition": "extend existing primitive",
+      "existingSchema": false,
+      "evidence": [
+        "components/tabs/tabs.md"
+      ],
+      "gap": "Existing Tabs switch fixed panels. Add document identity, dynamic close/reorder, pin/dirty state and accessible overflow."
+    },
+    {
+      "id": "SK-044",
+      "identifier": "context-menu",
+      "name": "Context Menu",
+      "classification": "progressively enhanced component",
+      "batch": "E",
+      "wave": 1,
+      "disposition": "extend existing primitive",
+      "existingSchema": false,
+      "evidence": [
+        "components/dropdown-menu/dropdown-menu.md",
+        "components/popover/popover.md"
+      ],
+      "gap": "Reuse menu and positioning conventions. Add contextmenu and keyboard invocation, nested actions and viewport collision handling."
+    },
+    {
+      "id": "SK-045",
+      "identifier": "menubar",
+      "name": "Menubar",
+      "classification": "progressively enhanced component",
+      "batch": "E",
+      "wave": 1,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/dropdown-menu/dropdown-menu.md",
+        "components/navigation/navigation.md"
+      ],
+      "gap": "Define a desktop application-menu keyboard contract across sibling menus and nested actions."
+    },
+    {
+      "id": "SK-046",
+      "identifier": "bottom-navigation",
+      "name": "Bottom Navigation",
+      "classification": "static composition",
+      "batch": "E",
+      "wave": 1,
+      "disposition": "extend existing primitive",
+      "existingSchema": false,
+      "evidence": [
+        "components/navigation/navigation.md",
+        "components/badge/badge.md"
+      ],
+      "gap": "Add mobile safe-area geometry and icon/label/counter contracts around ordinary current-page links."
+    },
+    {
+      "id": "SK-047",
+      "identifier": "table-of-contents",
+      "name": "Table of Contents",
+      "classification": "progressively enhanced component",
+      "batch": "E",
+      "wave": 1,
+      "disposition": "promote recipe pattern",
+      "existingSchema": false,
+      "evidence": [
+        "examples/reference-compositions/index.html",
+        "recipes/documentation/documentation-reference.html",
+        "docs/documentation-recipes.md"
+      ],
+      "gap": "Existing reference markup includes a details-wrapped named outline and an optional documented workspace outline. Promote nested anchors, responsive placement and nonessential active tracking."
+    },
+    {
+      "id": "SK-048",
+      "identifier": "page-header",
+      "name": "Page Header",
+      "classification": "static composition",
+      "batch": "E",
+      "wave": 1,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/header/header.md",
+        "components/breadcrumbs/breadcrumbs.md",
+        "components/heading/heading.md"
+      ],
+      "gap": "Site Header covers navigation. Establish contextual page heading, breadcrumbs, metadata and action placement."
+    },
+    {
+      "id": "SK-049",
+      "identifier": "status-bar",
+      "name": "Status Bar",
+      "classification": "static composition",
+      "batch": "E",
+      "wave": 1,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/badge/badge.md",
+        "components/stats-bar/stats-bar.md",
+        "docs/roadmap-inventory.md"
+      ],
+      "gap": "Item 23 describes status density. Add persistent application status slots and a bounded dynamic announcement strategy."
+    },
+    {
+      "id": "SK-050",
+      "identifier": "wizard",
+      "name": "Wizard",
+      "classification": "advanced optional module",
+      "batch": "E",
+      "wave": 1,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/progress-indicator/progress-indicator.html",
+        "components/form/form.md",
+        "docs/roadmap-inventory.md"
+      ],
+      "gap": "Progress Indicator is a presentation list. Add managed stage identity, conditional steps, validation, review and consumer submission."
+    },
+    {
+      "id": "SK-051",
+      "identifier": "case-study-card",
+      "name": "Case Study Card",
+      "classification": "static composition",
+      "batch": "F",
+      "wave": 4,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/card/card.md",
+        "components/image/image.md"
+      ],
+      "gap": "Define an editorial contract for challenge, solution, outcomes and client metadata with measured-result text."
+    },
+    {
+      "id": "SK-052",
+      "identifier": "before-after",
+      "name": "Before and After",
+      "classification": "progressively enhanced component",
+      "batch": "F",
+      "wave": 4,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/image/image.md",
+        "components/slider/slider.md"
+      ],
+      "gap": "Compose two captioned images and a bounded divider with native slider controls and equivalent static images."
+    },
+    {
+      "id": "SK-053",
+      "identifier": "calculator-panel",
+      "name": "Calculator Panel",
+      "classification": "advanced optional module",
+      "batch": "F",
+      "wave": 4,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/form/form.md",
+        "components/generator-panel/generator-panel.md"
+      ],
+      "gap": "Generator layout can inform form/output regions but owns different work. Define a typed calculations interface, results and assumptions."
+    },
+    {
+      "id": "SK-054",
+      "identifier": "service-card",
+      "name": "Service Card",
+      "classification": "static composition",
+      "batch": "F",
+      "wave": 4,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/card/card.md",
+        "components/feature-grid/feature-grid.md"
+      ],
+      "gap": "Distinguish bookable or quotable service benefits, pricing and actions from generic features and cards."
+    },
+    {
+      "id": "SK-055",
+      "identifier": "process-steps",
+      "name": "Process Steps",
+      "classification": "static composition",
+      "batch": "F",
+      "wave": 4,
+      "disposition": "extend existing primitive",
+      "existingSchema": false,
+      "evidence": [
+        "components/progress-indicator/progress-indicator.html",
+        "components/list/list.md"
+      ],
+      "gap": "Publish ordered instructional steps and optional links. Process explanation has no current-stage or completion state by default."
+    },
+    {
+      "id": "SK-056",
+      "identifier": "comparison-matrix",
+      "name": "Comparison Matrix",
+      "classification": "static composition",
+      "batch": "F",
+      "wave": 4,
+      "disposition": "extend existing primitive",
+      "existingSchema": false,
+      "evidence": [
+        "components/table/table.md",
+        "components/pricing-table/pricing-table.md"
+      ],
+      "gap": "Add grouped feature comparisons and explicit availability text. Existing Table has generic rows and Pricing Table represents plan summaries."
+    },
+    {
+      "id": "SK-057",
+      "identifier": "pricing-calculator",
+      "name": "Pricing Calculator",
+      "classification": "advanced optional module",
+      "batch": "F",
+      "wave": 4,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/pricing-table/pricing-table.md",
+        "components/checkout-summary/checkout-summary.md"
+      ],
+      "gap": "Compose price schedules and estimate breakdowns with planned Currency Input and Calculator Panel. Estimates remain consumer-owned."
+    },
+    {
+      "id": "SK-058",
+      "identifier": "countdown",
+      "name": "Countdown",
+      "classification": "progressively enhanced component",
+      "batch": "F",
+      "wave": 4,
+      "disposition": "new standalone",
+      "existingSchema": false,
+      "evidence": [],
+      "gap": "Add timestamp-based remaining time, expiration and a static deadline without reset or deceptive timing."
+    },
+    {
+      "id": "SK-059",
+      "identifier": "business-hours",
+      "name": "Business Hours",
+      "classification": "progressively enhanced component",
+      "batch": "F",
+      "wave": 4,
+      "disposition": "new standalone",
+      "existingSchema": false,
+      "evidence": [],
+      "gap": "Define weekly intervals, overnight rules and dated exceptions with explicit local zones and static schedule."
+    },
+    {
+      "id": "SK-060",
+      "identifier": "location-card",
+      "name": "Location Card",
+      "classification": "static composition",
+      "batch": "F",
+      "wave": 4,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/card/card.md",
+        "components/image/image.md"
+      ],
+      "gap": "Compose semantic address, directions and accessibility information, with no external mapping dependency."
+    },
+    {
+      "id": "SK-061",
+      "identifier": "lightbox",
+      "name": "Lightbox",
+      "classification": "advanced optional module",
+      "batch": "G",
+      "wave": 4,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/modal/modal.md",
+        "components/carousel/carousel.md"
+      ],
+      "gap": "Reuse modal focus management and bounded navigation patterns. Add media-specific keyboard/caption/zoom behavior."
+    },
+    {
+      "id": "SK-062",
+      "identifier": "media-gallery",
+      "name": "Media Gallery",
+      "classification": "progressively enhanced component",
+      "batch": "G",
+      "wave": 4,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/image/image.md",
+        "components/video/video.md",
+        "components/bento-grid/bento-grid.md"
+      ],
+      "gap": "Compose local media figures and optional filtering/enlargement with reachable captions and ordinary URLs."
+    },
+    {
+      "id": "SK-063",
+      "identifier": "audio-player",
+      "name": "Audio Player",
+      "classification": "progressively enhanced component",
+      "batch": "G",
+      "wave": 4,
+      "disposition": "new standalone",
+      "existingSchema": false,
+      "evidence": [
+        "components/video/video.md"
+      ],
+      "gap": "Video demonstrates media conventions. Use native audio controls with a transcript and optional speed enhancement."
+    },
+    {
+      "id": "SK-064",
+      "identifier": "article-card",
+      "name": "Article Card",
+      "classification": "static composition",
+      "batch": "G",
+      "wave": 4,
+      "disposition": "promote recipe pattern",
+      "existingSchema": false,
+      "evidence": [
+        "recipes/blog-index.json",
+        "components/recent-posts/recent-posts.md",
+        "components/card/card.md"
+      ],
+      "gap": "Blog Index composes generic cards and Recent Posts renders summaries. Extract a standalone article item with editorial metadata and image slots."
+    },
+    {
+      "id": "SK-065",
+      "identifier": "author-bio",
+      "name": "Author Bio",
+      "classification": "static composition",
+      "batch": "G",
+      "wave": 4,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/avatar/avatar.md",
+        "components/team-grid/team-grid.md"
+      ],
+      "gap": "Describe a credited author, credentials and links independently of the team directory."
+    },
+    {
+      "id": "SK-066",
+      "identifier": "article-metadata",
+      "name": "Article Metadata",
+      "classification": "static composition",
+      "batch": "G",
+      "wave": 4,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/metadata-panel/metadata-panel.md",
+        "recipes/blog-index.json"
+      ],
+      "gap": "Add explicit publication/update timestamps, author/category semantics, reading time and editorial status."
+    },
+    {
+      "id": "SK-067",
+      "identifier": "footnotes",
+      "name": "Footnotes",
+      "classification": "static primitive",
+      "batch": "G",
+      "wave": 4,
+      "disposition": "new standalone",
+      "existingSchema": false,
+      "evidence": [],
+      "gap": "Specify numbered references and return links that support repeated references and unique document IDs."
+    },
+    {
+      "id": "SK-068",
+      "identifier": "share-bar",
+      "name": "Share Bar",
+      "classification": "progressively enhanced component",
+      "batch": "G",
+      "wave": 4,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/button/button.md",
+        "components/link/link.md",
+        "components/code-block/code-block.md"
+      ],
+      "gap": "Reuse safe link and copy-feedback conventions with optional native sharing."
+    },
+    {
+      "id": "SK-069",
+      "identifier": "changelog",
+      "name": "Changelog",
+      "classification": "progressively enhanced component",
+      "batch": "G",
+      "wave": 4,
+      "disposition": "promote layout",
+      "existingSchema": false,
+      "evidence": [
+        "layouts/changelog.html",
+        "CHANGELOG.md"
+      ],
+      "gap": "Existing layout is a single short version Card. Formalize version/date/change categories and links with optional filtering."
+    },
+    {
+      "id": "SK-070",
+      "identifier": "block-editor",
+      "name": "Content Block Editor",
+      "classification": "advanced optional module",
+      "batch": "G",
+      "wave": 4,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/rich-text-editor/rich-text-editor.md",
+        "components/form-field/form-field.md"
+      ],
+      "gap": "Rich Text Editor explicitly covers a small fragment. Define typed block registration, structure, history and previews around reusable field/editor pieces."
+    },
+    {
+      "id": "SK-071",
+      "identifier": "shopping-cart",
+      "name": "Shopping Cart",
+      "classification": "advanced optional module",
+      "batch": "H",
+      "wave": 5,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/checkout-summary/checkout-summary.md",
+        "components/drawer/drawer.md",
+        "components/stepper/stepper.md"
+      ],
+      "gap": "Checkout Summary presents totals. Add line item editing, pending/empty states and externally managed totals and checkout."
+    },
+    {
+      "id": "SK-072",
+      "identifier": "product-detail",
+      "name": "Product Detail",
+      "classification": "progressively enhanced component",
+      "batch": "H",
+      "wave": 5,
+      "disposition": "promote recipe pattern",
+      "existingSchema": false,
+      "evidence": [
+        "recipes/product-page.json",
+        "components/product-showcase/product-showcase.md",
+        "components/product-card/product-card.md"
+      ],
+      "gap": "Existing Product Page and Showcase cover promotional display. Formalize individual product identity, variants, stock, quantity and purchase actions."
+    },
+    {
+      "id": "SK-073",
+      "identifier": "order-tracking",
+      "name": "Order Tracking",
+      "classification": "static composition",
+      "batch": "H",
+      "wave": 5,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/progress-indicator/progress-indicator.html",
+        "components/link/link.md"
+      ],
+      "gap": "Use milestone presentation for carrier, estimates and shipment exceptions with externally supplied state."
+    },
+    {
+      "id": "SK-074",
+      "identifier": "variant-selector",
+      "name": "Product Variant Selector",
+      "classification": "progressively enhanced component",
+      "batch": "H",
+      "wave": 5,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/radio-button/radio-button.md",
+        "components/select/select.md",
+        "components/product-card/product-card.md"
+      ],
+      "gap": "Add cross-attribute availability and displayed stock semantics to native labeled controls."
+    },
+    {
+      "id": "SK-075",
+      "identifier": "price-display",
+      "name": "Price Display",
+      "classification": "static primitive",
+      "batch": "H",
+      "wave": 5,
+      "disposition": "formalize undocumented pattern",
+      "existingSchema": false,
+      "evidence": [
+        "components/product-card/product-card.html",
+        "components/pricing-table/pricing-table.html",
+        "components/checkout-summary/checkout-summary.html"
+      ],
+      "gap": "Existing components render local price strings. Formalize currencies, sale/regular, recurring, range and unit display."
+    },
+    {
+      "id": "SK-076",
+      "identifier": "coupon-input",
+      "name": "Coupon Input",
+      "classification": "progressively enhanced component",
+      "batch": "H",
+      "wave": 5,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/text-input/text-input.md",
+        "components/form-field/form-field.md",
+        "components/checkout-summary/checkout-summary.md"
+      ],
+      "gap": "Add externally managed apply/remove and feedback states around a named code field."
+    },
+    {
+      "id": "SK-077",
+      "identifier": "address-form",
+      "name": "Address Form",
+      "classification": "static composition",
+      "batch": "H",
+      "wave": 5,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/form/form.md",
+        "components/form-field/form-field.md",
+        "components/select/select.md"
+      ],
+      "gap": "Compose international address field ordering, labels, country configuration and autocomplete without assumptions about format."
+    },
+    {
+      "id": "SK-078",
+      "identifier": "payment-method",
+      "name": "Payment Method",
+      "classification": "static composition",
+      "batch": "H",
+      "wave": 5,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/card/card.md",
+        "components/radio-button/radio-button.md"
+      ],
+      "gap": "Present a masked summary and hosted-provider slot. Existing components have no payment integration contract."
+    },
+    {
+      "id": "SK-079",
+      "identifier": "order-history",
+      "name": "Order History",
+      "classification": "static composition",
+      "batch": "H",
+      "wave": 5,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/table/table.md",
+        "components/badge/badge.md"
+      ],
+      "gap": "Render purchases and fulfillment states with invoice and contextual links and a narrow presentation."
+    },
+    {
+      "id": "SK-080",
+      "identifier": "subscription-manager",
+      "name": "Subscription Manager",
+      "classification": "static composition",
+      "batch": "H",
+      "wave": 5,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/pricing-table/pricing-table.md",
+        "components/metadata-panel/metadata-panel.md",
+        "components/progress-bar/progress-bar.md"
+      ],
+      "gap": "Render a consumer-supplied plan, renewal timeline, usage and cancellation actions."
+    },
+    {
+      "id": "SK-081",
+      "identifier": "calendar",
+      "name": "Calendar",
+      "classification": "advanced optional module",
+      "batch": "I",
+      "wave": 5,
+      "disposition": "extend existing primitive",
+      "existingSchema": false,
+      "evidence": [
+        "components/date-picker/date-picker.md"
+      ],
+      "gap": "Date Picker models a single date. Define multi-view, timezone-aware event schedule with an accessible agenda."
+    },
+    {
+      "id": "SK-082",
+      "identifier": "appointment-scheduler",
+      "name": "Appointment Scheduler",
+      "classification": "advanced optional module",
+      "batch": "I",
+      "wave": 5,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/date-picker/date-picker.md",
+        "components/radio-button/radio-button.md",
+        "components/form/form.md"
+      ],
+      "gap": "Compose date and selection UI around authoritative external slots, timezone, and booking events."
+    },
+    {
+      "id": "SK-083",
+      "identifier": "comment-thread",
+      "name": "Comment Thread",
+      "classification": "advanced optional module",
+      "batch": "I",
+      "wave": 5,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/avatar/avatar.md",
+        "components/textarea/textarea.md",
+        "components/list/list.md"
+      ],
+      "gap": "Add bounded hierarchical discussion, edits/replies, mentions and resolution state."
+    },
+    {
+      "id": "SK-084",
+      "identifier": "gantt-chart",
+      "name": "Gantt Chart",
+      "classification": "advanced optional module",
+      "batch": "I",
+      "wave": 5,
+      "disposition": "new standalone",
+      "existingSchema": false,
+      "evidence": [
+        "components/roadmap/roadmap.md",
+        "components/table/table.md"
+      ],
+      "gap": "Define time-scale task intervals, dependencies and milestones with a matching navigable task list."
+    },
+    {
+      "id": "SK-085",
+      "identifier": "notification-center",
+      "name": "Notification Center",
+      "classification": "advanced optional module",
+      "batch": "I",
+      "wave": 5,
+      "disposition": "extend existing primitive",
+      "existingSchema": false,
+      "evidence": [
+        "components/toast/toast.md",
+        "components/drawer/drawer.md"
+      ],
+      "gap": "Toast is transient. Add persistent notification records, unread counts, filters and consumer read-state updates."
+    },
+    {
+      "id": "SK-086",
+      "identifier": "message-thread",
+      "name": "Message Thread",
+      "classification": "progressively enhanced component",
+      "batch": "I",
+      "wave": 5,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/avatar/avatar.md",
+        "components/list/list.md",
+        "components/file/file.md"
+      ],
+      "gap": "Define sender-grouped chronology, attachments and delivery states with explicit streaming and scroll rules."
+    },
+    {
+      "id": "SK-087",
+      "identifier": "message-composer",
+      "name": "Message Composer",
+      "classification": "advanced optional module",
+      "batch": "I",
+      "wave": 5,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/textarea/textarea.md",
+        "components/file-upload/file-upload.md",
+        "components/form/form.md"
+      ],
+      "gap": "Compose input and attachments with safe explicit send, mention configuration and draft/pending state."
+    },
+    {
+      "id": "SK-088",
+      "identifier": "presence-indicator",
+      "name": "Presence Indicator",
+      "classification": "static primitive",
+      "batch": "I",
+      "wave": 5,
+      "disposition": "extend existing primitive",
+      "existingSchema": false,
+      "evidence": [
+        "components/badge/badge.md",
+        "components/avatar/avatar.md"
+      ],
+      "gap": "Define a presence vocabulary and accessible name/text while reusing token and identity conventions."
+    },
+    {
+      "id": "SK-089",
+      "identifier": "mention-picker",
+      "name": "Mention Picker",
+      "classification": "advanced optional module",
+      "batch": "I",
+      "wave": 5,
+      "disposition": "extend existing primitive",
+      "existingSchema": false,
+      "evidence": [
+        "components/combobox/combobox.md"
+      ],
+      "gap": "Add contextual range detection and safe insertion into composition with scoped entity search."
+    },
+    {
+      "id": "SK-090",
+      "identifier": "permission-matrix",
+      "name": "Permission Matrix",
+      "classification": "progressively enhanced component",
+      "batch": "I",
+      "wave": 5,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/table/table.md",
+        "components/checkbox/checkbox.md"
+      ],
+      "gap": "Compose tabular roles/capabilities and inherited or mixed-state controls under an external authorization contract."
+    },
+    {
+      "id": "SK-091",
+      "identifier": "diff-viewer",
+      "name": "Diff Viewer",
+      "classification": "advanced optional module",
+      "batch": "J",
+      "wave": 3,
+      "disposition": "extend existing primitive",
+      "existingSchema": false,
+      "evidence": [
+        "components/code-block/code-block.md",
+        "recipes/documentation/code-panel.html"
+      ],
+      "gap": "Reuse canonical copy/text conventions. Add typed diff records, unified/split presentation, context disclosure and textual change labels."
+    },
+    {
+      "id": "SK-092",
+      "identifier": "log-viewer",
+      "name": "Log Viewer",
+      "classification": "advanced optional module",
+      "batch": "J",
+      "wave": 3,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/code-block/code-block.md",
+        "components/search-input/search-input.md",
+        "docs/roadmap-inventory.md"
+      ],
+      "gap": "Define typed untrusted text records with bounded search/render and explicit tail following."
+    },
+    {
+      "id": "SK-093",
+      "identifier": "workflow-graph",
+      "name": "Workflow Graph",
+      "classification": "advanced optional module",
+      "batch": "J",
+      "wave": 3,
+      "disposition": "extend existing primitive",
+      "existingSchema": false,
+      "evidence": [
+        "components/ecosystem-map/ecosystem-map.md"
+      ],
+      "gap": "Ecosystem Map displays linked content by category. Add directed execution graph semantics, bounded layout and a complete textual alternative."
+    },
+    {
+      "id": "SK-094",
+      "identifier": "terminal-viewer",
+      "name": "Terminal Viewer",
+      "classification": "advanced optional module",
+      "batch": "J",
+      "wave": 3,
+      "disposition": "promote planned pattern",
+      "existingSchema": false,
+      "evidence": [
+        "components/code-block/code-block.md",
+        "recipes/documentation/code-panel.html",
+        "docs/roadmap-inventory.md"
+      ],
+      "gap": "Item 28 calls for a common terminal/code composition. Add typed prompt/output records, safe bounded ANSI formatting and source-copy behavior."
+    },
+    {
+      "id": "SK-095",
+      "identifier": "json-viewer",
+      "name": "JSON Viewer",
+      "classification": "advanced optional module",
+      "batch": "J",
+      "wave": 3,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/tree-view/tree-view.md",
+        "components/code-block/code-block.md"
+      ],
+      "gap": "Compose disclosure and copy conventions for data types, keys, depth/node limits and large records."
+    },
+    {
+      "id": "SK-096",
+      "identifier": "agent-card",
+      "name": "Agent Card",
+      "classification": "static composition",
+      "batch": "J",
+      "wave": 3,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/card/card.md",
+        "components/metadata-panel/metadata-panel.md",
+        "components/badge/badge.md"
+      ],
+      "gap": "Define a provider-neutral agent identity, model, capabilities and work context with externally supplied state."
+    },
+    {
+      "id": "SK-097",
+      "identifier": "execution-trace",
+      "name": "Execution Trace",
+      "classification": "advanced optional module",
+      "batch": "J",
+      "wave": 3,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/tree-view/tree-view.md",
+        "components/metadata-panel/metadata-panel.md"
+      ],
+      "gap": "Define parent/child spans, clock/duration/unknown states, provenance and a linked hierarchical and timeline representation."
+    },
+    {
+      "id": "SK-098",
+      "identifier": "approval-panel",
+      "name": "Approval Panel",
+      "classification": "progressively enhanced component",
+      "batch": "J",
+      "wave": 3,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/form/form.md",
+        "components/alert/alert.md",
+        "components/metadata-panel/metadata-panel.md"
+      ],
+      "gap": "Present proposed effects, evidence and explicitly managed reviewer decisions. Authority is external."
+    },
+    {
+      "id": "SK-099",
+      "identifier": "evidence-receipt",
+      "name": "Evidence Receipt",
+      "classification": "static composition",
+      "batch": "J",
+      "wave": 3,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/metadata-panel/metadata-panel.md",
+        "components/code-block/code-block.md",
+        "components/badge/badge.md"
+      ],
+      "gap": "Add artifact identity, provenance and integrity data with distinct externally supplied verification states."
+    },
+    {
+      "id": "SK-100",
+      "identifier": "verification-gate",
+      "name": "Verification Gate",
+      "classification": "static composition",
+      "batch": "J",
+      "wave": 3,
+      "disposition": "compose existing primitives",
+      "existingSchema": false,
+      "evidence": [
+        "components/progress-indicator/progress-indicator.html",
+        "components/table/table.md",
+        "components/alert/alert.md"
+      ],
+      "gap": "Add closure rules for required checks and policy evidence, independent of progress presentation."
+    }
+  ]
+}
