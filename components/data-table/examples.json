@@ -1,0 +1,22 @@
+[
+  {
+    "id": "assignments-client",
+    "name": "Sortable project assignments",
+    "props": {
+      "label": "Project assignments",
+      "mode": "client",
+      "pageSize": 2
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "assignments-external",
+    "name": "Externally managed result page",
+    "props": {
+      "label": "Project assignments",
+      "mode": "external",
+      "pageSize": 2
+    },
+    "htmlFile": "example-external.html"
+  }
+]

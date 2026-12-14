@@ -1,0 +1,154 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Data Table",
+  "category": "Data Display",
+  "description": "A semantic table with optional sorting, filtering, pagination, selection, column controls, and application-owned data.",
+  "variants": [
+    "client",
+    "external"
+  ],
+  "variantContracts": {
+    "client": {
+      "kind": "composition",
+      "binding": null,
+      "example": "assignments-client",
+      "notes": "The module manages rows already authored in the table body."
+    },
+    "external": {
+      "kind": "composition",
+      "binding": null,
+      "example": "assignments-external",
+      "notes": "The consuming application provides the current result page."
+    }
+  },
+  "tokenDependencies": [
+    "space.2",
+    "space.3",
+    "breakpoint.sm",
+    "z.sticky",
+    "surface.card",
+    "focus.width",
+    "focus.ring",
+    "focus.offset",
+    "size.control.lg"
+  ],
+  "accessibility": {
+    "semantics": "Use a native captioned table and scoped row and column headers, real buttons, and labeled checkboxes.",
+    "keyboard": "Native Tab order reaches filter, sort, selection, expansion and pagination controls. A focused scroll region accepts browser scrolling keys.",
+    "focus": "Keep active sort in aria-sort, preserve row selection through local sorting, and return focus to the result message if pagination disables the active control.",
+    "notes": [
+      "Use an explicit name for every row selection control.",
+      "Provide an understandable caption and keep the identifying column visible."
+    ]
+  },
+  "responsive": {
+    "strategy": "Toolbar controls wrap and a labeled native scroll region contains wide tables. Optional sticky headers stay inside a bounded viewport.",
+    "breakpoints": [
+      "sm"
+    ]
+  },
+  "examples": [
+    {
+      "id": "assignments-client",
+      "name": "Sortable project assignments",
+      "props": {
+        "label": "Project assignments",
+        "mode": "client",
+        "pageSize": 2
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "assignments-external",
+      "name": "Externally managed result page",
+      "props": {
+        "label": "Project assignments",
+        "mode": "external",
+        "pageSize": 2
+      },
+      "htmlFile": "example-external.html"
+    }
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-data-table",
+        "html": "Use aria-label or aria-labelledby on the component section."
+      },
+      "stateOwner": "consumer",
+      "example": "Project assignments"
+    },
+    "mode": {
+      "type": "string",
+      "required": false,
+      "default": "client",
+      "allowedValues": [
+        "client",
+        "external"
+      ],
+      "binding": {
+        "selector": ".sk-data-table",
+        "html": "Use data-mode to select client-side or application-owned results."
+      },
+      "stateOwner": "consumer",
+      "example": "client"
+    },
+    "pageSize": {
+      "type": "number",
+      "required": false,
+      "default": 20,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-data-table",
+        "html": "Set data-page-size to a positive integer."
+      },
+      "stateOwner": "consumer",
+      "example": 2
+    }
+  },
+  "slotContracts": {
+    "controls": {
+      "owner": "consumer",
+      "content": "Optional hidden filter, column-picker and bulk controls. Each control uses the documented data hook and a visible label.",
+      "example": "example.html"
+    },
+    "table": {
+      "owner": "consumer",
+      "content": "One native table with caption, one thead, one tbody, labeled controls and uniquely identified rows.",
+      "example": "example.html"
+    },
+    "pagination": {
+      "owner": "consumer",
+      "content": "Optional previous and next buttons in a named navigation region, after the table.",
+      "example": "example.html"
+    },
+    "status": {
+      "owner": "consumer",
+      "content": "A hidden status paragraph that announces result count, current page, selection, empty state or loading after enhancement.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Present manageable lists with sortable fields, row selection and optional application-owned results.",
+    "avoid": "Use Table for simple readings and keep cell editing or unbounded data outside this component."
+  },
+  "classification": "advanced-optional-module",
+  "slots": [
+    "controls",
+    "table",
+    "pagination",
+    "status"
+  ],
+  "requiredFields": [
+    "label"
+  ],
+  "props": {
+    "label": "string required",
+    "mode": "string optional",
+    "pageSize": "number optional"
+  }
+}

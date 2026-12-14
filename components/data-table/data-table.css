@@ -1,0 +1,55 @@
+@layer components {
+  .sk-data-table {
+    display: grid;
+    min-inline-size: 0;
+    gap: var(--sk-space-3);
+    overflow-wrap: anywhere;
+  }
+
+  .sk-data-table__controls,
+  .sk-data-table__pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--sk-space-3);
+  }
+
+  .sk-data-table__controls summary,
+  .sk-data-table__controls details label {
+    display: block;
+    padding: var(--sk-space-2);
+  }
+
+  .sk-data-table__controls summary {
+    display: list-item;
+    cursor: pointer;
+  }
+
+  .sk-data-table[data-sticky] > .sk-data-table__scroll {
+    max-block-size: min(60dvb, var(--sk-breakpoint-sm));
+    scroll-padding-block-start: var(--sk-size-control-lg);
+    overflow: auto;
+  }
+
+  .sk-data-table[data-sticky] thead th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--sk-z-sticky);
+    background: var(--sk-surface-card);
+  }
+
+  .sk-data-table .sk-table [data-align="end"] { text-align: end; }
+  .sk-data-table .sk-table [data-align="center"] { text-align: center; }
+
+  .sk-data-table th[aria-sort] [data-sk-table-sort] {
+    text-decoration: underline;
+  }
+
+  .sk-data-table th[aria-sort="ascending"] [data-sk-table-sort]::after { content: "↑"; }
+  .sk-data-table th[aria-sort="descending"] [data-sk-table-sort]::after { content: "↓"; }
+
+  .sk-data-table :is(a, button, input, summary, [tabindex]):focus-visible {
+    outline: var(--sk-focus-width) solid var(--sk-focus-ring);
+    outline-offset: var(--sk-focus-offset);
+  }
+}
