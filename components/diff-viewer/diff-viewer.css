@@ -1,0 +1,15 @@
+@layer components {
+  .sk-diff-viewer { display: grid; gap: var(--sk-space-3); min-inline-size: 0; margin: 0; overflow-wrap: anywhere; }
+  .sk-diff-viewer :is(table, pre) { margin: 0; }
+  .sk-diff-viewer pre { overflow: auto; max-block-size: 26rem; padding: var(--sk-space-3); background: var(--sk-code-surface); color: var(--sk-code-text); }
+  .sk-diff-viewer :is(pre, [role="region"]):focus-visible { outline: var(--sk-focus-width) solid var(--sk-focus-ring); outline-offset: var(--sk-focus-offset); }
+}
+
+@layer components {
+  .sk-diff-viewer__viewport { overflow: auto; }
+  .sk-diff-viewer table { inline-size: 100%; border-collapse: collapse; }
+  .sk-diff-viewer :is(th, td) { padding: var(--sk-space-2); border-block-end: var(--sk-border-1) solid var(--sk-border-default); text-align: start; }
+  .sk-diff-viewer code { white-space: pre-wrap; }
+  .sk-diff-viewer [data-change="added"] { border-inline-start: var(--sk-border-1) solid var(--sk-text-success); }
+  .sk-diff-viewer [data-change="removed"] { border-inline-start: var(--sk-border-1) solid var(--sk-text-danger); }
+}

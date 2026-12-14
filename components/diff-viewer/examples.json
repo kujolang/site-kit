@@ -1,0 +1,18 @@
+[
+  {
+    "id": "diff-viewer-default",
+    "name": "Reference",
+    "props": {
+      "title": "notes.md"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "diff-viewer-split",
+    "name": "Side-by-side",
+    "props": {
+      "title": "notes.md"
+    },
+    "htmlFile": "example-split.html"
+  }
+]

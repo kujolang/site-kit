@@ -1,0 +1,6 @@
+@layer components {
+  .sk-share-bar { display: grid; min-inline-size: 0; gap: var(--sk-space-2); }
+  .sk-share-bar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sk-space-3); padding: 0; margin: 0; list-style: none; }
+  .sk-share-bar__actions > li:has(> [hidden]) { display: none; }
+  .sk-share-bar__status { margin: 0; overflow-wrap: anywhere; }
+}

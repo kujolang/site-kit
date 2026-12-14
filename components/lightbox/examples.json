@@ -1,0 +1,14 @@
+[
+  {
+    "id": "lightbox-default",
+    "name": "Default example",
+    "props": {},
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "lightbox-single-image",
+    "name": "single image",
+    "props": {},
+    "htmlFile": "example-single-image.html"
+  }
+]

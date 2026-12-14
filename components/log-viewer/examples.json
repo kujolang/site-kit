@@ -1,0 +1,10 @@
+[
+  {
+    "id": "log-viewer-default",
+    "name": "Reference",
+    "props": {
+      "title": "Import log"
+    },
+    "htmlFile": "example.html"
+  }
+]

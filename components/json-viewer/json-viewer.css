@@ -1,0 +1,6 @@
+@layer components {
+  .sk-json-viewer { display: grid; gap: var(--sk-space-3); min-inline-size: 0; margin: 0; overflow-wrap: anywhere; }
+  .sk-json-viewer :is(table, pre) { margin: 0; }
+  .sk-json-viewer pre { overflow: auto; max-block-size: 26rem; padding: var(--sk-space-3); background: var(--sk-code-surface); color: var(--sk-code-text); }
+  .sk-json-viewer :is(pre, [role="region"]):focus-visible { outline: var(--sk-focus-width) solid var(--sk-focus-ring); outline-offset: var(--sk-focus-offset); }
+}

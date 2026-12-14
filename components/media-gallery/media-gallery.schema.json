@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Media Gallery",
+  "category": "Data Display",
+  "classification": "advanced-optional-module",
+  "description": "A responsive collection of captioned images and playable video with optional filters and expansion.",
+  "optionalModuleOwner": "lightbox",
+  "props": {
+    "layout": "grid|columns"
+  },
+  "variants": [
+    "grid",
+    "columns"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use native labeled media, dialog, link and button elements with accessible text where applicable.",
+    "keyboard": "Native links and video controls work without scripts. The optional module enables filtering and expands matching results. Its shared dialog restores focus to the activated link.",
+    "focus": "Keep authored controls keyboard reachable and use the browser’s visible focus indicator.",
+    "notes": [
+      "Columns flow down each column in source order. Supply captions or an equivalent text alternative for meaningful audio or visual content. Authored video caption tracks are copied into the opened viewer."
+    ]
+  },
+  "tokenDependencies": [
+    "space.2",
+    "space.3"
+  ],
+  "responsive": {
+    "strategy": "Media fits within its authored container and action controls wrap on narrow screens.",
+    "breakpoints": []
+  },
+  "slots": [
+    "items",
+    "filter",
+    "viewer"
+  ],
+  "examples": [
+    {
+      "id": "media-gallery-default",
+      "name": "Default example",
+      "props": {
+        "layout": "grid"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "media-gallery-columns",
+      "name": "columns",
+      "props": {
+        "layout": "columns"
+      },
+      "htmlFile": "example-columns.html"
+    }
+  ],
+  "propertyContracts": {
+    "layout": {
+      "type": "string",
+      "required": false,
+      "default": "grid",
+      "allowedValues": [
+        "grid",
+        "columns"
+      ],
+      "binding": {
+        "selector": ".sk-media-gallery",
+        "html": "data-layout"
+      },
+      "stateOwner": "consumer",
+      "example": "columns"
+    }
+  },
+  "variantContracts": {
+    "grid": {
+      "kind": "alias",
+      "binding": null,
+      "aliasOf": "base",
+      "example": "media-gallery-default",
+      "notes": "Canonical markup."
+    },
+    "columns": {
+      "kind": "implemented",
+      "binding": ".sk-media-gallery[data-layout=\"columns\"]",
+      "aliasOf": null,
+      "example": "media-gallery-columns"
+    }
+  },
+  "slotContracts": {
+    "items": {
+      "owner": "consumer",
+      "content": "A semantic list of captioned image and video figures.",
+      "example": "example.html"
+    },
+    "filter": {
+      "owner": "consumer",
+      "content": "An optional native category chooser and result status.",
+      "example": "example.html"
+    },
+    "viewer": {
+      "owner": "consumer",
+      "content": "Shared Lightbox markup for larger image or video viewing.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Group visual or video assets in one publication or application.",
+    "avoid": "Use Image or native Video for a single asset and Carousel for a sequence with stepwise navigation."
+  }
+}

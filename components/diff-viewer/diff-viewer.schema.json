@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Diff Viewer",
+  "category": "Tools",
+  "classification": "progressively-enhanced",
+  "optionalModuleOwner": "log-viewer",
+  "description": "Show unified or split document changes with line numbers and expandable context.",
+  "props": {
+    "title": "string"
+  },
+  "requiredFields": [
+    "title"
+  ],
+  "variants": [
+    "unified",
+    "split"
+  ],
+  "slots": [
+    "data",
+    "controls"
+  ],
+  "tokenDependencies": [
+    "space.2",
+    "space.3",
+    "space.5",
+    "border.1",
+    "border.default",
+    "surface.card",
+    "text.primary",
+    "text.danger",
+    "text.success",
+    "text.warning",
+    "code.surface",
+    "code.text",
+    "focus.width",
+    "focus.ring",
+    "focus.offset"
+  ],
+  "accessibility": {
+    "semantics": "Named semantic region with a keyboard-reachable readable data alternative.",
+    "keyboard": "Native disclosures, search fields, range controls and links follow ordinary Tab order.",
+    "focus": "Preserve visible focus on interactive descendants.",
+    "notes": [
+      "Keep external data as literal text and preserve accessible standalone source."
+    ]
+  },
+  "responsive": {
+    "strategy": "Use responsive wrapping and a bounded labeled scroll region for long data rows.",
+    "breakpoints": [
+      "md"
+    ]
+  },
+  "examples": [
+    {
+      "id": "diff-viewer-default",
+      "name": "Reference",
+      "props": {
+        "title": "notes.md"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "diff-viewer-split",
+      "name": "Side-by-side",
+      "props": {
+        "title": "notes.md"
+      },
+      "htmlFile": "example-split.html"
+    }
+  ],
+  "propertyContracts": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-diff-viewer",
+        "html": "Named section or figure caption"
+      },
+      "stateOwner": "consumer",
+      "example": "notes.md"
+    }
+  },
+  "variantContracts": {
+    "unified": {
+      "kind": "composition",
+      "example": "diff-viewer-default"
+    },
+    "split": {
+      "kind": "composition",
+      "example": "diff-viewer-split"
+    }
+  },
+  "slotContracts": {
+    "data": {
+      "owner": "consumer",
+      "content": "Visible semantic source, with complete textual content.",
+      "example": "example.html"
+    },
+    "controls": {
+      "owner": "consumer",
+      "content": "Optional browsing control region.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Use Diff Viewer for a supplied difference and Code Block for unchanged standalone source.",
+    "avoid": "Prefer a simpler native component when its data shape matches the view."
+  }
+}

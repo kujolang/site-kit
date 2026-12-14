@@ -1,0 +1,16 @@
+<figure class="sk-workflow-graph" aria-labelledby="graph-title">
+  <figcaption id="graph-title">Documentation delivery workflow</figcaption>
+  <div data-sk-graph-tools hidden><label>Zoom <input type="range" min="50" max="175" value="100" step="25" data-sk-graph-zoom></label></div>
+  <div class="sk-workflow-graph__viewport" role="region" tabindex="0" aria-label="Workflow diagram" data-sk-graph-viewport>
+    <svg viewBox="0 0 520 190" aria-hidden="true" focusable="false">
+      <path d="M140 83h78m-10-5 10 5-10 5M340 83h78m-10-5 10 5-10 5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <g fill="none" stroke="currentColor"><rect x="18" y="50" width="122" height="66"/><rect x="218" y="50" width="122" height="66"/><rect x="418" y="50" width="90" height="66"/></g>
+      <g fill="currentColor" font-size="14" text-anchor="middle"><text x="79" y="78">Draft</text><text x="79" y="98">Passed</text><text x="279" y="78">Review</text><text x="279" y="98">Running</text><text x="463" y="78">Publish</text><text x="463" y="98">Pending</text></g>
+    </svg>
+  </div>
+  <ol data-sk-graph-list role="list" aria-label="Workflow stages and dependencies">
+    <li data-sk-graph-node="draft" data-status="Passed"><strong>Draft</strong> · Passed. Starts here.</li>
+    <li data-sk-graph-node="review" data-status="Running" data-depends-on="draft"><strong>Review</strong> · Running. Starts after Draft passes.</li>
+    <li data-sk-graph-node="publish" data-status="Pending" data-depends-on="review"><strong>Publish</strong> · Pending. Starts after Review is approved.</li>
+  </ol>
+</figure>

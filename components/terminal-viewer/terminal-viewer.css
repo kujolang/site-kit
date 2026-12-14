@@ -1,0 +1,12 @@
+@layer components {
+  .sk-terminal-viewer { display: grid; gap: var(--sk-space-3); min-inline-size: 0; margin: 0; overflow-wrap: anywhere; }
+  .sk-terminal-viewer :is(table, pre) { margin: 0; }
+  .sk-terminal-viewer pre { overflow: auto; max-block-size: 26rem; padding: var(--sk-space-3); background: var(--sk-code-surface); color: var(--sk-code-text); }
+  .sk-terminal-viewer :is(pre, [role="region"]):focus-visible { outline: var(--sk-focus-width) solid var(--sk-focus-ring); outline-offset: var(--sk-focus-offset); }
+}
+
+@layer components {
+  .sk-terminal-viewer [data-ansi-tone="danger"] { color: var(--sk-text-danger); }
+  .sk-terminal-viewer [data-ansi-tone="success"] { color: var(--sk-text-success); }
+  .sk-terminal-viewer [data-ansi-tone="warning"] { color: var(--sk-text-warning); }
+}

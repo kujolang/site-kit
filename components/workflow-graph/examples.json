@@ -1,0 +1,10 @@
+[
+  {
+    "id": "workflow-graph-default",
+    "name": "Reference",
+    "props": {
+      "title": "Documentation delivery workflow"
+    },
+    "htmlFile": "example.html"
+  }
+]

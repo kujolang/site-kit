@@ -1,0 +1,16 @@
+<section class="sk-log-viewer" aria-labelledby="logs-title">
+  <h2 id="logs-title">Import log</h2>
+  <div data-sk-log-tools hidden>
+    <label>Search records <input class="sk-search-input" type="search" data-sk-log-search></label>
+    <label>Severity <select class="sk-select" data-sk-log-level><option value="">All levels</option><option>Info</option><option>Warning</option><option>Error</option></select></label>
+    <label><input type="checkbox" data-sk-log-follow> Follow latest records</label>
+    <button class="sk-button" data-sk-log-more type="button">Show more</button>
+  </div>
+  <p role="status" data-sk-log-status></p>
+  <div class="sk-log-viewer__viewport" tabindex="0" role="region" aria-label="Import records">
+    <ol data-sk-log-records role="list">
+      <li><time datetime="2026-06-12T09:00:00Z">09:00 UTC</time> <strong>Info</strong> · import · Received three source records.</li>
+      <li><time datetime="2026-06-12T09:01:00Z">09:01 UTC</time> <strong>Warning</strong> · parser · One row is missing a label.</li>
+    </ol>
+  </div>
+</section>

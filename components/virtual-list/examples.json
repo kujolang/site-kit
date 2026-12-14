@@ -1,0 +1,10 @@
+[
+  {
+    "id": "virtual-list-default",
+    "name": "Reference",
+    "props": {
+      "title": "Workspace items"
+    },
+    "htmlFile": "example.html"
+  }
+]

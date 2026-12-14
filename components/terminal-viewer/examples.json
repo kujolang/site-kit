@@ -1,0 +1,10 @@
+[
+  {
+    "id": "terminal-viewer-default",
+    "name": "Reference",
+    "props": {
+      "title": "Build output"
+    },
+    "htmlFile": "example.html"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "execution-trace-default",
+    "name": "Reference",
+    "props": {
+      "title": "Documentation verification"
+    },
+    "htmlFile": "example.html"
+  }
+]

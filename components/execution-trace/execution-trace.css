@@ -1,0 +1,12 @@
+@layer components {
+  .sk-execution-trace { display: grid; gap: var(--sk-space-3); min-inline-size: 0; margin: 0; overflow-wrap: anywhere; }
+  .sk-execution-trace :is(table, pre) { margin: 0; }
+  .sk-execution-trace pre { overflow: auto; max-block-size: 26rem; padding: var(--sk-space-3); background: var(--sk-code-surface); color: var(--sk-code-text); }
+  .sk-execution-trace :is(pre, [role="region"]):focus-visible { outline: var(--sk-focus-width) solid var(--sk-focus-ring); outline-offset: var(--sk-focus-offset); }
+}
+
+@layer components {
+  .sk-execution-trace table { border-collapse: collapse; inline-size: 100%; }
+  .sk-execution-trace :is(td, th) { padding: var(--sk-space-2); text-align: start; border-block-end: var(--sk-border-1) solid var(--sk-border-default); }
+  .sk-execution-trace [data-sk-trace-view] { min-inline-size: 0; overflow-x: auto; }
+}

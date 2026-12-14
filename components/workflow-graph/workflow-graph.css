@@ -1,0 +1,14 @@
+@layer components {
+  .sk-workflow-graph { display: grid; gap: var(--sk-space-3); min-inline-size: 0; margin: 0; overflow-wrap: anywhere; }
+  .sk-workflow-graph :is(table, pre) { margin: 0; }
+  .sk-workflow-graph pre { overflow: auto; max-block-size: 26rem; padding: var(--sk-space-3); background: var(--sk-code-surface); color: var(--sk-code-text); }
+  .sk-workflow-graph :is(pre, [role="region"]):focus-visible { outline: var(--sk-focus-width) solid var(--sk-focus-ring); outline-offset: var(--sk-focus-offset); }
+}
+
+@layer components {
+  .sk-workflow-graph__viewport { overflow: auto; max-block-size: 28rem; }
+  .sk-workflow-graph svg { display: block; min-inline-size: 18rem; inline-size: 100%; block-size: auto; }
+  .sk-workflow-graph svg text { fill: var(--sk-text-primary); font-size: var(--sk-type-size-sm); }
+  .sk-workflow-graph__edge { stroke: var(--sk-text-primary); stroke-width: 2; fill: none; }
+  .sk-workflow-graph__node { stroke: var(--sk-border-default); fill: var(--sk-surface-card); }
+}

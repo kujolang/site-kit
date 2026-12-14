@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Execution Trace",
+  "category": "Tools",
+  "classification": "progressively-enhanced",
+  "optionalModuleOwner": "workflow-graph",
+  "description": "Show hierarchical execution spans, duration, state, inputs and evidence, with a chronological view.",
+  "props": {
+    "title": "string"
+  },
+  "requiredFields": [
+    "title"
+  ],
+  "variants": [],
+  "slots": [
+    "data",
+    "controls"
+  ],
+  "tokenDependencies": [
+    "space.2",
+    "space.3",
+    "space.5",
+    "border.1",
+    "border.default",
+    "surface.card",
+    "text.primary",
+    "text.danger",
+    "text.success",
+    "text.warning",
+    "code.surface",
+    "code.text",
+    "focus.width",
+    "focus.ring",
+    "focus.offset"
+  ],
+  "accessibility": {
+    "semantics": "Named semantic region with a keyboard-reachable readable data alternative.",
+    "keyboard": "Native disclosures, search fields, range controls and links follow ordinary Tab order.",
+    "focus": "Preserve visible focus on interactive descendants.",
+    "notes": [
+      "Keep external data as literal text and preserve accessible standalone source."
+    ]
+  },
+  "responsive": {
+    "strategy": "Use responsive wrapping and a bounded labeled scroll region for long data rows.",
+    "breakpoints": [
+      "md"
+    ]
+  },
+  "examples": [
+    {
+      "id": "execution-trace-default",
+      "name": "Reference",
+      "props": {
+        "title": "Documentation verification"
+      },
+      "htmlFile": "example.html"
+    }
+  ],
+  "propertyContracts": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-execution-trace",
+        "html": "Named section or figure caption"
+      },
+      "stateOwner": "consumer",
+      "example": "Documentation verification"
+    }
+  },
+  "variantContracts": {},
+  "slotContracts": {
+    "data": {
+      "owner": "consumer",
+      "content": "Visible semantic source, with complete textual content.",
+      "example": "example.html"
+    },
+    "controls": {
+      "owner": "consumer",
+      "content": "Optional browsing control region.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Use Execution Trace to inspect a run and Workflow Graph to describe the design of a workflow.",
+    "avoid": "Prefer a simpler native component when its data shape matches the view."
+  }
+}

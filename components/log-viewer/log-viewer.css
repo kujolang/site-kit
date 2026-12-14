@@ -1,0 +1,12 @@
+@layer components {
+  .sk-log-viewer { display: grid; gap: var(--sk-space-3); min-inline-size: 0; margin: 0; overflow-wrap: anywhere; }
+  .sk-log-viewer :is(table, pre) { margin: 0; }
+  .sk-log-viewer pre { overflow: auto; max-block-size: 26rem; padding: var(--sk-space-3); background: var(--sk-code-surface); color: var(--sk-code-text); }
+  .sk-log-viewer :is(pre, [role="region"]):focus-visible { outline: var(--sk-focus-width) solid var(--sk-focus-ring); outline-offset: var(--sk-focus-offset); }
+}
+
+@layer components {
+  .sk-log-viewer__viewport { overflow: auto; max-block-size: 26rem; }
+  .sk-log-viewer ol { margin: 0; padding-inline-start: var(--sk-space-5); }
+  .sk-log-viewer li { border-block-end: var(--sk-border-1) solid var(--sk-border-default); padding-block: var(--sk-space-2); }
+}

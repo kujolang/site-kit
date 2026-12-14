@@ -1,0 +1,10 @@
+@layer components {
+  .sk-audio-player {
+    display: grid; gap: var(--sk-space-3); min-inline-size: 0; margin: 0; padding: var(--sk-space-4);
+    border: var(--sk-border-1) solid var(--sk-border-default); background: var(--sk-surface-card);
+  }
+  .sk-audio-player audio { inline-size: 100%; min-inline-size: 0; }
+  .sk-audio-player__tools { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sk-space-3); }
+  .sk-audio-player :is(p, figcaption) { margin: 0; overflow-wrap: anywhere; }
+  .sk-audio-player figcaption { font-weight: var(--sk-type-weight-bold); }
+}

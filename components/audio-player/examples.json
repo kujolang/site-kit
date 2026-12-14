@@ -1,0 +1,14 @@
+[
+  {
+    "id": "audio-player-default",
+    "name": "Default example",
+    "props": {},
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "audio-player-inline-transcript",
+    "name": "inline transcript",
+    "props": {},
+    "htmlFile": "example-inline-transcript.html"
+  }
+]

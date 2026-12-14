@@ -1,0 +1,10 @@
+[
+  {
+    "id": "json-viewer-default",
+    "name": "Reference",
+    "props": {
+      "title": "Build receipt data"
+    },
+    "htmlFile": "example.html"
+  }
+]

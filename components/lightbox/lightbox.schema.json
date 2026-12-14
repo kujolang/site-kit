@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Lightbox",
+  "category": "Overlays",
+  "classification": "advanced-optional-module",
+  "description": "An opt-in dialog for expanding a series of locally authored images.",
+  "props": {},
+  "variants": [
+    "default",
+    "single-image"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use native labeled media, dialog, link and button elements with accessible text where applicable.",
+    "keyboard": "Escape and Close viewer dismiss the modal and restore focus. Previous, Next and Left/Right move through available items. Zoom enlarges the media and focuses a scrollable region. The canonical links point to inline images when the module is absent.",
+    "focus": "Keep authored controls keyboard reachable and use the browser’s visible focus indicator.",
+    "notes": [
+      "The optional initializer accepts up to 80 valid authored items. It assigns validated URLs through DOM media properties. Keep external media URLs and caption tracks trusted."
+    ]
+  },
+  "tokenDependencies": [
+    "border.2",
+    "border.default",
+    "focus.offset",
+    "focus.ring",
+    "focus.width",
+    "size.content.lg",
+    "space.2",
+    "space.3",
+    "space.4",
+    "surface.inverse",
+    "surface.raised",
+    "surface.subtle",
+    "text.primary"
+  ],
+  "responsive": {
+    "strategy": "Media fits within its authored container and action controls wrap on narrow screens.",
+    "breakpoints": []
+  },
+  "slots": [
+    "items",
+    "dialog"
+  ],
+  "examples": [
+    {
+      "id": "lightbox-default",
+      "name": "Default example",
+      "props": {},
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "lightbox-single-image",
+      "name": "single image",
+      "props": {},
+      "htmlFile": "example-single-image.html"
+    }
+  ],
+  "propertyContracts": {},
+  "variantContracts": {
+    "default": {
+      "kind": "alias",
+      "binding": null,
+      "aliasOf": "base",
+      "example": "lightbox-default",
+      "notes": "Canonical markup."
+    },
+    "single-image": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "lightbox-single-image",
+      "notes": "Use the alternate authored structure."
+    }
+  },
+  "slotContracts": {
+    "items": {
+      "owner": "consumer",
+      "content": "Ordinary links with inline images and optional figure captions.",
+      "example": "example.html"
+    },
+    "dialog": {
+      "owner": "consumer",
+      "content": "A labeled native modal, scrollable media frame, captions, navigation and close controls.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Inspect authored images at a larger scale with native modal focus containment and zoom.",
+    "avoid": "Use plain Image when an image and caption are already comfortably readable in the page."
+  }
+}

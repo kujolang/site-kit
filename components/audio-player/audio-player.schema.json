@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Audio Player",
+  "category": "Data Display",
+  "classification": "progressively-enhanced",
+  "description": "A native audio element with optional playback speed, duration, and transcript.",
+  "props": {},
+  "variants": [
+    "default",
+    "inline-transcript"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use native labeled media, dialog, link and button elements with accessible text where applicable.",
+    "keyboard": "The browser supplies play, pause, seek and volume where supported. The module synchronizes a native speed select and reports duration and load errors. Playback requires a user action.",
+    "focus": "Keep authored controls keyboard reachable and use the browser’s visible focus indicator.",
+    "notes": [
+      "Controls and codecs vary by browser and operating system. Provide supported formats and a complete transcript for speech and other meaningful sounds."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "space.3",
+    "space.4",
+    "surface.card",
+    "type.weight.bold"
+  ],
+  "responsive": {
+    "strategy": "Media fits within its authored container and action controls wrap on narrow screens.",
+    "breakpoints": []
+  },
+  "slots": [
+    "media",
+    "speed",
+    "transcript"
+  ],
+  "examples": [
+    {
+      "id": "audio-player-default",
+      "name": "Default example",
+      "props": {},
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "audio-player-inline-transcript",
+      "name": "inline transcript",
+      "props": {},
+      "htmlFile": "example-inline-transcript.html"
+    }
+  ],
+  "propertyContracts": {},
+  "variantContracts": {
+    "default": {
+      "kind": "alias",
+      "binding": null,
+      "aliasOf": "base",
+      "example": "audio-player-default",
+      "notes": "Canonical markup."
+    },
+    "inline-transcript": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "audio-player-inline-transcript",
+      "notes": "Use the alternate authored structure."
+    }
+  },
+  "slotContracts": {
+    "media": {
+      "owner": "consumer",
+      "content": "Labeled native audio with controls and accessible alternatives.",
+      "example": "example.html"
+    },
+    "speed": {
+      "owner": "consumer",
+      "content": "Hidden playback speed selection, duration and status.",
+      "example": "example.html"
+    },
+    "transcript": {
+      "owner": "consumer",
+      "content": "A text alternative appropriate to the recording.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Present an app-provided audio recording with playback and text alternatives.",
+    "avoid": "Use Video for moving images. This pattern is aimed at playback and narration."
+  }
+}

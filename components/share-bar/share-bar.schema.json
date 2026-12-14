@@ -1,0 +1,86 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Share Bar",
+  "category": "Actions",
+  "classification": "progressively-enhanced",
+  "description": "Ordinary sharing links with optional native sharing and clipboard actions.",
+  "props": {},
+  "variants": [
+    "default",
+    "alternate-links"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use native labeled media, dialog, link and button elements with accessible text where applicable.",
+    "keyboard": "Ordinary links are always available. The module exposes sharing and clipboard buttons only when the browser offers those capabilities. Each operation follows a user gesture. Success and denial have visible feedback, and a canceled share is quiet.",
+    "focus": "Keep authored controls keyboard reachable and use the browser’s visible focus indicator.",
+    "notes": [
+      "The module makes no request itself and includes no tracking scripts. Default URLs omit query strings and fragments. Keep private links, access tokens and credentials out of share targets."
+    ]
+  },
+  "tokenDependencies": [
+    "space.2",
+    "space.3"
+  ],
+  "responsive": {
+    "strategy": "Media fits within its authored container and action controls wrap on narrow screens.",
+    "breakpoints": []
+  },
+  "slots": [
+    "links",
+    "actions",
+    "status"
+  ],
+  "examples": [
+    {
+      "id": "share-bar-default",
+      "name": "Default example",
+      "props": {},
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "share-bar-alternate-links",
+      "name": "alternate links",
+      "props": {},
+      "htmlFile": "example-alternate-links.html"
+    }
+  ],
+  "propertyContracts": {},
+  "variantContracts": {
+    "default": {
+      "kind": "alias",
+      "binding": null,
+      "aliasOf": "base",
+      "example": "share-bar-default",
+      "notes": "Canonical markup."
+    },
+    "alternate-links": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "share-bar-alternate-links",
+      "notes": "Use the alternate authored structure."
+    }
+  },
+  "slotContracts": {
+    "links": {
+      "owner": "consumer",
+      "content": "Ordinary sharing or permalink anchors selected by the consumer.",
+      "example": "example.html"
+    },
+    "actions": {
+      "owner": "consumer",
+      "content": "Hidden Share and Copy link buttons.",
+      "example": "example.html"
+    },
+    "status": {
+      "owner": "consumer",
+      "content": "Polite status for clipboard and sharing outcomes.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Give readers a direct way to share a public page or copy its link.",
+    "avoid": "Use a Link for page navigation. Restrict share destinations to public content."
+  }
+}

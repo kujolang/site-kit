@@ -1,0 +1,18 @@
+[
+  {
+    "id": "media-gallery-default",
+    "name": "Default example",
+    "props": {
+      "layout": "grid"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "media-gallery-columns",
+    "name": "columns",
+    "props": {
+      "layout": "columns"
+    },
+    "htmlFile": "example-columns.html"
+  }
+]

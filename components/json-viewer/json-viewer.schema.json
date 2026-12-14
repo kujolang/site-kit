@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "JSON Viewer",
+  "category": "Tools",
+  "classification": "advanced-optional-module",
+  "optionalModuleOwner": "log-viewer",
+  "description": "Inspect parsed JSON keys and values using native disclosures, type labels and search.",
+  "props": {
+    "title": "string"
+  },
+  "requiredFields": [
+    "title"
+  ],
+  "variants": [],
+  "slots": [
+    "data",
+    "controls"
+  ],
+  "tokenDependencies": [
+    "space.2",
+    "space.3",
+    "space.5",
+    "border.1",
+    "border.default",
+    "surface.card",
+    "text.primary",
+    "text.danger",
+    "text.success",
+    "text.warning",
+    "code.surface",
+    "code.text",
+    "focus.width",
+    "focus.ring",
+    "focus.offset"
+  ],
+  "accessibility": {
+    "semantics": "Named semantic region with a keyboard-reachable readable data alternative.",
+    "keyboard": "Native disclosures, search fields, range controls and links follow ordinary Tab order.",
+    "focus": "Preserve visible focus on interactive descendants.",
+    "notes": [
+      "Keep external data as literal text and preserve accessible standalone source."
+    ]
+  },
+  "responsive": {
+    "strategy": "Use responsive wrapping and a bounded labeled scroll region for long data rows.",
+    "breakpoints": [
+      "md"
+    ]
+  },
+  "examples": [
+    {
+      "id": "json-viewer-default",
+      "name": "Reference",
+      "props": {
+        "title": "Build receipt data"
+      },
+      "htmlFile": "example.html"
+    }
+  ],
+  "propertyContracts": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-json-viewer",
+        "html": "Named section or figure caption"
+      },
+      "stateOwner": "consumer",
+      "example": "Build receipt data"
+    }
+  },
+  "variantContracts": {},
+  "slotContracts": {
+    "data": {
+      "owner": "consumer",
+      "content": "Visible semantic source, with complete textual content.",
+      "example": "example.html"
+    },
+    "controls": {
+      "owner": "consumer",
+      "content": "Optional browsing control region.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Use JSON Viewer for nested structured values. Use Data List for a record with curated fields.",
+    "avoid": "Prefer a simpler native component when its data shape matches the view."
+  }
+}
