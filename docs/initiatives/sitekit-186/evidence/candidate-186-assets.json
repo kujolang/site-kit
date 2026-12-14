@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceRevision": "f9a6eabbaf51ff41877a6d452d8fe35b0b96c9f0",
+  "sourceRevision": "d4f8c5efccd204bada11de75cfcc78e8e1c58ef6",
   "node": "v24.22.3",
   "platform": "darwin",
   "arch": "x64",
@@ -8,9 +8,9 @@
   "assets": [
     {
       "path": "sitekit.css",
-      "rawBytes": 220183,
-      "gzipBytes": 26500,
-      "brotliBytes": 20790
+      "rawBytes": 220245,
+      "gzipBytes": 26510,
+      "brotliBytes": 20829
     },
     {
       "path": "sitekit.js",
@@ -20,9 +20,9 @@
     },
     {
       "path": "component-manifest.json",
-      "rawBytes": 1324268,
-      "gzipBytes": 215727,
-      "brotliBytes": 141896
+      "rawBytes": 1324366,
+      "gzipBytes": 215749,
+      "brotliBytes": 141792
     },
     {
       "path": "modules/activity-feed.js",
@@ -44,9 +44,9 @@
     },
     {
       "path": "modules/approval-panel.js",
-      "rawBytes": 2600,
-      "gzipBytes": 907,
-      "brotliBytes": 747
+      "rawBytes": 3563,
+      "gzipBytes": 1163,
+      "brotliBytes": 951
     },
     {
       "path": "modules/audio-player.js",
@@ -140,15 +140,15 @@
     },
     {
       "path": "modules/line-chart.js",
-      "rawBytes": 17156,
-      "gzipBytes": 4909,
-      "brotliBytes": 4361
+      "rawBytes": 18062,
+      "gzipBytes": 5169,
+      "brotliBytes": 4576
     },
     {
       "path": "modules/log-viewer.js",
-      "rawBytes": 11594,
-      "gzipBytes": 3408,
-      "brotliBytes": 2911
+      "rawBytes": 11653,
+      "gzipBytes": 3441,
+      "brotliBytes": 2935
     },
     {
       "path": "modules/masked-input.js",
@@ -260,9 +260,9 @@
     },
     {
       "path": "modules/verification-gate.js",
-      "rawBytes": 2890,
-      "gzipBytes": 1065,
-      "brotliBytes": 911
+      "rawBytes": 3178,
+      "gzipBytes": 1140,
+      "brotliBytes": 975
     },
     {
       "path": "modules/virtual-list.js",

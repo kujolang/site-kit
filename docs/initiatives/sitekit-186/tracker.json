@@ -1272,8 +1272,8 @@
       "knownLimitations": [],
       "performanceImpact": {
         "optionalModule": "modules/line-chart.js",
-        "rawBytes": 17156,
-        "gzipBytes": 4909,
+        "rawBytes": 18062,
+        "gzipBytes": 5169,
         "evidence": "evidence/candidate-186-assets.json"
       },
       "evidenceReferences": [
@@ -1333,8 +1333,8 @@
       "knownLimitations": [],
       "performanceImpact": {
         "optionalModule": "modules/line-chart.js",
-        "rawBytes": 17156,
-        "gzipBytes": 4909,
+        "rawBytes": 18062,
+        "gzipBytes": 5169,
         "evidence": "evidence/candidate-186-assets.json"
       },
       "evidenceReferences": [
@@ -1390,8 +1390,8 @@
       "knownLimitations": [],
       "performanceImpact": {
         "optionalModule": "modules/line-chart.js",
-        "rawBytes": 17156,
-        "gzipBytes": 4909,
+        "rawBytes": 18062,
+        "gzipBytes": 5169,
         "evidence": "evidence/candidate-186-assets.json"
       },
       "evidenceReferences": [
@@ -1446,8 +1446,8 @@
       "knownLimitations": [],
       "performanceImpact": {
         "optionalModule": "modules/line-chart.js",
-        "rawBytes": 17156,
-        "gzipBytes": 4909,
+        "rawBytes": 18062,
+        "gzipBytes": 5169,
         "evidence": "evidence/candidate-186-assets.json"
       },
       "evidenceReferences": [
@@ -1503,8 +1503,8 @@
       "knownLimitations": [],
       "performanceImpact": {
         "optionalModule": "modules/line-chart.js",
-        "rawBytes": 17156,
-        "gzipBytes": 4909,
+        "rawBytes": 18062,
+        "gzipBytes": 5169,
         "evidence": "evidence/candidate-186-assets.json"
       },
       "evidenceReferences": [
@@ -1560,8 +1560,8 @@
       "knownLimitations": [],
       "performanceImpact": {
         "optionalModule": "modules/line-chart.js",
-        "rawBytes": 17156,
-        "gzipBytes": 4909,
+        "rawBytes": 18062,
+        "gzipBytes": 5169,
         "evidence": "evidence/candidate-186-assets.json"
       },
       "evidenceReferences": [
@@ -1616,8 +1616,8 @@
       "knownLimitations": [],
       "performanceImpact": {
         "optionalModule": "modules/line-chart.js",
-        "rawBytes": 17156,
-        "gzipBytes": 4909,
+        "rawBytes": 18062,
+        "gzipBytes": 5169,
         "evidence": "evidence/candidate-186-assets.json"
       },
       "evidenceReferences": [
@@ -1725,8 +1725,8 @@
       "knownLimitations": [],
       "performanceImpact": {
         "optionalModule": "modules/line-chart.js",
-        "rawBytes": 17156,
-        "gzipBytes": 4909,
+        "rawBytes": 18062,
+        "gzipBytes": 5169,
         "evidence": "evidence/candidate-186-assets.json"
       },
       "evidenceReferences": [
@@ -1781,8 +1781,8 @@
       "knownLimitations": [],
       "performanceImpact": {
         "optionalModule": "modules/line-chart.js",
-        "rawBytes": 17156,
-        "gzipBytes": 4909,
+        "rawBytes": 18062,
+        "gzipBytes": 5169,
         "evidence": "evidence/candidate-186-assets.json"
       },
       "evidenceReferences": [
@@ -5259,8 +5259,8 @@
       "knownLimitations": [],
       "performanceImpact": {
         "optionalModule": "modules/log-viewer.js",
-        "rawBytes": 11594,
-        "gzipBytes": 3408,
+        "rawBytes": 11653,
+        "gzipBytes": 3441,
         "evidence": "evidence/candidate-186-assets.json"
       },
       "evidenceReferences": [
@@ -5319,8 +5319,8 @@
       "knownLimitations": [],
       "performanceImpact": {
         "optionalModule": "modules/log-viewer.js",
-        "rawBytes": 11594,
-        "gzipBytes": 3408,
+        "rawBytes": 11653,
+        "gzipBytes": 3441,
         "evidence": "evidence/candidate-186-assets.json"
       },
       "evidenceReferences": [
@@ -5434,8 +5434,8 @@
       "knownLimitations": [],
       "performanceImpact": {
         "optionalModule": "modules/log-viewer.js",
-        "rawBytes": 11594,
-        "gzipBytes": 3408,
+        "rawBytes": 11653,
+        "gzipBytes": 3441,
         "evidence": "evidence/candidate-186-assets.json"
       },
       "evidenceReferences": [
@@ -5492,8 +5492,8 @@
       "knownLimitations": [],
       "performanceImpact": {
         "optionalModule": "modules/log-viewer.js",
-        "rawBytes": 11594,
-        "gzipBytes": 3408,
+        "rawBytes": 11653,
+        "gzipBytes": 3441,
         "evidence": "evidence/candidate-186-assets.json"
       },
       "evidenceReferences": [
@@ -5662,8 +5662,8 @@
       "knownLimitations": [],
       "performanceImpact": {
         "optionalModule": "modules/approval-panel.js",
-        "rawBytes": 2600,
-        "gzipBytes": 907,
+        "rawBytes": 3563,
+        "gzipBytes": 1163,
         "evidence": "evidence/candidate-186-assets.json"
       },
       "evidenceReferences": [
@@ -5771,8 +5771,8 @@
       "knownLimitations": [],
       "performanceImpact": {
         "optionalModule": "modules/verification-gate.js",
-        "rawBytes": 2890,
-        "gzipBytes": 1065,
+        "rawBytes": 3178,
+        "gzipBytes": 1140,
         "evidence": "evidence/candidate-186-assets.json"
       },
       "evidenceReferences": [

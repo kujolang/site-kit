@@ -18,17 +18,20 @@ The [distribution](../../../dist) retains its HTML-first stylesheet, core opt-in
 
 | Asset | Baseline bytes | Candidate bytes | Baseline gzip bytes | Candidate gzip bytes |
 | --- | ---: | ---: | ---: | ---: |
-| Core CSS | 127,658 | 220,183 | 14,636 | 26,500 |
+| Core CSS | 127,658 | 220,245 | 14,636 | 26,510 |
 | Optional core JS | 41,442 | 44,911 | 10,201 | 10,962 |
-| Advanced optional modules | 0 | 301,546 across 44 files | 0 | 92,555 summed across files |
+| Advanced optional modules | 0 | 303,762 across 44 files | 0 | 93,179 summed across files |
 
 Node 24.22.3, Darwin x64. Gzip level 9. [Baseline methodology](performance-baseline.json) and [individual asset sizes](evidence/candidate-186-assets.json) bind to explicit revisions. These sizes measure files. Per-component runtime budgets, before-and-after timings by wave and full interaction profiling remain open.
 
 ## Verification and release readiness
 
-- Scoped integrated Chromium checks passed 39 cases. Cross-browser reference checks passed six cases, including an offline check of all twelve pages and a collaboration fixture interaction.
+- Scoped integrated Chromium checks passed 39 cases. A later 33-case Chromium, Firefox and WebKit regression covered charts, collections, domain components and reference pages. The final [vendor pin](https://github.com/kujolang/site-kit/tree/d4f8c5efccd204bada11de75cfcc78e8e1c58ef6) passed nine focused approval and verification cases across the same three engines.
 - [Scoped browser evidence](evidence/scoped-browser-186.json) records 79 passing cases for an independently built slice and two browser-specific skips. The schedule suite included dark-theme axe, keyboard and mobile reflow checks. Other contribution tests and inspection apply to the checked cases and tested revisions.
-- [Hosted integration](https://github.com/kujolang/site-kit/actions/runs/49336933160) tracks the first integrated composition revision. Later checks include a fixture remediating a generated-output test failure. See the branch's checks for the current revision.
+- The vendor pin passed the complete local static suite. Its 69-file archive reproduced SHA-256 `b1e4882454ff6f17493c9482425567942d8e3c0be46f3e0618786e9911567742`. Double generation matched the tracked files with digest `ece73521c39e5f2fec1f39ffc35c286191469933794b3df709566e6e80973e7e`.
+- The [first hosted browser failure](https://github.com/kujolang/site-kit/actions/runs/49335960942/job/151817757819) exposed two variant fixtures that omitted their opt-in runtime and a lab-only accessibility issue with labels on generic variant-group containers. The variant fixtures now load the declared module when the binding requires it. The lab uses named groups only when variants exist.
+- Local ShipCheck returned 14 passed and two warnings for absent Kujo package files in a Node package. Workcell and hosted ShipCheck passed on the first 186-component integration revision. RunLedger recorded the integrated verification attempt as `2026-12-14-codex-sitekit-186-integrated-candidate-verification-001`.
 - Release acceptance still requires resolving remaining browser, visual, accessibility, performance and independent-review evidence across the full registry. Assistive-technology verification and representative 400% zoom review remain open. The tracker keeps all 100 additions in verification.
+- Chart captions and data tables name the series. A keyed visual legend and time-proportional spacing for irregular timestamps remain open. The Line Chart plots observations in authored category order.
 - The compatible additions are candidates for the next minor release under the repository versioning policy. Development archives retain the existing version. Release preparation stops at candidate assets until the open gates pass and publication or deployment is authorized.
 - To roll back a consumer, restore its last checksummed SiteKit vendor directory intact and restore any consumer paths and markup changed to use new contracts. Reverify the consumer with its existing compatibility checks. The [consumer upgrade guide](../../consumer-upgrades.md) covers pinned adoption and rollback.
