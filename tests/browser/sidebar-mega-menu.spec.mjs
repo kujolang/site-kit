@@ -61,7 +61,7 @@ test('mega menu discloses ordinary links with keyboard and adapts panel columns'
   }
 });
 
-for (const theme of ['kujo-light', 'kujo-dark']) {
+for (const theme of ['kujo-light', 'kujo-dark', 'personal-dark']) {
   test(`navigation examples reflow in ${theme}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await loadWorkspace(page, sidebar + rail + megaMenu, theme);

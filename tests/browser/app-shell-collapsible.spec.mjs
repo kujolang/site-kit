@@ -28,7 +28,7 @@ test('Application Shell exposes landmarks and bypasses navigation without script
   expect(await page.evaluate(() => typeof window.SiteKit)).toBe('undefined');
 });
 
-for (const theme of ['kujo-light', 'kujo-dark']) {
+for (const theme of ['kujo-light', 'kujo-dark', 'personal-dark']) {
   test(`Application Shell reflows and retains focus and contrast in ${theme}`, async ({ page }) => {
     await loadComponent(page, shell, theme);
     const primary = page.locator('.sk-app-shell__primary');
@@ -116,7 +116,7 @@ test('Collapsible opens with keyboard or pointer and leaves other instances inde
   await expect(delivery).not.toHaveAttribute('open');
   expect(await page.evaluate(() => typeof window.SiteKit)).toBe('undefined');
 
-  for (const theme of ['kujo-light', 'kujo-dark']) {
+  for (const theme of ['kujo-light', 'kujo-dark', 'personal-dark']) {
     await page.locator('html').evaluate((element, value) => { element.dataset.theme = value; }, theme);
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     expect(results.violations).toEqual([]);
