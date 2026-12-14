@@ -9,7 +9,8 @@ Copy the [horizontal example](example.html) or [vertical example](example-vertic
 ```html
 <script src="./sitekit/modules/resizable-panel.js"></script>
 <script>
-  const removeResize = SiteKitModules['resizable-panel'](document.querySelector('.sk-resizable-panel'));
+  const initialize = SiteKitModules['resizable-panel'];
+  const removeResize = initialize(document.querySelector('.sk-resizable-panel'));
 </script>
 ```
 
