@@ -5256,7 +5256,7 @@
 
   .sk-before-after img,
   .sk-media-gallery :is(img, video) { border-radius: var(--sk-radius-2); }
-  .sk-aspect-ratio { overflow: clip; }
+  .sk-aspect-ratio { border-radius: var(--sk-radius-2); }
 
   .sk-process-steps { row-gap: var(--sk-space-5); }
   .sk-process-steps > li { padding: var(--sk-space-5); background: var(--sk-surface-card); border-radius: var(--sk-radius-2); }
@@ -5273,7 +5273,6 @@
   .sk-command-palette__dialog [role="option"][aria-selected="true"] { background: var(--sk-panel-inset); }
 
   .sk-toolbar { padding: var(--sk-space-2); gap: var(--sk-space-2); }
-  .sk-button-group { row-gap: var(--sk-space-2); }
   .sk-bottom-navigation :is(a, button) { padding: var(--sk-space-2) var(--sk-space-3); }
   .sk-status-bar { padding-block: var(--sk-space-2); }
   .sk-page-header { padding-block: var(--sk-space-5); }
