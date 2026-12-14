@@ -1,0 +1,128 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Workspace Tabs",
+  "description": "A document workspace with closable and reorderable tabs, pinned items, and an overflow chooser.",
+  "category": "Navigation",
+  "classification": "advanced-optional-module",
+  "props": {
+    "label": "string"
+  },
+  "variants": [
+    "workspace",
+    "overflow"
+  ],
+  "requiredFields": [
+    "label"
+  ],
+  "accessibility": {
+    "semantics": "Enhance native fragment links into an ARIA tablist and expose one associated tabpanel at a time. Announce pinned and unsaved states in tab names.",
+    "keyboard": "Tab enters at the active document. Left/Right move and activate, Home/End jump, Alt+Shift+Left/Right reorder, and Delete requests closing. The separate action buttons work with native keyboard controls.",
+    "focus": "Focus follows the next or previous tab on close. Closing the last item moves focus to the status region. The overflow chooser stays in the normal tab sequence.",
+    "notes": [
+      "Dirty documents require an explicit consumer close decision. Pinned items cannot be closed until unpinned.",
+      "Use unique link and panel IDs and keep a readable static document fallback."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.2",
+    "border.default",
+    "border.strong",
+    "focus.offset",
+    "focus.ring",
+    "focus.width",
+    "font.mono",
+    "size.control.md",
+    "space.2",
+    "space.3",
+    "space.4",
+    "surface.card",
+    "surface.subtle",
+    "type.size.xs",
+    "type.weight.bold"
+  ],
+  "responsive": {
+    "strategy": "Keep wide tab strips horizontally scrollable within the workspace and wrap the ordinary action controls below.",
+    "breakpoints": []
+  },
+  "slots": [
+    "strip",
+    "panels",
+    "actions",
+    "status"
+  ],
+  "examples": [
+    {
+      "id": "workspace-tabs-default",
+      "name": "Three open documents",
+      "props": {
+        "label": "Open documents"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "workspace-tabs-overflow",
+      "name": "Overflow chooser",
+      "props": {
+        "label": "Open documents"
+      },
+      "htmlFile": "example-overflow.html"
+    }
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": "[data-sk-workspace-tablist]",
+        "html": "Set data-label to label the enhanced tablist."
+      },
+      "stateOwner": "consumer",
+      "example": "Open documents"
+    }
+  },
+  "variantContracts": {
+    "workspace": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "workspace-tabs-default",
+      "notes": "A workbench with pinned, dirty, and ordinary documents."
+    },
+    "overflow": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "workspace-tabs-overflow",
+      "notes": "An expanded set of documents with an overflow chooser."
+    }
+  },
+  "slotContracts": {
+    "strip": {
+      "owner": "consumer",
+      "content": "Ordinary fragment links with a named title and optional pinned and dirty markers.",
+      "example": "example.html"
+    },
+    "panels": {
+      "owner": "consumer",
+      "content": "Individually identified local document panels, one for each fragment link.",
+      "example": "example.html"
+    },
+    "actions": {
+      "owner": "consumer",
+      "content": "The hidden native overflow chooser and pin, close, and move controls.",
+      "example": "example.html"
+    },
+    "status": {
+      "owner": "consumer",
+      "content": "Polite live region for local feedback and the no-document state.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Manage several already-open documents or records within one application workspace.",
+    "avoid": "Use Tabs for a stable set of product pages, Navigation for links to other routes, or Sidebar for a project hierarchy."
+  }
+}

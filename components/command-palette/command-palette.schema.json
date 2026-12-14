@@ -1,0 +1,125 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Command Palette",
+  "description": "A keyboard-opened command search dialog with grouped local and consumer-provided actions.",
+  "category": "Navigation",
+  "classification": "advanced-optional-module",
+  "props": {
+    "label": "string"
+  },
+  "variants": [
+    "grouped",
+    "shortcuts"
+  ],
+  "requiredFields": [
+    "label"
+  ],
+  "accessibility": {
+    "semantics": "Use a labeled native modal, a search combobox with active option references, a named listbox with noninteractive options, and ordinary fallback links.",
+    "keyboard": "Control+K or Command+K opens an opted-in palette. Up and Down move through available results, Enter selects, Tab stays inside the native modal, and Escape closes.",
+    "focus": "Run search with focus on the input. Restore focus to the opener on dismissal.",
+    "notes": [
+      "Disabled commands are skipped during arrow navigation.",
+      "The consumer registers shortcuts for individual commands. Displayed command shortcuts are informational."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.2",
+    "border.default",
+    "border.strong",
+    "focus.offset",
+    "focus.ring",
+    "focus.width",
+    "font.mono",
+    "size.content.md",
+    "size.control.md",
+    "space.2",
+    "space.3",
+    "space.4",
+    "space.5",
+    "surface.inverse",
+    "surface.raised",
+    "surface.subtle",
+    "text.primary",
+    "type.size.xs"
+  ],
+  "responsive": {
+    "strategy": "The dialog shrinks to the viewport with a bounded scrolling area and wraps long names in their own column.",
+    "breakpoints": []
+  },
+  "slots": [
+    "trigger",
+    "dialog",
+    "fallback"
+  ],
+  "examples": [
+    {
+      "id": "command-palette-grouped",
+      "name": "Grouped report commands",
+      "props": {
+        "label": "Find action"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "command-palette-shortcuts",
+      "name": "Workspace shortcut hints",
+      "props": {
+        "label": "Find action"
+      },
+      "htmlFile": "example-shortcuts.html"
+    }
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": "dialog",
+        "html": "Provide an aria-labelledby reference to the visible title."
+      },
+      "stateOwner": "consumer",
+      "example": "Find action"
+    }
+  },
+  "variantContracts": {
+    "grouped": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "command-palette-grouped",
+      "notes": "Group authored anchors by category."
+    },
+    "shortcuts": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "command-palette-shortcuts",
+      "notes": "Show keyboard shortcut labels beside command names."
+    }
+  },
+  "slotContracts": {
+    "trigger": {
+      "owner": "consumer",
+      "content": "Hidden native launcher exposed during enhancement.",
+      "example": "example.html"
+    },
+    "dialog": {
+      "owner": "consumer",
+      "content": "Labeled native dialog holding the search box, results, status and close control.",
+      "example": "example.html"
+    },
+    "fallback": {
+      "owner": "consumer",
+      "content": "Ordinary labeled navigation with trusted command links.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Offer a quick route to commands or destinations from anywhere in an application workspace.",
+    "avoid": "Use Navigation for persistent destinations, Search Input for document search or Dropdown Menu for a compact local action list."
+  }
+}

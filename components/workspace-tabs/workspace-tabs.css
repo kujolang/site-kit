@@ -1,0 +1,63 @@
+@layer components {
+  .sk-workspace-tabs {
+    display: grid;
+    min-inline-size: 0;
+    gap: var(--sk-space-3);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    padding: var(--sk-space-4);
+    background: var(--sk-surface-card);
+  }
+
+  .sk-workspace-tabs__strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sk-space-2);
+    min-inline-size: 0;
+    padding: var(--sk-space-2);
+    background: var(--sk-surface-subtle);
+  }
+
+  .sk-workspace-tabs[data-sk-workspace-enhanced] .sk-workspace-tabs__strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-padding-inline: var(--sk-space-2);
+  }
+
+  .sk-workspace-tabs__strip > a {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--sk-space-2);
+    flex: 0 0 auto;
+    max-inline-size: 100%;
+    min-block-size: var(--sk-size-control-md);
+    padding-inline: var(--sk-space-3);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    background: var(--sk-surface-card);
+    overflow-wrap: anywhere;
+  }
+
+  .sk-workspace-tabs__strip > a[aria-selected="true"] {
+    font-weight: var(--sk-type-weight-bold);
+    border-block-end: var(--sk-border-2) solid var(--sk-border-strong);
+  }
+
+  .sk-workspace-tabs__strip > a:focus-visible {
+    outline: var(--sk-focus-width) solid var(--sk-focus-ring);
+    outline-offset: var(--sk-focus-offset);
+  }
+
+  .sk-workspace-tabs__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sk-space-2);
+    align-items: end;
+  }
+
+  .sk-workspace-tabs__actions :is(label, button) { max-inline-size: 100%; overflow-wrap: anywhere; }
+  .sk-workspace-tabs__marker { font-family: var(--sk-font-mono); font-size: var(--sk-type-size-xs); }
+  .sk-workspace-tabs__strip > a:not([data-pinned]) .sk-workspace-tabs__pinned,
+  .sk-workspace-tabs__strip > a:not([data-dirty]) .sk-workspace-tabs__dirty { display: none; }
+  .sk-workspace-tabs__status:empty { display: none; }
+  .sk-workspace-tabs__panels { min-inline-size: 0; overflow-wrap: anywhere; }
+}

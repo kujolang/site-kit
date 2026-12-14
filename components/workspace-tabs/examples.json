@@ -1,0 +1,18 @@
+[
+  {
+    "id": "workspace-tabs-default",
+    "name": "Three open documents",
+    "props": {
+      "label": "Open documents"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "workspace-tabs-overflow",
+    "name": "Overflow chooser",
+    "props": {
+      "label": "Open documents"
+    },
+    "htmlFile": "example-overflow.html"
+  }
+]

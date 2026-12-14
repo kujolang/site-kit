@@ -1,0 +1,18 @@
+[
+  {
+    "id": "command-palette-grouped",
+    "name": "Grouped report commands",
+    "props": {
+      "label": "Find action"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "command-palette-shortcuts",
+    "name": "Workspace shortcut hints",
+    "props": {
+      "label": "Find action"
+    },
+    "htmlFile": "example-shortcuts.html"
+  }
+]
