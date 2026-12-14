@@ -17,6 +17,8 @@ const outputs = [
   'docs/sitekit-gap-closure/search-records.json',
   'dist',
   'tests/visual/component-snapshot.json',
+  ...['index', ...require('../examples/reference-applications/reference-data.json').map(({ id }) => id)]
+    .map((id) => `examples/reference-applications/${id}.html`),
 ];
 
 function run(command, args) {

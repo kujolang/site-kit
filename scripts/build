@@ -1,2 +1,6 @@
 #!/usr/bin/env node
-const s=require("./sitekit"); s.generateCss(); s.generateDesign(); s.generateDistribution();
+const s = require('./sitekit');
+s.generateCss();
+s.generateDesign();
+s.generateDistribution();
+require('./render-reference-applications.cjs').generate();
