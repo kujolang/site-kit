@@ -1,0 +1,18 @@
+[
+  {
+    "id": "tag-input-default",
+    "name": "Form topics",
+    "props": {
+      "maximum": 3
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "tag-input-suggestions",
+    "name": "Native suggestions",
+    "props": {
+      "maximum": 3
+    },
+    "htmlFile": "example-suggestions.html"
+  }
+]

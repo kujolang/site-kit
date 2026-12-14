@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Tag Input",
+  "description": "Editable tag collections with native suggestions, validation, and repeated form values.",
+  "category": "Forms",
+  "classification": "advanced-optional-module",
+  "props": {
+    "maximum": "number"
+  },
+  "variants": [
+    "free-form",
+    "suggested"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "A text input with an explicit label, a semantic list, independently named buttons, and a native textarea fallback.",
+    "keyboard": "Enter adds or updates the entry. Escape cancels editing. Native Tab reaches edit, remove and movement actions. A browser-provided suggestion list keeps its own keyboard behavior.",
+    "focus": "Preserve native focus order and visible token-based focus rings.",
+    "notes": [
+      "Duplicate tags are prevented even when editing existing values.",
+      "A required fallback textarea maps to at least one committed tag."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "space.2",
+    "space.3",
+    "space.4",
+    "surface.card"
+  ],
+  "responsive": {
+    "strategy": "The editor, list rows and action controls wrap at narrow widths without removing text or actions.",
+    "breakpoints": []
+  },
+  "slots": [
+    "fallback",
+    "editor",
+    "fields"
+  ],
+  "examples": [
+    {
+      "id": "tag-input-default",
+      "name": "Form topics",
+      "props": {
+        "maximum": 3
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "tag-input-suggestions",
+      "name": "Native suggestions",
+      "props": {
+        "maximum": 3
+      },
+      "htmlFile": "example-suggestions.html"
+    }
+  ],
+  "propertyContracts": {
+    "maximum": {
+      "type": "number",
+      "required": false,
+      "default": 20,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-tag-input",
+        "html": "Set data-max-tags or pass maximum to the initializer."
+      },
+      "stateOwner": "consumer",
+      "example": 3
+    }
+  },
+  "variantContracts": {
+    "free-form": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "tag-input-default",
+      "notes": "Allow individually authored tags."
+    },
+    "suggested": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "tag-input-suggestions",
+      "notes": "Offer native datalist suggestions and allow custom tags."
+    }
+  },
+  "slotContracts": {
+    "fallback": {
+      "owner": "consumer",
+      "content": "Named textarea with one tag per line.",
+      "example": "example.html"
+    },
+    "editor": {
+      "owner": "consumer",
+      "content": "Hidden text entry, action button, tag list, suggestions and polite status.",
+      "example": "example.html"
+    },
+    "fields": {
+      "owner": "consumer",
+      "content": "Empty element for generated named values.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Collect a bounded list of individually editable labels or keywords in a form.",
+    "avoid": "Use Multi Select for choosing from a fixed taxonomy. Use Textarea for freeform prose."
+  }
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "multi-select-default",
+    "name": "Grouped regions",
+    "props": {
+      "maximum": 3
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "multi-select-filterable",
+    "name": "Search and retained choices",
+    "props": {
+      "maximum": 3
+    },
+    "htmlFile": "example-filterable.html"
+  }
+]

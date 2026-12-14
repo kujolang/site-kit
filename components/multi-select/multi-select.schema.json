@@ -1,0 +1,105 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Multi Select",
+  "description": "Searchable grouped selections backed by an ordinary native multiple select.",
+  "category": "Forms",
+  "classification": "advanced-optional-module",
+  "props": {
+    "maximum": "number"
+  },
+  "variants": [
+    "grouped",
+    "filterable"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Keep the native multiple select as the form control and use labeled native checkboxes for enhanced decisions.",
+    "keyboard": "Tab visits search, visible checkboxes and selection actions. Space toggles a focused checkbox. The native multiple select provides its own fallback keyboard behavior.",
+    "focus": "Preserve native focus order and visible token-based focus rings.",
+    "notes": [
+      "Required state comes from the underlying select.",
+      "Unavailable authored selections remain visible and locked."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "size.control.md",
+    "space.2",
+    "space.3",
+    "space.4",
+    "surface.card"
+  ],
+  "responsive": {
+    "strategy": "Action controls and selected rows wrap. Longer option names remain readable in the same item.",
+    "breakpoints": []
+  },
+  "slots": [
+    "fallback",
+    "editor"
+  ],
+  "examples": [
+    {
+      "id": "multi-select-default",
+      "name": "Grouped regions",
+      "props": {
+        "maximum": 3
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "multi-select-filterable",
+      "name": "Search and retained choices",
+      "props": {
+        "maximum": 3
+      },
+      "htmlFile": "example-filterable.html"
+    }
+  ],
+  "propertyContracts": {
+    "maximum": {
+      "type": "number",
+      "required": false,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-multi-select",
+        "html": "Set data-max-selections or pass maximum to the initializer."
+      },
+      "stateOwner": "consumer",
+      "example": 3
+    }
+  },
+  "variantContracts": {
+    "grouped": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "multi-select-default",
+      "notes": "Choose from grouped options and a fixed selection limit."
+    },
+    "filterable": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "multi-select-filterable",
+      "notes": "Search by curated terms and review retained unavailable options."
+    }
+  },
+  "slotContracts": {
+    "fallback": {
+      "owner": "consumer",
+      "content": "Named native select element with multiple, option labels, and optional optgroups.",
+      "example": "example.html"
+    },
+    "editor": {
+      "owner": "consumer",
+      "content": "Hidden controls, results, removable selections and polite status.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Choose multiple available options in a form, with labeled groups, removal and filtered selection actions.",
+    "avoid": "Use Select for one value, Tag Input for new labels, or Transfer List when users need separate source and destination panes."
+  }
+}

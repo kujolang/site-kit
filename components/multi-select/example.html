@@ -1,0 +1,28 @@
+<form class="sk-form">
+  <div class="sk-multi-select" data-max-selections="3">
+    <label class="sk-select" data-sk-multi-fallback>Report regions
+      <select name="region" multiple required>
+        <optgroup label="Northern district">
+          <option value="ridge" selected>Ridge</option>
+          <option value="forest" data-keywords="trees woodland">Forest</option>
+        </optgroup>
+        <optgroup label="Southern district">
+          <option value="harbor">Harbor</option>
+          <option value="valley">Valley</option>
+          <option value="closed" disabled>Closed survey area</option>
+        </optgroup>
+      </select>
+    </label>
+    <div class="sk-multi-select__editor" data-sk-multi-editor hidden>
+      <div class="sk-text-input"><label for="regions-query">Filter report regions</label><input id="regions-query" type="search" data-sk-multi-query maxlength="160"></div>
+      <div class="sk-multi-select__actions">
+        <button class="sk-button" type="button" data-variant="secondary" data-sk-multi-select-all>Select matching regions</button>
+        <button class="sk-button" type="button" data-variant="secondary" data-sk-multi-clear>Clear selections</button>
+      </div>
+      <p role="status" data-sk-multi-status></p>
+      <ul class="sk-multi-select__selection" role="list" aria-label="Selected regions" data-sk-multi-selection></ul>
+      <div class="sk-multi-select__options" data-sk-multi-options></div>
+    </div>
+  </div>
+  <button class="sk-button" type="reset" data-variant="secondary">Reset regions</button>
+</form>

@@ -1,0 +1,19 @@
+<form class="sk-form">
+  <div class="sk-tag-input" data-max-tags="3">
+    <label class="sk-textarea" data-sk-tag-fallback>Report topics, one per line
+      <textarea name="topic" required>Accessibility
+Documentation</textarea>
+    </label>
+    <div class="sk-tag-input__editor" data-sk-tag-editor hidden>
+      <div class="sk-tag-input__entry">
+        <div class="sk-text-input"><label for="report-topic-entry">Report topic</label><input id="report-topic-entry" data-sk-tag-entry maxlength="60" list="report-topic-suggestions" autocomplete="off"></div>
+        <button class="sk-button" type="button" data-sk-tag-add>Add tag</button>
+      </div>
+      <datalist id="report-topic-suggestions"><option value="Localization"></option><option value="Performance"></option></datalist>
+      <ul class="sk-tag-input__list" role="list" aria-label="Report topics" data-sk-tag-list></ul>
+      <p role="status" data-sk-tag-status></p>
+    </div>
+    <div data-sk-tag-fields></div>
+  </div>
+  <button class="sk-button" type="reset" data-variant="secondary">Reset topics</button>
+</form>

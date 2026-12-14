@@ -1,0 +1,45 @@
+@layer components {
+  .sk-tag-input {
+    display: grid;
+    min-inline-size: 0;
+    gap: var(--sk-space-3);
+  }
+
+  .sk-tag-input__editor {
+    display: grid;
+    min-inline-size: 0;
+    gap: var(--sk-space-3);
+    padding: var(--sk-space-4);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    background: var(--sk-surface-card);
+  }
+
+  .sk-tag-input__entry {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--sk-space-2);
+  }
+
+  .sk-tag-input__entry .sk-text-input { flex: 1 1 14em; min-inline-size: 0; }
+  .sk-tag-input__list {
+    display: grid;
+    min-inline-size: 0;
+    gap: var(--sk-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sk-tag-input__list > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sk-space-2);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .sk-tag-input__list > li > span { flex: 1 1 8em; min-inline-size: 0; }
+  .sk-tag-input [data-sk-tag-status] { margin: 0; }
+}

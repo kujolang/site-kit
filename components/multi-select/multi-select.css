@@ -1,0 +1,47 @@
+@layer components {
+  .sk-multi-select {
+    display: grid;
+    min-inline-size: 0;
+    gap: var(--sk-space-3);
+  }
+
+  .sk-multi-select__editor {
+    display: grid;
+    min-inline-size: 0;
+    gap: var(--sk-space-3);
+    padding: var(--sk-space-4);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    background: var(--sk-surface-card);
+  }
+
+  .sk-multi-select__options {
+    display: grid;
+    gap: var(--sk-space-2);
+    min-inline-size: 0;
+    padding: var(--sk-space-2);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+  }
+
+  .sk-multi-select__options fieldset { min-inline-size: 0; }
+  .sk-multi-select__option {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sk-space-2);
+    min-block-size: var(--sk-size-control-md);
+    overflow-wrap: anywhere;
+  }
+
+  .sk-multi-select__actions,
+  .sk-multi-select__selection,
+  .sk-multi-select__selection > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sk-space-2);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .sk-multi-select__selection { list-style: none; padding: 0; margin: 0; }
+  .sk-multi-select [data-sk-multi-status] { margin: 0; }
+}
