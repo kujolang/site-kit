@@ -42,10 +42,13 @@ Use `--registry ./vendor/sitekit/component-manifest.json` for an unmanaged vendo
 | [Button Group](../../../components/button-group/button-group.md) | Attached commands with ordinary Tab order | Toolbar for arrow-key movement, Segmented Control for a selected mode |
 | [Collapsible](../../../components/collapsible/collapsible.md) | Independent disclosure using native details | Accordion for a set of related disclosures |
 | [Keyboard Shortcut](../../../components/kbd/kbd.md) | Documenting keys, chords or sequences | Code Block for text commands |
+| [Mega Menu](../../../components/mega-menu/mega-menu.md) | Grouped links and featured content within site navigation | Navigation for shorter link lists, Dropdown Menu for commands |
 | [Page Header](../../../components/page-header/page-header.md) | A page title, breadcrumbs and its local actions | Header for site-wide navigation, Hero for a campaign introduction |
 | [Scroll Area](../../../components/scroll-area/scroll-area.md) | Keyboard-reachable scrolling inside a region | Normal page scrolling for general reading |
+| [Sidebar](../../../components/sidebar/sidebar.md) | Nested application navigation and a compact desktop rail | Bottom Navigation for a few mobile destinations, Drawer for an overlay |
 | [Status Bar](../../../components/status-bar/status-bar.md) | Persistent application status in a compact strip | Alert for prominent feedback, Progress Bar for one progress value |
 | [Table of Contents](../../../components/table-of-contents/table-of-contents.md) | Navigating headings within a document | Breadcrumbs for parent pages |
+| [Toolbar](../../../components/toolbar/toolbar.md) | Three or more workspace actions with an enhanced arrow-key focus sequence | Button Group for attached actions with ordinary Tab navigation |
 
 ### Author a page
 
