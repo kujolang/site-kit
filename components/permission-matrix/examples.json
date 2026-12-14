@@ -1,0 +1,10 @@
+[
+  {
+    "id": "permission-matrix-default",
+    "htmlFile": "example.html",
+    "name": "Report workspace permissions",
+    "props": {
+      "caption": "Report workspace permissions"
+    }
+  }
+]

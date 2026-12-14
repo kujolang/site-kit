@@ -1,0 +1,11 @@
+[
+  {
+    "id": "appointment-scheduler-default",
+    "htmlFile": "example.html",
+    "name": "Site measurement request",
+    "props": {
+      "label": "Schedule a site measurement",
+      "locale": "en-US"
+    }
+  }
+]

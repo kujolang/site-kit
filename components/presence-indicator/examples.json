@@ -1,0 +1,10 @@
+[
+  {
+    "id": "presence-indicator-default",
+    "htmlFile": "example.html",
+    "name": "Five availability states",
+    "props": {
+      "state": "online"
+    }
+  }
+]

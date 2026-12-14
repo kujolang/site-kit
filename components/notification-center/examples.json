@@ -1,0 +1,10 @@
+[
+  {
+    "id": "notification-center-default",
+    "htmlFile": "example.html",
+    "name": "Workspace notifications",
+    "props": {
+      "label": "Notifications"
+    }
+  }
+]

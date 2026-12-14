@@ -1,0 +1,24 @@
+<form class="sk-appointment-scheduler sk-form" aria-label="Schedule a site measurement" data-locale="en-US" action="#appointment-request">
+  <p>Site measurement · 30 minutes</p>
+  <label for="appointment-timezone">Time zone</label>
+  <select id="appointment-timezone" name="timezone" data-appointment-timezone>
+    <option value="America/Detroit">America/Detroit</option>
+    <option value="Europe/Paris">Europe/Paris</option>
+  </select>
+  <fieldset>
+    <legend>Available times</legend>
+    <label><input type="radio" name="appointment" value="measurement-a" data-appointment-slot data-duration="30" required>
+      <time datetime="2027-05-21T13:00:00Z">May 21, 9:00 AM (Detroit)</time>
+    </label>
+    <label><input type="radio" name="appointment" value="measurement-b" data-appointment-slot data-duration="30" required>
+      <time datetime="2027-05-21T17:30:00Z">May 21, 1:30 PM (Detroit)</time>
+    </label>
+    <label><input type="radio" name="appointment" value="measurement-c" data-appointment-slot data-duration="30" disabled>
+      <time datetime="2027-05-21T19:00:00Z">May 21, 3:00 PM (Detroit)</time> Unavailable
+    </label>
+  </fieldset>
+  <p data-appointment-empty hidden>No appointment times are currently available.</p>
+  <output data-appointment-summary aria-live="off" hidden></output>
+  <button class="sk-button" type="submit">Request appointment</button>
+  <p data-appointment-status role="status"></p>
+</form>

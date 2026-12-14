@@ -1,0 +1,30 @@
+@layer components {
+  .sk-permission-matrix {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .sk-permission-matrix__scroll {
+    max-inline-size: 100%;
+    overflow: auto;
+  }
+
+  .sk-permission-matrix th,
+  .sk-permission-matrix td {
+    overflow-wrap: anywhere;
+  }
+
+  .sk-permission-matrix [data-permission-edit] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sk-space-2);
+    min-block-size: var(--sk-size-control-lg);
+  }
+
+  .sk-permission-matrix [data-permission-edit] input {
+    min-inline-size: var(--sk-space-4);
+  }
+
+  .sk-permission-matrix [hidden],
+  .sk-permission-matrix [data-permission-status]:empty { display: none; }
+}

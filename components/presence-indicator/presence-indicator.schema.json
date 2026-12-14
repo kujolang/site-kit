@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Presence Indicator",
+  "description": "An inline symbol and readable text for reported availability.",
+  "category": "Feedback",
+  "classification": "static-primitive",
+  "tokenDependencies": [
+    "space.1",
+    "text.primary",
+    "type.size.sm",
+    "type.weight.bold"
+  ],
+  "guidance": {
+    "use": "Report the availability of a person or agent.",
+    "avoid": "Use Badge for an arbitrary category."
+  },
+  "responsive": {
+    "strategy": "Maintain semantic reading order and keep content within the available parent width.",
+    "breakpoints": []
+  },
+  "variantContracts": {
+    "default": {
+      "kind": "composition",
+      "binding": null,
+      "example": "presence-indicator-default"
+    }
+  },
+  "accessibility": {
+    "semantics": "Expose normal visible status text with a decorative, distinct shape.",
+    "keyboard": "Read inline; this is not an interactive control.",
+    "focus": "No additional focus stop.",
+    "notes": [
+      "Keep the text accurate when the state changes."
+    ]
+  },
+  "examples": [
+    {
+      "id": "presence-indicator-default",
+      "htmlFile": "example.html",
+      "name": "Five availability states",
+      "props": {
+        "state": "online"
+      }
+    }
+  ],
+  "props": {
+    "state": "string"
+  },
+  "variants": [
+    "default"
+  ],
+  "requiredFields": [
+    "state"
+  ],
+  "slots": [
+    "symbol",
+    "text"
+  ],
+  "propertyContracts": {
+    "state": {
+      "type": "string",
+      "required": true,
+      "default": "unknown",
+      "allowedValues": [
+        "online",
+        "offline",
+        "away",
+        "busy",
+        "unknown"
+      ],
+      "binding": {
+        "selector": ".sk-presence-indicator",
+        "html": "Set data-presence to the current availability state."
+      },
+      "stateOwner": "consumer",
+      "example": "online"
+    }
+  },
+  "slotContracts": {
+    "symbol": {
+      "owner": "consumer",
+      "content": "Decorative symbol, hidden from assistive technology.",
+      "example": "example.html"
+    },
+    "text": {
+      "owner": "consumer",
+      "content": "Visible and accessible availability text.",
+      "example": "example.html"
+    }
+  }
+}

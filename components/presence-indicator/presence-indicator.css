@@ -1,0 +1,24 @@
+@layer components {
+  .sk-presence-indicator {
+    display: inline-flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--sk-space-1);
+    color: var(--sk-text-primary);
+    font-size: var(--sk-type-size-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .sk-presence-indicator > [aria-hidden="true"] {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 1.2em;
+    font-weight: var(--sk-type-weight-bold);
+  }
+
+  .sk-presence-indicator > [aria-hidden="true"]::before { content: "?"; }
+  .sk-presence-indicator[data-presence="online"] > [aria-hidden="true"]::before { content: "●"; }
+  .sk-presence-indicator[data-presence="away"] > [aria-hidden="true"]::before { content: "◐"; }
+  .sk-presence-indicator[data-presence="busy"] > [aria-hidden="true"]::before { content: "—"; }
+  .sk-presence-indicator[data-presence="offline"] > [aria-hidden="true"]::before { content: "○"; }
+}

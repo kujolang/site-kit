@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Notification Center",
+  "description": "A persistent list of consumer notifications with optional local filters and mark-as-read actions.",
+  "category": "Feedback",
+  "classification": "progressively-enhanced",
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "space.2",
+    "space.3",
+    "space.4",
+    "surface.card",
+    "type.weight.bold"
+  ],
+  "guidance": {
+    "use": "Keep a notification history available for independent review.",
+    "avoid": "Use Toast for immediate transient feedback."
+  },
+  "responsive": {
+    "strategy": "Maintain semantic reading order and keep content within the available parent width.",
+    "breakpoints": []
+  },
+  "variantContracts": {
+    "default": {
+      "kind": "composition",
+      "binding": null,
+      "example": "notification-center-default"
+    }
+  },
+  "accessibility": {
+    "semantics": "Use a named section, ordinary links, native filters and actual buttons.",
+    "keyboard": "Tab through filters, links and mark-as-read actions.",
+    "focus": "When a focused action disappears, focus the category input.",
+    "notes": [
+      "Use text for unread status and display a machine-readable timestamp."
+    ]
+  },
+  "examples": [
+    {
+      "id": "notification-center-default",
+      "htmlFile": "example.html",
+      "name": "Workspace notifications",
+      "props": {
+        "label": "Notifications"
+      }
+    }
+  ],
+  "props": {
+    "label": "string"
+  },
+  "variants": [
+    "default"
+  ],
+  "requiredFields": [
+    "label"
+  ],
+  "slots": [
+    "items",
+    "controls",
+    "empty",
+    "status"
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-notification-center",
+        "html": "Name the notification region with a heading."
+      },
+      "stateOwner": "consumer",
+      "example": "Notifications"
+    }
+  },
+  "slotContracts": {
+    "items": {
+      "owner": "consumer",
+      "content": "List of notifications each with a unique identifier, title, date and read status.",
+      "example": "example.html"
+    },
+    "controls": {
+      "owner": "consumer",
+      "content": "Optional combined category and unread controls with bulk action.",
+      "example": "example.html"
+    },
+    "empty": {
+      "owner": "consumer",
+      "content": "Message shown when no items match.",
+      "example": "example.html"
+    },
+    "status": {
+      "owner": "consumer",
+      "content": "Concise read-state updates.",
+      "example": "example.html"
+    }
+  }
+}

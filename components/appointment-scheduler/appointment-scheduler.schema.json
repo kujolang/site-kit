@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Appointment Scheduler",
+  "description": "A native form to choose a supplied appointment slot and request a booking.",
+  "category": "Forms",
+  "classification": "advanced-optional-module",
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "size.control.lg",
+    "space.2",
+    "space.3"
+  ],
+  "guidance": {
+    "use": "Collect a request for a consumer-supplied appointment time.",
+    "avoid": "Use Time Picker for unconstrained wall-clock input."
+  },
+  "responsive": {
+    "strategy": "Maintain semantic reading order and keep content within the available parent width.",
+    "breakpoints": []
+  },
+  "variantContracts": {
+    "default": {
+      "kind": "composition",
+      "binding": null,
+      "example": "appointment-scheduler-default"
+    }
+  },
+  "accessibility": {
+    "semantics": "Use a native named form, named radio group, and named timezone field.",
+    "keyboard": "Tab reaches the timezone, radio group and request button; arrow keys operate the native radio group.",
+    "focus": "Native selection preserves keyboard order.",
+    "notes": [
+      "Identify unavailable slots in text."
+    ]
+  },
+  "examples": [
+    {
+      "id": "appointment-scheduler-default",
+      "htmlFile": "example.html",
+      "name": "Site measurement request",
+      "props": {
+        "label": "Schedule a site measurement",
+        "locale": "en-US"
+      }
+    }
+  ],
+  "props": {
+    "label": "string",
+    "locale": "string"
+  },
+  "variants": [
+    "default"
+  ],
+  "requiredFields": [
+    "label"
+  ],
+  "slots": [
+    "timezone",
+    "slots",
+    "summary",
+    "status",
+    "action"
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-appointment-scheduler",
+        "html": "Name the native appointment form."
+      },
+      "stateOwner": "consumer",
+      "example": "Schedule a site measurement"
+    },
+    "locale": {
+      "type": "string",
+      "required": false,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-appointment-scheduler",
+        "html": "Set data-locale to localize absolute time labels."
+      },
+      "stateOwner": "consumer",
+      "example": "en-US"
+    }
+  },
+  "slotContracts": {
+    "timezone": {
+      "owner": "consumer",
+      "content": "Native select for explicit display timezone.",
+      "example": "example.html"
+    },
+    "slots": {
+      "owner": "consumer",
+      "content": "Labeled native radios with stable IDs, absolute start times and service durations.",
+      "example": "example.html"
+    },
+    "summary": {
+      "owner": "consumer",
+      "content": "Optional formatted selected appointment.",
+      "example": "example.html"
+    },
+    "status": {
+      "owner": "consumer",
+      "content": "Pending and response status with no automatic reservation claim.",
+      "example": "example.html"
+    },
+    "action": {
+      "owner": "consumer",
+      "content": "Ordinary form button for sending a request.",
+      "example": "example.html"
+    }
+  }
+}

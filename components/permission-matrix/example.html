@@ -1,0 +1,35 @@
+<div class="sk-permission-matrix">
+  <div class="sk-permission-matrix__scroll" tabindex="0" role="region" aria-label="Workspace permissions">
+    <table class="sk-table">
+      <caption>Report workspace permissions</caption>
+      <thead><tr><th scope="col">Capability</th><th scope="col">Editor</th><th scope="col">Reviewer</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row">Open reports</th>
+          <td><span data-permission-label>Inherited from Workspace member</span></td>
+          <td><span data-permission-label>Allowed</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Publish reports</th>
+          <td>
+            <span data-permission-label>Allowed</span>
+            <label data-permission-edit hidden><input type="checkbox" data-role="editor" data-capability="publish" data-permission-state="allowed" checked> Editor can publish reports</label>
+          </td>
+          <td>
+            <span data-permission-label>Denied</span>
+            <label data-permission-edit hidden><input type="checkbox" data-role="reviewer" data-capability="publish" data-permission-state="denied"> Reviewer can publish reports</label>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Edit archived reports</th>
+          <td>
+            <span data-permission-label>Mixed across report groups</span>
+            <label data-permission-edit hidden><input type="checkbox" data-role="editor" data-capability="edit-archive" data-permission-state="mixed"> Editor can edit every archived report</label>
+          </td>
+          <td><span data-permission-label>Denied</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p data-permission-status role="status"></p>
+</div>

@@ -1,0 +1,97 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Permission Matrix",
+  "description": "Semantic role and capability comparison with optional permission-change requests.",
+  "category": "Tools",
+  "classification": "progressively-enhanced",
+  "tokenDependencies": [
+    "size.control.lg",
+    "space.2",
+    "space.4"
+  ],
+  "guidance": {
+    "use": "Show role and capability relationships and accept explicit requested edits.",
+    "avoid": "Use a generic Table for records without authority state."
+  },
+  "responsive": {
+    "strategy": "Maintain semantic reading order and keep content within the available parent width.",
+    "breakpoints": []
+  },
+  "variantContracts": {
+    "default": {
+      "kind": "composition",
+      "binding": null,
+      "example": "permission-matrix-default"
+    }
+  },
+  "accessibility": {
+    "semantics": "Use standard table headings and accessible labels for any editable cells.",
+    "keyboard": "Use standard table reading order and native checkbox activation.",
+    "focus": "The labeled overflow region is keyboard scrollable.",
+    "notes": [
+      "Describe inherited states in text.",
+      "An indeterminate checkbox presents a mixed state."
+    ]
+  },
+  "examples": [
+    {
+      "id": "permission-matrix-default",
+      "htmlFile": "example.html",
+      "name": "Report workspace permissions",
+      "props": {
+        "caption": "Report workspace permissions"
+      }
+    }
+  ],
+  "props": {
+    "caption": "string"
+  },
+  "variants": [
+    "default"
+  ],
+  "requiredFields": [
+    "caption"
+  ],
+  "slots": [
+    "caption",
+    "role",
+    "capability",
+    "cell"
+  ],
+  "propertyContracts": {
+    "caption": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": "caption",
+        "html": "Set a visible table description."
+      },
+      "stateOwner": "consumer",
+      "example": "Report workspace permissions"
+    }
+  },
+  "slotContracts": {
+    "caption": {
+      "owner": "consumer",
+      "content": "Visible matrix description.",
+      "example": "example.html"
+    },
+    "role": {
+      "owner": "consumer",
+      "content": "Scoped column labels identify roles.",
+      "example": "example.html"
+    },
+    "capability": {
+      "owner": "consumer",
+      "content": "Scoped row labels identify capabilities.",
+      "example": "example.html"
+    },
+    "cell": {
+      "owner": "consumer",
+      "content": "Readable state with optional native checkbox for a proposed change.",
+      "example": "example.html"
+    }
+  }
+}
