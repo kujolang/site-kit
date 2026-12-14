@@ -33,7 +33,7 @@
     "recipes/documentation-reference.html": "8c49b02a1be52578a3bd32007e80d689998c18c6bb68cde561048bb130602fc6",
     "recipes/token-reference.html": "f15b1bd0992b2f264dae7f6bf2caaf959483c81b9a55a2631aa5eb1f70bc482a",
     "recipes/README.md": "e613c0d10d1bfbee2755cb0f588184558aadc40fc31059cedf4a0987966fa1aa",
-    "component-manifest.json": "124777d2b611059f3ff63dddd4d8f6544fb2be7436ffe33f78fa6e51ed5208e0",
+    "component-manifest.json": "f615869b39c7529b0daaa1caa955db435589e5c7c445be4f4dfa0c3be4408d4c",
     "modules/activity-feed.js": "d57b307f47fd8b6efa19f13bc7d4b2403b0d6b8c3b88a743384be36c469bc763",
     "modules/address-form.js": "5e1097ed83827065d5a128040e563423f54bf880ac0cdf3184cf56f9c60d6ed2",
     "modules/appointment-scheduler.js": "2de1a2882911541a59e1b7e1e1b41746a67e3526edf6aca59723a50b1be17157",
@@ -74,7 +74,7 @@
     "modules/transfer-list.js": "70455dbe9d7598857c5f8eb1ca8691e1bb001121f2b30095ad60634369bd1324",
     "modules/tree-grid.js": "821a4da6008c5be543ed3bb1a317764caf474f7e737e6ccfb041d4b916c67501",
     "modules/variant-selector.js": "12a2fc088fcfc9bd46180be334d0f4eab2a1508c43a7617385d3691981f58fc2",
-    "modules/verification-gate.js": "6f5de7714e6a3b33448ecd9081528bfcffd3135f38f223721a431b1fefc09409",
+    "modules/verification-gate.js": "335f77cbf937a07647830a4c9d6014a68f740fe0229da65012d9e3a628a1cbd3",
     "modules/virtual-list.js": "a37bef5631f0dfa30f9ab8ea024b258e692c209ce198f87489a9c2547f440719",
     "modules/wizard.js": "116324531ad8057379dfd707b78c81fa6e255a757c22fd85d2296b11074a6869",
     "modules/workspace-tabs.js": "8c28d2bc4848192aced82351516b4fb7fd08dd494fa0dfc84554feb21496fe8b"

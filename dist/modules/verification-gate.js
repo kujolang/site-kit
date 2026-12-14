@@ -7,7 +7,7 @@
     ['skipped', 'Skipped'], ['blocked', 'Blocked'], ['unknown', 'Unknown'],
   ]);
 
-  function evaluate(root, required, allowSkipped) {
+  function evaluate(root, required, allowSkipped, hasManifest) {
     const checks = new Map();
     for (const node of root.querySelectorAll('[data-sk-check]')) {
       if (node.closest('[data-sk-verification]') !== root) continue;
@@ -28,7 +28,7 @@
       return current;
     });
     return ['failed', 'blocked', 'running', 'pending', 'unknown', 'skipped']
-      .find((state) => outcomes.includes(state)) || 'passed';
+      .find((state) => outcomes.includes(state)) || (hasManifest ? 'passed' : 'unknown');
   }
 
   (window.SiteKitModules ||= Object.create(null))['verification-gate'] = function initialize(root, options = {}) {
@@ -43,7 +43,7 @@
 
     function refresh() {
       let status;
-      try { status = validIds ? evaluate(root, required, options.allowSkipped) : 'unknown'; }
+      try { status = validIds ? evaluate(root, required, options.allowSkipped, list.length > 0) : 'unknown'; }
       catch (_) { status = 'unknown'; }
       if (target.textContent !== labels.get(status)) target.textContent = labels.get(status);
       if (root.dataset.gateOutcome !== status) root.dataset.gateOutcome = status;

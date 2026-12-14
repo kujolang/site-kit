@@ -26449,9 +26449,9 @@
         "components/verification-gate/verification-gate.schema.json": "2b301dbd6ea2972ec16892020c9cca195264075826fbc53295c71e55b89a004b",
         "components/verification-gate/verification-gate.html": "8552f6a933a5e2e381128845c4d2a8a76ec3c77f2d2184cff5ff17295cad1e4f",
         "components/verification-gate/verification-gate.css": "896bbdbdb1af5751e194007794f8fc792b91a3bbb1ee78acac2a2f64fb984af3",
-        "components/verification-gate/verification-gate.md": "7900a641fb7c2d88c02911c78b510337faa3fa4c0591a739e0e5db488642ead4",
+        "components/verification-gate/verification-gate.md": "4d6f52839d6904ebb4c954d20eee1ba7807116f975d47c80ddaf66b5ceb5d0cd",
         "components/verification-gate/examples.json": "8840958f546d218e49da0c38766ffa9d935c0978cdf6196b55aa0d7b0a4b8d40",
-        "components/verification-gate/verification-gate.js": "6f5de7714e6a3b33448ecd9081528bfcffd3135f38f223721a431b1fefc09409",
+        "components/verification-gate/verification-gate.js": "335f77cbf937a07647830a4c9d6014a68f740fe0229da65012d9e3a628a1cbd3",
         "components/verification-gate/example.html": "8552f6a933a5e2e381128845c4d2a8a76ec3c77f2d2184cff5ff17295cad1e4f"
       },
       "properties": {
