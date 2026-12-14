@@ -1,0 +1,10 @@
+[
+  {
+    "id": "context-menu-default",
+    "name": "Workspace actions",
+    "props": {
+      "label": "Document actions"
+    },
+    "htmlFile": "example.html"
+  }
+]

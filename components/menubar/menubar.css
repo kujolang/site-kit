@@ -1,0 +1,44 @@
+@layer components {
+  .sk-menubar__bar,
+  .sk-menubar__bar ul {
+    list-style: none;
+    margin: 0;
+    padding: var(--sk-space-2);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    color: var(--sk-text-primary);
+    background: var(--sk-surface-card);
+    overflow-wrap: anywhere;
+  }
+
+  .sk-menubar__bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sk-space-2);
+  }
+
+  .sk-menubar__bar summary,
+  .sk-menubar__bar a,
+  .sk-menubar__bar button {
+    min-block-size: var(--sk-size-control-lg);
+    padding: var(--sk-space-2);
+    color: inherit;
+  }
+
+  .sk-menubar__bar a { display: block; }
+  .sk-menubar [data-sk-menu-divider] { border-block-start: var(--sk-border-1) solid var(--sk-border-default); }
+
+  @media (min-width: 48rem) {
+    .sk-menubar[data-sk-menu-ready] .sk-menubar__bar > li > details > ul {
+      position: absolute;
+      z-index: var(--sk-z-dropdown);
+      max-inline-size: min(100vi - var(--sk-space-4), 24rem);
+      max-block-size: min(70vb, 28rem);
+      overflow: auto;
+    }
+  }
+
+  .sk-menubar :is(summary, a, button):focus-visible {
+    outline: var(--sk-focus-width) solid var(--sk-focus-ring);
+    outline-offset: calc(-1 * var(--sk-focus-width));
+  }
+}

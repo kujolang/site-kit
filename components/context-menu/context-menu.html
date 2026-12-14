@@ -1,0 +1,21 @@
+<section class="sk-context-menu" data-sk-menu="context" aria-label="Document actions">
+  <a class="sk-button" data-variant="secondary" href="#context-document" data-sk-context-target>document.md</a>
+  <details data-sk-menu-branch>
+    <summary>Document actions</summary>
+    <ul class="sk-context-menu__list">
+      <li><a href="#context-document">Open document</a></li>
+      <li data-sk-menu-divider></li>
+      <li>
+        <details data-sk-menu-branch>
+          <summary>Export</summary>
+          <ul>
+            <li><a href="#context-export">Markdown export</a></li>
+            <li><button type="button" disabled>PDF export</button></li>
+          </ul>
+        </details>
+      </li>
+    </ul>
+  </details>
+  <h2 id="context-document">Document preview</h2>
+  <p id="context-export">The Markdown export contains the current document.</p>
+</section>

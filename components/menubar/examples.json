@@ -1,0 +1,10 @@
+[
+  {
+    "id": "menubar-default",
+    "name": "Workspace actions",
+    "props": {
+      "label": "Workspace commands"
+    },
+    "htmlFile": "example.html"
+  }
+]

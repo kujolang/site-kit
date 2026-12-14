@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Context Menu",
+  "category": "Overlays",
+  "classification": "progressively-enhanced",
+  "description": "Contextual actions for a focused document or record, with native disclosures and opt-in pointer and keyboard placement.",
+  "props": {
+    "label": "string"
+  },
+  "requiredFields": [
+    "label"
+  ],
+  "variants": [],
+  "slots": [
+    "trigger",
+    "actions"
+  ],
+  "tokenDependencies": [
+    "surface.card",
+    "text.primary",
+    "space.2",
+    "space.4",
+    "border.1",
+    "border.default",
+    "size.controlLg",
+    "focus.width",
+    "focus.ring"
+  ],
+  "accessibility": {
+    "semantics": "Native disclosures, links and buttons remain usable without scripts. Opt-in JavaScript supplies menu roles.",
+    "keyboard": "Context Menu and Shift+F10 open at the context trigger. Arrow keys traverse actions and nested branches. Escape closes and returns focus.",
+    "focus": "Use a visible focus indicator and preserve a single accessible name for each command.",
+    "notes": [
+      "Label the region and every submenu trigger. Disabled items must expose native disabled or an appropriate aria-disabled attribute."
+    ]
+  },
+  "responsive": {
+    "strategy": "The optional surface stays within the viewport. Native disclosure fallback stays in the page flow.",
+    "breakpoints": [
+      "md"
+    ]
+  },
+  "examples": [
+    {
+      "id": "context-menu-default",
+      "name": "Workspace actions",
+      "props": {
+        "label": "Document actions"
+      },
+      "htmlFile": "example.html"
+    }
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": "[data-sk-menu=\"context\"]",
+        "html": "Set the component and available menu landmarks’ aria-label values"
+      },
+      "stateOwner": "consumer",
+      "example": "Document actions"
+    }
+  },
+  "variantContracts": {},
+  "slotContracts": {
+    "trigger": {
+      "owner": "consumer",
+      "content": "Native summary in a details branch, plus the focusable record trigger for Context Menu.",
+      "example": "example.html"
+    },
+    "actions": {
+      "owner": "consumer",
+      "content": "List items with links, buttons, separators or nested details branches.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Offer actions specific to a document or record while keeping a visible fallback control.",
+    "avoid": "Use Toolbar for persistent top-level commands or Dropdown Menu for a simple standalone menu."
+  }
+}
