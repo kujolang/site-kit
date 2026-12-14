@@ -1,0 +1,167 @@
+{
+  "source": "d732ab4e2d2ff011108af4af1ff1022a44fda548",
+  "tool": "lens",
+  "version": "1.1.1",
+  "browser": "chromium",
+  "playwright": "1.62.1",
+  "node": "v24.22.3",
+  "endpoint": "/examples/reference-compositions/documentation-workspace.html",
+  "viewports": [
+    "1440x900",
+    "768x1024",
+    "390x844"
+  ],
+  "accessibility": [
+    {
+      "engine_available": true,
+      "inapplicable_count": 35,
+      "incomplete_count": 0,
+      "passes_count": 28,
+      "viewport": "1440x900",
+      "violations": []
+    },
+    {
+      "engine_available": true,
+      "inapplicable_count": 34,
+      "incomplete_count": 1,
+      "passes_count": 29,
+      "viewport": "768x1024",
+      "violations": []
+    },
+    {
+      "engine_available": true,
+      "inapplicable_count": 34,
+      "incomplete_count": 1,
+      "passes_count": 29,
+      "viewport": "390x844",
+      "violations": []
+    }
+  ],
+  "checks": [
+    {
+      "duration_ms": 0,
+      "finding_count": 0,
+      "findings": [],
+      "id": "page_load",
+      "name": "Page Load",
+      "severity": "info",
+      "status": "pass"
+    },
+    {
+      "duration_ms": 0,
+      "finding_count": 0,
+      "findings": [],
+      "id": "evidence_limits",
+      "name": "Evidence Limits",
+      "severity": "info",
+      "status": "pass"
+    },
+    {
+      "duration_ms": 0,
+      "finding_count": 0,
+      "findings": [],
+      "id": "console_errors",
+      "name": "Console Errors",
+      "severity": "info",
+      "status": "pass"
+    },
+    {
+      "duration_ms": 0,
+      "finding_count": 0,
+      "findings": [],
+      "id": "network_failures",
+      "name": "Network Failures",
+      "severity": "info",
+      "status": "pass"
+    },
+    {
+      "duration_ms": 0,
+      "finding_count": 0,
+      "findings": [],
+      "id": "blank_page",
+      "name": "Blank Page",
+      "severity": "info",
+      "status": "pass"
+    },
+    {
+      "duration_ms": 0,
+      "finding_count": 0,
+      "findings": [],
+      "id": "horizontal_overflow",
+      "name": "Horizontal Overflow",
+      "severity": "info",
+      "status": "pass"
+    },
+    {
+      "duration_ms": 0,
+      "finding_count": 0,
+      "findings": [],
+      "id": "screenshots",
+      "name": "Screenshots",
+      "severity": "info",
+      "status": "pass"
+    },
+    {
+      "duration_ms": 0,
+      "finding_count": 0,
+      "findings": [],
+      "id": "link_check",
+      "name": "Link Check",
+      "severity": "info",
+      "status": "pass"
+    },
+    {
+      "duration_ms": 0,
+      "engine_available": true,
+      "engine_version": "4.12.1",
+      "finding_count": 0,
+      "findings": [],
+      "id": "accessibility",
+      "name": "Accessibility",
+      "scans": [
+        {
+          "engine_available": true,
+          "inapplicable_count": 35,
+          "incomplete_count": 0,
+          "passes_count": 28,
+          "url": "http://127.0.0.1:4173/examples/reference-compositions/documentation-workspace.html",
+          "viewport": "1440x900",
+          "violations": []
+        },
+        {
+          "engine_available": true,
+          "inapplicable_count": 34,
+          "incomplete_count": 1,
+          "passes_count": 29,
+          "url": "http://127.0.0.1:4173/examples/reference-compositions/documentation-workspace.html",
+          "viewport": "768x1024",
+          "violations": []
+        },
+        {
+          "engine_available": true,
+          "inapplicable_count": 34,
+          "incomplete_count": 1,
+          "passes_count": 29,
+          "url": "http://127.0.0.1:4173/examples/reference-compositions/documentation-workspace.html",
+          "viewport": "390x844",
+          "violations": []
+        }
+      ],
+      "severity": "info",
+      "status": "pass"
+    }
+  ],
+  "summary": {
+    "artifacts_written": 11,
+    "checks_run": 9,
+    "checks_skipped": 0,
+    "critical_count": 0,
+    "error_count": 0,
+    "info_count": 0,
+    "total_findings": 0,
+    "warning_count": 0
+  },
+  "durationMilliseconds": 9356,
+  "exitCode": 0,
+  "status": "PASS"
+}
