@@ -4,19 +4,19 @@
     <li data-wizard-step="equipment">Equipment</li>
     <li data-wizard-step="review">Review</li>
   </ol>
-  <fieldset data-wizard-stage="contact">
-    <legend tabindex="-1">Contact</legend>
+  <fieldset tabindex="-1" data-wizard-stage="contact">
+    <legend>Contact</legend>
     <label for="wizard-request">Request name</label>
     <input id="wizard-request" name="request" required maxlength="80">
     <label><input type="checkbox" name="needs-equipment" value="yes"> Include equipment</label>
   </fieldset>
-  <fieldset data-wizard-stage="equipment" data-wizard-when="needs-equipment">
-    <legend tabindex="-1">Equipment</legend>
+  <fieldset tabindex="-1" data-wizard-stage="equipment" data-wizard-when="needs-equipment">
+    <legend>Equipment</legend>
     <label for="wizard-equipment">Equipment notes</label>
     <textarea id="wizard-equipment" name="equipment" maxlength="300"></textarea>
   </fieldset>
-  <fieldset data-wizard-stage="review">
-    <legend tabindex="-1">Review</legend>
+  <fieldset tabindex="-1" data-wizard-stage="review">
+    <legend>Review</legend>
     <div data-wizard-summary hidden>
       <dl><dt>Request</dt><dd data-wizard-review="request"></dd><dt>Equipment notes</dt><dd data-wizard-review="equipment"></dd></dl>
     </div>

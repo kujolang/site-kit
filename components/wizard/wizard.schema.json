@@ -6,8 +6,8 @@
   "classification": "advanced-optional-module",
   "accessibility": {
     "semantics": "Use a single native form, direct stages as fieldsets and a named progress list.",
-    "keyboard": "Interactive fields follow native order, and Back/Next moves focus to the subsequent legend. Native validation identifies the first invalid included field.",
-    "focus": "Legend focus indicates the active step and the previous stage remains reachable using Back.",
+    "keyboard": "Interactive fields follow native order, and Back/Next moves focus to the subsequent named fieldset. Native validation identifies the first invalid included field.",
+    "focus": "Fieldset focus indicates the active step and the previous stage remains reachable using Back.",
     "notes": [
       "The progress list carries aria-current=step.",
       "Use a status element for concise, non-sensitive messages."
@@ -87,7 +87,7 @@
     },
     "stages": {
       "owner": "consumer",
-      "content": "Direct fieldsets with keyed stages and focusable legends. Later stages may be conditional.",
+      "content": "Direct fieldsets with keyed stages, visible legends and programmatic focus. Later stages may be conditional.",
       "example": "example.html"
     },
     "review": {

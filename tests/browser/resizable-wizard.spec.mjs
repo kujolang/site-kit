@@ -111,7 +111,7 @@ test('Wizard validates stages, recomputes branches and reviews plain text', asyn
   await request.fill('Survey <example>');
   await page.getByRole('checkbox', { name: 'Include equipment' }).check();
   await page.getByRole('button', { name: 'Next' }).click();
-  await expect(page.locator('legend:visible')).toBeFocused();
+  await expect(page.locator('fieldset:visible')).toBeFocused();
   await expect(page.locator('[aria-current="step"]')).toHaveText('Equipment');
   await page.getByRole('textbox', { name: 'Equipment notes' }).fill('Tripod');
   await page.getByRole('button', { name: 'Next' }).click();

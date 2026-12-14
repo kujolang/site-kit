@@ -20,7 +20,7 @@
 
   .sk-wizard input[type="checkbox"] { inline-size: auto; }
 
-  .sk-wizard legend:focus-visible {
+  .sk-wizard > fieldset:focus-visible {
     outline: var(--sk-focus-width) solid var(--sk-focus-ring);
     outline-offset: var(--sk-focus-offset);
   }

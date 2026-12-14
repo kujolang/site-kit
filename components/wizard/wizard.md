@@ -4,7 +4,7 @@ Use Wizard for a form with several related stages and a final review. Use a sing
 
 ## Use
 
-Start with the [copyable example](example.html) and load `dist/sitekit.css`. Author a single `form` and name it. Stages are direct `fieldset` children with unique `data-wizard-stage` keys and direct, visible `legend tabindex="-1"` elements for focus. A direct `data-wizard-progress` list has one keyed `data-wizard-step` in the same order. Include a controls wrapper with Back, Next and a real submit button, plus a direct concise live-status element. Back and Next start hidden so the native form can be filled and submitted in document order.
+Start with the [copyable example](example.html) and load `dist/sitekit.css`. Author a single `form` and name it. Stages are direct `fieldset` children with unique `data-wizard-stage` keys and a direct, visible `legend` and `tabindex="-1"` on each fieldset for focus. A direct `data-wizard-progress` list has one keyed `data-wizard-step` in the same order. Include a controls wrapper with Back, Next and a real submit button, plus a direct concise live-status element. Back and Next start hidden so the native form can be filled and submitted in document order.
 
 Before enhancement, every fieldset is visible. Configure the form action and server-side rules for this fallback. The example shows local markup; configure its submission destination before using it with real information. The library does not navigate or send data by itself.
 
@@ -22,7 +22,7 @@ Before enhancement, every fieldset is visible. Configure the form action and ser
 
 ## Navigation, conditions and review
 
-Tab follows the current native form controls. Next checks the active fieldset using native validation and moves focus to the next stage legend if it passes. Back retains entered values. The progress list announces its current step via `aria-current="step"`. It carries no clickable navigation. A bubbling `sitekit:wizardchange` event reports `{ stage, index, total }` with a zero-based index.
+Tab follows the current native form controls. Next checks the active fieldset using native validation and moves focus to the next named stage if it passes. Back retains entered values. The progress list announces its current step via `aria-current="step"`. It carries no clickable navigation. A bubbling `sitekit:wizardchange` event reports `{ stage, index, total }` with a zero-based index.
 
 Keep the first stage unconditional. Add `data-wizard-when="field-name"` to later stages to require a nonempty successful value from a preceding control such as a checkbox. The optional synchronous `include(stageKey, formData)` callback can exclude other stages by returning false. Prefer decisions based on earlier steps and ordinary form data. Excluded fieldsets are disabled and removed from submission and progress. Their values remain in the form if the branch becomes applicable again. Update a controlling field through normal input or dispatch a `change` event after a programmatic change.
 

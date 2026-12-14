@@ -76,7 +76,7 @@
           field.textContent = values.length ? values.join(', ') : 'Not provided';
         }
       }
-      if (focus) current.querySelector(':scope > legend[tabindex]')?.focus();
+      if (focus) current.focus();
       if (notify) {
         form.dispatchEvent(new CustomEvent('sitekit:wizardchange', {
           bubbles: true, detail: { stage: current.dataset.wizardStage, index, total: available.length },
