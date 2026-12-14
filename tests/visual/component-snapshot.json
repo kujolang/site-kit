@@ -1,7 +1,7 @@
 {
   "sitekitVersion": "1.2.0",
   "generatedAt": "2026-08-08",
-  "componentCount": 86,
+  "componentCount": 100,
   "components": [
     {
       "slug": "accordion",
@@ -25,10 +25,40 @@
       "examples": 5
     },
     {
+      "slug": "app-shell",
+      "name": "Application Shell",
+      "variants": [
+        "flow",
+        "viewport"
+      ],
+      "examples": 2
+    },
+    {
+      "slug": "aspect-ratio",
+      "name": "Aspect Ratio",
+      "variants": [
+        "wide",
+        "square",
+        "portrait",
+        "custom"
+      ],
+      "examples": 2
+    },
+    {
       "slug": "avatar",
       "name": "Avatar",
       "variants": [
         "initials",
+        "compact"
+      ],
+      "examples": 2
+    },
+    {
+      "slug": "avatar-group",
+      "name": "Avatar Group",
+      "variants": [
+        "overlap",
+        "stacked",
         "compact"
       ],
       "examples": 2
@@ -57,6 +87,15 @@
       "examples": 1
     },
     {
+      "slug": "bottom-navigation",
+      "name": "Bottom Navigation",
+      "variants": [
+        "inline",
+        "sticky"
+      ],
+      "examples": 2
+    },
+    {
       "slug": "breadcrumbs",
       "name": "Breadcrumbs",
       "variants": [
@@ -75,6 +114,16 @@
         "danger"
       ],
       "examples": 4
+    },
+    {
+      "slug": "button-group",
+      "name": "Button Group",
+      "variants": [
+        "horizontal",
+        "vertical",
+        "split"
+      ],
+      "examples": 2
     },
     {
       "slug": "card",
@@ -123,6 +172,15 @@
         "numbered"
       ],
       "examples": 1
+    },
+    {
+      "slug": "collapsible",
+      "name": "Collapsible",
+      "variants": [
+        "default",
+        "quiet"
+      ],
+      "examples": 2
     },
     {
       "slug": "color-picker",
@@ -368,6 +426,15 @@
       "examples": 1
     },
     {
+      "slug": "kbd",
+      "name": "Keyboard Shortcut",
+      "variants": [
+        "chord",
+        "sequence"
+      ],
+      "examples": 3
+    },
+    {
       "slug": "label",
       "name": "Label",
       "variants": [
@@ -391,6 +458,14 @@
       "variants": [
         "unordered",
         "compact"
+      ],
+      "examples": 1
+    },
+    {
+      "slug": "mega-menu",
+      "name": "Mega Menu",
+      "variants": [
+        "default"
       ],
       "examples": 1
     },
@@ -439,6 +514,15 @@
         "boxed",
         "modal",
         "split"
+      ],
+      "examples": 2
+    },
+    {
+      "slug": "page-header",
+      "name": "Page Header",
+      "variants": [
+        "default",
+        "compact"
       ],
       "examples": 2
     },
@@ -605,6 +689,16 @@
       "examples": 1
     },
     {
+      "slug": "scroll-area",
+      "name": "Scroll Area",
+      "variants": [
+        "vertical",
+        "horizontal",
+        "both"
+      ],
+      "examples": 2
+    },
+    {
       "slug": "search-input",
       "name": "Search Input",
       "variants": [
@@ -639,6 +733,15 @@
         "compact"
       ],
       "examples": 1
+    },
+    {
+      "slug": "sidebar",
+      "name": "Application Sidebar",
+      "variants": [
+        "expanded",
+        "rail"
+      ],
+      "examples": 2
     },
     {
       "slug": "skeleton",
@@ -696,6 +799,15 @@
       "examples": 1
     },
     {
+      "slug": "status-bar",
+      "name": "Status Bar",
+      "variants": [
+        "default",
+        "compact"
+      ],
+      "examples": 2
+    },
+    {
       "slug": "stepper",
       "name": "Stepper",
       "variants": [
@@ -712,6 +824,15 @@
         "compact"
       ],
       "examples": 1
+    },
+    {
+      "slug": "table-of-contents",
+      "name": "Table of Contents",
+      "variants": [
+        "inline",
+        "sticky"
+      ],
+      "examples": 2
     },
     {
       "slug": "tabs",
@@ -778,6 +899,15 @@
         "compact"
       ],
       "examples": 1
+    },
+    {
+      "slug": "toolbar",
+      "name": "Toolbar",
+      "variants": [
+        "horizontal",
+        "vertical"
+      ],
+      "examples": 2
     },
     {
       "slug": "tooltip",

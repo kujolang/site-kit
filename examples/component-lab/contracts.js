@@ -28,6 +28,32 @@ window.SiteKitCatalog = [
     "sample": "<aside class=\"sk-alert\" role=\"status\" data-variant=\"warning\"><strong>Deploy attention</strong><p>Two checks need review before this build can ship.</p></aside>\n"
   },
   {
+    "slug": "app-shell",
+    "name": "Application Shell",
+    "category": "Navigation",
+    "description": "A responsive frame for application navigation, a primary workspace, and supporting context.",
+    "variants": [
+      "flow",
+      "viewport"
+    ],
+    "keyboard": "Tab follows source order. An optional first skip link focuses primary content. In viewport mode, make each scroll region keyboard reachable.",
+    "sample": "<div class=\"sk-app-shell\" data-variant=\"flow\">\n  <a class=\"sk-skip-link\" href=\"#workspace-content\">Skip to workspace content</a>\n  <header class=\"sk-app-shell__header sk-header\">\n    <div class=\"sk-header__inner\">\n      <a href=\"#workspace-content\">Fieldwork</a>\n      <nav aria-label=\"Application\"><a href=\"#workspace-status\">System status</a></nav>\n    </div>\n  </header>\n  <div class=\"sk-app-shell__workspace\">\n    <nav class=\"sk-app-shell__primary sk-navigation\" aria-label=\"Reports\">\n      <a href=\"#workspace-content\" aria-current=\"page\">Overview</a>\n      <a href=\"#workspace-context\">Reporting period</a>\n    </nav>\n    <section class=\"sk-app-shell__content\" id=\"workspace-content\" tabindex=\"-1\" aria-labelledby=\"workspace-title\">\n      <h3 id=\"workspace-title\">Reports overview</h3>\n      <p>The June field report is ready for review. It contains 14 site visits.</p>\n    </section>\n    <section class=\"sk-app-shell__context\" id=\"workspace-context\" aria-labelledby=\"workspace-context-title\">\n      <h3 id=\"workspace-context-title\">Reporting period</h3>\n      <p>June 1 to June 30</p>\n    </section>\n  </div>\n  <footer class=\"sk-app-shell__footer\">\n    <span>Reporting workspace</span>\n    <div class=\"sk-app-shell__status\" id=\"workspace-status\"><span role=\"status\">Reports up to date</span></div>\n  </footer>\n</div>\n"
+  },
+  {
+    "slug": "aspect-ratio",
+    "name": "Aspect Ratio",
+    "category": "Foundations",
+    "description": "A responsive frame that reserves a predictable aspect ratio for media.",
+    "variants": [
+      "wide",
+      "square",
+      "portrait",
+      "custom"
+    ],
+    "keyboard": "Tab reaches native media controls and interactive embeds in document order.",
+    "sample": "<figure>\n  <div class=\"sk-aspect-ratio\" data-ratio=\"wide\">\n    <img width=\"480\" height=\"270\" alt=\"Three trail junctions connected in a loop\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 270'%3E%3Crect width='480' height='270' fill='%23eee'/%3E%3Cpath d='M80 200L240 55L400 200Z' fill='none' stroke='%23222' stroke-width='8'/%3E%3Ccircle cx='80' cy='200' r='12'/%3E%3Ccircle cx='240' cy='55' r='12'/%3E%3Ccircle cx='400' cy='200' r='12'/%3E%3C/svg%3E\">\n  </div>\n  <figcaption>Ridge Loop trail junctions</figcaption>\n</figure>\n"
+  },
+  {
     "slug": "avatar",
     "name": "Avatar",
     "category": "Data Display",
@@ -38,6 +64,19 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<span class=\"sk-avatar\" ><img alt=\"Alex Morgan\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='white'/%3E%3Cpath d='M16 48V18h32v30H16Z' fill='none' stroke='black' stroke-width='4'/%3E%3Ccircle cx='32' cy='29' r='8' fill='black'/%3E%3Cpath d='M19 48c4-9 10-13 13-13s9 4 13 13' fill='black'/%3E%3C/svg%3E\"></span>\n"
+  },
+  {
+    "slug": "avatar-group",
+    "name": "Avatar Group",
+    "category": "Data Display",
+    "description": "An ordered collection of named avatars with an optional overflow count and member details.",
+    "variants": [
+      "overlap",
+      "stacked",
+      "compact"
+    ],
+    "keyboard": "Static avatars are not focusable. Optional native details and member links use ordinary keyboard order.",
+    "sample": "<div class=\"sk-avatar-group\" data-layout=\"overlap\">\n  <ul class=\"sk-avatar-group__members\" role=\"list\" aria-label=\"Project reviewers\">\n    <li><span class=\"sk-avatar\"><span aria-hidden=\"true\">AM</span><span class=\"sk-sr-only\">Avery Morgan</span></span></li>\n    <li><span class=\"sk-avatar\"><span aria-hidden=\"true\">JP</span><span class=\"sk-sr-only\">Jordan Patel</span></span></li>\n    <li><span class=\"sk-avatar\"><span aria-hidden=\"true\">RN</span><span class=\"sk-sr-only\">Rei Nakamura</span></span></li>\n  </ul>\n  <details class=\"sk-avatar-group__overflow\">\n    <summary>+2 <span class=\"sk-sr-only\">more reviewers</span></summary>\n    <ul><li>Mika Solberg</li><li>Taylor Chen</li></ul>\n  </details>\n</div>\n"
   },
   {
     "slug": "badge",
@@ -69,6 +108,18 @@ window.SiteKitCatalog = [
     "sample": "<div class=\"sk-component-container\"><section class=\"sk-bento-grid\" aria-labelledby=\"bento-grid-title\">\n  <div class=\"sk-bento-grid__intro\">\n    <span class=\"sk-badge\" data-variant=\"outline\">Services</span>\n    <div class=\"sk-bento-grid__content\">\n      <h2 id=\"bento-grid-title\">Build systems that stay sharp.</h2>\n      <p>A true bento composition with uneven spans, square panels, and mono titles.</p>\n    </div>\n  </div>\n  <article class=\"sk-bento-grid__item\" data-span=\"wide\">\n    <p class=\"sk-bento-grid__kicker\">01</p>\n    <h3>Custom Apps</h3>\n    <p>Production interfaces, dashboards, and customer workflows with clean component boundaries.</p>\n  </article>\n  <article class=\"sk-bento-grid__item\" data-span=\"tall\">\n    <p class=\"sk-bento-grid__kicker\">02</p>\n    <h3>Security Audits</h3>\n    <p>Focused reviews with remediation paths, checklists, and durable proof.</p>\n  </article>\n  <article class=\"sk-bento-grid__item\">\n    <p class=\"sk-bento-grid__kicker\">03</p>\n    <h3>Plugins</h3>\n    <p>Purpose-built extensions.</p>\n  </article>\n  <article class=\"sk-bento-grid__item\">\n    <p class=\"sk-bento-grid__kicker\">04</p>\n    <h3>Design Systems</h3>\n    <p>Reusable component contracts.</p>\n  </article>\n</section></div>\n"
   },
   {
+    "slug": "bottom-navigation",
+    "name": "Bottom Navigation",
+    "category": "Navigation",
+    "description": "A mobile-first row of clearly labeled destinations with safe-area spacing.",
+    "variants": [
+      "inline",
+      "sticky"
+    ],
+    "keyboard": "Tab and Shift+Tab visit native links. Enter follows the focused destination.",
+    "sample": "<nav class=\"sk-bottom-navigation\" data-placement=\"inline\" aria-label=\"Workspace destinations\">\n  <ul class=\"sk-bottom-navigation__links\" role=\"list\">\n    <li><a class=\"sk-bottom-navigation__link\" href=\"#destination-overview\" aria-current=\"page\"><svg class=\"sk-glyph\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1\" /><path d=\"M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1\" /><path d=\"M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1\" /><path d=\"M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1\" /></svg>Overview</a></li>\n    <li><a class=\"sk-bottom-navigation__link\" href=\"#destination-inbox\">Inbox <span class=\"sk-badge\" data-variant=\"neutral\">3 <span class=\"sk-sr-only\">unread</span></span></a></li>\n  </ul>\n</nav>\n<h2 id=\"destination-overview\">Workspace overview</h2>\n<h2 id=\"destination-inbox\">Workspace inbox</h2>\n"
+  },
+  {
     "slug": "breadcrumbs",
     "name": "Breadcrumbs",
     "category": "Navigation",
@@ -93,6 +144,19 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<button class=\"sk-button\" type=\"button\" data-variant=\"primary\">Button</button>\n"
+  },
+  {
+    "slug": "button-group",
+    "name": "Button Group",
+    "category": "Actions",
+    "description": "Visually attached actions with native focus order and independent button variants.",
+    "variants": [
+      "horizontal",
+      "vertical",
+      "split"
+    ],
+    "keyboard": "Tab follows the order of enabled native actions. Enter or Space activates buttons and opens the native summary. Tab reaches the disclosure links when expanded.",
+    "sample": "<form class=\"sk-stack\">\n  <div class=\"sk-text-input\"><label for=\"group-request-name\">Request name</label><input id=\"group-request-name\" name=\"request\" value=\"Draft\"></div>\n  <div class=\"sk-button-group\" data-orientation=\"horizontal\" role=\"group\" aria-label=\"Request actions\">\n    <button class=\"sk-button\" type=\"reset\" data-variant=\"primary\">Reset changes</button>\n    <a class=\"sk-button\" data-variant=\"secondary\" href=\"#button-group-details\">View details</a>\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" disabled>Publish</button>\n  </div>\n</form>\n<p id=\"button-group-details\">This example changes the draft locally.</p>\n"
   },
   {
     "slug": "card",
@@ -156,6 +220,18 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<figure class=\"sk-code-block\"><figcaption><span>HTML example</span><button type=\"button\" data-copy-code>Copy</button></figcaption><pre><code>&lt;button class=\"sk-button\" type=\"button\"&gt;Save&lt;/button&gt;</code></pre></figure>\n"
+  },
+  {
+    "slug": "collapsible",
+    "name": "Collapsible",
+    "category": "Feedback",
+    "description": "A native disclosure for showing and hiding one independent section of content.",
+    "variants": [
+      "default",
+      "quiet"
+    ],
+    "keyboard": "Interactive summary: use Enter or Space to toggle, then Tab to reach links or controls in the open content.",
+    "sample": "<details class=\"sk-collapsible\">\n  <summary>Delivery instructions</summary>\n  <div class=\"sk-collapsible__content\">\n    <p>Leave parcels at the front desk between 9 a.m. and 5 p.m.</p>\n  </div>\n</details>\n<details class=\"sk-collapsible\" open>\n  <summary>Pickup instructions</summary>\n  <div class=\"sk-collapsible__content\">\n    <p>Bring your confirmation to the front desk.</p>\n  </div>\n</details>\n"
   },
   {
     "slug": "color-picker",
@@ -476,6 +552,18 @@ window.SiteKitCatalog = [
     "sample": "<figure class=\"sk-image\"><div role=\"img\" aria-label=\"SiteKit placeholder image\">Image</div><figcaption>Tokenized image frame</figcaption></figure>\n"
   },
   {
+    "slug": "kbd",
+    "name": "Keyboard Shortcut",
+    "category": "Foundations",
+    "description": "Native keycaps for documentation and inline keyboard instructions.",
+    "variants": [
+      "chord",
+      "sequence"
+    ],
+    "keyboard": "The keycaps have no focus stop. Shortcuts are implemented by the documented application.",
+    "sample": "<p>To leave the preview, press <kbd class=\"sk-kbd\">Escape</kbd>.</p>\n"
+  },
+  {
     "slug": "label",
     "name": "Label",
     "category": "Forms",
@@ -510,6 +598,17 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<ul class=\"sk-list\"><li>Semantic markup</li><li>Tokenized spacing</li><li>Readable hierarchy</li></ul>\n"
+  },
+  {
+    "slug": "mega-menu",
+    "name": "Mega Menu",
+    "category": "Navigation",
+    "description": "Responsive site navigation with disclosure panels that organize related links, descriptions and featured content.",
+    "variants": [
+      "default"
+    ],
+    "keyboard": "Interactive summaries use Enter and Space to open and close panels; Tab reaches visible links in order.",
+    "sample": "<nav class=\"sk-mega-menu\" aria-label=\"Products\">\n  <ul class=\"sk-mega-menu__list\">\n    <li><a class=\"sk-mega-menu__direct\" href=\"#catalog\">Catalog</a></li>\n    <li>\n      <details class=\"sk-mega-menu__item\" open>\n        <summary>Products and services</summary>\n        <div class=\"sk-mega-menu__panel\">\n          <section aria-labelledby=\"mega-shop-heading\">\n            <h3 id=\"mega-shop-heading\">Shop</h3>\n            <ul class=\"sk-mega-menu__links\">\n              <li><a href=\"#field-notebooks\" aria-describedby=\"field-notebooks-summary\">Field notebooks</a><p id=\"field-notebooks-summary\">Weather-resistant books for site work.</p></li>\n              <li><a href=\"#equipment\" aria-describedby=\"equipment-summary\">Equipment cases</a><p id=\"equipment-summary\">Transport instruments and tools safely.</p></li>\n            </ul>\n          </section>\n          <section aria-labelledby=\"mega-services-heading\">\n            <h3 id=\"mega-services-heading\">Services</h3>\n            <ul class=\"sk-mega-menu__links\">\n              <li><a href=\"#repair\" aria-describedby=\"repair-summary\">Repair and maintenance</a><p id=\"repair-summary\">Restore and calibrate your equipment.</p></li>\n            </ul>\n          </section>\n          <aside class=\"sk-mega-menu__feature\" aria-labelledby=\"mega-feature-heading\">\n            <h3 id=\"mega-feature-heading\">Open workshop</h3>\n            <p>Bring a project and try the workspace.</p>\n            <a class=\"sk-button\" data-variant=\"secondary\" href=\"#workshop\">Explore the workshop</a>\n          </aside>\n        </div>\n      </details>\n    </li>\n  </ul>\n</nav>\n<section aria-label=\"Catalog destinations\">\n  <h3 id=\"catalog\">Catalog</h3>\n  <ul>\n    <li id=\"field-notebooks\">Field notebooks</li>\n    <li id=\"equipment\">Equipment cases</li>\n    <li id=\"repair\">Repair and maintenance</li>\n    <li id=\"workshop\">Open workshop</li>\n  </ul>\n</section>\n"
   },
   {
     "slug": "metadata-panel",
@@ -573,6 +672,18 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<div class=\"sk-component-container\"><section class=\"sk-newsletter-signup\" aria-labelledby=\"newsletter-title\">\n  <div class=\"sk-newsletter-signup__copy\">\n    <span class=\"sk-badge\" data-variant=\"outline\">Newsletter</span>\n    <h2 id=\"newsletter-title\">Stay in the loop.</h2>\n    <p>Get concise build notes, release prompts, and design-system updates.</p>\n  </div>\n  <form class=\"sk-newsletter-signup__form\">\n    <label for=\"newsletter-email\">Email address</label>\n    <div>\n      <input id=\"newsletter-email\" name=\"email\" type=\"email\" autocomplete=\"email\" placeholder=\"you@example.com\">\n      <button class=\"sk-button\" type=\"submit\">Subscribe</button>\n    </div>\n    <p>One useful note at a time. No feed noise.</p>\n  </form>\n</section></div>\n"
+  },
+  {
+    "slug": "page-header",
+    "name": "Page Header",
+    "category": "Content",
+    "description": "A page-specific introduction with breadcrumbs, headings, metadata and local actions.",
+    "variants": [
+      "default",
+      "compact"
+    ],
+    "keyboard": "The reading order is breadcrumbs, title and context, then page actions. Links and buttons follow native Tab order.",
+    "sample": "<header class=\"sk-page-header\" data-density=\"default\">\n  <nav class=\"sk-breadcrumbs\" aria-label=\"Breadcrumbs\"><ol><li><a href=\"#billing-records\">Billing</a></li><li aria-current=\"page\">Invoices</li></ol></nav>\n  <div class=\"sk-page-header__row\">\n    <div class=\"sk-page-header__heading\">\n      <h2>Invoices</h2>\n      <p>Review billed services and download past invoices.</p>\n      <div class=\"sk-page-header__meta\"><span class=\"sk-badge\" data-variant=\"neutral\">Updated today</span></div>\n    </div>\n    <div class=\"sk-page-header__actions\"><a class=\"sk-button\" href=\"#billing-records\">Browse invoices</a></div>\n  </div>\n</header>\n<h3 id=\"billing-records\">Invoice records</h3>\n<p>November statement · Paid</p>\n"
   },
   {
     "slug": "pagination",
@@ -788,6 +899,19 @@ window.SiteKitCatalog = [
     "sample": "<section class=\"sk-roadmap\" aria-labelledby=\"roadmap-title\">\n  <h2 id=\"roadmap-title\">Product roadmap</h2>\n  <ol>\n    <li><time datetime=\"2026-07\">Jul 2026</time><h3>Component import</h3><p>Legacy marketing patterns become token-driven SiteKit components.</p></li>\n    <li><time datetime=\"2026-08\">Aug 2026</time><h3>Recipe refresh</h3><p>Recipes consume the expanded component set.</p></li>\n    <li><time datetime=\"2026-09\">Sep 2026</time><h3>Snapshot review</h3><p>Visual baselines cover the full catalog.</p></li>\n  </ol>\n</section>\n"
   },
   {
+    "slug": "scroll-area",
+    "name": "Scroll Area",
+    "category": "Foundations",
+    "description": "A keyboard-reachable native scrolling surface with optional sticky content.",
+    "variants": [
+      "vertical",
+      "horizontal",
+      "both"
+    ],
+    "keyboard": "Focus the named region with Tab. Arrow and Page keys follow the browser’s native scrolling behavior. Tab can leave the region.",
+    "sample": "<div class=\"sk-scroll-area\" data-axis=\"vertical\" role=\"region\" aria-label=\"Inspection notes\" tabindex=\"0\" style=\"--sitekit-scroll-area-limit: 10rem; --sitekit-scroll-area-sticky-size: 3rem\">\n  <h2 class=\"sk-scroll-area__sticky\">Inspection notes</h2>\n  <div class=\"sk-scroll-area__content\">\n    <ol>\n      <li>Inspect the north entrance.</li>\n      <li>Record the clearance at each doorway.</li>\n      <li>Confirm access to the east stairwell.</li>\n      <li>Check the posted evacuation route.</li>\n      <li>Verify the replacement door labels.</li>\n      <li>Review the sign inventory against the floor plan.</li>\n    </ol>\n  </div>\n</div>\n"
+  },
+  {
     "slug": "search-input",
     "name": "Search Input",
     "category": "Forms",
@@ -834,6 +958,18 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<div class=\"sk-separator\" role=\"separator\" aria-orientation=\"horizontal\"><span aria-hidden=\"true\">X</span></div>\n"
+  },
+  {
+    "slug": "sidebar",
+    "name": "Application Sidebar",
+    "category": "Navigation",
+    "description": "A workspace navigation sidebar with nested groups, current links, optional counters and a compact icon rail.",
+    "variants": [
+      "expanded",
+      "rail"
+    ],
+    "keyboard": "Interactive controls use normal Tab order. Space toggles the compact checkbox; Enter or Space toggle a native summary.",
+    "sample": "<nav class=\"sk-sidebar\" aria-label=\"Project\">\n  <header class=\"sk-sidebar__header\">\n    <label class=\"sk-sidebar__mode\"><input type=\"checkbox\"> Compact</label>\n  </header>\n  <div class=\"sk-sidebar__body\">\n    <h3 class=\"sk-sidebar__heading\">Workspace</h3>\n    <ul class=\"sk-sidebar__list\">\n      <li>\n        <a class=\"sk-sidebar__item\" href=\"#sidebar-overview\" aria-current=\"page\">\n          <svg class=\"sk-icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n            <path d=\"M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1\" />\n            <path d=\"M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1\" />\n            <path d=\"M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1\" />\n            <path d=\"M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1\" />\n          </svg>\n          <span class=\"sk-sidebar__label\">Overview</span>\n        </a>\n      </li>\n      <li>\n        <details open>\n          <summary>Projects</summary>\n          <ul class=\"sk-sidebar__list\">\n            <li>\n              <a class=\"sk-sidebar__item\" href=\"#sidebar-review\">\n                <svg class=\"sk-icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12l5 5l10 -10\" /></svg>\n                <span class=\"sk-sidebar__label\">Review queue</span>\n                <span class=\"sk-badge\" data-variant=\"neutral\">4</span>\n              </a>\n            </li>\n          </ul>\n        </details>\n      </li>\n    </ul>\n  </div>\n  <footer class=\"sk-sidebar__footer\"><a href=\"#sidebar-help\">Help</a></footer>\n</nav>\n<section aria-label=\"Workspace destinations\">\n  <h3 id=\"sidebar-overview\">Overview</h3>\n  <p>Work in progress across the design team.</p>\n  <h3 id=\"sidebar-review\">Review queue</h3>\n  <p>Four proposals await review.</p>\n  <h3 id=\"sidebar-help\">Help</h3>\n  <p>Contact your workspace administrator for access.</p>\n</section>\n"
   },
   {
     "slug": "skeleton",
@@ -909,6 +1045,18 @@ window.SiteKitCatalog = [
     "sample": "<section class=\"sk-stats-bar\" aria-label=\"Project stats\">\n  <dl>\n    <div><dt>Open Source Plugins</dt><dd>50+</dd></div>\n    <div><dt>Years Experience</dt><dd>20+</dd></div>\n    <div><dt>Lighthouse Scores</dt><dd>100%</dd></div>\n  </dl>\n</section>\n"
   },
   {
+    "slug": "status-bar",
+    "name": "Status Bar",
+    "category": "Feedback",
+    "description": "A persistent strip of application conditions, contextual metadata and related actions.",
+    "variants": [
+      "default",
+      "compact"
+    ],
+    "keyboard": "Static statuses create no focus stop. Links and buttons follow native keyboard order.",
+    "sample": "<div class=\"sk-status-bar\" data-density=\"default\" role=\"group\" aria-label=\"Workspace status\">\n  <ul class=\"sk-status-bar__items\" role=\"list\">\n    <li><strong>Connection:</strong> Online</li>\n    <li><strong>Environment:</strong> Preview</li>\n    <li><span role=\"status\">All changes saved</span></li>\n  </ul>\n  <div class=\"sk-status-bar__actions\"><a class=\"sk-button\" data-variant=\"secondary\" href=\"#status-details\">View status details</a></div>\n</div>\n<h2 id=\"status-details\">Status details</h2>\n<p>The preview is connected and has no pending updates.</p>\n"
+  },
+  {
     "slug": "stepper",
     "name": "Stepper",
     "category": "Forms",
@@ -931,6 +1079,18 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<div class=\"sk-table\"><table><caption>Release QA queue</caption><thead><tr><th scope=\"col\">Area</th><th scope=\"col\">Owner</th><th scope=\"col\">Status</th><th scope=\"col\">Due</th></tr></thead><tbody><tr><th scope=\"row\">Checkout flow</th><td>Design Systems</td><td>In review</td><td>Jul 12</td></tr><tr><th scope=\"row\">Account drawer</th><td>Frontend</td><td>Ready</td><td>Jul 14</td></tr><tr><th scope=\"row\">Email capture</th><td>Growth</td><td>Needs copy</td><td>Jul 15</td></tr></tbody></table></div>\n"
+  },
+  {
+    "slug": "table-of-contents",
+    "name": "Table of Contents",
+    "category": "Navigation",
+    "description": "Nested section links for navigation within a document.",
+    "variants": [
+      "inline",
+      "sticky"
+    ],
+    "keyboard": "Tab follows the list, Enter follows the target. Use native anchor behavior and add tabindex=\"-1\" to a target when consumer code moves focus there.",
+    "sample": "<nav class=\"sk-table-of-contents\" aria-label=\"On this page\" data-placement=\"inline\">\n  <h2>In this guide</h2>\n  <ol>\n    <li><a href=\"#setup-project\">Set up the project</a>\n      <ol><li><a href=\"#setup-assets\">Copy local assets</a></li></ol>\n    </li>\n    <li><a href=\"#setup-verify\">Verify the result</a></li>\n  </ol>\n</nav>\n<h2 id=\"setup-project\">Set up the project</h2>\n<p>Start from an existing HTML page.</p>\n<h3 id=\"setup-assets\">Copy local assets</h3>\n<p>Keep the font directory beside the stylesheet.</p>\n<h2 id=\"setup-verify\">Verify the result</h2>\n<p>Open the page and check each linked heading.</p>\n"
   },
   {
     "slug": "tabs",
@@ -1018,6 +1178,18 @@ window.SiteKitCatalog = [
     ],
     "keyboard": "Interactive descendants must be reachable by keyboard and expose visible focus.",
     "sample": "<label class=\"sk-toggle\"><input type=\"checkbox\" checked><span>Enable notifications</span></label>\n"
+  },
+  {
+    "slug": "toolbar",
+    "name": "Toolbar",
+    "category": "Actions",
+    "description": "Grouped workspace controls with progressive keyboard navigation, responsive wrapping and native secondary actions.",
+    "variants": [
+      "horizontal",
+      "vertical"
+    ],
+    "keyboard": "Tab enters and exits. Orientation-matched arrows, Home and End move focus. Native control activation is preserved.",
+    "sample": "<div class=\"sk-toolbar\" role=\"group\" aria-label=\"Report tools\" data-sk-toolbar>\n  <div class=\"sk-toolbar__group\" role=\"group\" aria-label=\"Report columns\">\n    <label><input type=\"checkbox\" data-sk-toolbar-item checked> Totals</label>\n    <label><input type=\"checkbox\" data-sk-toolbar-item> Notes</label>\n    <label><input type=\"checkbox\" data-sk-toolbar-item disabled> Archived</label>\n  </div>\n  <span class=\"sk-toolbar__separator\" aria-hidden=\"true\"></span>\n  <a class=\"sk-button\" data-variant=\"secondary\" href=\"#toolbar-report\" data-sk-toolbar-item aria-label=\"View report\">\n    <span class=\"sk-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M17 7l-10 10m0 -10h10v10\"/></svg></span>\n  </a>\n  <details class=\"sk-toolbar__overflow\">\n    <summary data-sk-toolbar-item>More actions</summary>\n    <ul class=\"sk-toolbar__overflow-list\">\n      <li><a href=\"#toolbar-notes\">Read report notes</a></li>\n    </ul>\n  </details>\n</div>\n<h2 id=\"toolbar-report\">Quarterly report</h2>\n<p id=\"toolbar-notes\">Totals include locally recorded transactions.</p>\n"
   },
   {
     "slug": "tooltip",

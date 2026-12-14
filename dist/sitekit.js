@@ -550,14 +550,83 @@
       sync(); if (before !== input.value) { input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }
     }); }); listen(input, 'input', sync); listen(input, 'change', sync); sync();
   }
+  function setupToolbar(root) {
+    var selector = 'button[data-sk-toolbar-item], a[href][data-sk-toolbar-item], input[type="checkbox"][data-sk-toolbar-item], summary[data-sk-toolbar-item]';
+    var original = new Map();
+    var role = root.getAttribute('role');
+    var orientation = root.getAttribute('aria-orientation');
+    var current = null;
+
+    function restore(element, attribute, value) {
+      if (value === null) element.removeAttribute(attribute);
+      else element.setAttribute(attribute, value);
+    }
+
+    function synchronize(target, moveFocus) {
+      var items = Array.from(root.querySelectorAll(selector)).filter(function (item) { return item.closest('[data-sk-toolbar]') === root; });
+      original.forEach(function (value, item) {
+        if (items.includes(item)) return;
+        restore(item, 'tabindex', value);
+        original.delete(item);
+      });
+      var enabled = [];
+      items.forEach(function (item) {
+        if (!original.has(item)) original.set(item, item.getAttribute('tabindex'));
+        if (!item.matches(':disabled, [aria-disabled="true"]') && !item.closest('[hidden], [inert], [aria-hidden="true"]') && item.getClientRects().length && window.getComputedStyle(item).visibility === 'visible') enabled.push(item);
+      });
+      current = enabled.includes(target) ? target : enabled.includes(current) ? current : enabled[0];
+      items.forEach(function (item) {
+        if (enabled.length) item.tabIndex = item === current ? 0 : -1;
+        else restore(item, 'tabindex', original.get(item));
+      });
+      root.setAttribute('role', 'toolbar');
+      root.setAttribute('aria-orientation', root.dataset.orientation === 'vertical' ? 'vertical' : 'horizontal');
+      if (moveFocus && current) current.focus();
+      return enabled;
+    }
+
+    function ownedItem(event) {
+      var item = event.target.closest(selector);
+      return item && item.closest('[data-sk-toolbar]') === root ? item : null;
+    }
+
+    listen(root, 'focusin', function (event) {
+      var item = ownedItem(event);
+      if (item && item !== current) synchronize(item, false);
+    });
+    listen(root, 'keydown', function (event) {
+      var item = ownedItem(event);
+      if (!item || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+      var vertical = root.dataset.orientation === 'vertical';
+      var previous = vertical ? 'ArrowUp' : 'ArrowLeft';
+      var next = vertical ? 'ArrowDown' : 'ArrowRight';
+      if (![previous, next, 'Home', 'End'].includes(event.key)) return;
+      var items = synchronize(item, false);
+      var index = items.indexOf(item);
+      if (index === -1) return;
+      event.preventDefault();
+      var rtl = !vertical && window.getComputedStyle(root).direction === 'rtl';
+      var step = (event.key === next ? 1 : -1) * (rtl ? -1 : 1);
+      var destination = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 : (index + step + items.length) % items.length;
+      synchronize(items[destination], true);
+    });
+    cleanups.get(root).push(function () {
+      original.forEach(function (value, item) { restore(item, 'tabindex', value); });
+      restore(root, 'role', role);
+      restore(root, 'aria-orientation', orientation);
+    });
+    refreshWidgets.set(root, function () { synchronize(document.activeElement, false); });
+    synchronize(document.activeElement, false);
+  }
   function enhanceWidgets() {
-    find('.sk-tabs, .sk-combobox, .sk-date-picker, .sk-tree-view, .sk-rich-text-editor, .sk-stepper, .sk-segmented-control, .sk-code-block, .sk-carousel, .sk-toast, .sk-promo-banner').forEach(function (root) {
+    find('.sk-tabs, .sk-combobox, .sk-date-picker, .sk-tree-view, .sk-rich-text-editor, .sk-stepper, .sk-segmented-control, .sk-code-block, .sk-carousel, .sk-toast, .sk-promo-banner, [data-sk-toolbar]').forEach(function (root) {
       if (enhancedWidgets.has(root)) { if (refreshWidgets.has(root)) refreshWidgets.get(root)(); return; } enhancedWidgets.add(root); owner = root;
       if (root.matches('.sk-tabs')) setupTabs(root);
       if (root.matches('.sk-combobox')) setupCombobox(root);
       if (root.matches('.sk-date-picker')) setupDate(root);
       if (root.matches('.sk-rich-text-editor')) setupEditor(root);
       if (root.matches('.sk-stepper')) setupStepper(root);
+      if (root.matches('[data-sk-toolbar]')) setupToolbar(root);
       if (root.matches('.sk-tree-view')) root.querySelectorAll('button[aria-expanded]').forEach(function (b) {
         var list = b.nextElementSibling; if (!list) return; if (!list.id) list.id = nextId('sk-branch'); b.setAttribute('aria-controls', list.id); list.hidden = b.getAttribute('aria-expanded') !== 'true';
         listen(b, 'click', function () { setExpanded(b, list.hidden, list); });

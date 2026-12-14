@@ -12,10 +12,28 @@
     "url": "../../components/alert/alert.md"
   },
   {
+    "id": "app-shell",
+    "title": "Application Shell",
+    "description": "Frame a workspace with optional navigation, supporting context, and application status.",
+    "url": "../../components/app-shell/app-shell.md"
+  },
+  {
+    "id": "aspect-ratio",
+    "title": "Aspect Ratio",
+    "description": "Reserve space for responsive images, videos and embedded content.",
+    "url": "../../components/aspect-ratio/aspect-ratio.md"
+  },
+  {
     "id": "avatar",
     "title": "Avatar",
     "description": "Frame an image or manually authored initials in a square.",
     "url": "../../components/avatar/avatar.md"
+  },
+  {
+    "id": "avatar-group",
+    "title": "Avatar Group",
+    "description": "Summarize the participants in a workspace, project or review.",
+    "url": "../../components/avatar-group/avatar-group.md"
   },
   {
     "id": "badge",
@@ -30,6 +48,12 @@
     "url": "../../components/bento-grid/bento-grid.md"
   },
   {
+    "id": "bottom-navigation",
+    "title": "Bottom Navigation",
+    "description": "Offer a small set of frequent, peer application destinations with icons and visible labels.",
+    "url": "../../components/bottom-navigation/bottom-navigation.md"
+  },
+  {
     "id": "breadcrumbs",
     "title": "Breadcrumbs",
     "description": "Represent a hierarchy as an ordered navigation trail.",
@@ -40,6 +64,12 @@
     "title": "Button",
     "description": "Trigger an action using a native button, or style a navigation anchor.",
     "url": "../../components/button/button.md"
+  },
+  {
+    "id": "button-group",
+    "title": "Button Group",
+    "description": "Group related native buttons or present a primary action beside a distinct menu trigger.",
+    "url": "../../components/button-group/button-group.md"
   },
   {
     "id": "card",
@@ -70,6 +100,12 @@
     "title": "Code Block",
     "description": "Present readable source text with optional exact-text copy and keyboard scrolling.",
     "url": "../../components/code-block/code-block.md"
+  },
+  {
+    "id": "collapsible",
+    "title": "Collapsible",
+    "description": "Offer optional content behind one independent, native disclosure.",
+    "url": "../../components/collapsible/collapsible.md"
   },
   {
     "id": "color-picker",
@@ -222,6 +258,12 @@
     "url": "../../components/image/image.md"
   },
   {
+    "id": "kbd",
+    "title": "Keyboard Shortcut",
+    "description": "Represent a key, simultaneous chord, or ordered key sequence in instructions.",
+    "url": "../../components/kbd/kbd.md"
+  },
+  {
     "id": "label",
     "title": "Label",
     "description": "Label an associated native form control.",
@@ -238,6 +280,12 @@
     "title": "List",
     "description": "Format a semantic unordered list with spacing.",
     "url": "../../components/list/list.md"
+  },
+  {
+    "id": "mega-menu",
+    "title": "Mega Menu",
+    "description": "Group related site destinations with contextual descriptions and optional featured content.",
+    "url": "../../components/mega-menu/mega-menu.md"
   },
   {
     "id": "metadata-panel",
@@ -268,6 +316,12 @@
     "title": "Newsletter Signup",
     "description": "Compose email signup copy and an inline submission form.",
     "url": "../../components/newsletter-signup/newsletter-signup.md"
+  },
+  {
+    "id": "page-header",
+    "title": "Page Header",
+    "description": "Establish the current workspace page and group its primary actions.",
+    "url": "../../components/page-header/page-header.md"
   },
   {
     "id": "pagination",
@@ -372,6 +426,12 @@
     "url": "../../components/roadmap/roadmap.md"
   },
   {
+    "id": "scroll-area",
+    "title": "Scroll Area",
+    "description": "Bound a long inspection list, preserve wider tabular content, or keep a local heading visible while scrolling.",
+    "url": "../../components/scroll-area/scroll-area.md"
+  },
+  {
     "id": "search-input",
     "title": "Search Input",
     "description": "Provide a labeled native search form.",
@@ -394,6 +454,12 @@
     "title": "Separator",
     "description": "Separate adjacent content with horizontal separator semantics.",
     "url": "../../components/separator/separator.md"
+  },
+  {
+    "id": "sidebar",
+    "title": "Application Sidebar",
+    "description": "Organize persistent application destinations with optional nested groups and a compact rail.",
+    "url": "../../components/sidebar/sidebar.md"
   },
   {
     "id": "skeleton",
@@ -432,6 +498,12 @@
     "url": "../../components/stats-bar/stats-bar.md"
   },
   {
+    "id": "status-bar",
+    "title": "Status Bar",
+    "description": "Keep connectivity, background work, environment or similar application-wide status visible.",
+    "url": "../../components/status-bar/status-bar.md"
+  },
+  {
     "id": "stepper",
     "title": "Stepper",
     "description": "Adjust a native number input with bounded increment and decrement controls.",
@@ -442,6 +514,12 @@
     "title": "Table",
     "description": "Display captioned tabular data with scoped headers and overflow wrapper.",
     "url": "../../components/table/table.md"
+  },
+  {
+    "id": "table-of-contents",
+    "title": "Table of Contents",
+    "description": "Offer a predictable route through the sections of a long article or guide.",
+    "url": "../../components/table-of-contents/table-of-contents.md"
   },
   {
     "id": "tabs",
@@ -484,6 +562,12 @@
     "title": "Toggle",
     "description": "Capture a native boolean with a square moving indicator.",
     "url": "../../components/toggle/toggle.md"
+  },
+  {
+    "id": "toolbar",
+    "title": "Toolbar",
+    "description": "Group three or more related workspace controls and reduce keyboard tab stops when enhanced.",
+    "url": "../../components/toolbar/toolbar.md"
   },
   {
     "id": "tooltip",

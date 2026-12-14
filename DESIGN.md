@@ -58,16 +58,22 @@ Tokens are split into primitive tokens in tokens/core.json, semantic tokens in t
 
 - Accordion: A stacked disclosure control for expandable sections.
 - Alert: A status message for success, warning, error, or neutral feedback.
+- Application Shell: A responsive frame for application navigation, a primary workspace, and supporting context.
+- Aspect Ratio: A responsive frame that reserves a predictable aspect ratio for media.
 - Avatar: A compact visual identity marker for a person, team, or object.
+- Avatar Group: An ordered collection of named avatars with an optional overflow count and member details.
 - Badge: A compact status, category, or metadata label.
 - Bento Grid: A square-cornered modular grid for grouped capabilities, proof points, or portfolio services.
+- Bottom Navigation: A mobile-first row of clearly labeled destinations with safe-area spacing.
 - Breadcrumbs: A navigational trail that shows the current page location.
 - Button: A semantic action control for links, form submits, and interface commands.
+- Button Group: Visually attached actions with native focus order and independent button variants.
 - Card: A bounded content region for a single object, summary, or grouped action.
 - Carousel: A grouped media or content sequence with explicit navigation controls.
 - Checkbox: A binary input that can be checked or unchecked.
 - Checkout Summary: A commerce order summary with totals, taxes, discounts, and trust metadata.
 - Code Block: A readable code or command block with caption and copy action.
+- Collapsible: A native disclosure for showing and hiding one independent section of content.
 - Color Picker: A native color control with an accessible label.
 - Combobox: An autocomplete text input paired with suggested options.
 - Command Strip: A compact operational metric strip for status, filters, or system state.
@@ -93,14 +99,17 @@ Tokens are split into primitive tokens in tokens/core.json, semantic tokens in t
 - Hero: A first-viewport introduction for product, documentation, and launch pages.
 - Icon: A small symbolic marker with an accessible name when meaningful.
 - Image: A responsive image frame with optional caption.
+- Keyboard Shortcut: Native keycaps for documentation and inline keyboard instructions.
 - Label: A compact text label for form fields or metadata.
 - Link: A text link with visible focus and hover states.
 - List: A semantic ordered or unordered list with consistent spacing.
+- Mega Menu: Responsive site navigation with disclosure panels that organize related links, descriptions and featured content.
 - Metadata Panel: A compact key-value panel for operational metadata and object facts.
 - Mobile Menu: A full-screen modal navigation flyout with native dialog focus and explicit dismissal.
 - Modal: An interruptive dialog that requires deliberate focus management.
 - Navigation: A semantic navigation region for primary or secondary links.
 - Newsletter Signup: A focused email capture block with semantic form controls and compact supporting copy.
+- Page Header: A page-specific introduction with breadcrumbs, headings, metadata and local actions.
 - Pagination: A page navigation control for long result sets.
 - Partners Strip: A logo or partner proof row with semantic list structure and theme-safe styling.
 - Popover: A small contextual surface anchored to a trigger.
@@ -118,18 +127,22 @@ Tokens are split into primitive tokens in tokens/core.json, semantic tokens in t
 - Resource Links: A compact link collection for docs, examples, templates, and external references.
 - Rich Text Editor: A text editing surface with formatting controls.
 - Roadmap: A chronological product timeline for milestones, launches, and upcoming work.
+- Scroll Area: A keyboard-reachable native scrolling surface with optional sticky content.
 - Search Input: A search field with a visible submit action.
 - Segmented Control: A compact grouped control for switching modes.
 - Select: A native select control with label and options.
 - Separator: A semantic visual divider between related sections.
+- Application Sidebar: A workspace navigation sidebar with nested groups, current links, optional counters and a compact icon rail.
 - Skeleton: A placeholder surface that indicates loading content.
 - Skip Link: An accessible link for skipping directly to page content.
 - Slider: A range input for selecting a numeric value.
 - Spinner: A compact indeterminate loading indicator.
 - Stack: A vertical layout primitive for consistent spacing.
 - Stats Bar: A semantic metric strip for proof points, performance numbers, or portfolio counters.
+- Status Bar: A persistent strip of application conditions, contextual metadata and related actions.
 - Stepper: A numeric input with increment and decrement actions.
 - Table: A semantic table for structured comparison or tabular data.
+- Table of Contents: Nested section links for navigation within a document.
 - Tabs: A keyboard navigable view switcher for related panels.
 - Team Grid: A responsive people grid for profiles, roles, and compact bios.
 - Testimonial Rail: A scroll-safe testimonial layout for customer quotes and builder proof.
@@ -137,6 +150,7 @@ Tokens are split into primitive tokens in tokens/core.json, semantic tokens in t
 - Textarea: A multi-line text input with label and help text.
 - Toast: A non-modal notification for transient feedback.
 - Toggle: A binary switch-style control using a native checkbox.
+- Toolbar: Grouped workspace controls with progressive keyboard navigation, responsive wrapping and native secondary actions.
 - Tooltip: A short contextual text hint for an adjacent control.
 - Tree View: A hierarchical navigation or selection tree.
 - Trust Strip: A compact proof row for security, shipping, warranties, or social proof.

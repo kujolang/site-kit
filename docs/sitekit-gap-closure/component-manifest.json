@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "libraryVersion": "1.2.0",
   "sourceIdentity": "SHA-256 sourceHashes per component; commit is recorded in VERIFICATION.md",
-  "runtimeSourceHash": "5536ed9ad974b09ba39fcfd7462a8a571e81e439290c0fd3632c9e8edf2f23c1",
+  "runtimeSourceHash": "3006faa4657d129c3f3b5c27c526cc91d472309032cb8b67cf0ca400b66ad220",
   "components": [
     {
       "slug": "accordion",
@@ -362,6 +362,313 @@
       ]
     },
     {
+      "slug": "app-shell",
+      "name": "Application Shell",
+      "category": "Navigation",
+      "description": "A responsive frame for application navigation, a primary workspace, and supporting context.",
+      "classification": "static-composition",
+      "version": "1.2.0",
+      "guidance": {
+        "use": "Frame a workspace with optional navigation, supporting context, and application status.",
+        "avoid": "Use a normal page container for a single uncomplicated content column."
+      },
+      "source": {
+        "schema": "components/app-shell/app-shell.schema.json",
+        "template": "components/app-shell/app-shell.html",
+        "css": "components/app-shell/app-shell.css",
+        "documentation": "components/app-shell/app-shell.md",
+        "examples": "components/app-shell/examples.json"
+      },
+      "sourceHashes": {
+        "components/app-shell/app-shell.schema.json": "a4dac2207f65507ed55bf1911afca63b97ff34a1cbe178a743cff285ad9a9125",
+        "components/app-shell/app-shell.html": "3ce3a955216c905f475016bd07a552acf713246aa42d1933d53d5f29b7580d3a",
+        "components/app-shell/app-shell.css": "d797f8576eaa0fcef03fa54a8932df5f0ae39ac7addded3ef431fbf4a2843a2b",
+        "components/app-shell/app-shell.md": "b3f01079ec6db03244817b068f435fa5a9d15e32dd2f69fd39be3a9c032ab52a",
+        "components/app-shell/examples.json": "236da4efdfec79d67c7de76d3e1c9dbd2117bcacebafe8dbc069adbc843b293a",
+        "components/app-shell/example.html": "d24470a44cc36849e57e858fd3d5240f005df9a5477f12837477a463d94423b6",
+        "components/app-shell/example-viewport.html": "8c121c9e220e408af71b0ee8de19f6bf84bee9516ae4241e30dd57f9a1447e73"
+      },
+      "properties": {
+        "variant": {
+          "type": "string",
+          "required": false,
+          "default": "flow",
+          "allowedValues": [
+            "flow",
+            "viewport"
+          ],
+          "binding": {
+            "selector": ".sk-app-shell",
+            "html": "data-variant chooses document flow or a viewport-sized workspace"
+          },
+          "stateOwner": "consumer",
+          "example": "flow"
+        }
+      },
+      "variants": {
+        "flow": {
+          "kind": "composition",
+          "binding": null,
+          "example": "app-shell-flow",
+          "notes": "Default document flow. Omit data-variant or use flow."
+        },
+        "viewport": {
+          "kind": "implemented",
+          "binding": ".sk-app-shell[data-variant=\"viewport\"]",
+          "example": "app-shell-viewport"
+        }
+      },
+      "slots": {
+        "skipLink": {
+          "owner": "consumer",
+          "content": "Optional as a slot when a site already supplies the bypass link. Target the primary content ID.",
+          "example": "example.html"
+        },
+        "header": {
+          "owner": "consumer",
+          "content": "Optional application header and distinctly named top navigation.",
+          "example": "example.html"
+        },
+        "primary": {
+          "owner": "consumer",
+          "content": "Optional primary navigation. Render as a named nav immediately before the content.",
+          "example": "example.html"
+        },
+        "content": {
+          "owner": "consumer",
+          "content": "Required primary content. Use main at the page level or a named section inside an existing main.",
+          "example": "example.html"
+        },
+        "context": {
+          "owner": "consumer",
+          "content": "Optional contextual panel following the content. Use a named aside at the page level.",
+          "example": "example.html"
+        },
+        "footer": {
+          "owner": "consumer",
+          "content": "Optional application footer. Place it after the workspace as a direct child of the shell.",
+          "example": "example.html"
+        },
+        "status": {
+          "owner": "consumer",
+          "content": "Optional human-readable application status. Place it in the footer or in an existing Status Bar.",
+          "example": "example.html"
+        }
+      },
+      "accessibility": {
+        "semantics": "Use a single main landmark in standalone applications. Name different navigation regions distinctly.",
+        "keyboard": "Tab follows source order. An optional first skip link focuses primary content. In viewport mode, make each scroll region keyboard reachable.",
+        "focus": "Scroll regions expose a visible inward focus ring. Preserve unique skip-link and heading IDs.",
+        "notes": [
+          "Use role=status for concise dynamic updates in the footer.",
+          "Avoid positive tabindex and CSS reordering."
+        ]
+      },
+      "responsive": {
+        "strategy": "The workspace stacks in source order below the core md container width. Viewport mode enables independent scrolling at the core md viewport width and sm height.",
+        "breakpoints": [
+          "sm",
+          "md"
+        ]
+      },
+      "selectors": [
+        ".sk-app-shell",
+        ".sk-app-shell__workspace",
+        ".sk-app-shell__primary",
+        ".sk-sidebar",
+        ".sk-app-shell__content",
+        ".sk-app-shell__context",
+        ".sk-app-shell__footer",
+        ".sk-app-shell__status",
+        ".sk-sidebar__header",
+        ".sk-sidebar__mode",
+        ".sk-app-shell__header"
+      ],
+      "hooks": [
+        "data-variant"
+      ],
+      "nativeAttributes": [],
+      "dependencies": [
+        "sk-skip-link",
+        "sk-header",
+        "sk-navigation"
+      ],
+      "tokenReferences": [
+        "--sk-surface-page",
+        "--sk-text-primary",
+        "--sk-space-4",
+        "--sk-surface-card",
+        "--sk-border-1",
+        "--sk-border-default",
+        "--sk-space-3",
+        "--sk-focus-width",
+        "--sk-focus-ring",
+        "--sk-breakpoint-sm"
+      ],
+      "examples": [
+        {
+          "id": "app-shell-flow",
+          "name": "Document flow",
+          "props": {
+            "variant": "flow"
+          },
+          "htmlFile": "example.html",
+          "notes": "Demonstrates an embedded workspace with a named content section. Prefix IDs when repeating it.",
+          "path": "components/app-shell/example.html",
+          "html": "<div class=\"sk-app-shell\" data-variant=\"flow\">\n  <a class=\"sk-skip-link\" href=\"#workspace-content\">Skip to workspace content</a>\n  <header class=\"sk-app-shell__header sk-header\">\n    <div class=\"sk-header__inner\">\n      <a href=\"#workspace-content\">Fieldwork</a>\n      <nav aria-label=\"Application\"><a href=\"#workspace-status\">System status</a></nav>\n    </div>\n  </header>\n  <div class=\"sk-app-shell__workspace\">\n    <nav class=\"sk-app-shell__primary sk-navigation\" aria-label=\"Reports\">\n      <a href=\"#workspace-content\" aria-current=\"page\">Overview</a>\n      <a href=\"#workspace-context\">Reporting period</a>\n    </nav>\n    <section class=\"sk-app-shell__content\" id=\"workspace-content\" tabindex=\"-1\" aria-labelledby=\"workspace-title\">\n      <h3 id=\"workspace-title\">Reports overview</h3>\n      <p>The June field report is ready for review. It contains 14 site visits.</p>\n    </section>\n    <section class=\"sk-app-shell__context\" id=\"workspace-context\" aria-labelledby=\"workspace-context-title\">\n      <h3 id=\"workspace-context-title\">Reporting period</h3>\n      <p>June 1 to June 30</p>\n    </section>\n  </div>\n  <footer class=\"sk-app-shell__footer\">\n    <span>Reporting workspace</span>\n    <div class=\"sk-app-shell__status\" id=\"workspace-status\"><span role=\"status\">Reports up to date</span></div>\n  </footer>\n</div>\n"
+        },
+        {
+          "id": "app-shell-viewport",
+          "name": "Viewport workspace",
+          "props": {
+            "variant": "viewport"
+          },
+          "htmlFile": "example-viewport.html",
+          "notes": "Copy the component template for a top-level main landmark. The embed uses named sections so preview pages keep their one main landmark.",
+          "path": "components/app-shell/example-viewport.html",
+          "html": "<div class=\"sk-app-shell\" data-variant=\"viewport\">\n  <a class=\"sk-skip-link\" href=\"#workspace-content\">Skip to workspace content</a>\n  <header class=\"sk-app-shell__header sk-header\">\n    <div class=\"sk-header__inner\">\n      <a href=\"#workspace-content\">Fieldwork</a>\n      <nav aria-label=\"Application\"><a href=\"#workspace-status\">System status</a></nav>\n    </div>\n  </header>\n  <div class=\"sk-app-shell__workspace\">\n    <nav class=\"sk-app-shell__primary sk-navigation\" aria-label=\"Reports\" tabindex=\"0\">\n      <a href=\"#workspace-content\" aria-current=\"page\">Overview</a>\n      <a href=\"#workspace-context\">Reporting period</a>\n    </nav>\n    <section class=\"sk-app-shell__content\" id=\"workspace-content\" tabindex=\"0\" aria-labelledby=\"workspace-title\">\n      <h3 id=\"workspace-title\">Reports overview</h3>\n      <p>The June field report is ready for review. It contains 14 site visits.</p>\n    </section>\n    <section class=\"sk-app-shell__context\" id=\"workspace-context\" tabindex=\"0\" aria-labelledby=\"workspace-context-title\">\n      <h3 id=\"workspace-context-title\">Reporting period</h3>\n      <p>June 1 to June 30</p>\n    </section>\n  </div>\n  <footer class=\"sk-app-shell__footer\">\n    <span>Reporting workspace</span>\n    <div class=\"sk-app-shell__status\" id=\"workspace-status\"><span role=\"status\">Reports up to date</span></div>\n  </footer>\n</div>\n"
+        }
+      ]
+    },
+    {
+      "slug": "aspect-ratio",
+      "name": "Aspect Ratio",
+      "category": "Foundations",
+      "description": "A responsive frame that reserves a predictable aspect ratio for media.",
+      "classification": "static-primitive",
+      "version": "1.2.0",
+      "guidance": {
+        "use": "Reserve space for responsive images, videos and embedded content.",
+        "avoid": "Use Image or Video alone when the media’s intrinsic ratio and existing frame are sufficient."
+      },
+      "source": {
+        "schema": "components/aspect-ratio/aspect-ratio.schema.json",
+        "template": "components/aspect-ratio/aspect-ratio.html",
+        "css": "components/aspect-ratio/aspect-ratio.css",
+        "documentation": "components/aspect-ratio/aspect-ratio.md",
+        "examples": "components/aspect-ratio/examples.json"
+      },
+      "sourceHashes": {
+        "components/aspect-ratio/aspect-ratio.schema.json": "b1b5cee54667c27663657e6b0756aa362e7935aab1ce37d85dc350698d01b631",
+        "components/aspect-ratio/aspect-ratio.html": "cf3a5947cc19c0518999b17c1871373bb6b465ae110b05d76db88315994a63d1",
+        "components/aspect-ratio/aspect-ratio.css": "d9d8f781412752a3262e2db96374f74446b1b7787a9a74b436877d98938d23f4",
+        "components/aspect-ratio/aspect-ratio.md": "29fec1269149de26f03a19bba7192683c1d9b093bf33d6c246467512b285a6bf",
+        "components/aspect-ratio/examples.json": "c340c90aafee34da868b567ed52adc6444ee3790d4e5f988f1eb28dfa16abb81",
+        "components/aspect-ratio/example.html": "cf3a5947cc19c0518999b17c1871373bb6b465ae110b05d76db88315994a63d1",
+        "components/aspect-ratio/example-advanced.html": "b98a63dae2844ee215070e539788bfe1e58e95ef7cd1cc8b06260ac4d5e09dfb"
+      },
+      "properties": {
+        "ratio": {
+          "type": "string",
+          "required": false,
+          "default": "wide",
+          "allowedValues": [
+            "wide",
+            "square",
+            "portrait",
+            "custom"
+          ],
+          "binding": {
+            "selector": ".sk-aspect-ratio",
+            "html": "Set data-ratio. Use the custom value with a consumer-defined --sitekit-aspect-ratio."
+          },
+          "stateOwner": "consumer",
+          "example": "wide"
+        },
+        "fit": {
+          "type": "string",
+          "required": false,
+          "default": "contain",
+          "allowedValues": [
+            "contain",
+            "cover"
+          ],
+          "binding": {
+            "selector": ".sk-aspect-ratio",
+            "html": "Set data-fit=\"cover\" to crop images and videos. Omit data-fit to contain."
+          },
+          "stateOwner": "consumer",
+          "example": "contain"
+        }
+      },
+      "variants": {
+        "wide": {
+          "kind": "implemented",
+          "binding": ".sk-aspect-ratio[data-ratio=\"wide\"]",
+          "aliasOf": null
+        },
+        "square": {
+          "kind": "implemented",
+          "binding": ".sk-aspect-ratio[data-ratio=\"square\"]",
+          "aliasOf": null
+        },
+        "portrait": {
+          "kind": "implemented",
+          "binding": ".sk-aspect-ratio[data-ratio=\"portrait\"]",
+          "aliasOf": null
+        },
+        "custom": {
+          "kind": "implemented",
+          "binding": ".sk-aspect-ratio[data-ratio=\"custom\"]",
+          "aliasOf": null
+        }
+      },
+      "slots": {
+        "media": {
+          "owner": "consumer",
+          "content": "A single img, picture, video, iframe or SVG with its own accessible name and playback rules.",
+          "example": "example.html"
+        }
+      },
+      "accessibility": {
+        "semantics": "The frame is a generic wrapper. Media retains its own semantics and accessible name.",
+        "keyboard": "Tab reaches native media controls and interactive embeds in document order.",
+        "focus": "Preserve the theme’s native :focus-visible ring for actionable descendants.",
+        "notes": [
+          "Use contain for essential details. Cover crops images and video without stretching them. Missing assets use the browser’s normal alternate content."
+        ]
+      },
+      "responsive": {
+        "strategy": "The frame shrinks to its parent’s inline size and reserves height from its ratio. Keep captions outside the frame.",
+        "breakpoints": []
+      },
+      "selectors": [
+        ".sk-aspect-ratio"
+      ],
+      "hooks": [
+        "data-ratio"
+      ],
+      "nativeAttributes": [],
+      "dependencies": [],
+      "tokenReferences": [
+        "--sk-surface-subtle"
+      ],
+      "examples": [
+        {
+          "id": "aspect-ratio-default",
+          "name": "Basic",
+          "props": {
+            "ratio": "wide",
+            "fit": "contain"
+          },
+          "htmlFile": "example.html",
+          "path": "components/aspect-ratio/example.html",
+          "html": "<figure>\n  <div class=\"sk-aspect-ratio\" data-ratio=\"wide\">\n    <img width=\"480\" height=\"270\" alt=\"Three trail junctions connected in a loop\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 270'%3E%3Crect width='480' height='270' fill='%23eee'/%3E%3Cpath d='M80 200L240 55L400 200Z' fill='none' stroke='%23222' stroke-width='8'/%3E%3Ccircle cx='80' cy='200' r='12'/%3E%3Ccircle cx='240' cy='55' r='12'/%3E%3Ccircle cx='400' cy='200' r='12'/%3E%3C/svg%3E\">\n  </div>\n  <figcaption>Ridge Loop trail junctions</figcaption>\n</figure>\n"
+        },
+        {
+          "id": "aspect-ratio-advanced",
+          "name": "Advanced",
+          "props": {
+            "ratio": "custom",
+            "fit": "contain"
+          },
+          "htmlFile": "example-advanced.html",
+          "path": "components/aspect-ratio/example-advanced.html",
+          "html": "<div class=\"sk-aspect-ratio\" data-ratio=\"custom\" style=\"--sitekit-aspect-ratio: 4 / 3\">\n  <iframe title=\"Ridge Loop trail notes\" srcdoc=\"&lt;h1&gt;Ridge Loop&lt;/h1&gt;&lt;p&gt;Follow the marked junctions clockwise.&lt;/p&gt;\"></iframe>\n</div>\n"
+        }
+      ]
+    },
+    {
       "slug": "avatar",
       "name": "Avatar",
       "category": "Data Display",
@@ -505,6 +812,152 @@
           "notes": "Consumer-authored reference, no automatic prop binding. Prefix IDs before repeating.",
           "path": "components/avatar/example-initials.html",
           "html": "<span class=\"sk-avatar\" role=\"img\" aria-label=\"Alex Morgan\">AM</span>\n"
+        }
+      ]
+    },
+    {
+      "slug": "avatar-group",
+      "name": "Avatar Group",
+      "category": "Data Display",
+      "description": "An ordered collection of named avatars with an optional overflow count and member details.",
+      "classification": "static-composition",
+      "version": "1.2.0",
+      "guidance": {
+        "use": "Summarize the participants in a workspace, project or review.",
+        "avoid": "Use Team Grid when profiles require full biographies or independent content cards."
+      },
+      "source": {
+        "schema": "components/avatar-group/avatar-group.schema.json",
+        "template": "components/avatar-group/avatar-group.html",
+        "css": "components/avatar-group/avatar-group.css",
+        "documentation": "components/avatar-group/avatar-group.md",
+        "examples": "components/avatar-group/examples.json"
+      },
+      "sourceHashes": {
+        "components/avatar-group/avatar-group.schema.json": "95b481a5bc1651f3ea5817bdacd3ab0cf731d65a46bc4001f14dc9557337cbec",
+        "components/avatar-group/avatar-group.html": "52a83a67a4eb4cd7c34f3e09119fb4792f78e9f5a89860d3970875e04ed71fea",
+        "components/avatar-group/avatar-group.css": "71cebb3d53ee17d5eaac75e046f44c3a9b5002e73ad89457c291d5f10b377a3e",
+        "components/avatar-group/avatar-group.md": "d2df519302cf098bf7e265442577d4a6296dcdf4a2154bf90ad6962182ca9d55",
+        "components/avatar-group/examples.json": "e57a58e6dda8cb6b658c578d7c253a44be3862896cf0ba8b6884bfd70fd9df8d",
+        "components/avatar-group/example.html": "52a83a67a4eb4cd7c34f3e09119fb4792f78e9f5a89860d3970875e04ed71fea",
+        "components/avatar-group/example-advanced.html": "734b9d3d9a24a9553e43814b811622d9cbc980d732ed3e5d8711178a2770144a"
+      },
+      "properties": {
+        "layout": {
+          "type": "string",
+          "required": false,
+          "default": "overlap",
+          "allowedValues": [
+            "overlap",
+            "stacked"
+          ],
+          "binding": {
+            "selector": ".sk-avatar-group",
+            "html": "Set data-layout to overlap horizontal neighbors or stack the avatars."
+          },
+          "stateOwner": "consumer",
+          "example": "overlap"
+        },
+        "size": {
+          "type": "string",
+          "required": false,
+          "default": "regular",
+          "allowedValues": [
+            "regular",
+            "compact"
+          ],
+          "binding": {
+            "selector": ".sk-avatar-group",
+            "html": "Use data-size=\"compact\" for smaller avatars or omit for the regular size."
+          },
+          "stateOwner": "consumer",
+          "example": "regular"
+        }
+      },
+      "variants": {
+        "overlap": {
+          "kind": "implemented",
+          "binding": ".sk-avatar-group[data-layout=\"overlap\"]",
+          "aliasOf": null
+        },
+        "stacked": {
+          "kind": "implemented",
+          "binding": ".sk-avatar-group[data-layout=\"stacked\"]",
+          "aliasOf": null
+        },
+        "compact": {
+          "kind": "implemented",
+          "binding": ".sk-avatar-group[data-size=\"compact\"]",
+          "aliasOf": null
+        }
+      },
+      "slots": {
+        "members": {
+          "owner": "consumer",
+          "content": "A named semantic list of Avatar instances. Use image alternative text or a visually hidden full name when initials are displayed.",
+          "example": "example.html"
+        },
+        "overflow": {
+          "owner": "consumer",
+          "content": "Optional consumer-authored remaining count or a labeled disclosure revealing the remaining members.",
+          "example": "example.html"
+        }
+      },
+      "accessibility": {
+        "semantics": "Keep a semantic list. Supply full names for all visible avatars and for members revealed by a disclosure.",
+        "keyboard": "Static avatars are not focusable. Optional native details and member links use ordinary keyboard order.",
+        "focus": "Preserve the theme’s native :focus-visible ring for actionable descendants.",
+        "notes": [
+          "Show a remaining count only when it is known. A disclosure may expand the remaining members inline. Render an appropriate Empty State when the group has no members."
+        ]
+      },
+      "responsive": {
+        "strategy": "Overlapping avatars wrap within the available space. Stacked mode arranges the group vertically.",
+        "breakpoints": []
+      },
+      "selectors": [
+        ".sk-avatar-group",
+        ".sk-avatar-group__members",
+        ".sk-avatar",
+        ".sk-avatar-group__overflow"
+      ],
+      "hooks": [
+        "data-layout"
+      ],
+      "nativeAttributes": [],
+      "dependencies": [
+        "sk-avatar"
+      ],
+      "tokenReferences": [
+        "--sk-space-2",
+        "--sk-size-control-md",
+        "--sk-type-size-xs",
+        "--sk-border-1",
+        "--sk-border-default",
+        "--sk-surface-card"
+      ],
+      "examples": [
+        {
+          "id": "avatar-group-default",
+          "name": "Basic",
+          "props": {
+            "layout": "overlap",
+            "size": "regular"
+          },
+          "htmlFile": "example.html",
+          "path": "components/avatar-group/example.html",
+          "html": "<div class=\"sk-avatar-group\" data-layout=\"overlap\">\n  <ul class=\"sk-avatar-group__members\" role=\"list\" aria-label=\"Project reviewers\">\n    <li><span class=\"sk-avatar\"><span aria-hidden=\"true\">AM</span><span class=\"sk-sr-only\">Avery Morgan</span></span></li>\n    <li><span class=\"sk-avatar\"><span aria-hidden=\"true\">JP</span><span class=\"sk-sr-only\">Jordan Patel</span></span></li>\n    <li><span class=\"sk-avatar\"><span aria-hidden=\"true\">RN</span><span class=\"sk-sr-only\">Rei Nakamura</span></span></li>\n  </ul>\n  <details class=\"sk-avatar-group__overflow\">\n    <summary>+2 <span class=\"sk-sr-only\">more reviewers</span></summary>\n    <ul><li>Mika Solberg</li><li>Taylor Chen</li></ul>\n  </details>\n</div>\n"
+        },
+        {
+          "id": "avatar-group-advanced",
+          "name": "Advanced",
+          "props": {
+            "layout": "stacked",
+            "size": "compact"
+          },
+          "htmlFile": "example-advanced.html",
+          "path": "components/avatar-group/example-advanced.html",
+          "html": "<div class=\"sk-avatar-group\" data-layout=\"stacked\" data-size=\"compact\">\n  <ul class=\"sk-avatar-group__members\" role=\"list\" aria-label=\"On-call team\">\n    <li><span class=\"sk-avatar\"><span aria-hidden=\"true\">AM</span><span class=\"sk-sr-only\">Avery Morgan</span></span></li>\n    <li><span class=\"sk-avatar\"><span aria-hidden=\"true\">JP</span><span class=\"sk-sr-only\">Jordan Patel</span></span></li>\n  </ul>\n</div>\n"
         }
       ]
     },
@@ -890,6 +1343,127 @@
           "notes": "Consumer-authored reference, no automatic prop binding. Prefix IDs before repeating.",
           "path": "components/bento-grid/example.html",
           "html": "<div class=\"sk-component-container\"><section class=\"sk-bento-grid\" aria-labelledby=\"bento-grid-title\">\n  <div class=\"sk-bento-grid__intro\">\n    <span class=\"sk-badge\" data-variant=\"outline\">Services</span>\n    <div class=\"sk-bento-grid__content\">\n      <h2 id=\"bento-grid-title\">Build systems that stay sharp.</h2>\n      <p>A true bento composition with uneven spans, square panels, and mono titles.</p>\n    </div>\n  </div>\n  <article class=\"sk-bento-grid__item\" data-span=\"wide\">\n    <p class=\"sk-bento-grid__kicker\">01</p>\n    <h3>Custom Apps</h3>\n    <p>Production interfaces, dashboards, and customer workflows with clean component boundaries.</p>\n  </article>\n  <article class=\"sk-bento-grid__item\" data-span=\"tall\">\n    <p class=\"sk-bento-grid__kicker\">02</p>\n    <h3>Security Audits</h3>\n    <p>Focused reviews with remediation paths, checklists, and durable proof.</p>\n  </article>\n  <article class=\"sk-bento-grid__item\">\n    <p class=\"sk-bento-grid__kicker\">03</p>\n    <h3>Plugins</h3>\n    <p>Purpose-built extensions.</p>\n  </article>\n  <article class=\"sk-bento-grid__item\">\n    <p class=\"sk-bento-grid__kicker\">04</p>\n    <h3>Design Systems</h3>\n    <p>Reusable component contracts.</p>\n  </article>\n</section></div>\n"
+        }
+      ]
+    },
+    {
+      "slug": "bottom-navigation",
+      "name": "Bottom Navigation",
+      "category": "Navigation",
+      "description": "A mobile-first row of clearly labeled destinations with safe-area spacing.",
+      "classification": "static-composition",
+      "version": "1.2.0",
+      "guidance": {
+        "use": "Offer a small set of frequent, peer application destinations with icons and visible labels.",
+        "avoid": "Use Sidebar or Navigation for hierarchical navigation and Button Group for commands."
+      },
+      "source": {
+        "schema": "components/bottom-navigation/bottom-navigation.schema.json",
+        "template": "components/bottom-navigation/bottom-navigation.html",
+        "css": "components/bottom-navigation/bottom-navigation.css",
+        "documentation": "components/bottom-navigation/bottom-navigation.md",
+        "examples": "components/bottom-navigation/examples.json"
+      },
+      "sourceHashes": {
+        "components/bottom-navigation/bottom-navigation.schema.json": "6ff3b143f8f9291fccd6762e9c93e44d6b93ff0218483da6a5baf812dd5a664e",
+        "components/bottom-navigation/bottom-navigation.html": "ae365fa7a852274eecdcef749c42d565edac078202f11fc7e42872b82fc4bbec",
+        "components/bottom-navigation/bottom-navigation.css": "69bd3a8e17508318ed28874541399225a2c4746f7d998ced9bd199eb322c0489",
+        "components/bottom-navigation/bottom-navigation.md": "d4343ca9f3ba34830a4d54dcae1f06231783fd738061b42fe332260f227723de",
+        "components/bottom-navigation/examples.json": "f89c84b2a8014f9ec05c5b23c1ba488adffe9410ffa7330fd000c4f8bbd27342",
+        "components/bottom-navigation/example.html": "ae365fa7a852274eecdcef749c42d565edac078202f11fc7e42872b82fc4bbec",
+        "components/bottom-navigation/example-advanced.html": "74a094bfbc82c66665b3259e61043c43a1d7c2c7f4d43bc38886eae1af6b7abc"
+      },
+      "properties": {
+        "placement": {
+          "type": "string",
+          "required": false,
+          "default": "inline",
+          "allowedValues": [
+            "inline",
+            "sticky"
+          ],
+          "binding": {
+            "selector": ".sk-bottom-navigation",
+            "html": "Set data-placement=\"sticky\" for bottom docking inside a consumer-managed scrolling shell."
+          },
+          "stateOwner": "consumer",
+          "example": "inline"
+        }
+      },
+      "variants": {
+        "inline": {
+          "kind": "implemented",
+          "binding": ".sk-bottom-navigation[data-placement=\"inline\"]",
+          "aliasOf": null
+        },
+        "sticky": {
+          "kind": "implemented",
+          "binding": ".sk-bottom-navigation[data-placement=\"sticky\"]",
+          "aliasOf": null
+        }
+      },
+      "slots": {
+        "destinations": {
+          "owner": "consumer",
+          "content": "List of links with visible labels, optional decorative icons and optional counters with textual meaning.",
+          "example": "example.html"
+        }
+      },
+      "accessibility": {
+        "semantics": "Use a uniquely named nav and an unordered list. Apply aria-current=\"page\" to the current link. Make counts understandable without color or an icon.",
+        "keyboard": "Tab and Shift+Tab visit native links. Enter follows the focused destination.",
+        "focus": "Preserve the theme’s native :focus-visible ring for actionable descendants.",
+        "notes": [
+          "The active destination has an underline, weight change and aria-current. Optional badges carry consumer-supplied numeric values and contextual text."
+        ]
+      },
+      "responsive": {
+        "strategy": "Flexible items share space and wrap rather than clipping at narrow widths. Safe-area insets add padding on supported devices.",
+        "breakpoints": []
+      },
+      "selectors": [
+        ".sk-bottom-navigation",
+        ".sk-bottom-navigation__links",
+        ".sk-bottom-navigation__link"
+      ],
+      "hooks": [
+        "data-placement",
+        "data-variant"
+      ],
+      "nativeAttributes": [],
+      "dependencies": [
+        "sk-badge"
+      ],
+      "tokenReferences": [
+        "--sk-space-2",
+        "--sk-border-1",
+        "--sk-border-default",
+        "--sk-surface-card",
+        "--sk-space-1",
+        "--sk-size-control-lg",
+        "--sk-text-primary",
+        "--sk-type-weight-bold"
+      ],
+      "examples": [
+        {
+          "id": "bottom-navigation-default",
+          "name": "Basic",
+          "props": {
+            "placement": "inline"
+          },
+          "htmlFile": "example.html",
+          "path": "components/bottom-navigation/example.html",
+          "html": "<nav class=\"sk-bottom-navigation\" data-placement=\"inline\" aria-label=\"Workspace destinations\">\n  <ul class=\"sk-bottom-navigation__links\" role=\"list\">\n    <li><a class=\"sk-bottom-navigation__link\" href=\"#destination-overview\" aria-current=\"page\"><svg class=\"sk-glyph\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1\" /><path d=\"M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1\" /><path d=\"M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1\" /><path d=\"M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1\" /></svg>Overview</a></li>\n    <li><a class=\"sk-bottom-navigation__link\" href=\"#destination-inbox\">Inbox <span class=\"sk-badge\" data-variant=\"neutral\">3 <span class=\"sk-sr-only\">unread</span></span></a></li>\n  </ul>\n</nav>\n<h2 id=\"destination-overview\">Workspace overview</h2>\n<h2 id=\"destination-inbox\">Workspace inbox</h2>\n"
+        },
+        {
+          "id": "bottom-navigation-advanced",
+          "name": "Advanced",
+          "props": {
+            "placement": "sticky"
+          },
+          "htmlFile": "example-advanced.html",
+          "path": "components/bottom-navigation/example-advanced.html",
+          "html": "<section aria-label=\"Workspace view\" style=\"max-block-size: 12rem; overflow: auto; scroll-padding-block-end: 4rem\" tabindex=\"0\">\n  <h2 id=\"workspace-updates\">Updates</h2>\n  <p>Build reviews are scheduled for Thursday.</p>\n  <h2 id=\"workspace-settings\">Settings</h2>\n  <p>Draft settings take effect after review.</p>\n  <nav class=\"sk-bottom-navigation\" data-placement=\"sticky\" aria-label=\"Workspace sections\">\n    <ul class=\"sk-bottom-navigation__links\" role=\"list\">\n      <li><a class=\"sk-bottom-navigation__link\" href=\"#workspace-updates\">Updates</a></li>\n      <li><a class=\"sk-bottom-navigation__link\" href=\"#workspace-settings\">Settings</a></li>\n    </ul>\n  </nav>\n</section>\n"
         }
       ]
     },
@@ -1287,6 +1861,139 @@
           "notes": "Consumer-authored reference, no automatic prop binding. Prefix IDs before repeating.",
           "path": "components/button/example-danger.html",
           "html": "<button class=\"sk-button\" type=\"button\" data-variant=\"danger\">Button</button>\n"
+        }
+      ]
+    },
+    {
+      "slug": "button-group",
+      "name": "Button Group",
+      "category": "Actions",
+      "description": "Visually attached actions with native focus order and independent button variants.",
+      "classification": "static-composition",
+      "version": "1.2.0",
+      "guidance": {
+        "use": "Group related native buttons or present a primary action beside a distinct menu trigger.",
+        "avoid": "Use a Toolbar when arrow-key movement is part of the interaction or Segmented Control for a selected mode."
+      },
+      "source": {
+        "schema": "components/button-group/button-group.schema.json",
+        "template": "components/button-group/button-group.html",
+        "css": "components/button-group/button-group.css",
+        "documentation": "components/button-group/button-group.md",
+        "examples": "components/button-group/examples.json"
+      },
+      "sourceHashes": {
+        "components/button-group/button-group.schema.json": "17a8ed2889fc96c122d55c7dfc8a4479a8a50ad2d7a35e918e2a9baa415cab7c",
+        "components/button-group/button-group.html": "a6aafb81dd47ad7c6f2654405ac62ac1318113e59793e21ced8306b1c7f60813",
+        "components/button-group/button-group.css": "0de9351550000b33d14bfa30060996e7599ae0a0db7b3b56693243e1a5ef8673",
+        "components/button-group/button-group.md": "46909b6c328f352cb185bf4d33b8f5cba277a6d0c940dd0d86d01b8ba1a2edab",
+        "components/button-group/examples.json": "b97c5348bfc23fb94716bd7256eb2498dc3036c46348e1c4074ecc0ec54ba58c",
+        "components/button-group/example.html": "a6aafb81dd47ad7c6f2654405ac62ac1318113e59793e21ced8306b1c7f60813",
+        "components/button-group/example-advanced.html": "b87f579f888fa9662479dd1758c52c291df1889b58053eba306f219d6a21a9c2"
+      },
+      "properties": {
+        "orientation": {
+          "type": "string",
+          "required": false,
+          "default": "horizontal",
+          "allowedValues": [
+            "horizontal",
+            "vertical"
+          ],
+          "binding": {
+            "selector": ".sk-button-group",
+            "html": "Set data-orientation to choose the attachment axis."
+          },
+          "stateOwner": "consumer",
+          "example": "horizontal"
+        }
+      },
+      "variants": {
+        "horizontal": {
+          "kind": "implemented",
+          "binding": ".sk-button-group[data-orientation=\"horizontal\"]",
+          "aliasOf": null
+        },
+        "vertical": {
+          "kind": "implemented",
+          "binding": ".sk-button-group[data-orientation=\"vertical\"]",
+          "aliasOf": null
+        },
+        "split": {
+          "kind": "composition",
+          "binding": null,
+          "aliasOf": null,
+          "example": "button-group-advanced",
+          "notes": "Compose the primary action with details and summary as shown in example-advanced.html."
+        }
+      },
+      "slots": {
+        "actions": {
+          "owner": "consumer",
+          "content": "Direct Button children. A native details element with class sk-button-group__split can wrap the secondary disclosure in a split composition.",
+          "example": "example.html"
+        }
+      },
+      "accessibility": {
+        "semantics": "Use role=\"group\" with a descriptive accessible name. Use native buttons for commands, links for navigation and downloads, and native disabled for unavailable controls.",
+        "keyboard": "Tab follows the order of enabled native actions. Enter or Space activates buttons and opens the native summary. Tab reaches the disclosure links when expanded.",
+        "focus": "Preserve the theme’s native :focus-visible ring for actionable descendants.",
+        "notes": [
+          "Button variants, disabled state, active and focus appearance are inherited from Button. The focused element paints above the adjacent border."
+        ]
+      },
+      "responsive": {
+        "strategy": "Horizontal groups can wrap when long labels reach the available width. Vertical groups use one shared width.",
+        "breakpoints": []
+      },
+      "selectors": [
+        ".sk-button-group",
+        ".sk-button-group__split",
+        ".sk-button",
+        ".sk-glyph"
+      ],
+      "hooks": [
+        "data-orientation",
+        "data-variant"
+      ],
+      "nativeAttributes": [
+        "name",
+        "value",
+        "type",
+        "disabled"
+      ],
+      "dependencies": [
+        "sk-stack",
+        "sk-text-input",
+        "sk-button"
+      ],
+      "tokenReferences": [
+        "--sk-border-1",
+        "--sk-space-3",
+        "--sk-space-5",
+        "--sk-border-default",
+        "--sk-surface-card"
+      ],
+      "examples": [
+        {
+          "id": "button-group-default",
+          "name": "Basic",
+          "props": {
+            "orientation": "horizontal"
+          },
+          "htmlFile": "example.html",
+          "path": "components/button-group/example.html",
+          "html": "<form class=\"sk-stack\">\n  <div class=\"sk-text-input\"><label for=\"group-request-name\">Request name</label><input id=\"group-request-name\" name=\"request\" value=\"Draft\"></div>\n  <div class=\"sk-button-group\" data-orientation=\"horizontal\" role=\"group\" aria-label=\"Request actions\">\n    <button class=\"sk-button\" type=\"reset\" data-variant=\"primary\">Reset changes</button>\n    <a class=\"sk-button\" data-variant=\"secondary\" href=\"#button-group-details\">View details</a>\n    <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" disabled>Publish</button>\n  </div>\n</form>\n<p id=\"button-group-details\">This example changes the draft locally.</p>\n"
+        },
+        {
+          "id": "button-group-advanced",
+          "name": "Advanced",
+          "props": {
+            "orientation": "vertical"
+          },
+          "htmlFile": "example-advanced.html",
+          "path": "components/button-group/example-advanced.html",
+          "html": "<div class=\"sk-button-group\" data-orientation=\"vertical\" role=\"group\" aria-label=\"Export options\">\n  <a class=\"sk-button\" download=\"summary.csv\" href=\"data:text/csv,Project%2CRecords%0APreview%2C3\">Export CSV</a>\n  <details class=\"sk-button-group__split\">\n    <summary class=\"sk-button\" data-variant=\"secondary\">Other formats <svg class=\"sk-glyph\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 9l6 6l6 -6\"/></svg></summary>\n    <ul><li><a download=\"summary.json\" href=\"data:application/json,%7B%22project%22%3A%22Preview%22%2C%22records%22%3A3%7D\">Export JSON</a></li></ul>\n  </details>\n</div>\n"
         }
       ]
     },
@@ -2191,6 +2898,150 @@
           "notes": "Consumer-authored reference, no automatic prop binding. Prefix IDs before repeating.",
           "path": "components/code-block/example.html",
           "html": "<figure class=\"sk-code-block\"><figcaption><span>HTML example</span><button type=\"button\" data-copy-code>Copy</button></figcaption><pre><code>&lt;button class=\"sk-button\" type=\"button\"&gt;Save&lt;/button&gt;</code></pre></figure>\n"
+        }
+      ]
+    },
+    {
+      "slug": "collapsible",
+      "name": "Collapsible",
+      "category": "Feedback",
+      "description": "A native disclosure for showing and hiding one independent section of content.",
+      "classification": "progressively-enhanced",
+      "version": "1.2.0",
+      "guidance": {
+        "use": "Offer optional content behind one independent, native disclosure.",
+        "avoid": "Use Accordion for a stack of related disclosures, and keep essential instructions visible."
+      },
+      "source": {
+        "schema": "components/collapsible/collapsible.schema.json",
+        "template": "components/collapsible/collapsible.html",
+        "css": "components/collapsible/collapsible.css",
+        "documentation": "components/collapsible/collapsible.md",
+        "examples": "components/collapsible/examples.json"
+      },
+      "sourceHashes": {
+        "components/collapsible/collapsible.schema.json": "05e492ce70d633e321a1a63a384ff8a06f12d699fafb8a846e153358263fc6d3",
+        "components/collapsible/collapsible.html": "bd50308d1b076b53c3f53167d89948192e54ecf96e0252c3e6ef00241bc6e230",
+        "components/collapsible/collapsible.css": "1d23da3d1142e728adb0dd2b3ed682364a8861bf8550b295b867fdd701fafe7c",
+        "components/collapsible/collapsible.md": "a3d0baa20758b6a1a91a5cc8d01b61d98029444fd2aa28962829fdc95acda0dd",
+        "components/collapsible/examples.json": "abc689203e2df77e233ab1cebfed0c41bfbbc8565aac453645c787d661019fd0",
+        "components/collapsible/example.html": "b41de4ec98b3a8f8b7fc02b45d44c148f538ffe4be993257bcfa2412aae3a92c",
+        "components/collapsible/example-quiet.html": "bae3ea5256a299b1f0ad422d3f0eb59c41fadfe0db67735eacea472848552e58"
+      },
+      "properties": {
+        "open": {
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "allowedValues": null,
+          "binding": {
+            "selector": "details.sk-collapsible",
+            "html": "Use the open boolean attribute for an initially open disclosure. Set the native open property for an external update."
+          },
+          "stateOwner": "native",
+          "example": false
+        },
+        "variant": {
+          "type": "string",
+          "required": false,
+          "default": "default",
+          "allowedValues": [
+            "default",
+            "quiet"
+          ],
+          "binding": {
+            "selector": "details.sk-collapsible",
+            "html": "data-variant=quiet removes side borders and the panel fill."
+          },
+          "stateOwner": "consumer",
+          "example": "default"
+        }
+      },
+      "variants": {
+        "default": {
+          "kind": "composition",
+          "binding": null,
+          "example": "collapsible-default",
+          "notes": "The default bordered disclosure."
+        },
+        "quiet": {
+          "kind": "implemented",
+          "binding": ".sk-collapsible[data-variant=\"quiet\"]",
+          "example": "collapsible-quiet"
+        }
+      },
+      "slots": {
+        "label": {
+          "owner": "consumer",
+          "content": "Required visible text in summary, the first child of details. Keep other controls out of the summary.",
+          "example": "example.html"
+        },
+        "content": {
+          "owner": "consumer",
+          "content": "Required authored flow content. Use .sk-collapsible__content as a wrapper after summary to receive the component padding.",
+          "example": "example.html"
+        }
+      },
+      "accessibility": {
+        "semantics": "Use native details and summary together. The browser exposes the disclosure state.",
+        "keyboard": "Interactive summary: use Enter or Space to toggle, then Tab to reach links or controls in the open content.",
+        "focus": "Summary has a visible focus ring. If external code closes a disclosure while its content contains focus, move focus to the summary first.",
+        "notes": [
+          "Keep a meaningful text label visible in both states.",
+          "Use independently focusable controls in the content rather than inside the summary."
+        ]
+      },
+      "responsive": {
+        "strategy": "The disclosure fills its containing width and wraps long labels and content.",
+        "breakpoints": []
+      },
+      "selectors": [
+        ".sk-collapsible",
+        ".sk-collapsible__content"
+      ],
+      "hooks": [],
+      "nativeAttributes": [
+        "name",
+        "autocomplete"
+      ],
+      "dependencies": [
+        "sk-text-input"
+      ],
+      "tokenReferences": [
+        "--sk-border-1",
+        "--sk-border-default",
+        "--sk-surface-card",
+        "--sk-size-control-lg",
+        "--sk-space-3",
+        "--sk-space-4",
+        "--sk-type-weight-bold",
+        "--sk-focus-width",
+        "--sk-focus-ring",
+        "--sk-space-2"
+      ],
+      "examples": [
+        {
+          "id": "collapsible-default",
+          "name": "Open and closed disclosures",
+          "props": {
+            "open": false,
+            "variant": "default"
+          },
+          "htmlFile": "example.html",
+          "notes": "Two independent disclosures run without JavaScript.",
+          "path": "components/collapsible/example.html",
+          "html": "<details class=\"sk-collapsible\">\n  <summary>Delivery instructions</summary>\n  <div class=\"sk-collapsible__content\">\n    <p>Leave parcels at the front desk between 9 a.m. and 5 p.m.</p>\n  </div>\n</details>\n<details class=\"sk-collapsible\" open>\n  <summary>Pickup instructions</summary>\n  <div class=\"sk-collapsible__content\">\n    <p>Bring your confirmation to the front desk.</p>\n  </div>\n</details>\n"
+        },
+        {
+          "id": "collapsible-quiet",
+          "name": "Nested quiet disclosures",
+          "props": {
+            "open": false,
+            "variant": "quiet"
+          },
+          "htmlFile": "example-quiet.html",
+          "path": "components/collapsible/example-quiet.html",
+          "html": "<details class=\"sk-collapsible\" data-variant=\"quiet\">\n  <summary>How we estimate delivery</summary>\n  <div class=\"sk-collapsible__content\">\n    <p>Delivery estimates begin after the carrier receives your parcel.</p>\n    <details class=\"sk-collapsible\" data-variant=\"quiet\">\n      <summary>Holiday adjustments</summary>\n      <div class=\"sk-collapsible__content\">\n        <p>Carrier holidays can add one business day.</p>\n      </div>\n    </details>\n  </div>\n</details>\n"
         }
       ]
     },
@@ -6706,6 +7557,113 @@
       ]
     },
     {
+      "slug": "kbd",
+      "name": "Keyboard Shortcut",
+      "category": "Foundations",
+      "description": "Native keycaps for documentation and inline keyboard instructions.",
+      "classification": "static-primitive",
+      "version": "1.2.0",
+      "guidance": {
+        "use": "Represent a key, simultaneous chord, or ordered key sequence in instructions.",
+        "avoid": "Use Code Block for commands that users enter as text. Register keyboard behavior separately."
+      },
+      "source": {
+        "schema": "components/kbd/kbd.schema.json",
+        "template": "components/kbd/kbd.html",
+        "css": "components/kbd/kbd.css",
+        "documentation": "components/kbd/kbd.md",
+        "examples": "components/kbd/examples.json"
+      },
+      "sourceHashes": {
+        "components/kbd/kbd.schema.json": "1d29e59e1a64fe08e980c2c940c1eac52a983e139761d6b9356dd2443b59baea",
+        "components/kbd/kbd.html": "5b984ec81ea594fa6030acfe54c10f8509cd8cab03c4697db51f40c911ee66b2",
+        "components/kbd/kbd.css": "d18890fdc4a6048e3603a5b56ac3cef89d542f1687b815e636ae62f2896e2409",
+        "components/kbd/kbd.md": "7eb972241bacbdebe27e38838d2f8fd0165c4c01121c98a1553b7bc057c7df12",
+        "components/kbd/examples.json": "bceca3451b0078db41d34d378e8246801c162a09aa8fd915807a64bea9310f3f",
+        "components/kbd/example.html": "5b984ec81ea594fa6030acfe54c10f8509cd8cab03c4697db51f40c911ee66b2",
+        "components/kbd/example-advanced.html": "b4ce75d84cf4a63289c37a4b244fffe878e7fb2bdda5070bbbed0fadf7e48691",
+        "components/kbd/example-sequence.html": "439a0343606b384aff173ca16ccb5f219fc6ce55908d3f03b72b30585bed238a"
+      },
+      "properties": {},
+      "variants": {
+        "chord": {
+          "kind": "composition",
+          "binding": null,
+          "aliasOf": null,
+          "example": "kbd-chord"
+        },
+        "sequence": {
+          "kind": "composition",
+          "binding": null,
+          "aliasOf": null,
+          "example": "kbd-sequence"
+        }
+      },
+      "slots": {
+        "keys": {
+          "owner": "consumer",
+          "content": "Native kbd elements with localized key names. Nest keycaps in a single kbd to group a chord.",
+          "example": "example.html"
+        }
+      },
+      "accessibility": {
+        "semantics": "Use kbd for user input, including nested kbd to group simultaneous keypresses. Put the human-readable action beside the chord.",
+        "keyboard": "The keycaps have no focus stop. Shortcuts are implemented by the documented application.",
+        "focus": "Preserve the theme’s native :focus-visible ring for actionable descendants.",
+        "notes": [
+          "Keycaps are informational. Write platform names and localized instructions in ordinary text."
+        ]
+      },
+      "responsive": {
+        "strategy": "Each short keycap stays whole. Instructions wrap between words, keycaps and sequence groups.",
+        "breakpoints": []
+      },
+      "selectors": [
+        ".sk-kbd",
+        ".sk-kbd__chord"
+      ],
+      "hooks": [],
+      "nativeAttributes": [],
+      "dependencies": [],
+      "tokenReferences": [
+        "--sk-space-1",
+        "--sk-space-2",
+        "--sk-border-1",
+        "--sk-border-default",
+        "--sk-text-primary",
+        "--sk-surface-raised",
+        "--sk-font-mono",
+        "--sk-type-size-sm",
+        "--sk-type-line-tight"
+      ],
+      "examples": [
+        {
+          "id": "kbd-default",
+          "name": "Basic",
+          "props": {},
+          "htmlFile": "example.html",
+          "path": "components/kbd/example.html",
+          "html": "<p>To leave the preview, press <kbd class=\"sk-kbd\">Escape</kbd>.</p>\n"
+        },
+        {
+          "id": "kbd-chord",
+          "name": "Advanced",
+          "props": {},
+          "htmlFile": "example-advanced.html",
+          "path": "components/kbd/example-advanced.html",
+          "html": "<p>Save on Windows or Linux with <kbd class=\"sk-kbd__chord\"><kbd class=\"sk-kbd\">Ctrl</kbd> + <kbd class=\"sk-kbd\">S</kbd></kbd> or on macOS with <kbd class=\"sk-kbd__chord\"><kbd class=\"sk-kbd\">Command</kbd> + <kbd class=\"sk-kbd\">S</kbd></kbd>.</p>\n"
+        },
+        {
+          "id": "kbd-sequence",
+          "name": "Sequential shortcut",
+          "props": {},
+          "htmlFile": "example-sequence.html",
+          "path": "components/kbd/example-sequence.html",
+          "html": "<p>Press <kbd class=\"sk-kbd\">G</kbd>, then <kbd class=\"sk-kbd\">I</kbd>, to open Inbox.</p>\n"
+        }
+      ]
+    },
+    {
       "slug": "label",
       "name": "Label",
       "category": "Forms",
@@ -7098,6 +8056,146 @@
           "notes": "Consumer-authored reference, no automatic prop binding. Prefix IDs before repeating.",
           "path": "components/list/example.html",
           "html": "<ul class=\"sk-list\"><li>Semantic markup</li><li>Tokenized spacing</li><li>Readable hierarchy</li></ul>\n"
+        }
+      ]
+    },
+    {
+      "slug": "mega-menu",
+      "name": "Mega Menu",
+      "category": "Navigation",
+      "description": "Responsive site navigation with disclosure panels that organize related links, descriptions and featured content.",
+      "classification": "static-composition",
+      "version": "1.2.0",
+      "guidance": {
+        "use": "Group related site destinations with contextual descriptions and optional featured content.",
+        "avoid": "Use Navigation when links need no grouping, or Menubar for desktop-style application commands."
+      },
+      "source": {
+        "schema": "components/mega-menu/mega-menu.schema.json",
+        "template": "components/mega-menu/mega-menu.html",
+        "css": "components/mega-menu/mega-menu.css",
+        "documentation": "components/mega-menu/mega-menu.md",
+        "examples": "components/mega-menu/examples.json"
+      },
+      "sourceHashes": {
+        "components/mega-menu/mega-menu.schema.json": "190ac1c07c05233ab81209f0016148fe2fafa7f76d38aa943a2323b1c42b8973",
+        "components/mega-menu/mega-menu.html": "789cde5c04b79a3e408cd8c07c7fa0b0722c118014f585e2e8829954e22fd7b8",
+        "components/mega-menu/mega-menu.css": "ad1000286cb724d851a9e7da33d1a8808c5f2e1e2f7d50aae5f2c1b9eab77daf",
+        "components/mega-menu/mega-menu.md": "8b0c105dfab073932994cb93aa2d76e6d9cf21c8f72d149b85b2c54819651595",
+        "components/mega-menu/examples.json": "2d695e1d6af5ecba1cb757438e77e81e2d3b02640440a45ed964c4880310064d",
+        "components/mega-menu/example.html": "5f9b362d2a31cc0e9cf104689845e47d4f1f9fdf0becaeeb7446b41c78e6dff6"
+      },
+      "properties": {
+        "label": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "allowedValues": null,
+          "binding": {
+            "selector": "nav.sk-mega-menu",
+            "html": "Use a unique aria-label or an aria-labelledby reference to a visible heading."
+          },
+          "stateOwner": "consumer",
+          "example": "Products"
+        },
+        "open": {
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "allowedValues": null,
+          "binding": {
+            "selector": "details.sk-mega-menu__item",
+            "html": "Use open for an initially expanded group. Set the native open property for an external update."
+          },
+          "stateOwner": "native",
+          "example": true
+        }
+      },
+      "variants": {
+        "default": {
+          "kind": "composition",
+          "binding": null,
+          "example": "mega-menu-default"
+        }
+      },
+      "slots": {
+        "direct": {
+          "owner": "consumer",
+          "content": "Optional ordinary link to a top-level destination.",
+          "example": "example.html"
+        },
+        "label": {
+          "owner": "consumer",
+          "content": "Required visible summary for each disclosure panel.",
+          "example": "example.html"
+        },
+        "group": {
+          "owner": "consumer",
+          "content": "One or more titled sections with a list of ordinary links and optional descriptions.",
+          "example": "example.html"
+        },
+        "featured": {
+          "owner": "consumer",
+          "content": "Optional titled feature region and normal navigation action inside the disclosure.",
+          "example": "example.html"
+        }
+      },
+      "accessibility": {
+        "semantics": "Use normal site-navigation links inside native details/summary. Name the nav and give visibly grouped links their own headings.",
+        "keyboard": "Interactive summaries use Enter and Space to open and close panels; Tab reaches visible links in order.",
+        "focus": "The summary and visible links retain their native sequence and visible focus. Panels appear in document flow.",
+        "notes": [
+          "Present critical top-level destinations as direct links.",
+          "Use aria-describedby when a visible description meaningfully distinguishes a link destination."
+        ]
+      },
+      "responsive": {
+        "strategy": "Panel columns grow from one to several as the component gains width. Content remains in flow.",
+        "breakpoints": []
+      },
+      "selectors": [
+        ".sk-mega-menu",
+        ".sk-mega-menu__list",
+        ".sk-mega-menu__links",
+        ".sk-mega-menu__panel",
+        ".sk-mega-menu__direct",
+        ".sk-mega-menu__item",
+        ".sk-mega-menu__feature"
+      ],
+      "hooks": [
+        "data-variant"
+      ],
+      "nativeAttributes": [],
+      "dependencies": [
+        "sk-button"
+      ],
+      "tokenReferences": [
+        "--sk-space-3",
+        "--sk-border-1",
+        "--sk-border-default",
+        "--sk-surface-card",
+        "--sk-size-control-lg",
+        "--sk-type-weight-bold",
+        "--sk-breakpoint-sm",
+        "--sk-space-2",
+        "--sk-size-control-sm",
+        "--sk-space-4",
+        "--sk-surface-subtle",
+        "--sk-focus-width",
+        "--sk-focus-ring",
+        "--sk-focus-offset"
+      ],
+      "examples": [
+        {
+          "id": "mega-menu-default",
+          "name": "Grouped catalog navigation",
+          "props": {
+            "label": "Products",
+            "open": true
+          },
+          "htmlFile": "example.html",
+          "path": "components/mega-menu/example.html",
+          "html": "<nav class=\"sk-mega-menu\" aria-label=\"Products\">\n  <ul class=\"sk-mega-menu__list\">\n    <li><a class=\"sk-mega-menu__direct\" href=\"#catalog\">Catalog</a></li>\n    <li>\n      <details class=\"sk-mega-menu__item\" open>\n        <summary>Products and services</summary>\n        <div class=\"sk-mega-menu__panel\">\n          <section aria-labelledby=\"mega-shop-heading\">\n            <h3 id=\"mega-shop-heading\">Shop</h3>\n            <ul class=\"sk-mega-menu__links\">\n              <li><a href=\"#field-notebooks\" aria-describedby=\"field-notebooks-summary\">Field notebooks</a><p id=\"field-notebooks-summary\">Weather-resistant books for site work.</p></li>\n              <li><a href=\"#equipment\" aria-describedby=\"equipment-summary\">Equipment cases</a><p id=\"equipment-summary\">Transport instruments and tools safely.</p></li>\n            </ul>\n          </section>\n          <section aria-labelledby=\"mega-services-heading\">\n            <h3 id=\"mega-services-heading\">Services</h3>\n            <ul class=\"sk-mega-menu__links\">\n              <li><a href=\"#repair\" aria-describedby=\"repair-summary\">Repair and maintenance</a><p id=\"repair-summary\">Restore and calibrate your equipment.</p></li>\n            </ul>\n          </section>\n          <aside class=\"sk-mega-menu__feature\" aria-labelledby=\"mega-feature-heading\">\n            <h3 id=\"mega-feature-heading\">Open workshop</h3>\n            <p>Bring a project and try the workspace.</p>\n            <a class=\"sk-button\" data-variant=\"secondary\" href=\"#workshop\">Explore the workshop</a>\n          </aside>\n        </div>\n      </details>\n    </li>\n  </ul>\n</nav>\n<section aria-label=\"Catalog destinations\">\n  <h3 id=\"catalog\">Catalog</h3>\n  <ul>\n    <li id=\"field-notebooks\">Field notebooks</li>\n    <li id=\"equipment\">Equipment cases</li>\n    <li id=\"repair\">Repair and maintenance</li>\n    <li id=\"workshop\">Open workshop</li>\n  </ul>\n</section>\n"
         }
       ]
     },
@@ -7960,6 +9058,142 @@
           "notes": "Consumer-authored reference, no automatic prop binding. Prefix IDs before repeating.",
           "path": "components/newsletter-signup/example-split.html",
           "html": "<div class=\"sk-component-container\"><section class=\"sk-newsletter-signup\" aria-labelledby=\"newsletter-title\" data-layout=\"split\">\n  <div class=\"sk-newsletter-signup__copy\">\n    <span class=\"sk-badge\" data-variant=\"outline\">Newsletter</span>\n    <h2 id=\"newsletter-title\">Stay in the loop.</h2>\n    <p>Get concise build notes, release prompts, and design-system updates.</p>\n  </div>\n  <form class=\"sk-newsletter-signup__form\">\n    <label for=\"newsletter-email\">Email address</label>\n    <div>\n      <input id=\"newsletter-email\" name=\"email\" type=\"email\" autocomplete=\"email\" placeholder=\"you@example.com\">\n      <button class=\"sk-button\" type=\"submit\">Subscribe</button>\n    </div>\n    <p>One useful note at a time. No feed noise.</p>\n  </form>\n</section></div>\n"
+        }
+      ]
+    },
+    {
+      "slug": "page-header",
+      "name": "Page Header",
+      "category": "Content",
+      "description": "A page-specific introduction with breadcrumbs, headings, metadata and local actions.",
+      "classification": "static-composition",
+      "version": "1.2.0",
+      "guidance": {
+        "use": "Establish the current workspace page and group its primary actions.",
+        "avoid": "Use Header for site-wide branding or Hero for a marketing introduction."
+      },
+      "source": {
+        "schema": "components/page-header/page-header.schema.json",
+        "template": "components/page-header/page-header.html",
+        "css": "components/page-header/page-header.css",
+        "documentation": "components/page-header/page-header.md",
+        "examples": "components/page-header/examples.json"
+      },
+      "sourceHashes": {
+        "components/page-header/page-header.schema.json": "4123cd21cdd593c5d8676410001645c431de13a83c1ee3e61cf355275e65f7ac",
+        "components/page-header/page-header.html": "ae800927a9c034753a41f50db25f925d6d33234b5610d933940f6c12bf9ef8ab",
+        "components/page-header/page-header.css": "7e8a1cff2a2e648895ba930b9616445b3d39e87fd5c91e2b5bc120b0c83085bb",
+        "components/page-header/page-header.md": "24b8b5dd450b557594074ba5512b9a0bb832211b3b93f5e2bc3961e4db4665b2",
+        "components/page-header/examples.json": "8399657c66326dcdb14ebc18aa4f638bfc73d866724dc6cdb6b8f344d822f854",
+        "components/page-header/example.html": "ae800927a9c034753a41f50db25f925d6d33234b5610d933940f6c12bf9ef8ab",
+        "components/page-header/example-advanced.html": "31a314103e3966ff1a9d86fe4f90e24288daa72cc87b616578c89ba0b09c5b41"
+      },
+      "properties": {
+        "density": {
+          "type": "string",
+          "required": false,
+          "default": "default",
+          "allowedValues": [
+            "default",
+            "compact"
+          ],
+          "binding": {
+            "selector": ".sk-page-header",
+            "html": "Set data-density=\"compact\" for reduced spacing."
+          },
+          "stateOwner": "consumer",
+          "example": "default"
+        }
+      },
+      "variants": {
+        "default": {
+          "kind": "implemented",
+          "binding": ".sk-page-header[data-density=\"default\"]",
+          "aliasOf": null
+        },
+        "compact": {
+          "kind": "implemented",
+          "binding": ".sk-page-header[data-density=\"compact\"]",
+          "aliasOf": null
+        }
+      },
+      "slots": {
+        "breadcrumbs": {
+          "owner": "consumer",
+          "content": "Optional Breadcrumbs navigation above the title row.",
+          "example": "example.html"
+        },
+        "title": {
+          "owner": "consumer",
+          "content": "Page title and optional supporting description with heading level determined by its parent context.",
+          "example": "example.html"
+        },
+        "metadata": {
+          "owner": "consumer",
+          "content": "Optional facts such as a Badge, date or definition list. Keep reliable text available.",
+          "example": "example.html"
+        },
+        "actions": {
+          "owner": "consumer",
+          "content": "Native buttons and links relevant to the current page.",
+          "example": "example.html"
+        }
+      },
+      "accessibility": {
+        "semantics": "Place this header inside the page main landmark. Use the correct heading level for the context and a labeled Breadcrumbs landmark when present.",
+        "keyboard": "The reading order is breadcrumbs, title and context, then page actions. Links and buttons follow native Tab order.",
+        "focus": "Preserve the theme’s native :focus-visible ring for actionable descendants.",
+        "notes": [
+          "Actions inherit disabled and focus feedback from Button. Badges describe state with text. Omit missing breadcrumbs, metadata or actions."
+        ]
+      },
+      "responsive": {
+        "strategy": "The title and action groups wrap in source order. Long titles and actions can break inside their own group.",
+        "breakpoints": []
+      },
+      "selectors": [
+        ".sk-page-header",
+        ".sk-page-header__row",
+        ".sk-page-header__heading",
+        ".sk-page-header__meta",
+        ".sk-page-header__actions"
+      ],
+      "hooks": [
+        "data-density",
+        "data-variant"
+      ],
+      "nativeAttributes": [],
+      "dependencies": [
+        "sk-breadcrumbs",
+        "sk-badge",
+        "sk-button"
+      ],
+      "tokenReferences": [
+        "--sk-space-4",
+        "--sk-border-1",
+        "--sk-border-default",
+        "--sk-space-2"
+      ],
+      "examples": [
+        {
+          "id": "page-header-default",
+          "name": "Basic",
+          "props": {
+            "density": "default"
+          },
+          "htmlFile": "example.html",
+          "path": "components/page-header/example.html",
+          "html": "<header class=\"sk-page-header\" data-density=\"default\">\n  <nav class=\"sk-breadcrumbs\" aria-label=\"Breadcrumbs\"><ol><li><a href=\"#billing-records\">Billing</a></li><li aria-current=\"page\">Invoices</li></ol></nav>\n  <div class=\"sk-page-header__row\">\n    <div class=\"sk-page-header__heading\">\n      <h2>Invoices</h2>\n      <p>Review billed services and download past invoices.</p>\n      <div class=\"sk-page-header__meta\"><span class=\"sk-badge\" data-variant=\"neutral\">Updated today</span></div>\n    </div>\n    <div class=\"sk-page-header__actions\"><a class=\"sk-button\" href=\"#billing-records\">Browse invoices</a></div>\n  </div>\n</header>\n<h3 id=\"billing-records\">Invoice records</h3>\n<p>November statement · Paid</p>\n"
+        },
+        {
+          "id": "page-header-advanced",
+          "name": "Advanced",
+          "props": {
+            "density": "compact"
+          },
+          "htmlFile": "example-advanced.html",
+          "path": "components/page-header/example-advanced.html",
+          "html": "<header class=\"sk-page-header\" data-density=\"compact\">\n  <div class=\"sk-page-header__row\">\n    <div class=\"sk-page-header__heading\"><h2>Workspaces</h2><p>Manage project visibility and access.</p></div>\n    <div class=\"sk-page-header__actions\">\n      <a class=\"sk-button\" href=\"#workspace-directory\">Directory</a>\n      <button class=\"sk-button\" type=\"button\" data-variant=\"secondary\" disabled>Archive selected</button>\n    </div>\n  </div>\n</header>\n<h3 id=\"workspace-directory\">Workspace directory</h3>\n<p>Operations and Customer Support workspaces.</p>\n"
         }
       ]
     },
@@ -10645,6 +11879,133 @@
       ]
     },
     {
+      "slug": "scroll-area",
+      "name": "Scroll Area",
+      "category": "Foundations",
+      "description": "A keyboard-reachable native scrolling surface with optional sticky content.",
+      "classification": "static-primitive",
+      "version": "1.2.0",
+      "guidance": {
+        "use": "Bound a long inspection list, preserve wider tabular content, or keep a local heading visible while scrolling.",
+        "avoid": "Use ordinary document scrolling for general content and avoid nested scroll regions where possible."
+      },
+      "source": {
+        "schema": "components/scroll-area/scroll-area.schema.json",
+        "template": "components/scroll-area/scroll-area.html",
+        "css": "components/scroll-area/scroll-area.css",
+        "documentation": "components/scroll-area/scroll-area.md",
+        "examples": "components/scroll-area/examples.json"
+      },
+      "sourceHashes": {
+        "components/scroll-area/scroll-area.schema.json": "b2f432d3aebdf01dc89b86728c050c0c878b15077fbac1a0280215878b4bc110",
+        "components/scroll-area/scroll-area.html": "a5cdecb4c99d15619bd32b3c043e2759c9ca6c22563554fb01069aee355dbdc2",
+        "components/scroll-area/scroll-area.css": "87d8984fc272b08b168288debdab951851ec60892bbf3e447f0b513e36500c08",
+        "components/scroll-area/scroll-area.md": "1c3d1a3109d134723d791de6c2d745247d9f8e8a0115044f23e10ebb041fbb83",
+        "components/scroll-area/examples.json": "e8e2ce3b4995c767a2571520b1aa30008d457d3cba306a0040c65fb1623e5c7f",
+        "components/scroll-area/example.html": "a5cdecb4c99d15619bd32b3c043e2759c9ca6c22563554fb01069aee355dbdc2",
+        "components/scroll-area/example-advanced.html": "9fa277b133aeb4aca3ba9218373c28e2d1052a94f1093ee04fc184cd6776488e"
+      },
+      "properties": {
+        "axis": {
+          "type": "string",
+          "required": false,
+          "default": "vertical",
+          "allowedValues": [
+            "vertical",
+            "horizontal",
+            "both"
+          ],
+          "binding": {
+            "selector": ".sk-scroll-area",
+            "html": "Set data-axis; default is vertical when omitted."
+          },
+          "stateOwner": "consumer",
+          "example": "vertical"
+        }
+      },
+      "variants": {
+        "vertical": {
+          "kind": "implemented",
+          "binding": ".sk-scroll-area[data-axis=\"vertical\"]",
+          "aliasOf": null
+        },
+        "horizontal": {
+          "kind": "implemented",
+          "binding": ".sk-scroll-area[data-axis=\"horizontal\"]",
+          "aliasOf": null
+        },
+        "both": {
+          "kind": "implemented",
+          "binding": ".sk-scroll-area[data-axis=\"both\"]",
+          "aliasOf": null
+        }
+      },
+      "slots": {
+        "content": {
+          "owner": "consumer",
+          "content": "Semantic content inside the scrolling region.",
+          "example": "example.html"
+        },
+        "sticky": {
+          "owner": "consumer",
+          "content": "Optional first child with class sk-scroll-area__sticky.",
+          "example": "example.html"
+        }
+      },
+      "accessibility": {
+        "semantics": "Give the region a distinct accessible name with aria-label or aria-labelledby and tabindex=\"0\" when keyboard scrolling is needed.",
+        "keyboard": "Focus the named region with Tab. Arrow and Page keys follow the browser’s native scrolling behavior. Tab can leave the region.",
+        "focus": "Preserve the theme’s native :focus-visible ring for actionable descendants.",
+        "notes": [
+          "Native scrollbars indicate overflow where enabled by the OS. Sticky content stays at the block start while the body scrolls."
+        ]
+      },
+      "responsive": {
+        "strategy": "The area stays within its parent. Text wraps in vertical mode. Horizontal and bidirectional modes preserve authored wide content inside the scroll region.",
+        "breakpoints": []
+      },
+      "selectors": [
+        ".sk-scroll-area",
+        ".sk-scroll-area__content",
+        ".sk-scroll-area__sticky"
+      ],
+      "hooks": [
+        "data-axis"
+      ],
+      "nativeAttributes": [],
+      "dependencies": [],
+      "tokenReferences": [
+        "--sk-size-control-lg",
+        "--sk-border-1",
+        "--sk-border-default",
+        "--sk-surface-card",
+        "--sk-space-4",
+        "--sk-space-3"
+      ],
+      "examples": [
+        {
+          "id": "scroll-area-default",
+          "name": "Basic",
+          "props": {
+            "axis": "vertical"
+          },
+          "htmlFile": "example.html",
+          "path": "components/scroll-area/example.html",
+          "html": "<div class=\"sk-scroll-area\" data-axis=\"vertical\" role=\"region\" aria-label=\"Inspection notes\" tabindex=\"0\" style=\"--sitekit-scroll-area-limit: 10rem; --sitekit-scroll-area-sticky-size: 3rem\">\n  <h2 class=\"sk-scroll-area__sticky\">Inspection notes</h2>\n  <div class=\"sk-scroll-area__content\">\n    <ol>\n      <li>Inspect the north entrance.</li>\n      <li>Record the clearance at each doorway.</li>\n      <li>Confirm access to the east stairwell.</li>\n      <li>Check the posted evacuation route.</li>\n      <li>Verify the replacement door labels.</li>\n      <li>Review the sign inventory against the floor plan.</li>\n    </ol>\n  </div>\n</div>\n"
+        },
+        {
+          "id": "scroll-area-advanced",
+          "name": "Advanced",
+          "props": {
+            "axis": "horizontal"
+          },
+          "htmlFile": "example-advanced.html",
+          "path": "components/scroll-area/example-advanced.html",
+          "html": "<div class=\"sk-scroll-area\" data-axis=\"horizontal\" role=\"region\" aria-label=\"Inspection matrix\" tabindex=\"0\">\n  <div class=\"sk-scroll-area__content\">\n    <table class=\"sk-table\">\n      <caption>Inspection matrix</caption>\n      <thead><tr><th scope=\"col\">Survey location</th><th scope=\"col\">Scheduled window</th><th scope=\"col\">Assigned building coordinator</th></tr></thead>\n      <tbody><tr><th scope=\"row\">North entrance</th><td>Wednesday 10:00–12:00</td><td>Alex Morgan</td></tr></tbody>\n    </table>\n  </div>\n</div>\n"
+        }
+      ]
+    },
+    {
       "slug": "search-input",
       "name": "Search Input",
       "category": "Forms",
@@ -11203,6 +12564,171 @@
           "notes": "Consumer-authored reference, no automatic prop binding. Prefix IDs before repeating.",
           "path": "components/separator/example.html",
           "html": "<div class=\"sk-separator\" role=\"separator\" aria-orientation=\"horizontal\"><span aria-hidden=\"true\">X</span></div>\n"
+        }
+      ]
+    },
+    {
+      "slug": "sidebar",
+      "name": "Application Sidebar",
+      "category": "Navigation",
+      "description": "A workspace navigation sidebar with nested groups, current links, optional counters and a compact icon rail.",
+      "classification": "static-composition",
+      "version": "1.2.0",
+      "guidance": {
+        "use": "Organize persistent application destinations with optional nested groups and a compact rail.",
+        "avoid": "Use Navigation for a short set of top-level site links."
+      },
+      "source": {
+        "schema": "components/sidebar/sidebar.schema.json",
+        "template": "components/sidebar/sidebar.html",
+        "css": "components/sidebar/sidebar.css",
+        "documentation": "components/sidebar/sidebar.md",
+        "examples": "components/sidebar/examples.json"
+      },
+      "sourceHashes": {
+        "components/sidebar/sidebar.schema.json": "469501fda54d3a19fe9dd77782e891d68f25fd1fe0d3078e910b8dbce261601f",
+        "components/sidebar/sidebar.html": "79f071a04771039755d0af09db5ba5c84f3cd559b3a5f1426b4d5f6a30b52e8e",
+        "components/sidebar/sidebar.css": "348338b7d28687109c7b5d73c7a36907d6839943fe29a3e05a96852365266cb3",
+        "components/sidebar/sidebar.md": "c263d86e46fdfb8691a2e8def6bcc8b36a71a845db78b5a93a9acf12db2d8c0e",
+        "components/sidebar/examples.json": "b03942cb1533d3010322f2c395bf9806bd26e420e41bdd284963860dc382e25c",
+        "components/sidebar/example.html": "ba4b912fe96afd7dc01274951b6b1c7c84f7bd24769a84a8de943fa42f4cab86",
+        "components/sidebar/example-rail.html": "4df26ee536f80d69b7a7c5d97346e5863367c31ee7fad27d9290ce9400087b8f"
+      },
+      "properties": {
+        "label": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "allowedValues": null,
+          "binding": {
+            "selector": "nav.sk-sidebar",
+            "html": "Use a unique aria-label or an aria-labelledby reference to a visible heading."
+          },
+          "stateOwner": "consumer",
+          "example": "Project"
+        },
+        "variant": {
+          "type": "string",
+          "required": false,
+          "default": "expanded",
+          "allowedValues": [
+            "expanded",
+            "rail"
+          ],
+          "binding": {
+            "selector": "nav.sk-sidebar",
+            "html": "Set data-variant=rail for a permanently compact sidebar. Omit it for a full-width sidebar with an optional native compact checkbox."
+          },
+          "stateOwner": "consumer",
+          "example": "expanded"
+        }
+      },
+      "variants": {
+        "expanded": {
+          "kind": "composition",
+          "binding": null,
+          "example": "sidebar-expanded"
+        },
+        "rail": {
+          "kind": "implemented",
+          "binding": "[data-variant=\"rail\"]",
+          "example": "sidebar-rail"
+        }
+      },
+      "slots": {
+        "header": {
+          "owner": "consumer",
+          "content": "Optional header for workspace identity and a visibly labeled compact checkbox.",
+          "example": "example.html"
+        },
+        "group": {
+          "owner": "consumer",
+          "content": "Optional heading plus a nested list, with native summary/details if users can collapse it.",
+          "example": "example.html"
+        },
+        "link": {
+          "owner": "consumer",
+          "content": "Required navigation item. Use visible text and an optional decorative icon plus meaningful count text.",
+          "example": "example.html"
+        },
+        "footer": {
+          "owner": "consumer",
+          "content": "Optional final group for help or other utility links.",
+          "example": "example.html"
+        }
+      },
+      "accessibility": {
+        "semantics": "Use a named nav with list groups and ordinary links. Set aria-current=page on the actual current destination.",
+        "keyboard": "Interactive controls use normal Tab order. Space toggles the compact checkbox; Enter or Space toggle a native summary.",
+        "focus": "Keep the compact checkbox and all links visibly focusable. Compact item names remain available to assistive technology.",
+        "notes": [
+          "The icon rail hides only labels paired with decorative icons. Maintain meaningful icon choices and visible group headings.",
+          "Prefix any fragment IDs when repeating examples."
+        ]
+      },
+      "responsive": {
+        "strategy": "Semantic navigation wraps inside its parent. Use document flow at narrow widths or an opt-in Drawer and retain reachable fallback links.",
+        "breakpoints": []
+      },
+      "selectors": [
+        ".sk-sidebar",
+        ".sk-sidebar__header",
+        ".sk-sidebar__body",
+        ".sk-sidebar__footer",
+        ".sk-sidebar__mode",
+        ".sk-sidebar__heading",
+        ".sk-sidebar__list",
+        ".sk-sidebar__item",
+        ".sk-icon",
+        ".sk-sidebar__label"
+      ],
+      "hooks": [
+        "data-variant"
+      ],
+      "nativeAttributes": [
+        "type"
+      ],
+      "dependencies": [
+        "sk-icon",
+        "sk-badge"
+      ],
+      "tokenReferences": [
+        "--sk-surface-card",
+        "--sk-text-primary",
+        "--sk-border-1",
+        "--sk-border-default",
+        "--sk-space-3",
+        "--sk-space-2",
+        "--sk-size-control-lg",
+        "--sk-type-size-sm",
+        "--sk-border-2",
+        "--sk-surface-subtle",
+        "--sk-type-weight-bold",
+        "--sk-focus-width",
+        "--sk-focus-ring"
+      ],
+      "examples": [
+        {
+          "id": "sidebar-expanded",
+          "name": "Expanded sidebar with compact toggle",
+          "props": {
+            "label": "Project",
+            "variant": "expanded"
+          },
+          "htmlFile": "example.html",
+          "path": "components/sidebar/example.html",
+          "html": "<nav class=\"sk-sidebar\" aria-label=\"Project\">\n  <header class=\"sk-sidebar__header\">\n    <label class=\"sk-sidebar__mode\"><input type=\"checkbox\"> Compact</label>\n  </header>\n  <div class=\"sk-sidebar__body\">\n    <h3 class=\"sk-sidebar__heading\">Workspace</h3>\n    <ul class=\"sk-sidebar__list\">\n      <li>\n        <a class=\"sk-sidebar__item\" href=\"#sidebar-overview\" aria-current=\"page\">\n          <svg class=\"sk-icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n            <path d=\"M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1\" />\n            <path d=\"M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1\" />\n            <path d=\"M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1\" />\n            <path d=\"M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1\" />\n          </svg>\n          <span class=\"sk-sidebar__label\">Overview</span>\n        </a>\n      </li>\n      <li>\n        <details open>\n          <summary>Projects</summary>\n          <ul class=\"sk-sidebar__list\">\n            <li>\n              <a class=\"sk-sidebar__item\" href=\"#sidebar-review\">\n                <svg class=\"sk-icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12l5 5l10 -10\" /></svg>\n                <span class=\"sk-sidebar__label\">Review queue</span>\n                <span class=\"sk-badge\" data-variant=\"neutral\">4</span>\n              </a>\n            </li>\n          </ul>\n        </details>\n      </li>\n    </ul>\n  </div>\n  <footer class=\"sk-sidebar__footer\"><a href=\"#sidebar-help\">Help</a></footer>\n</nav>\n<section aria-label=\"Workspace destinations\">\n  <h3 id=\"sidebar-overview\">Overview</h3>\n  <p>Work in progress across the design team.</p>\n  <h3 id=\"sidebar-review\">Review queue</h3>\n  <p>Four proposals await review.</p>\n  <h3 id=\"sidebar-help\">Help</h3>\n  <p>Contact your workspace administrator for access.</p>\n</section>\n"
+        },
+        {
+          "id": "sidebar-rail",
+          "name": "Persistent icon rail",
+          "props": {
+            "label": "Compact project",
+            "variant": "rail"
+          },
+          "htmlFile": "example-rail.html",
+          "path": "components/sidebar/example-rail.html",
+          "html": "<nav class=\"sk-sidebar\" data-variant=\"rail\" aria-label=\"Compact project\">\n  <div class=\"sk-sidebar__body\">\n    <h3 class=\"sk-sidebar__heading\">Workspace</h3>\n    <ul class=\"sk-sidebar__list\">\n      <li>\n        <a class=\"sk-sidebar__item\" href=\"#sidebar-rail-overview\" aria-current=\"page\">\n          <svg class=\"sk-icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n            <path d=\"M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1\" />\n            <path d=\"M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1\" />\n            <path d=\"M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1\" />\n            <path d=\"M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1\" />\n          </svg>\n          <span class=\"sk-sidebar__label\">Overview</span>\n        </a>\n      </li>\n      <li>\n        <details open>\n          <summary>Projects</summary>\n          <ul class=\"sk-sidebar__list\">\n            <li>\n              <a class=\"sk-sidebar__item\" href=\"#sidebar-rail-review\">\n                <svg class=\"sk-icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12l5 5l10 -10\" /></svg>\n                <span class=\"sk-sidebar__label\">Review queue</span>\n                <span class=\"sk-badge\" data-variant=\"neutral\">4</span>\n              </a>\n            </li>\n          </ul>\n        </details>\n      </li>\n    </ul>\n  </div>\n  <footer class=\"sk-sidebar__footer\"><a href=\"#sidebar-rail-help\">Help</a></footer>\n</nav>\n<section aria-label=\"Workspace destinations\">\n  <h3 id=\"sidebar-rail-overview\">Overview</h3>\n  <p>Work in progress across the design team.</p>\n  <h3 id=\"sidebar-rail-review\">Review queue</h3>\n  <p>Four proposals await review.</p>\n  <h3 id=\"sidebar-rail-help\">Help</h3>\n  <p>Contact your workspace administrator for access.</p>\n</section>\n"
         }
       ]
     },
@@ -12048,6 +13574,130 @@
       ]
     },
     {
+      "slug": "status-bar",
+      "name": "Status Bar",
+      "category": "Feedback",
+      "description": "A persistent strip of application conditions, contextual metadata and related actions.",
+      "classification": "static-composition",
+      "version": "1.2.0",
+      "guidance": {
+        "use": "Keep connectivity, background work, environment or similar application-wide status visible.",
+        "avoid": "Use Alert for prominent feedback that requires attention and Progress Bar for a single progress value."
+      },
+      "source": {
+        "schema": "components/status-bar/status-bar.schema.json",
+        "template": "components/status-bar/status-bar.html",
+        "css": "components/status-bar/status-bar.css",
+        "documentation": "components/status-bar/status-bar.md",
+        "examples": "components/status-bar/examples.json"
+      },
+      "sourceHashes": {
+        "components/status-bar/status-bar.schema.json": "b50f2794962a8ba6f1d8c51f1d57d63929e624e31ba831c67c0231bc7b907c04",
+        "components/status-bar/status-bar.html": "119243ed036c32ebe757fd9e207067f7c93d0adab40b04bda5ce5e3d37cb244c",
+        "components/status-bar/status-bar.css": "5e04988e102c84ea08a917635d5ba6a22f5561dddb83cc0508ecd29dccf84188",
+        "components/status-bar/status-bar.md": "1ddb111e6d967fff1687c15b510911af4d081d0bf98b3c172b7942f1287a1950",
+        "components/status-bar/examples.json": "27cb47d48d7ad31f17bd5d75d465ecfb477b12e6bed7d3c3e2070bf032c9b1f9",
+        "components/status-bar/example.html": "119243ed036c32ebe757fd9e207067f7c93d0adab40b04bda5ce5e3d37cb244c",
+        "components/status-bar/example-advanced.html": "2ed6f4c3eb11df9214a4b843eff65e0e1fa6446d39dde98addffe36e1c9b7450"
+      },
+      "properties": {
+        "density": {
+          "type": "string",
+          "required": false,
+          "default": "default",
+          "allowedValues": [
+            "default",
+            "compact"
+          ],
+          "binding": {
+            "selector": ".sk-status-bar",
+            "html": "Set data-density=\"compact\" to reduce padding without shrinking actions."
+          },
+          "stateOwner": "consumer",
+          "example": "default"
+        }
+      },
+      "variants": {
+        "default": {
+          "kind": "implemented",
+          "binding": ".sk-status-bar[data-density=\"default\"]",
+          "aliasOf": null
+        },
+        "compact": {
+          "kind": "implemented",
+          "binding": ".sk-status-bar[data-density=\"compact\"]",
+          "aliasOf": null
+        }
+      },
+      "slots": {
+        "statuses": {
+          "owner": "consumer",
+          "content": "Short named values, incidental badges, and a narrowly scoped live status when announcements are warranted.",
+          "example": "example.html"
+        },
+        "actions": {
+          "owner": "consumer",
+          "content": "Optional links or buttons related to the displayed conditions.",
+          "example": "example.html"
+        }
+      },
+      "accessibility": {
+        "semantics": "Give the grouped strip a descriptive name. Use plain text for each status and role=\"status\" only on the specific text that needs polite announcement.",
+        "keyboard": "Static statuses create no focus stop. Links and buttons follow native keyboard order.",
+        "focus": "Preserve the theme’s native :focus-visible ring for actionable descendants.",
+        "notes": [
+          "Show distinct text for online, offline, waiting, working, success or warning. If a background task is running, display textual progress or compose Progress Bar."
+        ]
+      },
+      "responsive": {
+        "strategy": "Items and actions wrap into the space available. The consuming shell controls docking and scrolling.",
+        "breakpoints": []
+      },
+      "selectors": [
+        ".sk-status-bar",
+        ".sk-status-bar__items",
+        ".sk-status-bar__actions"
+      ],
+      "hooks": [
+        "data-density",
+        "data-variant"
+      ],
+      "nativeAttributes": [],
+      "dependencies": [
+        "sk-button"
+      ],
+      "tokenReferences": [
+        "--sk-space-3",
+        "--sk-space-4",
+        "--sk-border-1",
+        "--sk-border-default",
+        "--sk-surface-card",
+        "--sk-space-2"
+      ],
+      "examples": [
+        {
+          "id": "status-bar-default",
+          "name": "Basic",
+          "props": {
+            "density": "default"
+          },
+          "htmlFile": "example.html",
+          "path": "components/status-bar/example.html",
+          "html": "<div class=\"sk-status-bar\" data-density=\"default\" role=\"group\" aria-label=\"Workspace status\">\n  <ul class=\"sk-status-bar__items\" role=\"list\">\n    <li><strong>Connection:</strong> Online</li>\n    <li><strong>Environment:</strong> Preview</li>\n    <li><span role=\"status\">All changes saved</span></li>\n  </ul>\n  <div class=\"sk-status-bar__actions\"><a class=\"sk-button\" data-variant=\"secondary\" href=\"#status-details\">View status details</a></div>\n</div>\n<h2 id=\"status-details\">Status details</h2>\n<p>The preview is connected and has no pending updates.</p>\n"
+        },
+        {
+          "id": "status-bar-advanced",
+          "name": "Advanced",
+          "props": {
+            "density": "compact"
+          },
+          "htmlFile": "example-advanced.html",
+          "path": "components/status-bar/example-advanced.html",
+          "html": "<div class=\"sk-status-bar\" data-density=\"compact\" role=\"group\" aria-label=\"Import status\">\n  <ul class=\"sk-status-bar__items\" role=\"list\">\n    <li><strong>Connection:</strong> Offline</li>\n    <li><strong>Import:</strong> Waiting for connection</li>\n    <li><label for=\"status-import\">Records imported</label> <progress class=\"sk-progress-bar\" id=\"status-import\" max=\"100\" value=\"40\">40 of 100</progress></li>\n  </ul>\n</div>\n"
+        }
+      ]
+    },
+    {
       "slug": "stepper",
       "name": "Stepper",
       "category": "Forms",
@@ -12371,6 +14021,126 @@
           "notes": "Consumer-authored reference, no automatic prop binding. Prefix IDs before repeating.",
           "path": "components/table/example.html",
           "html": "<div class=\"sk-table\"><table><caption>Release QA queue</caption><thead><tr><th scope=\"col\">Area</th><th scope=\"col\">Owner</th><th scope=\"col\">Status</th><th scope=\"col\">Due</th></tr></thead><tbody><tr><th scope=\"row\">Checkout flow</th><td>Design Systems</td><td>In review</td><td>Jul 12</td></tr><tr><th scope=\"row\">Account drawer</th><td>Frontend</td><td>Ready</td><td>Jul 14</td></tr><tr><th scope=\"row\">Email capture</th><td>Growth</td><td>Needs copy</td><td>Jul 15</td></tr></tbody></table></div>\n"
+        }
+      ]
+    },
+    {
+      "slug": "table-of-contents",
+      "name": "Table of Contents",
+      "category": "Navigation",
+      "description": "Nested section links for navigation within a document.",
+      "classification": "static-composition",
+      "version": "1.2.0",
+      "guidance": {
+        "use": "Offer a predictable route through the sections of a long article or guide.",
+        "avoid": "Use Breadcrumbs for parent pages and Navigation or Sidebar for links between pages."
+      },
+      "source": {
+        "schema": "components/table-of-contents/table-of-contents.schema.json",
+        "template": "components/table-of-contents/table-of-contents.html",
+        "css": "components/table-of-contents/table-of-contents.css",
+        "documentation": "components/table-of-contents/table-of-contents.md",
+        "examples": "components/table-of-contents/examples.json"
+      },
+      "sourceHashes": {
+        "components/table-of-contents/table-of-contents.schema.json": "dcda255ea492a2ef64b2e446b5d05d813f53fe5ca2177ec2ae5bc92bb551d506",
+        "components/table-of-contents/table-of-contents.html": "0f12b35b1af4e6e493248b2c93dfe8b7cb1e8481098e52f7482fd34edd7a536b",
+        "components/table-of-contents/table-of-contents.css": "77a531628350eb5fb5971e135cd518e7bf16d3daad33ae2313fb8739dc25672b",
+        "components/table-of-contents/table-of-contents.md": "a6b75a1a532c858e44f20067cc3f14fd9f231caaccd3183665dd0ea6223589bc",
+        "components/table-of-contents/examples.json": "16736bd22d7f7ec6dee67b3f6a5adb7da8c321cfd977d1ddbc90a770468291e1",
+        "components/table-of-contents/example.html": "0f12b35b1af4e6e493248b2c93dfe8b7cb1e8481098e52f7482fd34edd7a536b",
+        "components/table-of-contents/example-advanced.html": "1cb447916d300b71b467f6214d447e05b63191f35ca8ba2469df0991816f29b3"
+      },
+      "properties": {
+        "placement": {
+          "type": "string",
+          "required": false,
+          "default": "inline",
+          "allowedValues": [
+            "inline",
+            "sticky"
+          ],
+          "binding": {
+            "selector": ".sk-table-of-contents",
+            "html": "Set data-placement=\"sticky\" for an offset sidebar on wide screens."
+          },
+          "stateOwner": "consumer",
+          "example": "inline"
+        }
+      },
+      "variants": {
+        "inline": {
+          "kind": "implemented",
+          "binding": ".sk-table-of-contents[data-placement=\"inline\"]",
+          "aliasOf": null
+        },
+        "sticky": {
+          "kind": "implemented",
+          "binding": ".sk-table-of-contents[data-placement=\"sticky\"]",
+          "aliasOf": null
+        }
+      },
+      "slots": {
+        "title": {
+          "owner": "consumer",
+          "content": "Short visible heading naming the navigation. Reference its unique ID with aria-labelledby, or supply a nav aria-label.",
+          "example": "example.html"
+        },
+        "sections": {
+          "owner": "consumer",
+          "content": "Ordered or unordered lists of real fragment links nested to reflect document heading hierarchy.",
+          "example": "example.html"
+        }
+      },
+      "accessibility": {
+        "semantics": "Use a labeled nav, nest child lists inside parent list items, and keep visible link text aligned with target headings.",
+        "keyboard": "Tab follows the list, Enter follows the target. Use native anchor behavior and add tabindex=\"-1\" to a target when consumer code moves focus there.",
+        "focus": "Preserve the theme’s native :focus-visible ring for actionable descendants.",
+        "notes": [
+          "Use aria-current=\"location\" on at most one link when the consumer supplies a current section. Text decoration and weight indicate the active entry."
+        ]
+      },
+      "responsive": {
+        "strategy": "Nested links wrap inside the container. Sticky layout is available on wide screens and falls back to ordinary document flow on smaller screens.",
+        "breakpoints": []
+      },
+      "selectors": [
+        ".sk-table-of-contents"
+      ],
+      "hooks": [
+        "data-placement"
+      ],
+      "nativeAttributes": [],
+      "dependencies": [],
+      "tokenReferences": [
+        "--sk-space-4",
+        "--sk-border-1",
+        "--sk-border-default",
+        "--sk-surface-card",
+        "--sk-space-2",
+        "--sk-space-5",
+        "--sk-type-weight-bold"
+      ],
+      "examples": [
+        {
+          "id": "table-of-contents-default",
+          "name": "Basic",
+          "props": {
+            "placement": "inline"
+          },
+          "htmlFile": "example.html",
+          "path": "components/table-of-contents/example.html",
+          "html": "<nav class=\"sk-table-of-contents\" aria-label=\"On this page\" data-placement=\"inline\">\n  <h2>In this guide</h2>\n  <ol>\n    <li><a href=\"#setup-project\">Set up the project</a>\n      <ol><li><a href=\"#setup-assets\">Copy local assets</a></li></ol>\n    </li>\n    <li><a href=\"#setup-verify\">Verify the result</a></li>\n  </ol>\n</nav>\n<h2 id=\"setup-project\">Set up the project</h2>\n<p>Start from an existing HTML page.</p>\n<h3 id=\"setup-assets\">Copy local assets</h3>\n<p>Keep the font directory beside the stylesheet.</p>\n<h2 id=\"setup-verify\">Verify the result</h2>\n<p>Open the page and check each linked heading.</p>\n"
+        },
+        {
+          "id": "table-of-contents-advanced",
+          "name": "Advanced",
+          "props": {
+            "placement": "sticky"
+          },
+          "htmlFile": "example-advanced.html",
+          "path": "components/table-of-contents/example-advanced.html",
+          "html": "<div class=\"sk-grid\">\n  <nav class=\"sk-table-of-contents\" data-placement=\"sticky\" aria-label=\"Release guide\">\n    <h2>Release guide</h2>\n    <ul>\n      <li><a href=\"#release-build\" aria-current=\"location\">Build the release</a></li>\n      <li><a href=\"#release-check\">Check the archive</a></li>\n    </ul>\n  </nav>\n  <article aria-label=\"Release checklist\">\n    <h2 id=\"release-build\">Build the release</h2>\n    <p>Run the deterministic build from a clean checkout.</p>\n    <h2 id=\"release-check\">Check the archive</h2>\n    <p>Compare the generated checksum against the verification record.</p>\n  </article>\n</div>\n"
         }
       ]
     },
@@ -13521,6 +15291,157 @@
           "notes": "Consumer-authored reference, no automatic prop binding. Prefix IDs before repeating.",
           "path": "components/toggle/example.html",
           "html": "<label class=\"sk-toggle\"><input type=\"checkbox\" checked><span>Enable notifications</span></label>\n"
+        }
+      ]
+    },
+    {
+      "slug": "toolbar",
+      "name": "Toolbar",
+      "category": "Actions",
+      "description": "Grouped workspace controls with progressive keyboard navigation, responsive wrapping and native secondary actions.",
+      "classification": "progressively-enhanced",
+      "version": "1.2.0",
+      "guidance": {
+        "use": "Group three or more related workspace controls and reduce keyboard tab stops when enhanced.",
+        "avoid": "Use Button Group for a small set of attached actions and Form for text inputs or settings that require editing."
+      },
+      "source": {
+        "schema": "components/toolbar/toolbar.schema.json",
+        "template": "components/toolbar/toolbar.html",
+        "css": "components/toolbar/toolbar.css",
+        "documentation": "components/toolbar/toolbar.md",
+        "examples": "components/toolbar/examples.json"
+      },
+      "sourceHashes": {
+        "components/toolbar/toolbar.schema.json": "fa91c89e117e2943da0fd5b9a2aab7c1071769554578e4f3c2510d89f477a5bb",
+        "components/toolbar/toolbar.html": "aeb760c3d0b49795b717846347c4a715babea617b0ed2d16a6b93a4a4b690b3b",
+        "components/toolbar/toolbar.css": "447e15f70dbe4d615b98fc7af4ba532ae583a9a5e39d8d08f8131f56b7705a4b",
+        "components/toolbar/toolbar.md": "314a2052b0cabb14206bb4bdf4df3d1ca361836bd5d822dd4c43cee2ea17330e",
+        "components/toolbar/examples.json": "f4525b143efad79a1da68b5f7c660e56004b7704042f133a9c6e0f3ef7fc8825",
+        "components/toolbar/example.html": "aeb760c3d0b49795b717846347c4a715babea617b0ed2d16a6b93a4a4b690b3b",
+        "components/toolbar/example-vertical.html": "8646915639de2eb601d1a96e23de767b283a92ad45965185bf884d3a4f9416b5"
+      },
+      "properties": {
+        "label": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "allowedValues": null,
+          "binding": {
+            "selector": ".sk-toolbar",
+            "html": "aria-label or aria-labelledby"
+          },
+          "stateOwner": "consumer",
+          "example": "Report tools"
+        },
+        "orientation": {
+          "type": "string",
+          "required": false,
+          "default": "horizontal",
+          "allowedValues": [
+            "horizontal",
+            "vertical"
+          ],
+          "binding": {
+            "selector": ".sk-toolbar",
+            "html": "data-orientation"
+          },
+          "stateOwner": "consumer",
+          "example": "vertical"
+        }
+      },
+      "variants": {
+        "horizontal": {
+          "kind": "alias",
+          "aliasOf": "base",
+          "binding": null,
+          "example": "toolbar-horizontal"
+        },
+        "vertical": {
+          "kind": "implemented",
+          "binding": ".sk-toolbar[data-orientation=\"vertical\"]",
+          "example": "toolbar-vertical"
+        }
+      },
+      "slots": {
+        "controls": {
+          "owner": "consumer",
+          "content": "Native action or toggle controls marked with data-sk-toolbar-item and optional named groups.",
+          "example": "example.html"
+        },
+        "overflow": {
+          "owner": "consumer",
+          "content": "Native details and summary containing secondary actions.",
+          "example": "example.html"
+        }
+      },
+      "accessibility": {
+        "semantics": "Labeled native control group; the enhanced toolbar role follows the authored orientation.",
+        "keyboard": "Tab enters and exits. Orientation-matched arrows, Home and End move focus. Native control activation is preserved.",
+        "focus": "A single roving stop is maintained among available controls, and native tab order is restored on disposal.",
+        "notes": [
+          "Name icon-only controls and keep marks decorative.",
+          "Place text inputs and arrow-operated controls outside the toolbar."
+        ]
+      },
+      "responsive": {
+        "strategy": "Intrinsic flex wrapping in source order and an explicit vertical variant.",
+        "breakpoints": []
+      },
+      "selectors": [
+        ".sk-toolbar",
+        ".sk-toolbar__group",
+        ".sk-toolbar__separator",
+        ".sk-toolbar__overflow",
+        ".sk-toolbar__overflow-list"
+      ],
+      "hooks": [
+        "data-sk-toolbar",
+        "data-sk-toolbar-item",
+        "data-variant"
+      ],
+      "nativeAttributes": [
+        "type",
+        "checked",
+        "disabled"
+      ],
+      "dependencies": [
+        "sk-button",
+        "sk-icon"
+      ],
+      "tokenReferences": [
+        "--sk-space-2",
+        "--sk-border-1",
+        "--sk-border-default",
+        "--sk-surface-card",
+        "--sk-space-5",
+        "--sk-space-8",
+        "--sk-focus-width",
+        "--sk-focus-ring",
+        "--sk-focus-offset"
+      ],
+      "examples": [
+        {
+          "id": "toolbar-horizontal",
+          "name": "Horizontal report toolbar",
+          "props": {
+            "label": "Report tools",
+            "orientation": "horizontal"
+          },
+          "htmlFile": "example.html",
+          "path": "components/toolbar/example.html",
+          "html": "<div class=\"sk-toolbar\" role=\"group\" aria-label=\"Report tools\" data-sk-toolbar>\n  <div class=\"sk-toolbar__group\" role=\"group\" aria-label=\"Report columns\">\n    <label><input type=\"checkbox\" data-sk-toolbar-item checked> Totals</label>\n    <label><input type=\"checkbox\" data-sk-toolbar-item> Notes</label>\n    <label><input type=\"checkbox\" data-sk-toolbar-item disabled> Archived</label>\n  </div>\n  <span class=\"sk-toolbar__separator\" aria-hidden=\"true\"></span>\n  <a class=\"sk-button\" data-variant=\"secondary\" href=\"#toolbar-report\" data-sk-toolbar-item aria-label=\"View report\">\n    <span class=\"sk-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M17 7l-10 10m0 -10h10v10\"/></svg></span>\n  </a>\n  <details class=\"sk-toolbar__overflow\">\n    <summary data-sk-toolbar-item>More actions</summary>\n    <ul class=\"sk-toolbar__overflow-list\">\n      <li><a href=\"#toolbar-notes\">Read report notes</a></li>\n    </ul>\n  </details>\n</div>\n<h2 id=\"toolbar-report\">Quarterly report</h2>\n<p id=\"toolbar-notes\">Totals include locally recorded transactions.</p>\n"
+        },
+        {
+          "id": "toolbar-vertical",
+          "name": "Vertical report toolbar",
+          "props": {
+            "label": "Report tools",
+            "orientation": "vertical"
+          },
+          "htmlFile": "example-vertical.html",
+          "path": "components/toolbar/example-vertical.html",
+          "html": "<div class=\"sk-toolbar\" role=\"group\" aria-label=\"Report tools\" data-sk-toolbar data-orientation=\"vertical\">\n  <div class=\"sk-toolbar__group\" role=\"group\" aria-label=\"Report columns\">\n    <label><input type=\"checkbox\" data-sk-toolbar-item checked> Totals</label>\n    <label><input type=\"checkbox\" data-sk-toolbar-item> Notes</label>\n    <label><input type=\"checkbox\" data-sk-toolbar-item disabled> Archived</label>\n  </div>\n  <span class=\"sk-toolbar__separator\" aria-hidden=\"true\"></span>\n  <a class=\"sk-button\" data-variant=\"secondary\" href=\"#toolbar-report\" data-sk-toolbar-item aria-label=\"View report\">\n    <span class=\"sk-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M17 7l-10 10m0 -10h10v10\"/></svg></span>\n  </a>\n  <details class=\"sk-toolbar__overflow\">\n    <summary data-sk-toolbar-item>More actions</summary>\n    <ul class=\"sk-toolbar__overflow-list\">\n      <li><a href=\"#toolbar-notes\">Read report notes</a></li>\n    </ul>\n  </details>\n</div>\n<h2 id=\"toolbar-report\">Quarterly report</h2>\n<p id=\"toolbar-notes\">Totals include locally recorded transactions.</p>\n"
         }
       ]
     },

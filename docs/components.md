@@ -1,6 +1,6 @@
 # SiteKit component index
 
-Generated from all 86 component schemas by `npm run build` for SiteKit 1.2.0. Use this index to choose an existing contract before creating a new pattern.
+Generated from all 100 component schemas by `npm run build` for SiteKit 1.2.0. Use this index to choose an existing contract before creating a new pattern.
 
 ## Selection guidance
 
@@ -8,9 +8,12 @@ Use a component when its semantics and behavior match the content. Do not use a 
 
 ## Foundations
 
+- **Aspect Ratio** (`components/aspect-ratio`): A responsive frame that reserves a predictable aspect ratio for media.
 - **Heading** (`components/heading`): A typographic heading pattern with optional supporting text.
 - **Icon** (`components/icon`): A small symbolic marker with an accessible name when meaningful.
+- **Keyboard Shortcut** (`components/kbd`): Native keycaps for documentation and inline keyboard instructions.
 - **Link** (`components/link`): A text link with visible focus and hover states.
+- **Scroll Area** (`components/scroll-area`): A keyboard-reachable native scrolling surface with optional sticky content.
 - **Separator** (`components/separator`): A semantic visual divider between related sections.
 - **Skip Link** (`components/skip-link`): An accessible link for skipping directly to page content.
 - **Visually Hidden** (`components/visually-hidden`): A utility wrapper for content available to assistive technology only.
@@ -18,9 +21,11 @@ Use a component when its semantics and behavior match the content. Do not use a 
 ## Actions
 
 - **Button** (`components/button`): A semantic action control for links, form submits, and interface commands.
+- **Button Group** (`components/button-group`): Visually attached actions with native focus order and independent button variants.
 - **Dropdown Menu** (`components/dropdown-menu`): A menu button with grouped actions.
 - **Pagination** (`components/pagination`): A page navigation control for long result sets.
 - **Segmented Control** (`components/segmented-control`): A compact grouped control for switching modes.
+- **Toolbar** (`components/toolbar`): Grouped workspace controls with progressive keyboard navigation, responsive wrapping and native secondary actions.
 
 ## Forms
 
@@ -47,10 +52,15 @@ Use a component when its semantics and behavior match the content. Do not use a 
 
 ## Navigation
 
+- **Application Shell** (`components/app-shell`): A responsive frame for application navigation, a primary workspace, and supporting context.
+- **Bottom Navigation** (`components/bottom-navigation`): A mobile-first row of clearly labeled destinations with safe-area spacing.
 - **Breadcrumbs** (`components/breadcrumbs`): A navigational trail that shows the current page location.
 - **Header** (`components/header`): A top-level site header with navigation and primary action.
+- **Mega Menu** (`components/mega-menu`): Responsive site navigation with disclosure panels that organize related links, descriptions and featured content.
 - **Mobile Menu** (`components/mobile-menu`): A full-screen modal navigation flyout with native dialog focus and explicit dismissal.
 - **Navigation** (`components/navigation`): A semantic navigation region for primary or secondary links.
+- **Application Sidebar** (`components/sidebar`): A workspace navigation sidebar with nested groups, current links, optional counters and a compact icon rail.
+- **Table of Contents** (`components/table-of-contents`): Nested section links for navigation within a document.
 - **Tabs** (`components/tabs`): A keyboard navigable view switcher for related panels.
 - **Tree View** (`components/tree-view`): A hierarchical navigation or selection tree.
 
@@ -65,17 +75,20 @@ Use a component when its semantics and behavior match the content. Do not use a 
 
 - **Accordion** (`components/accordion`): A stacked disclosure control for expandable sections.
 - **Alert** (`components/alert`): A status message for success, warning, error, or neutral feedback.
+- **Collapsible** (`components/collapsible`): A native disclosure for showing and hiding one independent section of content.
 - **Empty State** (`components/empty-state`): A clear message for empty collections with optional recovery action.
 - **Error State** (`components/error-state`): A recoverable error message with next steps and support context.
 - **Progress Bar** (`components/progress-bar`): A horizontal progress meter for determinate completion.
 - **Progress Indicator** (`components/progress-indicator`): A compact step or status indicator for multi-step flows.
 - **Skeleton** (`components/skeleton`): A placeholder surface that indicates loading content.
 - **Spinner** (`components/spinner`): A compact indeterminate loading indicator.
+- **Status Bar** (`components/status-bar`): A persistent strip of application conditions, contextual metadata and related actions.
 - **Toast** (`components/toast`): A non-modal notification for transient feedback.
 
 ## Data Display
 
 - **Avatar** (`components/avatar`): A compact visual identity marker for a person, team, or object.
+- **Avatar Group** (`components/avatar-group`): An ordered collection of named avatars with an optional overflow count and member details.
 - **Badge** (`components/badge`): A compact status, category, or metadata label.
 - **Carousel** (`components/carousel`): A grouped media or content sequence with explicit navigation controls.
 - **Code Block** (`components/code-block`): A readable code or command block with caption and copy action.
@@ -110,6 +123,7 @@ Use a component when its semantics and behavior match the content. Do not use a 
 - **Footer** (`components/footer`): A semantic page footer for navigation, metadata, and legal links.
 - **Hero** (`components/hero`): A first-viewport introduction for product, documentation, and launch pages.
 - **Newsletter Signup** (`components/newsletter-signup`): A focused email capture block with semantic form controls and compact supporting copy.
+- **Page Header** (`components/page-header`): A page-specific introduction with breadcrumbs, headings, metadata and local actions.
 - **Partners Strip** (`components/partners-strip`): A logo or partner proof row with semantic list structure and theme-safe styling.
 - **Quote** (`components/quote`): A pull quote or testimonial block with citation.
 - **Recent Posts** (`components/recent-posts`): A semantic article-list component for blog previews and latest insights.
