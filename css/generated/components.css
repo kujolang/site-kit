@@ -5061,3 +5061,330 @@
   .sk-workspace-tabs__status:empty { display: none; }
   .sk-workspace-tabs__panels { min-inline-size: 0; overflow-wrap: anywhere; }
 }
+
+/* Shared visual roles used by the application component families. Keep selectors
+   explicit so older components, consumer markup and standalone primitives retain
+   their existing contracts. Component-specific geometry stays with each component. */
+@layer components {
+  /* Panels, workspaces and forms */
+  :is(
+    .sk-resizable-panel, .sk-sidebar, .sk-scroll-area, .sk-collapsible,
+    .sk-transfer-list, .sk-tag-input, .sk-multi-select, .sk-date-range-picker, .sk-range-slider,
+    .sk-chart, .sk-metric-card, .sk-data-table, .sk-kanban-board, .sk-filter-builder,
+    .sk-data-list, .sk-timeline, .sk-activity-feed, .sk-sortable-list, .sk-virtual-list,
+    .sk-property-grid, .sk-tree-grid, .sk-mega-menu, .sk-workspace-tabs,
+    .sk-context-menu, .sk-menubar, .sk-table-of-contents, .sk-wizard,
+    .sk-case-study-card, .sk-calculator-panel, .sk-service-card, .sk-comparison-matrix,
+    .sk-pricing-calculator, .sk-countdown, .sk-business-hours, .sk-location-card,
+    .sk-media-gallery, .sk-audio-player, .sk-article-card, .sk-author-bio,
+    .sk-changelog, .sk-block-editor, .sk-shopping-cart, .sk-product-detail__purchase,
+    .sk-order-tracking, .sk-variant-selector, .sk-coupon-input, .sk-address-form,
+    .sk-payment-method, .sk-order-history, .sk-subscription-manager, .sk-calendar,
+    .sk-appointment-scheduler, .sk-comment-thread, .sk-gantt-chart, .sk-notification-center,
+    .sk-message-thread, .sk-message-composer, .sk-mention-picker, .sk-permission-matrix,
+    .sk-diff-viewer, .sk-log-viewer, .sk-workflow-graph, .sk-terminal-viewer, .sk-json-viewer,
+    .sk-agent-card, .sk-execution-trace, .sk-approval-panel, .sk-evidence-receipt,
+    .sk-verification-gate, .sk-command-palette__dialog, .sk-lightbox__dialog
+  ) {
+    --sk-panel-gutter: clamp(var(--sk-space-4), 2.2vw, var(--sk-space-8));
+    --sk-panel-inset: color-mix(in srgb, var(--sk-text-primary) 4%, var(--sk-surface-card));
+    --sk-panel-line: color-mix(in srgb, var(--sk-border-default) 17%, var(--sk-surface-card));
+    --sk-panel-field-line: color-mix(in srgb, var(--sk-border-default) 53%, var(--sk-surface-card));
+    min-inline-size: 0;
+    color: var(--sk-text-primary);
+    background-color: var(--sk-surface-card);
+    border: var(--sk-border-1) solid var(--sk-panel-line);
+    border-radius: var(--sk-radius-2);
+    padding: var(--sk-panel-gutter);
+  }
+
+  :is(
+    .sk-resizable-panel, .sk-scroll-area,
+    .sk-mega-menu, .sk-context-menu, .sk-menubar, .sk-table-of-contents,
+    .sk-sparkline, .sk-variant-selector, .sk-comparison-matrix,
+    .sk-coupon-input, .sk-address-form, .sk-message-composer
+  ) {
+    --sk-panel-gutter: var(--sk-space-4);
+  }
+
+  :is(.sk-sidebar, .sk-collapsible) { --sk-panel-gutter: var(--sk-space-0); }
+
+  /* Data and navigation surfaces use quiet dividers instead of a border around every item. */
+  :is(.sk-data-table, .sk-tree-grid, .sk-order-history, .sk-permission-matrix, .sk-comparison-matrix, .sk-gantt-chart, .sk-chart) table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :is(.sk-data-table, .sk-tree-grid, .sk-order-history, .sk-permission-matrix, .sk-comparison-matrix, .sk-gantt-chart, .sk-chart) :is(th, td) {
+    padding: var(--sk-space-3) var(--sk-space-4);
+    border-block-end-color: var(--sk-panel-line);
+  }
+
+  :is(.sk-data-table, .sk-tree-grid, .sk-order-history, .sk-permission-matrix, .sk-comparison-matrix, .sk-gantt-chart, .sk-chart) thead th {
+    color: var(--sk-text-primary);
+    background: var(--sk-panel-inset);
+    font-size: var(--sk-type-size-sm);
+    font-weight: var(--sk-type-weight-bold);
+    text-transform: none;
+  }
+
+  :is(.sk-data-table, .sk-tree-grid, .sk-order-history, .sk-permission-matrix, .sk-comparison-matrix, .sk-gantt-chart, .sk-chart) caption {
+    padding-block: var(--sk-space-3);
+    text-align: start;
+    font-weight: var(--sk-type-weight-medium);
+  }
+
+  :is(
+    .sk-page-header, .sk-sidebar, .sk-table-of-contents, .sk-case-study-card, .sk-service-card,
+    .sk-location-card, .sk-article-card, .sk-author-bio, .sk-changelog, .sk-metric-card,
+    .sk-product-detail, .sk-order-tracking, .sk-order-history, .sk-payment-method,
+    .sk-subscription-manager, .sk-business-hours, .sk-countdown, .sk-calculator-panel,
+    .sk-pricing-calculator, .sk-shopping-cart, .sk-calendar, .sk-notification-center,
+    .sk-comment-thread, .sk-message-thread, .sk-log-viewer, .sk-json-viewer,
+    .sk-execution-trace, .sk-agent-card, .sk-approval-panel, .sk-evidence-receipt, .sk-verification-gate
+  ) > :is(h1, h2, h3),
+  :is(
+    .sk-page-header, .sk-case-study-card, .sk-service-card, .sk-location-card, .sk-article-card,
+    .sk-agent-card, .sk-approval-panel, .sk-evidence-receipt, .sk-verification-gate
+  ) > header :is(h1, h2, h3) {
+    margin-block-end: var(--sk-space-2);
+    font-family: var(--sk-font-sans);
+    font-size: var(--sk-type-size-xl);
+    font-weight: var(--sk-type-weight-bold);
+    line-height: var(--sk-type-line-tight);
+  }
+
+  .sk-page-header > :is(h1, h2),
+  .sk-page-header > header :is(h1, h2) {
+    font-size: clamp(var(--sk-type-size-2xl), 4vw, var(--sk-type-size-4xl));
+  }
+
+  :is(.sk-article-metadata, .sk-evidence-receipt, .sk-data-list, .sk-subscription-manager, .sk-agent-card) dt {
+    color: var(--sk-text-secondary);
+    font-size: var(--sk-type-size-sm);
+    font-weight: var(--sk-type-weight-medium);
+  }
+
+  :is(.sk-article-metadata, .sk-evidence-receipt, .sk-data-list, .sk-subscription-manager, .sk-agent-card) dd {
+    margin-block-start: var(--sk-space-1);
+  }
+
+  :is(
+    .sk-tag-input, .sk-multi-select, .sk-transfer-list, .sk-otp-input, .sk-password-input,
+    .sk-time-picker, .sk-date-range-picker, .sk-range-slider, .sk-masked-input, .sk-currency-input,
+    .sk-filter-builder, .sk-property-grid, .sk-wizard, .sk-calculator-panel, .sk-pricing-calculator,
+    .sk-coupon-input, .sk-address-form, .sk-variant-selector, .sk-appointment-scheduler,
+    .sk-message-composer, .sk-mention-picker, .sk-approval-panel, .sk-block-editor
+  ) label {
+    color: var(--sk-text-primary);
+    font-size: var(--sk-type-size-sm);
+    font-weight: var(--sk-type-weight-medium);
+  }
+
+  :is(
+    .sk-tag-input, .sk-multi-select, .sk-transfer-list, .sk-otp-input, .sk-password-input,
+    .sk-time-picker, .sk-date-range-picker, .sk-range-slider, .sk-masked-input, .sk-currency-input,
+    .sk-filter-builder, .sk-property-grid, .sk-wizard, .sk-calculator-panel, .sk-pricing-calculator,
+    .sk-coupon-input, .sk-address-form, .sk-variant-selector, .sk-appointment-scheduler,
+    .sk-message-composer, .sk-mention-picker, .sk-approval-panel, .sk-block-editor,
+    .sk-data-table, .sk-command-palette__dialog, .sk-media-gallery, .sk-audio-player,
+    .sk-product-detail, .sk-shopping-cart, .sk-calendar, .sk-gantt-chart,
+    .sk-notification-center, .sk-log-viewer, .sk-json-viewer
+  ) :is(
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="hidden"], [type="submit"], [type="button"], [type="reset"], [type="image"]),
+    select, textarea
+  ) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    min-block-size: var(--sk-size-control-md);
+    padding: var(--sk-space-2) var(--sk-space-3);
+    border: var(--sk-border-1) solid var(--sk-panel-field-line, var(--sk-border-default));
+    border-radius: var(--sk-radius-2);
+    background-color: var(--sk-surface-raised);
+    color: var(--sk-text-primary);
+    font-family: var(--sk-font-sans);
+    font-size: var(--sk-type-size-md);
+    line-height: var(--sk-type-line-normal);
+  }
+
+  :is(
+    .sk-toolbar, .sk-button-group, .sk-command-palette__dialog, .sk-data-table,
+    .sk-kanban-board, .sk-filter-builder, .sk-sortable-list, .sk-tree-grid, .sk-wizard,
+    .sk-service-card, .sk-case-study-card, .sk-location-card, .sk-calculator-panel, .sk-pricing-calculator,
+    .sk-block-editor, .sk-shopping-cart, .sk-product-detail, .sk-coupon-input,
+    .sk-calendar, .sk-appointment-scheduler, .sk-comment-thread, .sk-notification-center,
+    .sk-message-composer, .sk-log-viewer, .sk-approval-panel
+  ) .sk-button {
+    font-family: var(--sk-font-sans);
+    font-size: var(--sk-type-size-sm);
+    font-weight: var(--sk-type-weight-medium);
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  /* Small elements stay inline, so consumers can use them in rows and prose. */
+  .sk-kbd {
+    padding: var(--sk-space-1) var(--sk-space-2);
+    border-radius: var(--sk-radius-2);
+    border-block-end-width: var(--sk-border-2);
+    background-color: color-mix(in srgb, var(--sk-text-primary) 6%, var(--sk-surface-card));
+    font-size: var(--sk-type-size-sm);
+  }
+
+  .sk-avatar-group .sk-avatar {
+    outline: var(--sk-border-2) solid var(--sk-surface-card);
+  }
+
+  .sk-presence-indicator { gap: var(--sk-space-2); }
+  .sk-price-display { gap: var(--sk-space-2); font-variant-numeric: tabular-nums; }
+  .sk-price-display > :is(data, ins, .sk-price-display__current) {
+    font-size: var(--sk-type-size-xl);
+    font-weight: var(--sk-type-weight-bold);
+  }
+  .sk-share-bar { gap: var(--sk-space-2); }
+  .sk-footnotes { padding-block-start: var(--sk-space-4); }
+  .sk-article-metadata { gap: var(--sk-space-4) var(--sk-space-6); }
+
+  .sk-otp-input input {
+    max-inline-size: 100%;
+    font-family: var(--sk-font-mono);
+    letter-spacing: .16em;
+  }
+
+  :is(.sk-otp-input, .sk-password-input, .sk-time-picker, .sk-masked-input, .sk-currency-input) {
+    gap: var(--sk-space-2);
+  }
+
+  .sk-before-after img,
+  .sk-media-gallery :is(img, video) { border-radius: var(--sk-radius-2); }
+  .sk-aspect-ratio { overflow: clip; }
+
+  .sk-process-steps { row-gap: var(--sk-space-5); }
+  .sk-process-steps > li { padding: var(--sk-space-5); background: var(--sk-surface-card); border-radius: var(--sk-radius-2); }
+  .sk-process-steps > li > :last-child { margin-block-end: 0; }
+
+  .sk-metric-card__value data { font-size: var(--sk-type-size-3xl); }
+  .sk-chart figcaption { padding-block-end: var(--sk-space-4); font-size: var(--sk-type-size-lg); }
+  .sk-chart__plot { padding: var(--sk-space-2); background: var(--sk-panel-inset); border-radius: var(--sk-radius-2); }
+  .sk-chart__data { margin-block-start: var(--sk-space-3); }
+  .sk-sparkline .sk-chart__plot { padding: var(--sk-space-1); }
+
+  .sk-command-palette__header { padding-block-end: var(--sk-space-4); }
+  .sk-command-palette__dialog [role="option"] { padding-inline: var(--sk-space-3); border-radius: var(--sk-radius-2); }
+  .sk-command-palette__dialog [role="option"][aria-selected="true"] { background: var(--sk-panel-inset); }
+
+  .sk-toolbar { padding: var(--sk-space-2); gap: var(--sk-space-2); }
+  .sk-button-group { row-gap: var(--sk-space-2); }
+  .sk-bottom-navigation :is(a, button) { padding: var(--sk-space-2) var(--sk-space-3); }
+  .sk-status-bar { padding-block: var(--sk-space-2); }
+  .sk-page-header { padding-block: var(--sk-space-5); }
+  .sk-app-shell__content { min-inline-size: 0; }
+  .sk-app-shell__workspace > .sk-sidebar { border-radius: var(--sk-radius-0); }
+  .sk-app-shell__content {
+    padding: clamp(var(--sk-space-4), 2.5vw, var(--sk-space-8));
+  }
+  :is(.sk-sidebar__header, .sk-sidebar__body, .sk-sidebar__footer) { padding: var(--sk-space-4); }
+  :is(.sk-sidebar__header + .sk-sidebar__body, .sk-sidebar__footer) { border-block-start-color: var(--sk-panel-line); }
+  .sk-sidebar__item {
+    min-block-size: var(--sk-size-control-md);
+    border-radius: var(--sk-radius-2);
+  }
+  .sk-sidebar__item[aria-current="page"] {
+    background: var(--sk-panel-inset);
+  }
+
+  :is(.sk-case-study-card, .sk-service-card, .sk-article-card, .sk-location-card) > img {
+    border-radius: var(--sk-radius-2);
+  }
+
+  .sk-product-detail__description > figure {
+    margin-inline: 0;
+    padding: var(--sk-space-5);
+    background: color-mix(in srgb, var(--sk-text-primary) 4%, var(--sk-surface-card));
+    border-radius: var(--sk-radius-2);
+  }
+
+  :is(.sk-case-study-card__results, .sk-service-card__price, .sk-business-hours__schedule) {
+    padding: var(--sk-space-4);
+    border: var(--sk-border-1) solid var(--sk-panel-line);
+    border-radius: var(--sk-radius-2);
+    background: var(--sk-panel-inset);
+  }
+
+  :is(.sk-approval-panel, .sk-evidence-receipt, .sk-verification-gate, .sk-agent-card) > header {
+    padding-block-end: var(--sk-space-4);
+    border-block-end: var(--sk-border-1) solid var(--sk-panel-line);
+  }
+
+  :is(.sk-approval-panel, .sk-evidence-receipt, .sk-agent-card, .sk-subscription-manager) > dl {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(5 * var(--sk-space-8))), 1fr));
+    gap: var(--sk-space-4) var(--sk-space-6);
+  }
+
+  .sk-evidence-receipt code {
+    overflow-wrap: anywhere;
+  }
+
+  .sk-verification-gate__checks {
+    padding-inline-start: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .sk-verification-gate__checks > li,
+  .sk-notification-center__entries > li {
+    padding: var(--sk-space-4);
+    border: var(--sk-border-1) solid var(--sk-panel-line);
+    border-radius: var(--sk-radius-2);
+    background: var(--sk-panel-inset);
+  }
+
+  .sk-verification-gate__checks > li > h3 {
+    margin-block-end: var(--sk-space-2);
+    font-size: var(--sk-type-size-md);
+  }
+
+  .sk-timeline__event { border-inline-start-color: var(--sk-panel-line); }
+  .sk-timeline__event::before {
+    border-radius: 50%;
+    border-color: var(--sk-text-secondary);
+  }
+
+  .sk-shopping-cart__lines {
+    padding-inline-start: 0;
+    list-style: none;
+  }
+
+  .sk-shopping-cart__lines > li:not([hidden]) {
+    display: grid;
+    gap: var(--sk-space-2);
+    padding: var(--sk-space-4);
+    border-block-end: var(--sk-border-1) solid var(--sk-panel-line);
+  }
+
+  .sk-shopping-cart__lines > li > :is(h3, p) { margin: 0; }
+  .sk-shopping-cart__lines [data-sk-cart-remove] { justify-self: start; }
+
+  :is(.sk-kanban-board, .sk-sortable-list) [data-sk-reorder-item] {
+    padding: var(--sk-space-4);
+    border-color: var(--sk-panel-line);
+    border-radius: var(--sk-radius-2);
+    background: var(--sk-surface-raised);
+  }
+  .sk-kanban-board [data-sk-reorder-lane] { background: var(--sk-panel-inset); border-color: var(--sk-panel-line); }
+  .sk-workspace-tabs [role="tabpanel"] { padding: var(--sk-space-4); background: var(--sk-panel-inset); }
+  .sk-calendar__controls { padding-block-end: var(--sk-space-4); }
+  .sk-calendar__render table th { padding: var(--sk-space-2); background: var(--sk-panel-inset); }
+  .sk-log-viewer__viewport { background: var(--sk-panel-inset); }
+  .sk-terminal-viewer pre { padding: var(--sk-space-4); }
+  .sk-workflow-graph__viewport { background: var(--sk-panel-inset); }
+
+  :is(.sk-verification-gate, .sk-execution-trace, .sk-notification-center, .sk-activity-feed, .sk-timeline) :is(li, details) {
+    border-block-end-color: var(--sk-panel-line);
+  }
+
+  @media (forced-colors: active) {
+    :is(.sk-chart__plot, .sk-kanban-board [data-sk-reorder-lane], .sk-workspace-tabs [role="tabpanel"]) {
+      border: var(--sk-border-1) solid CanvasText;
+    }
+  }
+}

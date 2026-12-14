@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Refine the application component families with responsive panel spacing, clearer type and control hierarchy, and theme-aware surfaces and dividers.
+
 - Add 100 schema-backed components across application infrastructure, business workflows, visualization, publishing, commerce, scheduling, collaboration and agent operations, bringing the registry to 186.
 - Add 44 opt-in browser modules and twelve offline reference applications. The existing core JavaScript entry point and source-vendoring workflow still work independently.
 - Make the component registry available in the source-vendored distribution and add read-only component discovery to the independent SiteKit CLI and Kujo adapter.

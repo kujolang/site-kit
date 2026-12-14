@@ -6,6 +6,8 @@ A component directory owns its schema, semantic template, stylesheet, documentat
 
 The generated distribution remains copyable. Keep existing file paths, selectors, attributes, assets and font paths functional. Build metadata and optional runtime files can be vendored independently of page execution. Include new vendored paths in the build and release manifests when consumers need them. A simple consumer loads only the CSS and its assets. Core behavior retains its existing opt-in lifecycle. High-cost graphs, calendar layouts, editor plugins and virtualization belong behind explicit consumer opt-ins with their own tests and sizes.
 
+[Application component styles](../../../css/application-components.css) set common panel spacing, content hierarchy, form control sizing and data dividers. The generator appends these rules to the component layer. Geometry and interaction states stay with each component. Panel treatments use the active theme’s surface, text and border tokens, and inline primitives remain usable inside prose and compact rows.
+
 ## Interaction, data and accessibility
 
 Use native disclosure, links, forms, ranges, progress, tables, lists and time values where their behavior matches the contract. Add enhanced focus or keyboard handlers only where the native semantics need help. Components keep their local state within their root and dispose listeners, observers and generated attributes. Use APIs already exposed by SiteKit, including instance ID prefixing, root enhancement and disposal. Keep layout responsive through logical properties, intrinsic sizing and source order.

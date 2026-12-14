@@ -37,7 +37,8 @@ function generateCss() {
     .sort()
     .map((name) => text(`components/${name}/${name}.css`).trim())
     .join('\n\n');
-  fs.writeFileSync(path.join(root, 'css/generated/components.css'), `${components}\n`);
+  const applicationComponents = text('css/application-components.css').trim();
+  fs.writeFileSync(path.join(root, 'css/generated/components.css'), `${components}\n\n${applicationComponents}\n`);
   console.log('generated css');
 }
 
