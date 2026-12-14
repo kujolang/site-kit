@@ -13,7 +13,7 @@ async function loadComponent(page, markup, theme = 'kujo-light') {
   await page.evaluate(() => document.fonts.ready);
 }
 
-test('Application Shell exposes landmarks and bypasses navigation without scripts', async ({ page }) => {
+test('Application Shell exposes landmarks and bypasses navigation without scripts', async ({ page, browserName }) => {
   await loadComponent(page, shell);
   const content = page.getByRole('main', { name: 'Reports overview' });
   await expect(content).toHaveCount(1);
@@ -21,7 +21,7 @@ test('Application Shell exposes landmarks and bypasses navigation without script
   await expect(page.getByRole('navigation', { name: 'Reports' })).toHaveCount(1);
   await expect(page.getByRole('complementary', { name: 'Reporting period' })).toHaveCount(1);
   await expect(page.getByRole('contentinfo').getByRole('status')).toHaveText('Reports up to date');
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab');
   await expect(page.getByRole('link', { name: 'Skip to workspace content' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(content).toBeFocused();
