@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "libraryVersion": "1.2.0",
+  "libraryVersion": "1.3.0",
   "sourceIdentity": "SHA-256 sourceHashes per component; commit is recorded in VERIFICATION.md",
   "runtimeSourceHash": "3006faa4657d129c3f3b5c27c526cc91d472309032cb8b67cf0ca400b66ad220",
   "components": [
@@ -9,7 +9,7 @@
       "name": "Accordion",
       "category": "Feedback",
       "description": "A stacked disclosure control for expandable sections.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Group native details/summary disclosures for FAQs.",
         "avoid": "Essential information hidden by default or a scripted tree."
@@ -147,7 +147,7 @@
       "description": "Actor, action and object updates with chronological groups and an optional native category filter.",
       "classification": "progressively-enhanced",
       "optionalModule": "modules/activity-feed.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Show activities that apply to the current workspace.",
         "avoid": "Use Timeline for milestone history and Notification Center for individually addressed notifications."
@@ -260,7 +260,7 @@
       "description": "Collect configurable address fields with native browser autocomplete.",
       "classification": "progressively-enhanced",
       "optionalModule": "modules/address-form.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use Address Form for shipping or billing. Use Form for unrelated profile details.",
         "avoid": "Use a simpler pattern when its commercial semantics already match the page."
@@ -366,7 +366,7 @@
       "category": "Tools",
       "description": "Agent identity, assigned work, capabilities and application-reported metrics.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Present an agent in a directory, operational workspace or review queue.",
         "avoid": "Use Status Bar for environment indicators and Execution Trace for individual runs."
@@ -473,7 +473,7 @@
       "name": "Alert",
       "category": "Feedback",
       "description": "A status message for success, warning, error, or neutral feedback.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Show a status notice with an exclamation marker and optional severity colors.",
         "avoid": "A blocking dialog or automatically dismissing notification."
@@ -695,7 +695,7 @@
       "category": "Navigation",
       "description": "A responsive frame for application navigation, a primary workspace, and supporting context.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Frame a workspace with optional navigation, supporting context, and application status.",
         "avoid": "Use a normal page container for a single uncomplicated content column."
@@ -867,7 +867,7 @@
       "description": "A native form to choose a supplied appointment slot and request a booking.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/appointment-scheduler.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Collect a request for a consumer-supplied appointment time.",
         "avoid": "Use Time Picker for unconstrained wall-clock input."
@@ -1012,7 +1012,7 @@
       "description": "Pending review of a specific proposed action, its affected scope and decision evidence.",
       "classification": "stateful-widget",
       "optionalModule": "modules/approval-panel.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Give an authorized reviewer the context and explicit actions needed to approve or reject a proposal.",
         "avoid": "Use an Alert for a notification that needs no decision."
@@ -1135,7 +1135,7 @@
       "description": "Show series against a shared baseline; use the stacked example for contributions.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/line-chart.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Show series against a shared baseline; use the stacked example for contributions.",
         "avoid": "Use Line Chart when fills would obscure close series values."
@@ -1284,7 +1284,7 @@
       "category": "Content",
       "description": "An article teaser with a headline, excerpt, image, and editorial metadata.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Preview a single article in a publication, featured story list, or results page.",
         "avoid": "Use Recent Posts for a ready-made list or Card for generic application summaries."
@@ -1405,7 +1405,7 @@
       "category": "Content",
       "description": "A structured group of publication facts with machine-readable dates and optional editorial status.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Show publication and update times, contributors, categories and reading estimates on an article.",
         "avoid": "Use Author Bio for a full biography and Metadata Panel for generic operational records."
@@ -1528,7 +1528,7 @@
       "category": "Foundations",
       "description": "A responsive frame that reserves a predictable aspect ratio for media.",
       "classification": "static-primitive",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Reserve space for responsive images, videos and embedded content.",
         "avoid": "Use Image or Video alone when the media’s intrinsic ratio and existing frame are sufficient."
@@ -1667,7 +1667,7 @@
       "description": "A native audio element with optional playback speed, duration, and transcript.",
       "classification": "progressively-enhanced",
       "optionalModule": "modules/audio-player.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Present an app-provided audio recording with playback and text alternatives.",
         "avoid": "Use Video for moving images. This pattern is aimed at playback and narration."
@@ -1786,7 +1786,7 @@
       "category": "Content",
       "description": "An author profile with identity, credentials, biography, and authored profile links.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Provide the identity and editorial background of an individual author.",
         "avoid": "Use Avatar for a compact identity marker or Team Grid for a roster."
@@ -1904,7 +1904,7 @@
       "name": "Avatar",
       "category": "Data Display",
       "description": "A compact visual identity marker for a person, team, or object.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Frame an image or manually authored initials in a square.",
         "avoid": "A guaranteed initials generator or image fallback service."
@@ -2052,7 +2052,7 @@
       "category": "Data Display",
       "description": "An ordered collection of named avatars with an optional overflow count and member details.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Summarize the participants in a workspace, project or review.",
         "avoid": "Use Team Grid when profiles require full biographies or independent content cards."
@@ -2197,7 +2197,7 @@
       "name": "Badge",
       "category": "Data Display",
       "description": "A compact status, category, or metadata label.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Add compact text status labels.",
         "avoid": "An interactive control or status conveyed only by color."
@@ -2391,7 +2391,7 @@
       "description": "Compare discrete categories using grouped, stacked and proportional lengths.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/line-chart.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Compare discrete categories using grouped, stacked and proportional lengths.",
         "avoid": "Use Line Chart for a time series whose ordered gaps matter."
@@ -2609,7 +2609,7 @@
       "description": "An opt-in comparison of two aligned images with a keyboard-operable reveal.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/before-after.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Show visible change in a service, repair or design comparison.",
         "avoid": "Use Media Gallery for unrelated images or when layers cannot be meaningfully aligned."
@@ -2749,7 +2749,7 @@
       "name": "Bento Grid",
       "category": "Content",
       "description": "A square-cornered modular grid for grouped capabilities, proof points, or portfolio services.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Arrange an intro and unevenly spanning feature panels.",
         "avoid": "Arbitrary item counts without testing explicit grid placement."
@@ -2944,7 +2944,7 @@
       "description": "Edit, duplicate, reorder, validate, serialize and preview structured content blocks.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/block-editor.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use Block Editor for bounded portable content blocks and Rich Text Editor within complex text block integrations.",
         "avoid": "Use a smaller native pattern for simpler content."
@@ -3059,7 +3059,7 @@
       "category": "Navigation",
       "description": "A mobile-first row of clearly labeled destinations with safe-area spacing.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Offer a small set of frequent, peer application destinations with icons and visible labels.",
         "avoid": "Use Sidebar or Navigation for hierarchical navigation and Button Group for commands."
@@ -3188,7 +3188,7 @@
       "name": "Breadcrumbs",
       "category": "Navigation",
       "description": "A navigational trail that shows the current page location.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Represent a hierarchy as an ordered navigation trail.",
         "avoid": "Primary navigation or an automatically generated router trail."
@@ -3323,7 +3323,7 @@
       "description": "A weekly local opening-hours schedule with special dates, overnight periods and a current-state badge.",
       "classification": "progressively-enhanced",
       "optionalModule": "modules/countdown.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Publish a location's ordinary, overnight and holiday operating periods.",
         "avoid": "Use Appointment Scheduler for real availability or a time element for one fixed event."
@@ -3441,7 +3441,7 @@
       "name": "Button",
       "category": "Actions",
       "description": "A semantic action control for links, form submits, and interface commands.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Trigger an action using a native button, or style a navigation anchor.",
         "avoid": "A div acting as a button or an aria-disabled anchor assumed inert."
@@ -3706,7 +3706,7 @@
       "category": "Actions",
       "description": "Visually attached actions with native focus order and independent button variants.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Group related native buttons or present a primary action beside a distinct menu trigger.",
         "avoid": "Use a Toolbar when arrow-key movement is part of the interaction or Segmented Control for a selected mode."
@@ -3840,7 +3840,7 @@
       "description": "A form-driven calculation panel with visible assumptions, results and an optional breakdown.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/calculator-panel.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Estimate a bounded quantity using explicit numeric fields and assumptions.",
         "avoid": "Use ordinary Form for submitting data to a service or Pricing Calculator for money and itemized plans."
@@ -3976,7 +3976,7 @@
       "description": "A bounded schedule with month, week, day and agenda views, explicit calendar dates and locale-aware timed events.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/calendar.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Present all-day and timed schedules from consumer data.",
         "avoid": "Use Date Picker for choosing a single date or Appointment Scheduler for requests."
@@ -4135,7 +4135,7 @@
       "name": "Card",
       "category": "Content",
       "description": "A bounded content region for a single object, summary, or grouped action.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Group a heading, explanatory body and actions in a framed section.",
         "avoid": "A clickable whole-card interaction without a real link."
@@ -4360,7 +4360,7 @@
       "name": "Carousel",
       "category": "Data Display",
       "description": "A grouped media or content sequence with explicit navigation controls.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Browse a scrollable card series with optional previous/next controls.",
         "avoid": "Forced autoplay, virtualized slides or a media-player service."
@@ -4511,7 +4511,7 @@
       "category": "Content",
       "description": "A concise customer project summary with a challenge, intervention, and documented outcome.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Summarize a referenceable project and lead readers to its case study.",
         "avoid": "Use a general Card for a single summary with no case-study evidence."
@@ -4633,7 +4633,7 @@
       "category": "Content",
       "description": "A dated release history grouped by version and change category.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Publish chronological software, product or operational release changes.",
         "avoid": "Use Roadmap for planned work and Timeline for general event history."
@@ -4763,7 +4763,7 @@
       "name": "Checkbox",
       "category": "Forms",
       "description": "A binary input that can be checked or unchecked.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Capture a native boolean choice with a wrapping label.",
         "avoid": "A radio group or custom tri-state widget."
@@ -4912,7 +4912,7 @@
       "name": "Checkout Summary",
       "category": "Commerce",
       "description": "A commerce order summary with totals, taxes, discounts, and trust metadata.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Display items and a definition list of totals with checkout actions.",
         "avoid": "Payment processing or automatic totals computation."
@@ -5135,7 +5135,7 @@
       "name": "Code Block",
       "category": "Data Display",
       "description": "A readable code or command block with caption and copy action.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Present readable source text with optional exact-text copy and keyboard scrolling.",
         "avoid": "A syntax highlighter, editor or arbitrary-code runner."
@@ -5297,7 +5297,7 @@
       "category": "Feedback",
       "description": "A native disclosure for showing and hiding one independent section of content.",
       "classification": "static-primitive",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Offer optional content behind one independent, native disclosure.",
         "avoid": "Use Accordion for a stack of related disclosures, and keep essential instructions visible."
@@ -5443,7 +5443,7 @@
       "name": "Color Picker",
       "category": "Forms",
       "description": "A native color control with an accessible label.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use a labeled native color input.",
         "avoid": "An alpha-channel, eyedropper or palette editor supplied by SiteKit."
@@ -5588,7 +5588,7 @@
       "name": "Combobox",
       "category": "Forms",
       "description": "An autocomplete text input paired with suggested options.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Filter and select one supplied local option using the optional keyboard controller.",
         "avoid": "Remote loading, multiple selection or an application search service."
@@ -5778,7 +5778,7 @@
       "description": "A keyboard-opened command search dialog with grouped local and consumer-provided actions.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/command-palette.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Offer a quick route to commands or destinations from anywhere in an application workspace.",
         "avoid": "Use Navigation for persistent destinations, Search Input for document search or Dropdown Menu for a compact local action list."
@@ -5939,7 +5939,7 @@
       "name": "Command Strip",
       "category": "Data Display",
       "description": "A compact operational metric strip for status, filters, or system state.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Display compact single-line metadata cells in a responsive strip.",
         "avoid": "A command palette or keyboard launcher."
@@ -6093,7 +6093,7 @@
       "description": "Show nested collaboration comments and an optional consumer-owned reply, editing and resolution flow.",
       "classification": "stateful-widget",
       "optionalModule": "modules/message-composer.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use Comment Thread for an ongoing discussion anchored to a document or review. Use Message Thread for sequential conversation.",
         "avoid": "Use a smaller native pattern for simpler content."
@@ -6210,7 +6210,7 @@
       "category": "Data Display",
       "description": "A captioned semantic feature matrix with named column and row groups.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Compare products, service tiers, or providers across the same features and dimensions.",
         "avoid": "Use Pricing Table for a sales-first plan comparison or Table for tabular data that is not organized as a matrix."
@@ -6315,7 +6315,7 @@
       "name": "Content Section",
       "category": "Content",
       "description": "A responsive editorial section with copy, actions, and an optional media or proof panel.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Compose supporting copy, action and a metadata/media panel.",
         "avoid": "Assuming schema media objects automatically render."
@@ -6553,7 +6553,7 @@
       "description": "Contextual actions for a focused document or record, with native disclosures and opt-in pointer and keyboard placement.",
       "classification": "progressively-enhanced",
       "optionalModule": "modules/context-menu.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Offer actions specific to a document or record while keeping a visible fallback control.",
         "avoid": "Use Toolbar for persistent top-level commands or Dropdown Menu for a simple standalone menu."
@@ -6666,7 +6666,7 @@
       "description": "A live countdown driven by a fixed absolute timestamp and a readable static deadline.",
       "classification": "progressively-enhanced",
       "optionalModule": "modules/countdown.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Communicate a real submission deadline, release window or event start.",
         "avoid": "Use a time element alone when live time remaining is incidental. Keep the deadline fixed across visits."
@@ -6785,7 +6785,7 @@
       "description": "Request application-owned coupon operations and show the supplied result.",
       "classification": "stateful-widget",
       "optionalModule": "modules/coupon-input.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use Coupon Input inside a checkout that can validate codes.",
         "avoid": "Use a simpler pattern when its commercial semantics already match the page."
@@ -6891,7 +6891,7 @@
       "name": "CTA",
       "category": "Content",
       "description": "A conversion block with a clear next action.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Group a call-to-action headline, supporting copy and action row.",
         "avoid": "A form submission service or automatic action renderer."
@@ -7075,7 +7075,7 @@
       "description": "A locale-aware monetary field preserving exact decimal submission.",
       "classification": "progressively-enhanced",
       "optionalModule": "modules/currency-input.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Submit an exact currency amount with localized display.",
         "avoid": "Use a native number input for a unitless measurement."
@@ -7231,7 +7231,7 @@
       "category": "Data Display",
       "description": "Grouped record fields with horizontal and vertical description-list layouts.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Display labeled details for an application record.",
         "avoid": "Use Table when comparing many records."
@@ -7374,7 +7374,7 @@
       "description": "A semantic table with optional sorting, filtering, pagination, selection, column controls, and application-owned data.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/data-table.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Present manageable lists with sortable fields, row selection and optional application-owned results.",
         "avoid": "Use Table for simple readings and keep cell editing or unbounded data outside this component."
@@ -7574,7 +7574,7 @@
       "name": "Date Input",
       "category": "Forms",
       "description": "A native date input with label and help text.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Capture a date through the browser-native date input.",
         "avoid": "A date range picker or custom calendar."
@@ -7718,7 +7718,7 @@
       "name": "Date Picker",
       "category": "Forms",
       "description": "A compact date-picker surface with a visible calendar grid.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Choose one date in a Sunday-first en-US calendar with a native input fallback.",
         "avoid": "Date ranges, bookings or a localization framework."
@@ -7909,7 +7909,7 @@
       "description": "Two native calendar inputs with a localized interval, presets, and inclusive date validation.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/date-range-picker.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Choose both endpoints of a calendar interval.",
         "avoid": "Use Date Input for a single endpoint."
@@ -8058,7 +8058,7 @@
       "description": "Show unified or split document changes with line numbers and expandable context.",
       "classification": "progressively-enhanced",
       "optionalModule": "modules/log-viewer.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use Diff Viewer for a supplied difference and Code Block for unchanged standalone source.",
         "avoid": "Prefer a simpler native component when its data shape matches the view."
@@ -8195,7 +8195,7 @@
       "description": "Show positive contributions to a whole with a readable center total.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/line-chart.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Show positive contributions to a whole with a readable center total.",
         "avoid": "Use Bar Chart to compare close proportions or show negative amounts."
@@ -8341,7 +8341,7 @@
       "name": "Drawer",
       "category": "Overlays",
       "description": "A side panel for secondary navigation or contextual actions.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Show a nonmodal secondary panel with open/close, initial focus and focus restoration; Tab remains in normal document order.",
         "avoid": "Assuming it is a complete modal sheet with inert background."
@@ -8493,7 +8493,7 @@
       "name": "Dropdown Menu",
       "category": "Actions",
       "description": "A menu button with grouped actions.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Offer a button-triggered menu of commands with keyboard movement.",
         "avoid": "Navigation lists or a complete nested/typeahead menu system."
@@ -8634,7 +8634,7 @@
       "name": "Ecosystem Map",
       "category": "Data Display",
       "description": "A semantic map of projects, packages, docs, and relationships.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Display ecosystem nodes as a responsive grid of authored cards.",
         "avoid": "A force graph, radial layout engine or relationship visualization."
@@ -8861,7 +8861,7 @@
       "name": "Empty State",
       "category": "Feedback",
       "description": "A clear message for empty collections with optional recovery action.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Explain an empty collection and offer a next action.",
         "avoid": "A loading indicator or unexplained decorative blank."
@@ -9036,7 +9036,7 @@
       "name": "Error State",
       "category": "Feedback",
       "description": "A recoverable error message with next steps and support context.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Explain a recoverable failure and show retry/review actions.",
         "avoid": "An automatic error boundary or network retry implementation."
@@ -9216,7 +9216,7 @@
       "category": "Tools",
       "description": "Content-addressed receipt presentation with explicit provenance and an externally supplied verification result.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Present an artifact reference, supplied hash, timestamp and known integrity metadata together.",
         "avoid": "Use Code Block for raw logs and Verification Gate for a check set."
@@ -9322,7 +9322,7 @@
       "description": "Show hierarchical execution spans, duration, state, inputs and evidence, with a chronological view.",
       "classification": "progressively-enhanced",
       "optionalModule": "modules/workflow-graph.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use Execution Trace to inspect a run and Workflow Graph to describe the design of a workflow.",
         "avoid": "Prefer a simpler native component when its data shape matches the view."
@@ -9429,7 +9429,7 @@
       "name": "Feature Grid",
       "category": "Content",
       "description": "A responsive list of capabilities or benefits.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Arrange feature articles with marker boxes in an intrinsic grid.",
         "avoid": "An enforced two/three-column prop runtime."
@@ -9605,7 +9605,7 @@
       "name": "Fieldset",
       "category": "Forms",
       "description": "A grouped set of form controls with a legend.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Group native related form controls with a legend.",
         "avoid": "A generic visual card without grouped form meaning."
@@ -9751,7 +9751,7 @@
       "name": "File",
       "category": "Forms",
       "description": "A file metadata row for selected or attached files.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Show a file metadata row and a remove affordance.",
         "avoid": "Uploading, downloading or deleting files automatically."
@@ -9896,7 +9896,7 @@
       "name": "File Upload",
       "category": "Forms",
       "description": "A file input drop area with a clear label.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Expose a native file chooser in a dashed frame.",
         "avoid": "A built-in upload client, dropzone or validation pipeline."
@@ -10047,7 +10047,7 @@
       "description": "A nested editor for validated field and value conditions and serializable AND/OR groups.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/filter-builder.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Author nested, explicit conditions for application-managed filters.",
         "avoid": "Use a simple search input or a single select when only one criterion is needed."
@@ -10196,7 +10196,7 @@
       "name": "Footer",
       "category": "Content",
       "description": "A semantic page footer for navigation, metadata, and legal links.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Compose brand, links and legal text in a wrapping footer.",
         "avoid": "An automatic multi-column sitemap renderer."
@@ -10372,7 +10372,7 @@
       "category": "Content",
       "description": "Numbered citations, linked explanatory notes, and explicit return destinations.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Carry source information or parenthetical explanations outside the main reading flow.",
         "avoid": "Use ordinary inline links for references that do not need a numbered explanatory note."
@@ -10478,7 +10478,7 @@
       "name": "Form",
       "category": "Forms",
       "description": "A semantic form layout for labeled controls and actions.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Compose labeled native email and message controls with submit.",
         "avoid": "A schema-driven form builder or backend integration."
@@ -10625,7 +10625,7 @@
       "name": "Form Field",
       "category": "Forms",
       "description": "A labeled input group with help, validation, and autocomplete support.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Associate a label, native control and help description.",
         "avoid": "Automatic validation or rendering a control prop."
@@ -10914,7 +10914,7 @@
       "description": "A bounded day-based schedule with task ranges, milestones, progress and dependency visualization.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/gantt-chart.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Compare scheduled task intervals, completion and dependency relationships.",
         "avoid": "Use Timeline for chronological events with no schedule intervals."
@@ -11063,7 +11063,7 @@
       "description": "Show one bounded capacity value with explicit normal, warning and critical thresholds.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/line-chart.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Show one bounded capacity value with explicit normal, warning and critical thresholds.",
         "avoid": "Use Progress Bar when a task has a measurable end or Metric Card for a plain KPI."
@@ -11209,7 +11209,7 @@
       "name": "Generator Panel",
       "category": "Tools",
       "description": "A form-forward tool panel for small generators, prompts, and preview controls.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Arrange a form next to a preview placeholder.",
         "avoid": "An AI generator or API-backed tool."
@@ -11410,7 +11410,7 @@
       "name": "Header",
       "category": "Navigation",
       "description": "A top-level site header with navigation and primary action.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Build a branded wrapping header with primary links and actions.",
         "avoid": "A ready-made mobile hamburger or sticky sidebar shell."
@@ -11608,7 +11608,7 @@
       "name": "Heading",
       "category": "Foundations",
       "description": "A typographic heading pattern with optional supporting text.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Group an eyebrow, h2 and supporting metadata.",
         "avoid": "An automatic level/size heading API."
@@ -11743,7 +11743,7 @@
       "description": "Compare activity density across two categorical axes.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/line-chart.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Compare activity density across two categorical axes.",
         "avoid": "Use Table for precise value comparisons and Bar Chart for single-axis data."
@@ -11855,7 +11855,7 @@
       "name": "Hero",
       "category": "Content",
       "description": "A first-viewport introduction for product, documentation, and launch pages.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Present a large centered heading, explanation and action row.",
         "avoid": "A complete responsive marketing page or rich media renderer."
@@ -12081,7 +12081,7 @@
       "name": "Icon",
       "category": "Foundations",
       "description": "A small symbolic marker with an accessible name when meaningful.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Wrap small inline SVG or a consumer-owned sprite with sizing and semantics.",
         "avoid": "An icon package, registry service or label for an otherwise unnamed button."
@@ -12363,7 +12363,7 @@
       "name": "Image",
       "category": "Data Display",
       "description": "A responsive image frame with optional caption.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Provide a captioned image-frame visual example.",
         "avoid": "An image optimizer, responsive image loader or implemented img API."
@@ -12501,7 +12501,7 @@
       "description": "Inspect parsed JSON keys and values using native disclosures, type labels and search.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/log-viewer.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use JSON Viewer for nested structured values. Use Data List for a record with curated fields.",
         "avoid": "Prefer a simpler native component when its data shape matches the view."
@@ -12609,7 +12609,7 @@
       "description": "A workflow board with named lanes, counts, and optional pointer and keyboard movement.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/sortable-list.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Represent work items in configurable workflow lanes.",
         "avoid": "Use Sortable List for a single list or Data Table for sortable field comparisons."
@@ -12741,7 +12741,7 @@
       "category": "Foundations",
       "description": "Native keycaps for documentation and inline keyboard instructions.",
       "classification": "static-primitive",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Represent a key, simultaneous chord, or ordered key sequence in instructions.",
         "avoid": "Use Code Block for commands that users enter as text. Register keyboard behavior separately."
@@ -12847,7 +12847,7 @@
       "name": "Label",
       "category": "Forms",
       "description": "A compact text label for form fields or metadata.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Label an associated native form control.",
         "avoid": "A generic caption or label with no target control."
@@ -12983,7 +12983,7 @@
       "description": "An opt-in dialog for expanding a series of locally authored images.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/lightbox.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Inspect authored images at a larger scale with native modal focus containment and zoom.",
         "avoid": "Use plain Image when an image and caption are already comfortably readable in the page."
@@ -13115,7 +13115,7 @@
       "description": "Show changes across ordered dates; missing observations split the trend line.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/line-chart.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Show changes across ordered dates; missing observations split the trend line.",
         "avoid": "Use Bar Chart for categories or Area Chart to communicate cumulative magnitude."
@@ -13252,7 +13252,7 @@
       "name": "Link",
       "category": "Foundations",
       "description": "A text link with visible focus and hover states.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Style a real navigation anchor with underline and focus.",
         "avoid": "A command action that should use button."
@@ -13383,7 +13383,7 @@
       "name": "List",
       "category": "Data Display",
       "description": "A semantic ordered or unordered list with consistent spacing.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Format a semantic unordered list with spacing.",
         "avoid": "A virtualized list or interactive listbox."
@@ -13515,7 +13515,7 @@
       "category": "Content",
       "description": "A branch or office summary with contact details, directions, and accessibility information.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Help a visitor identify a physical location and plan how to get there.",
         "avoid": "Use Business Hours alone for an opening-hours schedule or a general Card for a location with no visit information."
@@ -13635,7 +13635,7 @@
       "description": "Inspect timestamped structured log records with local search, severity, and opt-in follow-tail.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/log-viewer.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use Log Viewer for structured records and Terminal Viewer for CLI output.",
         "avoid": "Prefer a simpler native component when its data shape matches the view."
@@ -13752,7 +13752,7 @@
       "description": "A configurable text field with bounded mask formatting and unformatted form values.",
       "classification": "progressively-enhanced",
       "optionalModule": "modules/masked-input.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Format a known consumer-owned string shape while retaining native text editing.",
         "avoid": "Use Text Input for open-ended or globally variable formatting."
@@ -13897,7 +13897,7 @@
       "description": "A responsive collection of captioned images and playable video with optional filters and expansion.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/lightbox.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Group visual or video assets in one publication or application.",
         "avoid": "Use Image or native Video for a single asset and Carousel for a sequence with stepwise navigation."
@@ -14047,7 +14047,7 @@
       "category": "Navigation",
       "description": "Responsive site navigation with disclosure panels that organize related links, descriptions and featured content.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Group related site destinations with contextual descriptions and optional featured content.",
         "avoid": "Use Navigation when links need no grouping, or Menubar for desktop-style application commands."
@@ -14188,7 +14188,7 @@
       "description": "Search application entities and insert a selected token at the caret in a draft.",
       "classification": "stateful-widget",
       "optionalModule": "modules/mention-picker.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use Mention Picker when selected entities need identity rather than plain nickname text.",
         "avoid": "Use a smaller native pattern for simpler content."
@@ -14306,7 +14306,7 @@
       "description": "Desktop workspace command groups with nested action lists, shortcut labels and a native disclosure fallback.",
       "classification": "progressively-enhanced",
       "optionalModule": "modules/context-menu.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Group workspace commands in a desktop-style menubar.",
         "avoid": "Use Navigation or Mega Menu for ordinary site links and headings."
@@ -14420,7 +14420,7 @@
       "description": "Compose multiline drafts with attachments and explicit consumer-owned send behavior.",
       "classification": "stateful-widget",
       "optionalModule": "modules/message-composer.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use Message Composer to collect a message while preserving draft edits and native field semantics.",
         "avoid": "Use a smaller native pattern for simpler content."
@@ -14532,7 +14532,7 @@
       "description": "Present chronological messages with sender, time, attachments, and delivery states.",
       "classification": "stateful-widget",
       "optionalModule": "modules/message-composer.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use Message Thread for sequential conversations. Use Comment Thread when replies are tied to parent records.",
         "avoid": "Use a smaller native pattern for simpler content."
@@ -14638,7 +14638,7 @@
       "name": "Metadata Panel",
       "category": "Data Display",
       "description": "A compact key-value panel for operational metadata and object facts.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Present labeled key/value rows in a definition list.",
         "avoid": "A JSON parser or automatically generated inspector."
@@ -14797,7 +14797,7 @@
       "category": "Data Display",
       "description": "A measured KPI with units, explanatory context and direction-independent comparison outcomes.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Show one KPI with a comparison interval and explicit outcome.",
         "avoid": "Use Stats Bar for compact multi-metric snapshots or charts for detailed data."
@@ -14966,7 +14966,7 @@
       "name": "Mobile Menu",
       "category": "Navigation",
       "description": "A full-screen modal navigation flyout with native dialog focus and explicit dismissal.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use a full-screen navigation flyout for compact site headers. Supply ordinary links and an explicit close button.",
         "avoid": "Context menus, nonmodal side panels, or application dialogs that are not navigation."
@@ -15114,7 +15114,7 @@
       "name": "Modal",
       "category": "Overlays",
       "description": "An interruptive dialog that requires deliberate focus management.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Open a labeled native dialog with explicit dismissal and opener restoration.",
         "avoid": "Persistent page content or a fallback modal for obsolete browsers."
@@ -15290,7 +15290,7 @@
       "description": "Searchable grouped selections backed by an ordinary native multiple select.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/multi-select.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Choose multiple available options in a form, with labeled groups, removal and filtered selection actions.",
         "avoid": "Use Select for one value, Tag Input for new labels, or Transfer List when users need separate source and destination panes."
@@ -15440,7 +15440,7 @@
       "name": "Navigation",
       "category": "Navigation",
       "description": "A semantic navigation region for primary or secondary links.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Display a wrapping set of primary navigation links.",
         "avoid": "A router, sidebar manager or mobile menu controller."
@@ -15575,7 +15575,7 @@
       "name": "Newsletter Signup",
       "category": "Content",
       "description": "A focused email capture block with semantic form controls and compact supporting copy.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Compose email signup copy and an inline submission form.",
         "avoid": "A working email subscription or consent service."
@@ -15824,7 +15824,7 @@
       "description": "A persistent list of consumer notifications with optional local filters and mark-as-read actions.",
       "classification": "progressively-enhanced",
       "optionalModule": "modules/notification-center.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Keep a notification history available for independent review.",
         "avoid": "Use Toast for immediate transient feedback."
@@ -15958,7 +15958,7 @@
       "category": "Commerce",
       "description": "Display past orders, dates, prices, statuses and invoices in a semantic table.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use Order History for multiple purchases and Order Tracking for a single shipment.",
         "avoid": "Use a simpler pattern when its commercial semantics already match the page."
@@ -16053,7 +16053,7 @@
       "category": "Commerce",
       "description": "Show estimated delivery, carrier details, chronological milestones and shipment exceptions.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use Order Tracking for a shipment record. Use Timeline for non-commerce history.",
         "avoid": "Use a simpler pattern when its commercial semantics already match the page."
@@ -16153,7 +16153,7 @@
       "description": "A single native verification-code field with optional paste normalization.",
       "classification": "progressively-enhanced",
       "optionalModule": "modules/otp-input.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Enter one numeric or alphanumeric verification code.",
         "avoid": "Use Text Input for a general string."
@@ -16314,7 +16314,7 @@
       "category": "Content",
       "description": "A page-specific introduction with breadcrumbs, headings, metadata and local actions.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Establish the current workspace page and group its primary actions.",
         "avoid": "Use Header for site-wide branding or Hero for a marketing introduction."
@@ -16450,7 +16450,7 @@
       "name": "Pagination",
       "category": "Actions",
       "description": "A page navigation control for long result sets.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Link between pages and mark the current one.",
         "avoid": "Client-side data pagination, item slicing or total-page computation."
@@ -16588,7 +16588,7 @@
       "name": "Partners Strip",
       "category": "Content",
       "description": "A logo or partner proof row with semantic list structure and theme-safe styling.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Lay out partner names or consumer-provided logos in an intrinsic grid.",
         "avoid": "Evidence of actual endorsements or a bundled logo collection."
@@ -16745,7 +16745,7 @@
       "description": "A native password field with optional visibility and strength guidance.",
       "classification": "progressively-enhanced",
       "optionalModule": "modules/password-input.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Collect a new or existing password in a normal form.",
         "avoid": "Use OTP Input for a short one-time verification code."
@@ -16902,7 +16902,7 @@
       "category": "Commerce",
       "description": "Show masked method summaries, provider context and expiration metadata.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use Payment Method for existing saved methods. Use Address Form for contact details.",
         "avoid": "Use a simpler pattern when its commercial semantics already match the page."
@@ -17000,7 +17000,7 @@
       "description": "Semantic role and capability comparison with optional permission-change requests.",
       "classification": "progressively-enhanced",
       "optionalModule": "modules/permission-matrix.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Show role and capability relationships and accept explicit requested edits.",
         "avoid": "Use a generic Table for records without authority state."
@@ -17120,7 +17120,7 @@
       "name": "Popover",
       "category": "Overlays",
       "description": "A small contextual surface anchored to a trigger.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Toggle contextual nonmodal content next to a trigger.",
         "avoid": "A modal form or collision-aware floating positioning library."
@@ -17263,7 +17263,7 @@
       "category": "Feedback",
       "description": "An inline symbol and readable text for reported availability.",
       "classification": "static-primitive",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Report the availability of a person or agent.",
         "avoid": "Use Badge for an arbitrary category."
@@ -17367,7 +17367,7 @@
       "category": "Commerce",
       "description": "Present regular prices, sale prices, quantities and intervals with explicit currency.",
       "classification": "static-primitive",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use Price Display for monetary amounts. Use Metric Card for a KPI.",
         "avoid": "Use a simpler pattern when its commercial semantics already match the page."
@@ -17485,7 +17485,7 @@
       "description": "A minor-unit estimate for plan tiers, quantities, billing periods, add-ons and discounts.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/calculator-panel.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Show an itemized price estimate before the consumer's checkout or quote process.",
         "avoid": "Use Pricing Table for fixed plan comparison. Create actual orders and authoritative payable amounts in the application."
@@ -17617,7 +17617,7 @@
       "name": "Pricing Table",
       "category": "Commerce",
       "description": "A commercial pricing comparison layout with plans and features.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Compare plans in a captioned table with row and column headers.",
         "avoid": "Billing logic, plan selection or cadence switching."
@@ -17795,7 +17795,7 @@
       "category": "Content",
       "description": "An ordered explanation of a customer journey or repeatable process.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Explain in which order a service, onboarding sequence, or workflow takes place.",
         "avoid": "Use Progress Indicator for the current step of a live workflow, or Timeline for completed events."
@@ -17919,7 +17919,7 @@
       "name": "Product Card",
       "category": "Commerce",
       "description": "A semantic commerce product summary with media, price, and actions.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Present product title, description, price and actions beside media.",
         "avoid": "A cart item, inventory model or automatic media renderer."
@@ -18099,7 +18099,7 @@
       "category": "Commerce",
       "description": "Compose media, price, availability and purchasing options for one product.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use Product Detail on an item page and Product Card in a list.",
         "avoid": "Use a simpler pattern when its commercial semantics already match the page."
@@ -18211,7 +18211,7 @@
       "name": "Product Grid",
       "category": "Commerce",
       "description": "A responsive product listing surface.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Arrange product summaries in an intrinsic responsive grid.",
         "avoid": "A catalog service, filter engine or cart."
@@ -18397,7 +18397,7 @@
       "name": "Product Showcase",
       "category": "Commerce",
       "description": "A compact commerce or template showcase adapted from legacy landing-page demos.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Compose a featured product, media placeholder and supporting offers.",
         "avoid": "A product gallery or interactive commerce backend."
@@ -18603,7 +18603,7 @@
       "name": "Progress Bar",
       "category": "Feedback",
       "description": "A horizontal progress meter for determinate completion.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Draw a horizontal completion fill.",
         "avoid": "An accessible progress widget without additional native/ARIA semantics."
@@ -18765,7 +18765,7 @@
       "name": "Progress Indicator",
       "category": "Feedback",
       "description": "A compact step or status indicator for multi-step flows.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Show an ordered sequence of workflow steps.",
         "avoid": "Automatic step validation or navigation."
@@ -18904,7 +18904,7 @@
       "name": "Promo Banner",
       "category": "Commerce",
       "description": "A dismissible commercial or release announcement banner.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Present a promotional message and action cluster.",
         "avoid": "A dismissible announcement system out of the box."
@@ -19065,7 +19065,7 @@
       "category": "Forms",
       "description": "Categorized, responsive property editors built with native form fields and disclosures.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Group configured settings and show editable and readonly fields in the same inspector.",
         "avoid": "Use a simple Form for short interactions or Metadata Panel for read-only reference."
@@ -19191,7 +19191,7 @@
       "name": "Quote",
       "category": "Content",
       "description": "A pull quote or testimonial block with citation.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Present a quotation with figure attribution.",
         "avoid": "A testimonial service or unsupported claims about actual users."
@@ -19327,7 +19327,7 @@
       "name": "Radio Button",
       "category": "Forms",
       "description": "A single-choice input within a related option group.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Capture one native choice within a labeled radio group.",
         "avoid": "Independent multiple choices or an ARIA-only custom radio widget."
@@ -19479,7 +19479,7 @@
       "description": "Two linked native range handles and numeric fields for a bounded interval.",
       "classification": "progressively-enhanced",
       "optionalModule": "modules/range-slider.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Select both ends of an allowed numeric interval.",
         "avoid": "Use Slider when there is only one selected numeric value."
@@ -19652,7 +19652,7 @@
       "name": "Rating",
       "category": "Data Display",
       "description": "A rating display or input for qualitative feedback.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Render a static star rating with an accessible summary.",
         "avoid": "An editable rating input."
@@ -19784,7 +19784,7 @@
       "name": "Recent Posts",
       "category": "Content",
       "description": "A semantic article-list component for blog previews and latest insights.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Present authored article cards and metadata.",
         "avoid": "Fetching posts or automatic blog generation."
@@ -19948,7 +19948,7 @@
       "description": "Two independently resizable panes with optional collapse, reset and local layout persistence.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/resizable-panel.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Allow users to allocate workspace between related panels.",
         "avoid": "Use application shell regions or plain grid when panel sizes are fixed."
@@ -20150,7 +20150,7 @@
       "name": "Resource Links",
       "category": "Content",
       "description": "A compact link collection for docs, examples, templates, and external references.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Group descriptive resource links in an intrinsic grid.",
         "avoid": "An automatic link crawler or search index."
@@ -20309,7 +20309,7 @@
       "name": "Rich Text Editor",
       "category": "Forms",
       "description": "A text editing surface with formatting controls.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Edit a small named text fragment with selected-text bold, italic and safe links.",
         "avoid": "A full document editor, rich HTML paste, media embeds or collaborative editing."
@@ -20450,7 +20450,7 @@
       "name": "Roadmap",
       "category": "Data Display",
       "description": "A chronological product timeline for milestones, launches, and upcoming work.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Display an ordered milestone timeline with dates.",
         "avoid": "A scheduling engine or current release plan."
@@ -20613,7 +20613,7 @@
       "description": "Show two-dimensional relationships and outliers without connecting observations.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/line-chart.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Show two-dimensional relationships and outliers without connecting observations.",
         "avoid": "Use Line Chart when observation order defines the relationship."
@@ -20726,7 +20726,7 @@
       "category": "Foundations",
       "description": "A keyboard-reachable native scrolling surface with optional sticky content.",
       "classification": "static-primitive",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Bound a long inspection list, preserve wider tabular content, or keep a local heading visible while scrolling.",
         "avoid": "Use ordinary document scrolling for general content and avoid nested scroll regions where possible."
@@ -20852,7 +20852,7 @@
       "name": "Search Input",
       "category": "Forms",
       "description": "A search field with a visible submit action.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Provide a labeled native search form.",
         "avoid": "A search index or instant filtering supplied by SiteKit."
@@ -20997,7 +20997,7 @@
       "name": "Segmented Control",
       "category": "Actions",
       "description": "A compact grouped control for switching modes.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Choose one mode using mutually exclusive pressed buttons.",
         "avoid": "Tab panels or a menu with independent actions."
@@ -21138,7 +21138,7 @@
       "name": "Select",
       "category": "Forms",
       "description": "A native select control with label and options.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Capture a choice with a native select.",
         "avoid": "An async combobox or custom select listbox."
@@ -21281,7 +21281,7 @@
       "name": "Separator",
       "category": "Foundations",
       "description": "A semantic visual divider between related sections.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Separate adjacent content with horizontal separator semantics.",
         "avoid": "Vertical orientation without new styles/markup."
@@ -21415,7 +21415,7 @@
       "category": "Content",
       "description": "A service offer with scope, included benefits, optional price, and a conversion action.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Help prospective customers understand one service and choose their next step.",
         "avoid": "Use Pricing Table for comparing plans or Product Card for a stocked item with purchase options."
@@ -21533,7 +21533,7 @@
       "description": "Ordinary sharing links with optional native sharing and clipboard actions.",
       "classification": "progressively-enhanced",
       "optionalModule": "modules/share-bar.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Give readers a direct way to share a public page or copy its link.",
         "avoid": "Use a Link for page navigation. Restrict share destinations to public content."
@@ -21653,7 +21653,7 @@
       "description": "Show line items, quantities, removal, exact estimates, empty state and checkout.",
       "classification": "stateful-widget",
       "optionalModule": "modules/shopping-cart.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use Shopping Cart between product selection and checkout. Compose it in Drawer for an overlay.",
         "avoid": "Use a simpler pattern when its commercial semantics already match the page."
@@ -21772,7 +21772,7 @@
       "category": "Navigation",
       "description": "A workspace navigation sidebar with nested groups, current links, optional counters and a compact icon rail.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Organize persistent application destinations with optional nested groups and a compact rail.",
         "avoid": "Use Navigation for a short set of top-level site links."
@@ -21936,7 +21936,7 @@
       "name": "Skeleton",
       "category": "Feedback",
       "description": "A placeholder surface that indicates loading content.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Show a decorative loading placeholder silhouette.",
         "avoid": "A loading announcement on its own."
@@ -22073,7 +22073,7 @@
       "name": "Skip Link",
       "category": "Foundations",
       "description": "An accessible link for skipping directly to page content.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Let keyboard users jump to the main region.",
         "avoid": "A hidden link whose target is missing or not useful."
@@ -22209,7 +22209,7 @@
       "name": "Slider",
       "category": "Forms",
       "description": "A range input for selecting a numeric value.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Capture a scalar through a native range control.",
         "avoid": "A multi-thumb slider or labeled value display supplied by SiteKit."
@@ -22357,7 +22357,7 @@
       "description": "An ordered collection with opt-in drag, keyboard and explicit movement controls.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/sortable-list.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Let people set the sequence of a native list.",
         "avoid": "Use a simple list for read-only content and Kanban Board for multiple workflow lanes."
@@ -22480,7 +22480,7 @@
       "description": "Give a brief inline trend with a nearby accessible data view.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/line-chart.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Give a brief inline trend with a nearby accessible data view.",
         "avoid": "Use Line Chart when axes or several series are central to the task."
@@ -22591,7 +22591,7 @@
       "name": "Spinner",
       "category": "Feedback",
       "description": "A compact indeterminate loading indicator.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Show a nine-cell activity animation with Loading status text.",
         "avoid": "Determinate progress or decorative motion without status meaning."
@@ -22727,7 +22727,7 @@
       "name": "Stack",
       "category": "Content",
       "description": "A vertical layout primitive for consistent spacing.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Display vertically spaced child panels with borders and padding.",
         "avoid": "Assuming sk-stack and sk-stack-component are identical."
@@ -22859,7 +22859,7 @@
       "name": "Stats Bar",
       "category": "Data Display",
       "description": "A semantic metric strip for proof points, performance numbers, or portfolio counters.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Present metrics as a definition list with strong numeric typography.",
         "avoid": "Live analytics or verified product statistics."
@@ -23014,7 +23014,7 @@
       "category": "Feedback",
       "description": "A persistent strip of application conditions, contextual metadata and related actions.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Keep connectivity, background work, environment or similar application-wide status visible.",
         "avoid": "Use Alert for prominent feedback that requires attention and Progress Bar for a single progress value."
@@ -23152,7 +23152,7 @@
       "name": "Stepper",
       "category": "Forms",
       "description": "A numeric input with increment and decrement actions.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Adjust a native number input with bounded increment and decrement controls.",
         "avoid": "Arbitrary numeric expressions or multi-value input."
@@ -23348,7 +23348,7 @@
       "category": "Commerce",
       "description": "Present billing, renewal, usage and cancellation state.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use Subscription Manager for a current customer plan and Pricing Table to compare new plans.",
         "avoid": "Use a simpler pattern when its commercial semantics already match the page."
@@ -23452,7 +23452,7 @@
       "name": "Table",
       "category": "Data Display",
       "description": "A semantic table for structured comparison or tabular data.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Display captioned tabular data with scoped headers and overflow wrapper.",
         "avoid": "A sortable, filterable, virtualized data grid."
@@ -23585,7 +23585,7 @@
       "category": "Navigation",
       "description": "Nested section links for navigation within a document.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Offer a predictable route through the sections of a long article or guide.",
         "avoid": "Use Breadcrumbs for parent pages and Navigation or Sidebar for links between pages."
@@ -23706,7 +23706,7 @@
       "name": "Tabs",
       "category": "Navigation",
       "description": "A keyboard navigable view switcher for related panels.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Switch related local panels with automatic or manual keyboard activation.",
         "avoid": "Navigation to unrelated pages or panels without associated tabs."
@@ -23965,7 +23965,7 @@
       "description": "Editable tag collections with native suggestions, validation, and repeated form values.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/tag-input.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Collect a bounded list of individually editable labels or keywords in a form.",
         "avoid": "Use Multi Select for choosing from a fixed taxonomy. Use Textarea for freeform prose."
@@ -24116,7 +24116,7 @@
       "name": "Team Grid",
       "category": "Content",
       "description": "A responsive people grid for profiles, roles, and compact bios.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Arrange profile summaries in an intrinsic grid.",
         "avoid": "A directory service or avatar loader."
@@ -24278,7 +24278,7 @@
       "description": "Render command output as bounded text with a small allowed ANSI style set.",
       "classification": "progressively-enhanced",
       "optionalModule": "modules/log-viewer.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use Terminal Viewer when viewing unactionable CLI output. Use Code Block for portable examples.",
         "avoid": "Prefer a simpler native component when its data shape matches the view."
@@ -24384,7 +24384,7 @@
       "name": "Testimonial Rail",
       "category": "Content",
       "description": "A scroll-safe testimonial layout for customer quotes and builder proof.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Present quote figures with attributions in a grid.",
         "avoid": "An animated testimonial carousel."
@@ -24544,7 +24544,7 @@
       "name": "Text Input",
       "category": "Forms",
       "description": "A single-line text input with a visible label.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Capture short text with an explicit label.",
         "avoid": "An autocomplete, validator or form-state manager."
@@ -24687,7 +24687,7 @@
       "name": "Textarea",
       "category": "Forms",
       "description": "A multi-line text input with label and help text.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Capture multiline native text with label and minimum height.",
         "avoid": "Rich-text formatting or autoresize behavior."
@@ -24829,7 +24829,7 @@
       "description": "A native local time field with optional localized 12-hour or 24-hour display.",
       "classification": "progressively-enhanced",
       "optionalModule": "modules/time-picker.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Request a local time with native min, max and step validation.",
         "avoid": "Compose calendar and time-zone controls for a scheduled moment."
@@ -24995,7 +24995,7 @@
       "category": "Data Display",
       "description": "Ordered events with timestamps, state labels and native expandable details.",
       "classification": "static-composition",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Display a chronological or reverse chronological history.",
         "avoid": "Use Roadmap for future planning and Activity Feed for actor-centered updates."
@@ -25097,7 +25097,7 @@
       "name": "Toast",
       "category": "Feedback",
       "description": "A non-modal notification for transient feedback.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Announce application-inserted status in a live region with explicit dismissal.",
         "avoid": "Essential persistent instructions or time-critical information that disappears."
@@ -25242,7 +25242,7 @@
       "name": "Toggle",
       "category": "Forms",
       "description": "A binary switch-style control using a native checkbox.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Capture a native boolean with a square moving indicator.",
         "avoid": "An automatically persisted setting or role=switch controller."
@@ -25388,7 +25388,7 @@
       "category": "Actions",
       "description": "Grouped workspace controls with progressive keyboard navigation, responsive wrapping and native secondary actions.",
       "classification": "progressively-enhanced",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Group three or more related workspace controls and reduce keyboard tab stops when enhanced.",
         "avoid": "Use Button Group for a small set of attached actions and Form for text inputs or settings that require editing."
@@ -25403,7 +25403,7 @@
       "sourceHashes": {
         "components/toolbar/toolbar.schema.json": "fa91c89e117e2943da0fd5b9a2aab7c1071769554578e4f3c2510d89f477a5bb",
         "components/toolbar/toolbar.html": "e98f567733efbfe3e1eee30c956118f753e30ae109e9c58724061d69a1d44071",
-        "components/toolbar/toolbar.css": "ea7fa7a38245a3e785a43e9fb3026038f0404dd61d2b0057284d124847ea3d50",
+        "components/toolbar/toolbar.css": "1768118d6e1af0449a9853190802dee5cdcf91c4b5beab744cb8e40f2a119098",
         "components/toolbar/toolbar.md": "c4179b27ec896f10fb79e28b64ead0795bfd898a1537900e8a367864bbc0c8af",
         "components/toolbar/examples.json": "f4525b143efad79a1da68b5f7c660e56004b7704042f133a9c6e0f3ef7fc8825",
         "components/toolbar/example.html": "e98f567733efbfe3e1eee30c956118f753e30ae109e9c58724061d69a1d44071",
@@ -25551,7 +25551,7 @@
       "name": "Tooltip",
       "category": "Overlays",
       "description": "A short contextual text hint for an adjacent control.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Show advisory text on trigger focus/hover with Escape dismissal.",
         "avoid": "Essential content, interactive tooltip content or collision-aware positioning."
@@ -25695,7 +25695,7 @@
       "description": "Two native choice lists for moving options with independent filtering, focus handling and form submission.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/transfer-list.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Assign records from one enumerated collection to another.",
         "avoid": "Use a native Select when a single choice list serves the task."
@@ -25833,7 +25833,7 @@
       "description": "A semantic table with optional hierarchical row navigation, expansion and selection.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/tree-grid.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Display hierarchical data with several related columns and branch controls.",
         "avoid": "Use Tree View for plain hierarchy or Table for independent rows."
@@ -26002,7 +26002,7 @@
       "name": "Tree View",
       "category": "Navigation",
       "description": "A hierarchical navigation or selection tree.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Nested navigation with branch disclosure buttons. Tab visits native buttons and links; no ARIA tree widget.",
         "avoid": "An ARIA tree widget with arrow-key navigation."
@@ -26138,7 +26138,7 @@
       "description": "Show size contributions grouped by a parent category.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/line-chart.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Show size contributions grouped by a parent category.",
         "avoid": "Use Bar Chart for precise comparison or Tree View for navigating an arbitrary-depth hierarchy."
@@ -26249,7 +26249,7 @@
       "name": "Trust Strip",
       "category": "Commerce",
       "description": "A compact proof row for security, shipping, warranties, or social proof.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Display a compact grid of named trust/delivery claims.",
         "avoid": "Real compliance, uptime or refund evidence."
@@ -26395,7 +26395,7 @@
       "description": "Select dependent product attributes against a supplied availability matrix.",
       "classification": "progressively-enhanced",
       "optionalModule": "modules/variant-selector.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use Variant Selector for dependent options and Select for an independent choice.",
         "avoid": "Use a simpler pattern when its commercial semantics already match the page."
@@ -26500,7 +26500,7 @@
       "description": "A set of required verification checks and a conservative derived overall status.",
       "classification": "progressively-enhanced",
       "optionalModule": "modules/verification-gate.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Show which verification checks are ready, unresolved or failed and link to their supporting evidence.",
         "avoid": "Use Evidence Receipt for a single artifact and Approval Panel for a human decision."
@@ -26613,7 +26613,7 @@
       "name": "Video",
       "category": "Data Display",
       "description": "A responsive video embed frame with caption.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Display a captioned 16:9 media placeholder.",
         "avoid": "A working video player, embed or caption-track API."
@@ -26750,7 +26750,7 @@
       "description": "Window an authored text collection and retain an accessible full-list alternative.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/virtual-list.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use Virtual List for large homogeneous rows without embedded interactive descendants. Use Data Table for interactive tabular collections.",
         "avoid": "Prefer a simpler native component when its data shape matches the view."
@@ -26860,7 +26860,7 @@
       "name": "Visually Hidden",
       "category": "Foundations",
       "description": "A utility wrapper for content available to assistive technology only.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Keep noninteractive descriptive text available to assistive technology.",
         "avoid": "Hiding focusable controls that must become visible on focus."
@@ -26989,7 +26989,7 @@
       "description": "A staged form with conditional steps, native validation, optional review and externally managed submission.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/wizard.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Guide users across conditioned stages and a review before requesting submission.",
         "avoid": "Use Form for a short self-contained form or Progress Indicator for a display-only sequence."
@@ -27132,7 +27132,7 @@
       "description": "Render a bounded directed workflow and its textual dependency list.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/workflow-graph.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Use Workflow Graph to explain stages and branches and Execution Trace for actual run spans.",
         "avoid": "Prefer a simpler native component when its data shape matches the view."
@@ -27250,7 +27250,7 @@
       "description": "A document workspace with closable and reorderable tabs, pinned items, and an overflow chooser.",
       "classification": "advanced-optional-module",
       "optionalModule": "modules/workspace-tabs.js",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "guidance": {
         "use": "Manage several already-open documents or records within one application workspace.",
         "avoid": "Use Tabs for a stable set of product pages, Navigation for links to other routes, or Sidebar for a project hierarchy."

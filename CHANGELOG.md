@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [1.3.0] - 2026-12-14
+
 - Compose application controls and disclosures from the shared Checkbox, Radio Button, Button and Icon styles. Improve toolbar alignment, status-bar grouping, bottom navigation and spacing between example regions.
 
 - Refine the application component families with responsive panel spacing, clearer type and control hierarchy, and theme-aware surfaces and dividers.
@@ -9,6 +11,7 @@
 - Add 100 schema-backed components across application infrastructure, business workflows, visualization, publishing, commerce, scheduling, collaboration and agent operations, bringing the registry to 186.
 - Add 44 opt-in browser modules and twelve offline reference applications. The existing core JavaScript entry point and source-vendoring workflow still work independently.
 - Make the component registry available in the source-vendored distribution and add read-only component discovery to the independent SiteKit CLI and Kujo adapter.
+- Keep disclosure chevrons at their icon size within Product Detail. Keep narrow toolbar actions aligned when the overflow menu opens.
 - Normalize the gzip OS header so archive checksums agree across build hosts when the compressed payload is identical.
 
 ## [1.2.0] - 2026-11-12
@@ -59,3 +62,5 @@
 [1.1.0]: https://github.com/kujolang/site-kit/releases/tag/v1.1.0
 
 [1.2.0]: https://github.com/kujolang/site-kit/releases/tag/v1.2.0
+
+[1.3.0]: https://github.com/kujolang/site-kit/releases/tag/v1.3.0

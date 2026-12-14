@@ -86,9 +86,16 @@
   @container sk-toolbar (width < 38rem) {
     .sk-toolbar:not([data-orientation="vertical"]) > .sk-toolbar__separator:has(+ .sk-toolbar__actions) { display: none; }
     .sk-toolbar:not([data-orientation="vertical"]) > .sk-toolbar__actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--sk-component-button-height) * 3)), 1fr));
       flex-basis: 100%;
       border-block-start: var(--sk-border-1) solid var(--sk-border-subtle);
       padding-block-start: var(--sk-space-3);
+    }
+
+    .sk-toolbar:not([data-orientation="vertical"]) .sk-toolbar__overflow > summary,
+    .sk-toolbar:not([data-orientation="vertical"]) .sk-toolbar__overflow-list {
+      inline-size: 100%;
     }
   }
 

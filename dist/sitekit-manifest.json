@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "product": "SiteKit",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "distribution": "source-vendored",
   "entrypoints": {
     "css": "sitekit.css",
@@ -17,8 +17,8 @@
     "icons/LICENSE.txt": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db",
     "icons/README.md": "c4c2651a66188f3815695e7754dda5e760019a2d6e079191fac03ed0efdde004",
     "LICENSE": "9c6cac5c32d816ad842f9a412ba4c5c862611e5df7816f9bf0d0780beea00e79",
-    "README.md": "d1db3b299885cb60ca15192e1c82cf18ae3de96caca4afb49fd7dffe862e4b26",
-    "sitekit.css": "3bfdc5d3fcbd4994e56ab73459f1aa5f1bb40965947b7a6e12510fd3a1297920",
+    "README.md": "4769c105786776963ae5f199acbad0e83053541d7ce4ab58470247ba8e287bcc",
+    "sitekit.css": "1c3530a21fc45d23eb410379a7a70fd1b3993776cb8341bd49a4bc1b51bc0a11",
     "sitekit.js": "3006faa4657d129c3f3b5c27c526cc91d472309032cb8b67cf0ca400b66ad220",
     "fonts/DepartureMono-LICENSE.txt": "b65e42750f3cb65437a97f4dfd781c58f199259949db2341012be60e32500e83",
     "fonts/DepartureMono-Regular.woff": "8ede4e8a40475d440389d1bb44201bd3067129a62c718158921b111ceb52fca5",
@@ -33,7 +33,7 @@
     "recipes/documentation-reference.html": "8c49b02a1be52578a3bd32007e80d689998c18c6bb68cde561048bb130602fc6",
     "recipes/token-reference.html": "f15b1bd0992b2f264dae7f6bf2caaf959483c81b9a55a2631aa5eb1f70bc482a",
     "recipes/README.md": "e613c0d10d1bfbee2755cb0f588184558aadc40fc31059cedf4a0987966fa1aa",
-    "component-manifest.json": "cd92f384fec6d998078615e9754571e0607a312144b1c4274497baec5f05ba81",
+    "component-manifest.json": "76f5e75b3fc82c5088babecbf1fd1260afe6b8832f45c704b2be8e57765d7d57",
     "modules/activity-feed.js": "d57b307f47fd8b6efa19f13bc7d4b2403b0d6b8c3b88a743384be36c469bc763",
     "modules/address-form.js": "5e1097ed83827065d5a128040e563423f54bf880ac0cdf3184cf56f9c60d6ed2",
     "modules/appointment-scheduler.js": "2de1a2882911541a59e1b7e1e1b41746a67e3526edf6aca59723a50b1be17157",
