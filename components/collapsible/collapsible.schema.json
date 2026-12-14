@@ -1,0 +1,129 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Collapsible",
+  "description": "A native disclosure for showing and hiding one independent section of content.",
+  "category": "Feedback",
+  "classification": "progressively-enhanced",
+  "accessibility": {
+    "semantics": "Use native details and summary together. The browser exposes the disclosure state.",
+    "keyboard": "Interactive summary: use Enter or Space to toggle, then Tab to reach links or controls in the open content.",
+    "focus": "Summary has a visible focus ring. If external code closes a disclosure while its content contains focus, move focus to the summary first.",
+    "notes": [
+      "Keep a meaningful text label visible in both states.",
+      "Use independently focusable controls in the content rather than inside the summary."
+    ]
+  },
+  "responsive": {
+    "strategy": "The disclosure fills its containing width and wraps long labels and content.",
+    "breakpoints": []
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "focus.ring",
+    "focus.width",
+    "size.control.lg",
+    "space.2",
+    "space.3",
+    "space.4",
+    "surface.card",
+    "type.weight.bold"
+  ],
+  "variantContracts": {
+    "default": {
+      "kind": "composition",
+      "binding": null,
+      "example": "collapsible-default",
+      "notes": "The default bordered disclosure."
+    },
+    "quiet": {
+      "kind": "implemented",
+      "binding": ".sk-collapsible[data-variant=\"quiet\"]",
+      "example": "collapsible-quiet"
+    }
+  },
+  "guidance": {
+    "use": "Offer optional content behind one independent, native disclosure.",
+    "avoid": "Use Accordion for a stack of related disclosures, and keep essential instructions visible."
+  },
+  "examples": [
+    {
+      "id": "collapsible-default",
+      "name": "Open and closed disclosures",
+      "props": {
+        "open": false,
+        "variant": "default"
+      },
+      "htmlFile": "example.html",
+      "notes": "Two independent disclosures run without JavaScript."
+    },
+    {
+      "id": "collapsible-quiet",
+      "name": "Nested quiet disclosures",
+      "props": {
+        "open": false,
+        "variant": "quiet"
+      },
+      "htmlFile": "example-quiet.html"
+    }
+  ],
+  "props": {
+    "open": "boolean optional",
+    "variant": "default|quiet optional"
+  },
+  "variants": [
+    "default",
+    "quiet"
+  ],
+  "requiredFields": [],
+  "slots": [
+    "label",
+    "content"
+  ],
+  "allowedChildren": [
+    "label",
+    "content"
+  ],
+  "propertyContracts": {
+    "open": {
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "allowedValues": null,
+      "binding": {
+        "selector": "details.sk-collapsible",
+        "html": "Use the open boolean attribute for an initially open disclosure. Set the native open property for an external update."
+      },
+      "stateOwner": "native",
+      "example": false
+    },
+    "variant": {
+      "type": "string",
+      "required": false,
+      "default": "default",
+      "allowedValues": [
+        "default",
+        "quiet"
+      ],
+      "binding": {
+        "selector": "details.sk-collapsible",
+        "html": "data-variant=quiet removes side borders and the panel fill."
+      },
+      "stateOwner": "consumer",
+      "example": "default"
+    }
+  },
+  "slotContracts": {
+    "label": {
+      "owner": "consumer",
+      "content": "Required visible text in summary, the first child of details. Keep other controls out of the summary.",
+      "example": "example.html"
+    },
+    "content": {
+      "owner": "consumer",
+      "content": "Required authored flow content. Use .sk-collapsible__content as a wrapper after summary to receive the component padding.",
+      "example": "example.html"
+    }
+  },
+  "historicalSources": []
+}

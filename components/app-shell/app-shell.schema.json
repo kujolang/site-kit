@@ -1,0 +1,152 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Application Shell",
+  "description": "A responsive frame for application navigation, a primary workspace, and supporting context.",
+  "category": "Navigation",
+  "classification": "static-composition",
+  "accessibility": {
+    "semantics": "Use a single main landmark in standalone applications. Name different navigation regions distinctly.",
+    "keyboard": "Tab follows source order. An optional first skip link focuses primary content. In viewport mode, make each scroll region keyboard reachable.",
+    "focus": "Scroll regions expose a visible inward focus ring. Preserve unique skip-link and heading IDs.",
+    "notes": [
+      "Use role=status for concise dynamic updates in the footer.",
+      "Avoid positive tabindex and CSS reordering."
+    ]
+  },
+  "responsive": {
+    "strategy": "The workspace stacks in source order below the core md container width. Viewport mode enables independent scrolling at the core md viewport width and sm height.",
+    "breakpoints": [
+      "sm",
+      "md"
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "focus.ring",
+    "focus.width",
+    "space.3",
+    "space.4",
+    "surface.card",
+    "surface.page",
+    "text.primary"
+  ],
+  "variantContracts": {
+    "flow": {
+      "kind": "composition",
+      "binding": null,
+      "example": "app-shell-flow",
+      "notes": "Default document flow. Omit data-variant or use flow."
+    },
+    "viewport": {
+      "kind": "implemented",
+      "binding": ".sk-app-shell[data-variant=\"viewport\"]",
+      "example": "app-shell-viewport"
+    }
+  },
+  "guidance": {
+    "use": "Frame a workspace with optional navigation, supporting context, and application status.",
+    "avoid": "Use a normal page container for a single uncomplicated content column."
+  },
+  "examples": [
+    {
+      "id": "app-shell-flow",
+      "name": "Document flow",
+      "props": {
+        "variant": "flow"
+      },
+      "htmlFile": "example.html",
+      "notes": "Demonstrates an embedded workspace with a named content section. Prefix IDs when repeating it."
+    },
+    {
+      "id": "app-shell-viewport",
+      "name": "Viewport workspace",
+      "props": {
+        "variant": "viewport"
+      },
+      "htmlFile": "example-viewport.html",
+      "notes": "Copy the component template for a top-level main landmark. The embed uses named sections so preview pages keep their one main landmark."
+    }
+  ],
+  "props": {
+    "variant": "flow|viewport optional"
+  },
+  "variants": [
+    "flow",
+    "viewport"
+  ],
+  "requiredFields": [],
+  "slots": [
+    "skipLink",
+    "header",
+    "primary",
+    "content",
+    "context",
+    "footer",
+    "status"
+  ],
+  "allowedChildren": [
+    "skipLink",
+    "header",
+    "primary",
+    "content",
+    "context",
+    "footer",
+    "status"
+  ],
+  "propertyContracts": {
+    "variant": {
+      "type": "string",
+      "required": false,
+      "default": "flow",
+      "allowedValues": [
+        "flow",
+        "viewport"
+      ],
+      "binding": {
+        "selector": ".sk-app-shell",
+        "html": "data-variant chooses document flow or a viewport-sized workspace"
+      },
+      "stateOwner": "consumer",
+      "example": "flow"
+    }
+  },
+  "slotContracts": {
+    "skipLink": {
+      "owner": "consumer",
+      "content": "Optional as a slot when a site already supplies the bypass link. Target the primary content ID.",
+      "example": "example.html"
+    },
+    "header": {
+      "owner": "consumer",
+      "content": "Optional application header and distinctly named top navigation.",
+      "example": "example.html"
+    },
+    "primary": {
+      "owner": "consumer",
+      "content": "Optional primary navigation. Render as a named nav immediately before the content.",
+      "example": "example.html"
+    },
+    "content": {
+      "owner": "consumer",
+      "content": "Required primary content. Use main at the page level or a named section inside an existing main.",
+      "example": "example.html"
+    },
+    "context": {
+      "owner": "consumer",
+      "content": "Optional contextual panel following the content. Use a named aside at the page level.",
+      "example": "example.html"
+    },
+    "footer": {
+      "owner": "consumer",
+      "content": "Optional application footer. Place it after the workspace as a direct child of the shell.",
+      "example": "example.html"
+    },
+    "status": {
+      "owner": "consumer",
+      "content": "Optional human-readable application status. Place it in the footer or in an existing Status Bar.",
+      "example": "example.html"
+    }
+  },
+  "historicalSources": []
+}

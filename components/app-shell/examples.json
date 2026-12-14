@@ -1,0 +1,20 @@
+[
+  {
+    "id": "app-shell-flow",
+    "name": "Document flow",
+    "props": {
+      "variant": "flow"
+    },
+    "htmlFile": "example.html",
+    "notes": "Demonstrates an embedded workspace with a named content section. Prefix IDs when repeating it."
+  },
+  {
+    "id": "app-shell-viewport",
+    "name": "Viewport workspace",
+    "props": {
+      "variant": "viewport"
+    },
+    "htmlFile": "example-viewport.html",
+    "notes": "Copy the component template for a top-level main landmark. The embed uses named sections so preview pages keep their one main landmark."
+  }
+]

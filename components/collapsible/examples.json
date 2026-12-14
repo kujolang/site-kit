@@ -1,0 +1,21 @@
+[
+  {
+    "id": "collapsible-default",
+    "name": "Open and closed disclosures",
+    "props": {
+      "open": false,
+      "variant": "default"
+    },
+    "htmlFile": "example.html",
+    "notes": "Two independent disclosures run without JavaScript."
+  },
+  {
+    "id": "collapsible-quiet",
+    "name": "Nested quiet disclosures",
+    "props": {
+      "open": false,
+      "variant": "quiet"
+    },
+    "htmlFile": "example-quiet.html"
+  }
+]

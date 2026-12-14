@@ -1,0 +1,97 @@
+@layer components {
+  .sk-app-shell {
+    container-type: inline-size;
+    min-inline-size: 0;
+    background: var(--sk-surface-page);
+    color: var(--sk-text-primary);
+  }
+
+  .sk-app-shell__workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sk-app-shell__primary,
+  .sk-app-shell__content,
+  .sk-app-shell__context {
+    min-inline-size: 0;
+    padding: var(--sk-space-4);
+    overflow-wrap: anywhere;
+    scroll-margin-block: var(--sk-space-4);
+  }
+
+  .sk-app-shell__primary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sk-app-shell__context,
+  .sk-app-shell__footer {
+    background: var(--sk-surface-card);
+  }
+
+  .sk-app-shell__context {
+    border-block-start: var(--sk-border-1) solid var(--sk-border-default);
+  }
+
+  .sk-app-shell__footer,
+  .sk-app-shell__status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sk-space-3);
+    align-items: baseline;
+    overflow-wrap: anywhere;
+  }
+
+  .sk-app-shell__footer {
+    justify-content: space-between;
+    padding: var(--sk-space-4);
+    border-block-start: var(--sk-border-1) solid var(--sk-border-default);
+  }
+
+  .sk-app-shell__workspace > :focus-visible {
+    outline: var(--sk-focus-width) solid var(--sk-focus-ring);
+    outline-offset: calc(-1 * var(--sk-focus-width));
+  }
+
+  /* Match the core md breakpoint. Container queries cannot reference custom properties. */
+  @container (min-width: 48rem) {
+    .sk-app-shell__workspace:has(> .sk-app-shell__primary) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    }
+
+    .sk-app-shell__workspace:has(> .sk-app-shell__context) {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    }
+
+    .sk-app-shell__workspace:has(> .sk-app-shell__primary):has(> .sk-app-shell__context) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr);
+    }
+
+    .sk-app-shell__context {
+      border-block-start: 0;
+      border-inline-start: var(--sk-border-1) solid var(--sk-border-default);
+    }
+  }
+
+  /* Match the core md width and sm height breakpoints before containing scroll. */
+  @media (min-width: 48rem) and (min-height: 36rem) {
+    .sk-app-shell[data-variant="viewport"] {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      block-size: 100dvb;
+    }
+
+    .sk-app-shell[data-variant="viewport"] > .sk-app-shell__workspace {
+      overflow: auto;
+    }
+
+    @container (min-width: 48rem) {
+      .sk-app-shell[data-variant="viewport"] > .sk-app-shell__workspace > * {
+        min-block-size: 0;
+        overflow: auto;
+      }
+    }
+  }
+}
