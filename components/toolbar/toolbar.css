@@ -1,0 +1,53 @@
+@layer components {
+  .sk-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sk-space-2);
+    min-inline-size: 0;
+    padding: var(--sk-space-2);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    background: var(--sk-surface-card);
+  }
+
+  .sk-toolbar[data-orientation="vertical"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sk-toolbar__group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sk-space-2);
+    min-inline-size: 0;
+  }
+
+  .sk-toolbar__separator {
+    align-self: stretch;
+    border-inline-start: var(--sk-border-1) solid var(--sk-border-default);
+  }
+
+  .sk-toolbar[data-orientation="vertical"] > .sk-toolbar__separator {
+    border-inline-start: 0;
+    border-block-start: var(--sk-border-1) solid var(--sk-border-default);
+  }
+
+  .sk-toolbar__overflow {
+    max-inline-size: 100%;
+  }
+
+  .sk-toolbar__overflow-list {
+    margin-block: var(--sk-space-2) 0;
+    padding-inline-start: var(--sk-space-5);
+  }
+
+  .sk-toolbar [data-sk-toolbar-item] {
+    min-block-size: var(--sk-space-8);
+    overflow-wrap: anywhere;
+  }
+
+  .sk-toolbar [data-sk-toolbar-item]:focus-visible {
+    outline: var(--sk-focus-width) solid var(--sk-focus-ring);
+    outline-offset: var(--sk-focus-offset);
+  }
+}

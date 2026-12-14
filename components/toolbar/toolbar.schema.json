@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Toolbar",
+  "category": "Actions",
+  "classification": "progressively-enhanced",
+  "description": "Grouped workspace controls with progressive keyboard navigation, responsive wrapping and native secondary actions.",
+  "props": {
+    "label": "string",
+    "orientation": "horizontal|vertical"
+  },
+  "variants": [
+    "horizontal",
+    "vertical"
+  ],
+  "requiredFields": [
+    "label"
+  ],
+  "accessibility": {
+    "semantics": "Labeled native control group; the enhanced toolbar role follows the authored orientation.",
+    "keyboard": "Tab enters and exits. Orientation-matched arrows, Home and End move focus. Native control activation is preserved.",
+    "focus": "A single roving stop is maintained among available controls, and native tab order is restored on disposal.",
+    "notes": [
+      "Name icon-only controls and keep marks decorative.",
+      "Place text inputs and arrow-operated controls outside the toolbar."
+    ]
+  },
+  "tokenDependencies": [
+    "space.2",
+    "space.5",
+    "space.8",
+    "border.1",
+    "border.default",
+    "surface.card",
+    "focus.width",
+    "focus.ring",
+    "focus.offset"
+  ],
+  "responsive": {
+    "strategy": "Intrinsic flex wrapping in source order and an explicit vertical variant.",
+    "breakpoints": []
+  },
+  "slots": [
+    "controls",
+    "overflow"
+  ],
+  "examples": [
+    {
+      "id": "toolbar-horizontal",
+      "name": "Horizontal report toolbar",
+      "props": {
+        "label": "Report tools",
+        "orientation": "horizontal"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "toolbar-vertical",
+      "name": "Vertical report toolbar",
+      "props": {
+        "label": "Report tools",
+        "orientation": "vertical"
+      },
+      "htmlFile": "example-vertical.html"
+    }
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-toolbar",
+        "html": "aria-label or aria-labelledby"
+      },
+      "stateOwner": "consumer",
+      "example": "Report tools"
+    },
+    "orientation": {
+      "type": "string",
+      "required": false,
+      "default": "horizontal",
+      "allowedValues": [
+        "horizontal",
+        "vertical"
+      ],
+      "binding": {
+        "selector": ".sk-toolbar",
+        "html": "data-orientation"
+      },
+      "stateOwner": "consumer",
+      "example": "vertical"
+    }
+  },
+  "variantContracts": {
+    "horizontal": {
+      "kind": "alias",
+      "aliasOf": "base",
+      "binding": null,
+      "example": "toolbar-horizontal"
+    },
+    "vertical": {
+      "kind": "implemented",
+      "binding": ".sk-toolbar[data-orientation=\"vertical\"]",
+      "example": "toolbar-vertical"
+    }
+  },
+  "slotContracts": {
+    "controls": {
+      "owner": "consumer",
+      "content": "Native action or toggle controls marked with data-sk-toolbar-item and optional named groups.",
+      "example": "example.html"
+    },
+    "overflow": {
+      "owner": "consumer",
+      "content": "Native details and summary containing secondary actions.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Group three or more related workspace controls and reduce keyboard tab stops when enhanced.",
+    "avoid": "Use Button Group for a small set of attached actions and Form for text inputs or settings that require editing."
+  }
+}

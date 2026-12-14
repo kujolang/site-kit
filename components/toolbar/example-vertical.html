@@ -1,0 +1,19 @@
+<div class="sk-toolbar" role="group" aria-label="Report tools" data-sk-toolbar data-orientation="vertical">
+  <div class="sk-toolbar__group" role="group" aria-label="Report columns">
+    <label><input type="checkbox" data-sk-toolbar-item checked> Totals</label>
+    <label><input type="checkbox" data-sk-toolbar-item> Notes</label>
+    <label><input type="checkbox" data-sk-toolbar-item disabled> Archived</label>
+  </div>
+  <span class="sk-toolbar__separator" aria-hidden="true"></span>
+  <a class="sk-button" data-variant="secondary" href="#toolbar-report" data-sk-toolbar-item aria-label="View report">
+    <span class="sk-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M17 7l-10 10m0 -10h10v10"/></svg></span>
+  </a>
+  <details class="sk-toolbar__overflow">
+    <summary data-sk-toolbar-item>More actions</summary>
+    <ul class="sk-toolbar__overflow-list">
+      <li><a href="#toolbar-notes">Read report notes</a></li>
+    </ul>
+  </details>
+</div>
+<h2 id="toolbar-report">Quarterly report</h2>
+<p id="toolbar-notes">Totals include locally recorded transactions.</p>

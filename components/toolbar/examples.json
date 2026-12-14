@@ -1,0 +1,20 @@
+[
+  {
+    "id": "toolbar-horizontal",
+    "name": "Horizontal report toolbar",
+    "props": {
+      "label": "Report tools",
+      "orientation": "horizontal"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "toolbar-vertical",
+    "name": "Vertical report toolbar",
+    "props": {
+      "label": "Report tools",
+      "orientation": "vertical"
+    },
+    "htmlFile": "example-vertical.html"
+  }
+]
