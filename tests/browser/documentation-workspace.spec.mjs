@@ -21,3 +21,14 @@ for (const [width, height] of [[390, 844], [768, 1024], [1440, 900]]) {
     expect(external).toEqual([]);
   });
 }
+
+test('documentation workspace preserves links and hides enhancement-only controls when scripts are unavailable', async ({ page }) => {
+  await page.route('**/*.js', (route) => route.abort());
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/examples/reference-compositions/documentation-workspace.html');
+  await expect(page.getByRole('combobox', { name: 'Theme' })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Copy' })).toBeHidden();
+  await page.getByRole('link', { name: 'Copyable example' }).click();
+  await expect(page).toHaveURL(/#example$/);
+  await expect(page.locator('pre code')).toContainText('sitekit.css');
+});

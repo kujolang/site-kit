@@ -6,6 +6,7 @@
   <title>Fieldwork documentation workspace</title>
   <link rel="stylesheet" href="../../dist/sitekit.css">
   <script src="../../dist/sitekit.js" defer></script>
+  <script src="documentation-workspace.js" defer></script>
 </head>
 <body>
 <div class="sk-app-shell" data-variant="viewport">
@@ -13,7 +14,7 @@
   <header class="sk-app-shell__header sk-header">
     <div class="sk-header__inner">
       <a href="#guide">Fieldwork docs</a>
-      <label>Theme
+      <label data-workspace-enhancement hidden>Theme
         <select class="sk-select" data-sk-theme-select>
           <option value="kujo-light">Light</option>
           <option value="kujo-dark">Dark</option>
@@ -59,7 +60,7 @@
         <p>Keep the stylesheet, the sibling fonts folder, and the distribution manifest together. Use your existing static site server to check relative paths.</p>
         <h3 id="example">Link the stylesheet</h3>
         <figure class="sk-code-block">
-          <figcaption><span>HTML example</span><button type="button" data-copy-code>Copy</button></figcaption>
+          <figcaption><span>HTML example</span><button type="button" data-copy-code data-workspace-enhancement hidden>Copy</button></figcaption>
           <pre><code>&lt;link rel="stylesheet" href="./sitekit/sitekit.css"&gt;</code></pre>
         </figure>
       </section>
