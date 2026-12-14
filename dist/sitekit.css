@@ -3693,7 +3693,7 @@
 
 @layer components {
   .sk-product-detail { display: grid; gap: var(--sk-space-4); min-inline-size: 0; overflow-wrap: anywhere; }
-  .sk-product-detail svg { display: block; inline-size: 100%; max-block-size: 16rem; }
+  .sk-product-detail svg:not(.sk-glyph, .sk-icon) { display: block; inline-size: 100%; max-block-size: 16rem; }
   .sk-product-detail__purchase { padding: var(--sk-space-4); border: var(--sk-border-1) solid var(--sk-border-default); background: var(--sk-surface-card); }
   @media (min-width: 48rem) {
     .sk-product-detail { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }

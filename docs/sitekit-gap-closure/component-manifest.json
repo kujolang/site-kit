@@ -18114,7 +18114,7 @@
       "sourceHashes": {
         "components/product-detail/product-detail.schema.json": "cb6c7d0a345f7c153968f2b6178b6fb118254630a7a75d4bf21267aff02dc7d3",
         "components/product-detail/product-detail.html": "d59e420209484283824aa11b57a156825d31b7e184639c0bfedaadf1ad9f4413",
-        "components/product-detail/product-detail.css": "3608b04ab1fbddb605c620e99ca339aa7a75da4312c5aaa1b16a355bb5422770",
+        "components/product-detail/product-detail.css": "bbd3cca6916d9f78d438b059d9d0650f0621001c036dc941abf955b5c2a0acaf",
         "components/product-detail/product-detail.md": "69f316543c2874bb963357dc37f889c740858d0dd63a43f0256ff1b5fbfb34a2",
         "components/product-detail/examples.json": "fd54cb6950809c6ca1bfd671f56781f9acded1c368794276f7a561ba173a74d8",
         "components/product-detail/example.html": "d59e420209484283824aa11b57a156825d31b7e184639c0bfedaadf1ad9f4413"
@@ -18162,6 +18162,8 @@
       },
       "selectors": [
         ".sk-product-detail",
+        ".sk-glyph",
+        ".sk-icon",
         ".sk-product-detail__purchase"
       ],
       "hooks": [

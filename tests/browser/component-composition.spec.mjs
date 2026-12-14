@@ -99,3 +99,12 @@ test('toolbar overflow follows its container width and leaves room for the next 
   await expect(separator).toBeVisible();
   await expect(menu).toHaveCSS('position', 'absolute');
 });
+
+test('product detail disclosure keeps an icon-sized chevron beside the label', async ({ page }) => {
+  await mount(page, example('product-detail'), 'kujo-light', 1440);
+  const trigger = page.getByText('Ordering information', { exact: true });
+  await trigger.click();
+  await expect(trigger.locator('.sk-glyph')).toHaveCSS('inline-size', '20px');
+  expect((await trigger.boundingBox()).height).toBeLessThan(64);
+  await expect(page.getByText('Check the entered options', { exact: false })).toBeVisible();
+});
