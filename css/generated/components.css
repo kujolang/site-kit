@@ -74,11 +74,17 @@
       grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr);
     }
 
-    .sk-app-shell__workspace:has(> .sk-app-shell__primary.sk-sidebar:is([data-variant="rail"], :has(> .sk-sidebar__header .sk-sidebar__mode input:checked))) {
+    .sk-app-shell__workspace:has(
+      > .sk-app-shell__primary.sk-sidebar[data-variant="rail"],
+      > .sk-app-shell__primary.sk-sidebar > .sk-sidebar__header .sk-sidebar__mode input:checked
+    ) {
       grid-template-columns: fit-content(calc(var(--sk-breakpoint-sm) / 2)) minmax(0, 1fr);
     }
 
-    .sk-app-shell__workspace:has(> .sk-app-shell__primary.sk-sidebar:is([data-variant="rail"], :has(> .sk-sidebar__header .sk-sidebar__mode input:checked))):has(> .sk-app-shell__context) {
+    .sk-app-shell__workspace:has(
+      > .sk-app-shell__primary.sk-sidebar[data-variant="rail"],
+      > .sk-app-shell__primary.sk-sidebar > .sk-sidebar__header .sk-sidebar__mode input:checked
+    ):has(> .sk-app-shell__context) {
       grid-template-columns: fit-content(calc(var(--sk-breakpoint-sm) / 2)) minmax(0, 3fr) minmax(0, 1fr);
     }
 

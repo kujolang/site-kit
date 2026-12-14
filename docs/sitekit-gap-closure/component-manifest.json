@@ -382,7 +382,7 @@
       "sourceHashes": {
         "components/app-shell/app-shell.schema.json": "a4dac2207f65507ed55bf1911afca63b97ff34a1cbe178a743cff285ad9a9125",
         "components/app-shell/app-shell.html": "3ce3a955216c905f475016bd07a552acf713246aa42d1933d53d5f29b7580d3a",
-        "components/app-shell/app-shell.css": "d797f8576eaa0fcef03fa54a8932df5f0ae39ac7addded3ef431fbf4a2843a2b",
+        "components/app-shell/app-shell.css": "48f6e8cda6a965f157fda5c99e25b621e40ba9a6ade744b5a0f337244a9c44f4",
         "components/app-shell/app-shell.md": "b3f01079ec6db03244817b068f435fa5a9d15e32dd2f69fd39be3a9c032ab52a",
         "components/app-shell/examples.json": "236da4efdfec79d67c7de76d3e1c9dbd2117bcacebafe8dbc069adbc843b293a",
         "components/app-shell/example.html": "d24470a44cc36849e57e858fd3d5240f005df9a5477f12837477a463d94423b6",

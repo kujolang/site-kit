@@ -17,7 +17,7 @@
     "icons/README.md": "c4c2651a66188f3815695e7754dda5e760019a2d6e079191fac03ed0efdde004",
     "LICENSE": "9c6cac5c32d816ad842f9a412ba4c5c862611e5df7816f9bf0d0780beea00e79",
     "README.md": "d1db3b299885cb60ca15192e1c82cf18ae3de96caca4afb49fd7dffe862e4b26",
-    "sitekit.css": "f6977b15681245ad4c1e332ac574c56dd0146dbc77a76f85e1b62d20aa8684aa",
+    "sitekit.css": "7c346ede6ccbc11efba0ae321ff49236e39f7fd3968d1514cbe6057f19c11784",
     "sitekit.js": "3006faa4657d129c3f3b5c27c526cc91d472309032cb8b67cf0ca400b66ad220",
     "fonts/DepartureMono-LICENSE.txt": "b65e42750f3cb65437a97f4dfd781c58f199259949db2341012be60e32500e83",
     "fonts/DepartureMono-Regular.woff": "8ede4e8a40475d440389d1bb44201bd3067129a62c718158921b111ceb52fca5",
@@ -32,6 +32,6 @@
     "recipes/documentation-reference.html": "8c49b02a1be52578a3bd32007e80d689998c18c6bb68cde561048bb130602fc6",
     "recipes/token-reference.html": "5f7552fda8e6e7c76a539494ec31432e069d355d3ab7378501919f9696d9ae1d",
     "recipes/README.md": "e613c0d10d1bfbee2755cb0f588184558aadc40fc31059cedf4a0987966fa1aa",
-    "component-manifest.json": "70aae43b14e0b72f56581eb4e3e515fa521507152bc97df22bc1c24415935096"
+    "component-manifest.json": "e1f39259847189fe2fb831d22fb13084fd0c8c54b1c0ce3060080fc3f60bbbe8"
   }
 }
