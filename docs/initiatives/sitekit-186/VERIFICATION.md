@@ -1,5 +1,7 @@
 # Wave 1 candidate verification
 
+This is the historical 14-component checkpoint. See the [186-component candidate report](RELEASE-REPORT.md) for the five-wave implementation and current verification.
+
 The audited baseline has 86 schemas. The candidate adds 14 Wave 1 contracts for 100 total. The [tracker](tracker.json) keeps all 14 in verification. Six Wave 1 contracts and Waves 2–5 remain planned. The [documentation workspace example](../../../examples/reference-compositions/documentation-workspace.html) demonstrates the integrated navigation and shell. It covers part of the requested documentation composition.
 
 ## Evidence

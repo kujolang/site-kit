@@ -82,6 +82,7 @@ SiteKit does not certify arbitrary downstream pages. Consumers remain responsibl
 
 - [Component index](docs/components.md) lists every schema-backed component and composition guidance.
 - [Component registry](dist/component-manifest.json) includes schemas' discoverable fields and runnable example fragments. The optional CLI reads it offline.
+- [Reference applications](examples/reference-applications/index.html) demonstrate twelve application and website compositions with local fixture data. See the [initiative tracker](docs/initiatives/sitekit-186/PROGRESS.md) for component-level verification status.
 - `components/<name>/` contains the schema, semantic template, CSS, documentation, and examples.
 - `recipes/` describes supported page compositions.
 - `layouts/` and `examples/` provide representative static HTML consumers.

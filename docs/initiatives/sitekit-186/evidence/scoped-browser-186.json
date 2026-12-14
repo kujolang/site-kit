@@ -1,0 +1,579 @@
+{
+  "scope": "Scoped suite results; later focused retries replace earlier results for the same case and browser.",
+  "revision": "5921e334455e95e931e1a9f066fadb2348fe6f14",
+  "totals": {
+    "passed": 79,
+    "skipped": 2,
+    "failed": 0,
+    "timedOut": 0
+  },
+  "cases": [
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "OTP input keeps one code value with native autocomplete and normalized paste",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "password visibility preserves password manager hints, paste and selected text",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "time picker distinguishes 24-hour and 12-hour display and preserves native constraints",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "range slider syncs both handles and numeric alternatives, blocks crossed bounds and honors locked inputs",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "advanced forms keep native fallback, accessible labels and narrow fit in kujo-light",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "advanced forms keep native fallback, accessible labels and narrow fit in kujo-dark",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "advanced forms keep native fallback, accessible labels and narrow fit in personal-dark",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "range slider receives pointer input on the thumb without a second track",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "OTP input keeps one code value with native autocomplete and normalized paste",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "password visibility preserves password manager hints, paste and selected text",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "advanced-gecko-retry.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "time picker distinguishes 24-hour and 12-hour display and preserves native constraints",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "advanced-gecko-retry.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "range slider syncs both handles and numeric alternatives, blocks crossed bounds and honors locked inputs",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "advanced forms keep native fallback, accessible labels and narrow fit in kujo-light",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "advanced forms keep native fallback, accessible labels and narrow fit in kujo-dark",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "advanced forms keep native fallback, accessible labels and narrow fit in personal-dark",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "range slider receives pointer input on the thumb without a second track",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "OTP input keeps one code value with native autocomplete and normalized paste",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "password visibility preserves password manager hints, paste and selected text",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "time picker distinguishes 24-hour and 12-hour display and preserves native constraints",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "range slider syncs both handles and numeric alternatives, blocks crossed bounds and honors locked inputs",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "advanced forms keep native fallback, accessible labels and narrow fit in kujo-light",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "advanced forms keep native fallback, accessible labels and narrow fit in kujo-dark",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "advanced forms keep native fallback, accessible labels and narrow fit in personal-dark",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "advanced-form-inputs.spec.mjs",
+      "name": "range slider receives pointer input on the thumb without a second track",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "resizable-wizard.spec.mjs",
+      "name": "Resizable Panel resizes by keyboard and pointer, bounds values and resets",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "resizable-wizard.spec.mjs",
+      "name": "Resizable Panel nests, persists only an explicit instance and stacks at mobile width",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "resizable-wizard.spec.mjs",
+      "name": "Wizard validates stages, recomputes branches and reviews plain text",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "resizable-wizard.spec.mjs",
+      "name": "Wizard prevents duplicate pending submissions and aborts the consumer on disposal",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "resizable-wizard.spec.mjs",
+      "name": "optional controls leave an ordinary form and readable panels before module loading",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "resizable-wizard.spec.mjs",
+      "name": "Resizable Panel supports an actual touch-event drag in a touch-capable context",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "resizable-wizard.spec.mjs",
+      "name": "Resizable Panel resizes by keyboard and pointer, bounds values and resets",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "advanced-gecko-retry.json"
+    },
+    {
+      "file": "resizable-wizard.spec.mjs",
+      "name": "Resizable Panel nests, persists only an explicit instance and stacks at mobile width",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "resizable-wizard.spec.mjs",
+      "name": "Wizard validates stages, recomputes branches and reviews plain text",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "remaining-browser-retry.json"
+    },
+    {
+      "file": "resizable-wizard.spec.mjs",
+      "name": "Wizard prevents duplicate pending submissions and aborts the consumer on disposal",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "resizable-wizard.spec.mjs",
+      "name": "optional controls leave an ordinary form and readable panels before module loading",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "final-owned-gecko-retry.json"
+    },
+    {
+      "file": "resizable-wizard.spec.mjs",
+      "name": "Resizable Panel supports an actual touch-event drag in a touch-capable context",
+      "browser": "firefox",
+      "status": "skipped",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "resizable-wizard.spec.mjs",
+      "name": "Resizable Panel resizes by keyboard and pointer, bounds values and resets",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "resizable-wizard.spec.mjs",
+      "name": "Resizable Panel nests, persists only an explicit instance and stacks at mobile width",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "resizable-wizard.spec.mjs",
+      "name": "Wizard validates stages, recomputes branches and reviews plain text",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "remaining-browser-retry.json"
+    },
+    {
+      "file": "resizable-wizard.spec.mjs",
+      "name": "Wizard prevents duplicate pending submissions and aborts the consumer on disposal",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "resizable-wizard.spec.mjs",
+      "name": "optional controls leave an ordinary form and readable panels before module loading",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "remaining-browser-retry.json"
+    },
+    {
+      "file": "resizable-wizard.spec.mjs",
+      "name": "Resizable Panel supports an actual touch-event drag in a touch-capable context",
+      "browser": "webkit",
+      "status": "skipped",
+      "artifact": "advanced-form-verified-results.json"
+    },
+    {
+      "file": "structured-form-inputs.spec.mjs",
+      "name": "Date Range Picker handles inclusive blocked periods, ordered dates and authored presets",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "structured-form-results.json"
+    },
+    {
+      "file": "structured-form-inputs.spec.mjs",
+      "name": "Transfer List searches and moves only eligible values while retaining native submission",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "structured-form-results.json"
+    },
+    {
+      "file": "structured-form-inputs.spec.mjs",
+      "name": "Currency Input preserves precision beyond floating point and validates local separators",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "structured-form-rerun.json"
+    },
+    {
+      "file": "structured-form-inputs.spec.mjs",
+      "name": "Masked Input keeps Unicode slot values, caret edits, pasted normalization and raw submission",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "structured-form-results.json"
+    },
+    {
+      "file": "structured-form-inputs.spec.mjs",
+      "name": "structured forms remain usable without optional modules",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "structured-form-results.json"
+    },
+    {
+      "file": "structured-form-inputs.spec.mjs",
+      "name": "Date Range Picker handles inclusive blocked periods, ordered dates and authored presets",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "structured-form-results.json"
+    },
+    {
+      "file": "structured-form-inputs.spec.mjs",
+      "name": "Transfer List searches and moves only eligible values while retaining native submission",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "structured-form-results.json"
+    },
+    {
+      "file": "structured-form-inputs.spec.mjs",
+      "name": "Currency Input preserves precision beyond floating point and validates local separators",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "structured-form-rerun.json"
+    },
+    {
+      "file": "structured-form-inputs.spec.mjs",
+      "name": "Masked Input keeps Unicode slot values, caret edits, pasted normalization and raw submission",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "structured-form-results.json"
+    },
+    {
+      "file": "structured-form-inputs.spec.mjs",
+      "name": "structured forms remain usable without optional modules",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "structured-form-results.json"
+    },
+    {
+      "file": "structured-form-inputs.spec.mjs",
+      "name": "Date Range Picker handles inclusive blocked periods, ordered dates and authored presets",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "structured-form-results.json"
+    },
+    {
+      "file": "structured-form-inputs.spec.mjs",
+      "name": "Transfer List searches and moves only eligible values while retaining native submission",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "structured-form-results.json"
+    },
+    {
+      "file": "structured-form-inputs.spec.mjs",
+      "name": "Currency Input preserves precision beyond floating point and validates local separators",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "structured-form-rerun.json"
+    },
+    {
+      "file": "structured-form-inputs.spec.mjs",
+      "name": "Masked Input keeps Unicode slot values, caret edits, pasted normalization and raw submission",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "structured-form-results.json"
+    },
+    {
+      "file": "structured-form-inputs.spec.mjs",
+      "name": "structured forms remain usable without optional modules",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "structured-form-results.json"
+    },
+    {
+      "file": "transactional-collaboration.spec.mjs",
+      "name": "Appointment Scheduler shows the same instant in different zones and sends intent once",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "collaboration-form-results.json"
+    },
+    {
+      "file": "transactional-collaboration.spec.mjs",
+      "name": "Presence Indicator gives all presence states visible text and distinct shapes",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "collaboration-form-results.json"
+    },
+    {
+      "file": "transactional-collaboration.spec.mjs",
+      "name": "Permission Matrix proposes edits and changes state only with consumer confirmation",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "collaboration-form-results.json"
+    },
+    {
+      "file": "transactional-collaboration.spec.mjs",
+      "name": "Notification Center intersects filters and emits specific local mark-as-read changes",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "collaboration-form-results.json"
+    },
+    {
+      "file": "transactional-collaboration.spec.mjs",
+      "name": "transactional and collaboration examples retain narrow no-script access and automated accessibility",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "collaboration-form-results.json"
+    },
+    {
+      "file": "transactional-collaboration.spec.mjs",
+      "name": "Appointment Scheduler shows the same instant in different zones and sends intent once",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "collaboration-form-results.json"
+    },
+    {
+      "file": "transactional-collaboration.spec.mjs",
+      "name": "Presence Indicator gives all presence states visible text and distinct shapes",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "collaboration-form-results.json"
+    },
+    {
+      "file": "transactional-collaboration.spec.mjs",
+      "name": "Permission Matrix proposes edits and changes state only with consumer confirmation",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "collaboration-form-results.json"
+    },
+    {
+      "file": "transactional-collaboration.spec.mjs",
+      "name": "Notification Center intersects filters and emits specific local mark-as-read changes",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "final-owned-gecko-retry.json"
+    },
+    {
+      "file": "transactional-collaboration.spec.mjs",
+      "name": "transactional and collaboration examples retain narrow no-script access and automated accessibility",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "final-owned-gecko-retry.json"
+    },
+    {
+      "file": "transactional-collaboration.spec.mjs",
+      "name": "Appointment Scheduler shows the same instant in different zones and sends intent once",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "collaboration-form-results.json"
+    },
+    {
+      "file": "transactional-collaboration.spec.mjs",
+      "name": "Presence Indicator gives all presence states visible text and distinct shapes",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "collaboration-form-results.json"
+    },
+    {
+      "file": "transactional-collaboration.spec.mjs",
+      "name": "Permission Matrix proposes edits and changes state only with consumer confirmation",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "collaboration-form-results.json"
+    },
+    {
+      "file": "transactional-collaboration.spec.mjs",
+      "name": "Notification Center intersects filters and emits specific local mark-as-read changes",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "collaboration-form-results.json"
+    },
+    {
+      "file": "transactional-collaboration.spec.mjs",
+      "name": "transactional and collaboration examples retain narrow no-script access and automated accessibility",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "collaboration-form-results.json"
+    },
+    {
+      "file": "calendar-gantt.spec.mjs",
+      "name": "Calendar switches four views, moves date focus and projects timed but not all-day events",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "calendar-gantt-verified-results.json"
+    },
+    {
+      "file": "calendar-gantt.spec.mjs",
+      "name": "Gantt Chart draws inclusive ranges, progress, milestones and bounded dependency markers",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "calendar-gantt-verified-results.json"
+    },
+    {
+      "file": "calendar-gantt.spec.mjs",
+      "name": "calendar and Gantt retain their accessible lists and bound reflow at a narrow viewport",
+      "browser": "chromium",
+      "status": "passed",
+      "artifact": "calendar-gantt-verified-results.json"
+    },
+    {
+      "file": "calendar-gantt.spec.mjs",
+      "name": "Calendar switches four views, moves date focus and projects timed but not all-day events",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "calendar-gantt-verified-results.json"
+    },
+    {
+      "file": "calendar-gantt.spec.mjs",
+      "name": "Gantt Chart draws inclusive ranges, progress, milestones and bounded dependency markers",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "calendar-gantt-verified-results.json"
+    },
+    {
+      "file": "calendar-gantt.spec.mjs",
+      "name": "calendar and Gantt retain their accessible lists and bound reflow at a narrow viewport",
+      "browser": "firefox",
+      "status": "passed",
+      "artifact": "calendar-gantt-verified-results.json"
+    },
+    {
+      "file": "calendar-gantt.spec.mjs",
+      "name": "Calendar switches four views, moves date focus and projects timed but not all-day events",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "calendar-gantt-verified-results.json"
+    },
+    {
+      "file": "calendar-gantt.spec.mjs",
+      "name": "Gantt Chart draws inclusive ranges, progress, milestones and bounded dependency markers",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "calendar-gantt-verified-results.json"
+    },
+    {
+      "file": "calendar-gantt.spec.mjs",
+      "name": "calendar and Gantt retain their accessible lists and bound reflow at a narrow viewport",
+      "browser": "webkit",
+      "status": "passed",
+      "artifact": "calendar-gantt-verified-results.json"
+    }
+  ]
+}

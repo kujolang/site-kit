@@ -12,10 +12,10 @@ sitekit components list --category Commerce
 sitekit components list --static-only
 sitekit components list --requires-js
 sitekit components search "workspace"
-sitekit components show app-shell
-sitekit components example button-group --json
-sitekit components schema table-of-contents --json
-sitekit components dependencies page-header
+sitekit components show data-table
+sitekit components example command-palette --json
+sitekit components schema verification-gate --json
+sitekit components dependencies block-editor
 ```
 
 Use `--registry ./vendor/sitekit/component-manifest.json` for an unmanaged vendored copy. The `schema` command reads and verifies the source schema from a SiteKit checkout. The JavaScript and static filters use explicit classification, so consult the existing documentation for unclassified entries and for the fallback of each enhanced component. The optional project-local Kujo adapter installs with `sitekit kujo install` and can route `kujo sitekit components` from the project root.
@@ -24,12 +24,12 @@ Use `--registry ./vendor/sitekit/component-manifest.json` for an unmanaged vendo
 
 | Surface | Starting composition | Boundary |
 | --- | --- | --- |
-| Static site and local business | [Hero](../../../components/hero/hero.md), [Card](../../../components/card/card.md), [Content Section](../../../components/content-section/content-section.md), [Form](../../../components/form/form.md), Footer | Use semantic HTML for opening hours, addresses and service lists until dedicated contracts are accepted. |
-| Documentation | [Documentation Workspace recipe](../../documentation-recipes.md), Table of Contents, [Code Block](../../../components/code-block/code-block.md), Keyboard Shortcut, Collapsible | Choose Breadcrumbs for parent-page links and Table of Contents for links within the current page. |
-| Analytics or finance | App Shell, Page Header, [Stats Bar](../../../components/stats-bar/stats-bar.md), [Table](../../../components/table/table.md), Scroll Area, [Date Input](../../../components/date-input/date-input.md) | Use a captioned data table for precise values. Check the registry for a chart or advanced table before using any proposed identifier. |
-| CMS, CRM or collaboration | App Shell, Page Header, Avatar Group, [Tabs](../../../components/tabs/tabs.md), [Metadata Panel](../../../components/metadata-panel/metadata-panel.md), [Rich Text Editor](../../../components/rich-text-editor/rich-text-editor.md), Status Bar | The application owns document state, permissions, persistence and conflicts. |
-| Commerce | [Product Grid](../../../components/product-grid/product-grid.md), [Product Card](../../../components/product-card/product-card.md), [Checkout Summary](../../../components/checkout-summary/checkout-summary.md), [Pricing Table](../../../components/pricing-table/pricing-table.md), Aspect Ratio | Use SiteKit for the presentation layer around authoritative product, checkout and payment services. |
-| Developer or agent workspace | App Shell, Status Bar, [Code Block](../../../components/code-block/code-block.md), Metadata Panel, [Badge](../../../components/badge/badge.md), Table | Present status and evidence supplied by the application. Use explicit unknown or pending text when provenance or decisions are missing. |
+| Static site and local business | Hero, Service Card, Case Study Card, Process Steps, Business Hours, Location Card and Form | Render published hours and addresses statically. Opt into Business Hours behavior if the site needs a timezone-aware open indicator. |
+| Documentation | Sidebar, Table of Contents, Command Palette, Code Block, Keyboard Shortcut and Footnotes | Use Breadcrumbs for parent-page links and Table of Contents for headings within the current page. |
+| Analytics or finance | App Shell, Metric Card, Line Chart, Bar Chart, Heatmap, Data Table and Date Range Picker | Use a captioned table for precise values and supply a data alternative for every chart. |
+| CMS, CRM or collaboration | Workspace Tabs, Block Editor, Media Gallery, Property Grid, Filter Builder, Kanban Board and Permission Matrix | The application owns document state, permissions, persistence and conflicts. |
+| Commerce | Product Grid, Product Detail, Variant Selector, Price Display, Shopping Cart, Checkout Summary and Payment Method | Product availability, prices, payment and order changes come from the consuming application. |
+| Developer and agent operations | Status Bar, Diff Viewer, Log Viewer, JSON Viewer, Workflow Graph, Execution Trace, Approval Panel, Evidence Receipt and Verification Gate | Present status and evidence supplied by the application. Use explicit unknown or pending states when provenance or decisions are missing. |
 
 ### Wave 1 candidates
 
@@ -52,7 +52,7 @@ Use `--registry ./vendor/sitekit/component-manifest.json` for an unmanaged vendo
 
 ### Author a page
 
-1. Vendor the entire `dist/` directory and keep its sibling font files and licenses. Load `sitekit.css` in the document head. Add `sitekit.js` only when the selected contract needs an enhancement.
+1. Vendor the entire `dist/` directory and keep its sibling font files and licenses. Load `sitekit.css` in the document head. If the registry declares an `optionalModule`, load it for the selected component and initialize it as shown in its guide. Load `sitekit.js` for components that use core enhancement.
 2. Start with the canonical HTML fragment. Preserve semantic elements, labels, documented classes and hooks. Use unique instance IDs and matching targets. Prefix IDs in detached repeat instances with the existing helper when using SiteKit JavaScript.
 3. Supply trusted structure and escape text from application data. Keep application actions, submission, payment, permissions and verification authoritative in the host. Check the documented variant syntax before setting attributes.
 4. Verify the result with native keyboard navigation, script-free fallbacks, narrow reflow, all supported themes and the browser matrix.

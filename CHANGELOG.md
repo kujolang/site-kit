@@ -2,9 +2,11 @@
 
 ## Unreleased
 
-- Add the first SiteKit 186 application foundation contracts and publish their classification in generated metadata.
+- Add 100 schema-backed components across application infrastructure, business workflows, visualization, publishing, commerce, scheduling, collaboration and agent operations, bringing the registry to 186.
+- Add 44 opt-in browser modules and twelve offline reference applications. The existing core JavaScript entry point and source-vendoring workflow still work independently.
 - Make the component registry available in the source-vendored distribution and add read-only component discovery to the independent SiteKit CLI and Kujo adapter.
 - Normalize the gzip OS header so archive checksums agree across build hosts when the compressed payload is identical.
+
 ## [1.2.0] - 2026-11-12
 
 - Add opt-in source-vendored documentation code-panel, catalog-filtering, workspace and token-reference recipes with runnable examples, isolated behavior, canonical copying and lifecycle guidance. Include them in distribution integrity manifests and release archives without changing core component APIs.

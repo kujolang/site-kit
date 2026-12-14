@@ -34,7 +34,8 @@
         "components/resizable-panel/resizable-panel.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/resizable-wizard.spec.mjs"
       ],
       "showcasePaths": [
         "components/resizable-panel/example.html",
@@ -53,15 +54,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/resizable-panel.js",
+        "rawBytes": 7645,
+        "gzipBytes": 2379,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "100c6bfd6c1d980b9114c753eeb5b23df3821011"
+      ]
     },
     {
       "id": "SK-002",
@@ -100,12 +108,12 @@
         {
           "gate": "source and targeted browser review",
           "status": "verified-candidate",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "registered and built",
@@ -122,12 +130,10 @@
         "perComponentRendering": "unmeasured"
       },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
       "commitReferences": [
-        "6b0d6f9",
-        "fe91dfe",
-        "126eb0e"
+        "6b0d6f9a1b79e5e032d68799503619bd097bd43e"
       ]
     },
     {
@@ -153,7 +159,8 @@
         "components/app-shell/app-shell.md"
       ],
       "testPaths": [
-        "tests/browser/app-shell-collapsible.spec.mjs"
+        "tests/browser/app-shell-collapsible.spec.mjs",
+        "tests/browser/sidebar-mega-menu.spec.mjs"
       ],
       "showcasePaths": [
         "components/app-shell/example.html",
@@ -167,12 +174,12 @@
         {
           "gate": "source and targeted browser review",
           "status": "verified-candidate",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "registered and built",
@@ -187,12 +194,10 @@
         "perComponentRendering": "unmeasured"
       },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
       "commitReferences": [
-        "85ddd39",
-        "c254d3b",
-        "126eb0e"
+        "85ddd395d6d74e3172eed656bda69299916f14fb"
       ]
     },
     {
@@ -218,7 +223,8 @@
         "components/toolbar/toolbar.md"
       ],
       "testPaths": [
-        "tests/browser/toolbar.spec.mjs"
+        "tests/browser/toolbar.spec.mjs",
+        "tests/browser/progressive-fallback.spec.mjs"
       ],
       "showcasePaths": [
         "components/toolbar/example.html",
@@ -232,12 +238,12 @@
         {
           "gate": "source and targeted browser review",
           "status": "verified-candidate",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "registered and built",
@@ -254,10 +260,10 @@
         "perComponentRendering": "unmeasured"
       },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
       "commitReferences": [
-        "5fa6a20"
+        "5fa6a20ddfb180563cca0c68ea6fcad046df82bd"
       ]
     },
     {
@@ -297,12 +303,12 @@
         {
           "gate": "source and targeted browser review",
           "status": "verified-candidate",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "registered and built",
@@ -317,12 +323,10 @@
         "perComponentRendering": "unmeasured"
       },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
       "commitReferences": [
-        "426141b",
-        "ae9f1a9",
-        "d0e72c9"
+        "426141b105eb88d66fd9c2ac520db0f054a658b3"
       ]
     },
     {
@@ -359,12 +363,12 @@
         {
           "gate": "source and targeted browser review",
           "status": "verified-candidate",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "registered and built",
@@ -379,10 +383,10 @@
         "perComponentRendering": "unmeasured"
       },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
       "commitReferences": [
-        "426141b"
+        "426141b105eb88d66fd9c2ac520db0f054a658b3"
       ]
     },
     {
@@ -419,12 +423,12 @@
         {
           "gate": "source and targeted browser review",
           "status": "verified-candidate",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "registered and built",
@@ -441,10 +445,10 @@
         "perComponentRendering": "unmeasured"
       },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
       "commitReferences": [
-        "426141b"
+        "426141b105eb88d66fd9c2ac520db0f054a658b3"
       ]
     },
     {
@@ -481,12 +485,12 @@
         {
           "gate": "source and targeted browser review",
           "status": "verified-candidate",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "registered and built",
@@ -503,11 +507,10 @@
         "perComponentRendering": "unmeasured"
       },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
       "commitReferences": [
-        "85ddd39",
-        "c254d3b"
+        "85ddd395d6d74e3172eed656bda69299916f14fb"
       ]
     },
     {
@@ -546,12 +549,12 @@
         {
           "gate": "source and targeted browser review",
           "status": "verified-candidate",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "registered and built",
@@ -566,11 +569,10 @@
         "perComponentRendering": "unmeasured"
       },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
       "commitReferences": [
-        "426141b",
-        "ae9f1a9"
+        "426141b105eb88d66fd9c2ac520db0f054a658b3"
       ]
     },
     {
@@ -608,12 +610,12 @@
         {
           "gate": "source and targeted browser review",
           "status": "verified-candidate",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "registered and built",
@@ -628,10 +630,10 @@
         "perComponentRendering": "unmeasured"
       },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
       "commitReferences": [
-        "426141b"
+        "426141b105eb88d66fd9c2ac520db0f054a658b3"
       ]
     },
     {
@@ -657,7 +659,8 @@
         "components/otp-input/otp-input.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/advanced-form-inputs.spec.mjs"
       ],
       "showcasePaths": [
         "components/otp-input/example.html",
@@ -676,15 +679,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/otp-input.js",
+        "rawBytes": 1975,
+        "gzipBytes": 799,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "1fe3e9f64494725abbeda9aff4ef36ab849203a7"
+      ]
     },
     {
       "id": "SK-012",
@@ -709,7 +719,8 @@
         "components/tag-input/tag-input.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/tag-multi-modules.spec.mjs"
       ],
       "showcasePaths": [
         "components/tag-input/example.html",
@@ -728,15 +739,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/tag-input.js",
+        "rawBytes": 9475,
+        "gzipBytes": 2852,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "673d26f55b91d0c1390dbe7313d805e4874aaadc"
+      ]
     },
     {
       "id": "SK-013",
@@ -759,7 +777,8 @@
         "components/transfer-list/transfer-list.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/structured-form-inputs.spec.mjs"
       ],
       "showcasePaths": [
         "components/transfer-list/example.html"
@@ -777,15 +796,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/transfer-list.js",
+        "rawBytes": 5503,
+        "gzipBytes": 1725,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "f56ccdee7c13293363482c93e89d0d28bedc5d3a"
+      ]
     },
     {
       "id": "SK-014",
@@ -810,7 +836,8 @@
         "components/multi-select/multi-select.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/tag-multi-modules.spec.mjs"
       ],
       "showcasePaths": [
         "components/multi-select/example.html",
@@ -829,15 +856,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/multi-select.js",
+        "rawBytes": 9623,
+        "gzipBytes": 2702,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "673d26f55b91d0c1390dbe7313d805e4874aaadc"
+      ]
     },
     {
       "id": "SK-015",
@@ -862,7 +896,8 @@
         "components/password-input/password-input.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/advanced-form-inputs.spec.mjs"
       ],
       "showcasePaths": [
         "components/password-input/example.html"
@@ -880,15 +915,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/password-input.js",
+        "rawBytes": 3370,
+        "gzipBytes": 1188,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "1fe3e9f64494725abbeda9aff4ef36ab849203a7"
+      ]
     },
     {
       "id": "SK-016",
@@ -911,7 +953,8 @@
         "components/time-picker/time-picker.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/advanced-form-inputs.spec.mjs"
       ],
       "showcasePaths": [
         "components/time-picker/example.html",
@@ -930,15 +973,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/time-picker.js",
+        "rawBytes": 1941,
+        "gzipBytes": 780,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "1fe3e9f64494725abbeda9aff4ef36ab849203a7"
+      ]
     },
     {
       "id": "SK-017",
@@ -964,7 +1014,8 @@
         "components/date-range-picker/date-range-picker.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/structured-form-inputs.spec.mjs"
       ],
       "showcasePaths": [
         "components/date-range-picker/example.html"
@@ -982,15 +1033,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/date-range-picker.js",
+        "rawBytes": 4885,
+        "gzipBytes": 1616,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "f56ccdee7c13293363482c93e89d0d28bedc5d3a"
+      ]
     },
     {
       "id": "SK-018",
@@ -1015,7 +1073,8 @@
         "components/range-slider/range-slider.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/advanced-form-inputs.spec.mjs"
       ],
       "showcasePaths": [
         "components/range-slider/example.html"
@@ -1033,15 +1092,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/range-slider.js",
+        "rawBytes": 5715,
+        "gzipBytes": 1837,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "1fe3e9f64494725abbeda9aff4ef36ab849203a7"
+      ]
     },
     {
       "id": "SK-019",
@@ -1064,7 +1130,8 @@
         "components/masked-input/masked-input.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/structured-form-inputs.spec.mjs"
       ],
       "showcasePaths": [
         "components/masked-input/example.html",
@@ -1083,15 +1150,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/masked-input.js",
+        "rawBytes": 6428,
+        "gzipBytes": 2055,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "f56ccdee7c13293363482c93e89d0d28bedc5d3a"
+      ]
     },
     {
       "id": "SK-020",
@@ -1116,7 +1190,8 @@
         "components/currency-input/currency-input.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/structured-form-inputs.spec.mjs"
       ],
       "showcasePaths": [
         "components/currency-input/example.html"
@@ -1134,15 +1209,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/currency-input.js",
+        "rawBytes": 6438,
+        "gzipBytes": 2129,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "f56ccdee7c13293363482c93e89d0d28bedc5d3a"
+      ]
     },
     {
       "id": "SK-021",
@@ -1165,7 +1247,8 @@
         "components/line-chart/line-chart.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/chart-and-collection.spec.mjs"
       ],
       "showcasePaths": [
         "components/line-chart/example.html"
@@ -1183,15 +1266,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/line-chart.js",
+        "rawBytes": 17156,
+        "gzipBytes": 4909,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-022",
@@ -1207,14 +1297,14 @@
       "sourcePaths": [
         "components/bar-chart/bar-chart.schema.json",
         "components/bar-chart/bar-chart.html",
-        "components/bar-chart/bar-chart.css",
-        "components/line-chart/line-chart.js"
+        "components/bar-chart/bar-chart.css"
       ],
       "documentationPaths": [
         "components/bar-chart/bar-chart.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/chart-and-collection.spec.mjs"
       ],
       "showcasePaths": [
         "components/bar-chart/example.html",
@@ -1237,15 +1327,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/line-chart.js",
+        "rawBytes": 17156,
+        "gzipBytes": 4909,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-023",
@@ -1261,14 +1358,14 @@
       "sourcePaths": [
         "components/donut-chart/donut-chart.schema.json",
         "components/donut-chart/donut-chart.html",
-        "components/donut-chart/donut-chart.css",
-        "components/line-chart/line-chart.js"
+        "components/donut-chart/donut-chart.css"
       ],
       "documentationPaths": [
         "components/donut-chart/donut-chart.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/chart-and-collection.spec.mjs"
       ],
       "showcasePaths": [
         "components/donut-chart/example.html",
@@ -1287,15 +1384,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/line-chart.js",
+        "rawBytes": 17156,
+        "gzipBytes": 4909,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-024",
@@ -1311,14 +1415,14 @@
       "sourcePaths": [
         "components/heatmap/heatmap.schema.json",
         "components/heatmap/heatmap.html",
-        "components/heatmap/heatmap.css",
-        "components/line-chart/line-chart.js"
+        "components/heatmap/heatmap.css"
       ],
       "documentationPaths": [
         "components/heatmap/heatmap.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/chart-and-collection.spec.mjs"
       ],
       "showcasePaths": [
         "components/heatmap/example.html"
@@ -1336,15 +1440,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/line-chart.js",
+        "rawBytes": 17156,
+        "gzipBytes": 4909,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-025",
@@ -1360,14 +1471,14 @@
       "sourcePaths": [
         "components/area-chart/area-chart.schema.json",
         "components/area-chart/area-chart.html",
-        "components/area-chart/area-chart.css",
-        "components/line-chart/line-chart.js"
+        "components/area-chart/area-chart.css"
       ],
       "documentationPaths": [
         "components/area-chart/area-chart.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/chart-and-collection.spec.mjs"
       ],
       "showcasePaths": [
         "components/area-chart/example.html",
@@ -1386,15 +1497,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/line-chart.js",
+        "rawBytes": 17156,
+        "gzipBytes": 4909,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-026",
@@ -1410,14 +1528,14 @@
       "sourcePaths": [
         "components/gauge-chart/gauge-chart.schema.json",
         "components/gauge-chart/gauge-chart.html",
-        "components/gauge-chart/gauge-chart.css",
-        "components/line-chart/line-chart.js"
+        "components/gauge-chart/gauge-chart.css"
       ],
       "documentationPaths": [
         "components/gauge-chart/gauge-chart.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/chart-and-collection.spec.mjs"
       ],
       "showcasePaths": [
         "components/gauge-chart/example.html",
@@ -1436,15 +1554,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/line-chart.js",
+        "rawBytes": 17156,
+        "gzipBytes": 4909,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-027",
@@ -1460,14 +1585,14 @@
       "sourcePaths": [
         "components/sparkline/sparkline.schema.json",
         "components/sparkline/sparkline.html",
-        "components/sparkline/sparkline.css",
-        "components/line-chart/line-chart.js"
+        "components/sparkline/sparkline.css"
       ],
       "documentationPaths": [
         "components/sparkline/sparkline.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/chart-and-collection.spec.mjs"
       ],
       "showcasePaths": [
         "components/sparkline/example.html"
@@ -1485,15 +1610,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/line-chart.js",
+        "rawBytes": 17156,
+        "gzipBytes": 4909,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-028",
@@ -1536,15 +1668,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-029",
@@ -1560,14 +1694,14 @@
       "sourcePaths": [
         "components/scatter-plot/scatter-plot.schema.json",
         "components/scatter-plot/scatter-plot.html",
-        "components/scatter-plot/scatter-plot.css",
-        "components/line-chart/line-chart.js"
+        "components/scatter-plot/scatter-plot.css"
       ],
       "documentationPaths": [
         "components/scatter-plot/scatter-plot.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/chart-and-collection.spec.mjs"
       ],
       "showcasePaths": [
         "components/scatter-plot/example.html"
@@ -1585,15 +1719,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/line-chart.js",
+        "rawBytes": 17156,
+        "gzipBytes": 4909,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-030",
@@ -1609,14 +1750,14 @@
       "sourcePaths": [
         "components/treemap/treemap.schema.json",
         "components/treemap/treemap.html",
-        "components/treemap/treemap.css",
-        "components/line-chart/line-chart.js"
+        "components/treemap/treemap.css"
       ],
       "documentationPaths": [
         "components/treemap/treemap.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/chart-and-collection.spec.mjs"
       ],
       "showcasePaths": [
         "components/treemap/example.html"
@@ -1634,15 +1775,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/line-chart.js",
+        "rawBytes": 17156,
+        "gzipBytes": 4909,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-031",
@@ -1669,7 +1817,8 @@
         "components/data-table/data-table.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/data-management-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/data-table/example.html",
@@ -1688,15 +1837,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/data-table.js",
+        "rawBytes": 11916,
+        "gzipBytes": 3237,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "b3a75940b9715c61f040d76f996b81a48e35ce3d"
+      ]
     },
     {
       "id": "SK-032",
@@ -1712,14 +1868,14 @@
       "sourcePaths": [
         "components/kanban-board/kanban-board.schema.json",
         "components/kanban-board/kanban-board.html",
-        "components/kanban-board/kanban-board.css",
-        "components/sortable-list/sortable-list.js"
+        "components/kanban-board/kanban-board.css"
       ],
       "documentationPaths": [
         "components/kanban-board/kanban-board.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/reorder-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/kanban-board/example.html"
@@ -1737,15 +1893,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/sortable-list.js",
+        "rawBytes": 11495,
+        "gzipBytes": 3117,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "d0c2c103c002c80f244405125454d07ba9aa08be"
+      ]
     },
     {
       "id": "SK-033",
@@ -1768,7 +1931,8 @@
         "components/filter-builder/filter-builder.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/data-management-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/filter-builder/example.html",
@@ -1787,15 +1951,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/filter-builder.js",
+        "rawBytes": 15669,
+        "gzipBytes": 4216,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "6dd8c8d3c0a9ace19cb302b15af9d7fc0ff5b6ae"
+      ]
     },
     {
       "id": "SK-034",
@@ -1819,7 +1990,8 @@
         "components/data-list/data-list.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/chart-and-collection.spec.mjs"
       ],
       "showcasePaths": [
         "components/data-list/example.html",
@@ -1838,15 +2010,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "b8a80bdf8bdb26c38dc2f225098c1deffe6b11c6"
+      ]
     },
     {
       "id": "SK-035",
@@ -1868,7 +2042,8 @@
         "components/timeline/timeline.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/chart-and-collection.spec.mjs"
       ],
       "showcasePaths": [
         "components/timeline/example.html"
@@ -1886,15 +2061,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "b8a80bdf8bdb26c38dc2f225098c1deffe6b11c6"
+      ]
     },
     {
       "id": "SK-036",
@@ -1919,7 +2096,8 @@
         "components/activity-feed/activity-feed.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/chart-and-collection.spec.mjs"
       ],
       "showcasePaths": [
         "components/activity-feed/example.html"
@@ -1937,15 +2115,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/activity-feed.js",
+        "rawBytes": 1872,
+        "gzipBytes": 724,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "b8a80bdf8bdb26c38dc2f225098c1deffe6b11c6"
+      ]
     },
     {
       "id": "SK-037",
@@ -1968,7 +2153,8 @@
         "components/sortable-list/sortable-list.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/reorder-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/sortable-list/example.html"
@@ -1986,15 +2172,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/sortable-list.js",
+        "rawBytes": 11495,
+        "gzipBytes": 3117,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "d0c2c103c002c80f244405125454d07ba9aa08be"
+      ]
     },
     {
       "id": "SK-038",
@@ -2035,15 +2228,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/virtual-list.js",
+        "rawBytes": 3522,
+        "gzipBytes": 1263,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "49b31621262ed71a1622298a73d7f1268108b802"
+      ]
     },
     {
       "id": "SK-039",
@@ -2065,7 +2265,8 @@
         "components/property-grid/property-grid.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/property-tree-grid.spec.mjs"
       ],
       "showcasePaths": [
         "components/property-grid/example.html"
@@ -2083,15 +2284,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "a77f25d23add13de2567da55819fe0e5ca23db9d"
+      ]
     },
     {
       "id": "SK-040",
@@ -2117,7 +2320,8 @@
         "components/tree-grid/tree-grid.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/property-tree-grid.spec.mjs"
       ],
       "showcasePaths": [
         "components/tree-grid/example.html",
@@ -2136,15 +2340,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/tree-grid.js",
+        "rawBytes": 9495,
+        "gzipBytes": 2540,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "a77f25d23add13de2567da55819fe0e5ca23db9d"
+      ]
     },
     {
       "id": "SK-041",
@@ -2171,7 +2382,8 @@
         "components/command-palette/command-palette.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/workspace-command-modules.spec.mjs"
       ],
       "showcasePaths": [
         "components/command-palette/example.html",
@@ -2190,15 +2402,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/command-palette.js",
+        "rawBytes": 12215,
+        "gzipBytes": 3672,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "87f3e07896d7a8054ce566b3c67c35de6aada9e3"
+      ]
     },
     {
       "id": "SK-042",
@@ -2236,12 +2455,12 @@
         {
           "gate": "source and targeted browser review",
           "status": "verified-candidate",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "registered and built",
@@ -2256,11 +2475,10 @@
         "perComponentRendering": "unmeasured"
       },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
       "commitReferences": [
-        "6b0d6f9",
-        "126eb0e"
+        "6b0d6f9a1b79e5e032d68799503619bd097bd43e"
       ]
     },
     {
@@ -2286,7 +2504,8 @@
         "components/workspace-tabs/workspace-tabs.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/workspace-command-modules.spec.mjs"
       ],
       "showcasePaths": [
         "components/workspace-tabs/example.html",
@@ -2305,15 +2524,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/workspace-tabs.js",
+        "rawBytes": 11335,
+        "gzipBytes": 3159,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "87f3e07896d7a8054ce566b3c67c35de6aada9e3"
+      ]
     },
     {
       "id": "SK-044",
@@ -2338,7 +2564,8 @@
         "components/context-menu/context-menu.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/command-menus.spec.mjs"
       ],
       "showcasePaths": [
         "components/context-menu/example.html"
@@ -2356,15 +2583,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/context-menu.js",
+        "rawBytes": 11304,
+        "gzipBytes": 3017,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "dbc1adf1da29a9237582cec1e5cd5e779a0c5962"
+      ]
     },
     {
       "id": "SK-045",
@@ -2383,14 +2617,14 @@
       "sourcePaths": [
         "components/menubar/menubar.schema.json",
         "components/menubar/menubar.html",
-        "components/menubar/menubar.css",
-        "components/context-menu/context-menu.js"
+        "components/menubar/menubar.css"
       ],
       "documentationPaths": [
         "components/menubar/menubar.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/command-menus.spec.mjs"
       ],
       "showcasePaths": [
         "components/menubar/example.html"
@@ -2408,15 +2642,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/context-menu.js",
+        "rawBytes": 11304,
+        "gzipBytes": 3017,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "dbc1adf1da29a9237582cec1e5cd5e779a0c5962"
+      ]
     },
     {
       "id": "SK-046",
@@ -2452,12 +2693,12 @@
         {
           "gate": "source and targeted browser review",
           "status": "verified-candidate",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "registered and built",
@@ -2472,10 +2713,10 @@
         "perComponentRendering": "unmeasured"
       },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
       "commitReferences": [
-        "426141b"
+        "426141b105eb88d66fd9c2ac520db0f054a658b3"
       ]
     },
     {
@@ -2512,12 +2753,12 @@
         {
           "gate": "source and targeted browser review",
           "status": "verified-candidate",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "registered and built",
@@ -2534,10 +2775,10 @@
         "perComponentRendering": "unmeasured"
       },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
       "commitReferences": [
-        "426141b"
+        "426141b105eb88d66fd9c2ac520db0f054a658b3"
       ]
     },
     {
@@ -2577,12 +2818,12 @@
         {
           "gate": "source and targeted browser review",
           "status": "verified-candidate",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "registered and built",
@@ -2597,10 +2838,10 @@
         "perComponentRendering": "unmeasured"
       },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
       "commitReferences": [
-        "426141b"
+        "426141b105eb88d66fd9c2ac520db0f054a658b3"
       ]
     },
     {
@@ -2637,12 +2878,12 @@
         {
           "gate": "source and targeted browser review",
           "status": "verified-candidate",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         },
         {
           "gate": "registered and built",
@@ -2657,10 +2898,10 @@
         "perComponentRendering": "unmeasured"
       },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
       "commitReferences": [
-        "426141b"
+        "426141b105eb88d66fd9c2ac520db0f054a658b3"
       ]
     },
     {
@@ -2687,7 +2928,8 @@
         "components/wizard/wizard.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/resizable-wizard.spec.mjs"
       ],
       "showcasePaths": [
         "components/wizard/example.html"
@@ -2705,15 +2947,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/wizard.js",
+        "rawBytes": 7490,
+        "gzipBytes": 2254,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "100c6bfd6c1d980b9114c753eeb5b23df3821011"
+      ]
     },
     {
       "id": "SK-051",
@@ -2738,7 +2987,8 @@
         "components/case-study-card/case-study-card.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/editorial-service-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/case-study-card/example.html",
@@ -2757,15 +3007,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-052",
@@ -2791,7 +3043,8 @@
         "components/before-after/before-after.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/service-dynamic-modules.spec.mjs"
       ],
       "showcasePaths": [
         "components/before-after/example.html",
@@ -2810,15 +3063,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/before-after.js",
+        "rawBytes": 3414,
+        "gzipBytes": 1229,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "6a905f1bc614d413caee2cef18145623872fe806"
+      ]
     },
     {
       "id": "SK-053",
@@ -2841,7 +3101,8 @@
         "components/calculator-panel/calculator-panel.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/service-dynamic-modules.spec.mjs"
       ],
       "showcasePaths": [
         "components/calculator-panel/example.html",
@@ -2860,15 +3121,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/calculator-panel.js",
+        "rawBytes": 7153,
+        "gzipBytes": 2375,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "6a905f1bc614d413caee2cef18145623872fe806"
+      ]
     },
     {
       "id": "SK-054",
@@ -2892,7 +3160,8 @@
         "components/service-card/service-card.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/editorial-service-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/service-card/example.html",
@@ -2911,15 +3180,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-055",
@@ -2941,7 +3212,8 @@
         "components/process-steps/process-steps.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/editorial-service-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/process-steps/example.html",
@@ -2960,15 +3232,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-056",
@@ -2992,7 +3266,8 @@
         "components/comparison-matrix/comparison-matrix.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/editorial-service-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/comparison-matrix/example.html",
@@ -3011,15 +3286,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-057",
@@ -3038,14 +3315,14 @@
       "sourcePaths": [
         "components/pricing-calculator/pricing-calculator.schema.json",
         "components/pricing-calculator/pricing-calculator.html",
-        "components/pricing-calculator/pricing-calculator.css",
-        "components/calculator-panel/calculator-panel.js"
+        "components/pricing-calculator/pricing-calculator.css"
       ],
       "documentationPaths": [
         "components/pricing-calculator/pricing-calculator.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/service-dynamic-modules.spec.mjs"
       ],
       "showcasePaths": [
         "components/pricing-calculator/example.html",
@@ -3064,15 +3341,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/calculator-panel.js",
+        "rawBytes": 7153,
+        "gzipBytes": 2375,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "6a905f1bc614d413caee2cef18145623872fe806"
+      ]
     },
     {
       "id": "SK-058",
@@ -3095,7 +3379,8 @@
         "components/countdown/countdown.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/service-dynamic-modules.spec.mjs"
       ],
       "showcasePaths": [
         "components/countdown/example.html",
@@ -3114,15 +3399,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/countdown.js",
+        "rawBytes": 6291,
+        "gzipBytes": 2176,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "6a905f1bc614d413caee2cef18145623872fe806"
+      ]
     },
     {
       "id": "SK-059",
@@ -3138,14 +3430,14 @@
       "sourcePaths": [
         "components/business-hours/business-hours.schema.json",
         "components/business-hours/business-hours.html",
-        "components/business-hours/business-hours.css",
-        "components/countdown/countdown.js"
+        "components/business-hours/business-hours.css"
       ],
       "documentationPaths": [
         "components/business-hours/business-hours.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/service-dynamic-modules.spec.mjs"
       ],
       "showcasePaths": [
         "components/business-hours/example.html",
@@ -3164,15 +3456,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/countdown.js",
+        "rawBytes": 6291,
+        "gzipBytes": 2176,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "6a905f1bc614d413caee2cef18145623872fe806"
+      ]
     },
     {
       "id": "SK-060",
@@ -3194,7 +3493,8 @@
         "components/location-card/location-card.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/editorial-service-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/location-card/example.html",
@@ -3213,15 +3513,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-061",
@@ -3246,7 +3548,8 @@
         "components/lightbox/lightbox.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/media-publishing-modules.spec.mjs"
       ],
       "showcasePaths": [
         "components/lightbox/example.html",
@@ -3265,15 +3568,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/lightbox.js",
+        "rawBytes": 8058,
+        "gzipBytes": 2415,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "49b31621262ed71a1622298a73d7f1268108b802"
+      ]
     },
     {
       "id": "SK-062",
@@ -3293,14 +3603,14 @@
       "sourcePaths": [
         "components/media-gallery/media-gallery.schema.json",
         "components/media-gallery/media-gallery.html",
-        "components/media-gallery/media-gallery.css",
-        "components/lightbox/lightbox.js"
+        "components/media-gallery/media-gallery.css"
       ],
       "documentationPaths": [
         "components/media-gallery/media-gallery.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/media-publishing-modules.spec.mjs"
       ],
       "showcasePaths": [
         "components/media-gallery/example.html",
@@ -3319,15 +3629,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/lightbox.js",
+        "rawBytes": 8058,
+        "gzipBytes": 2415,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "49b31621262ed71a1622298a73d7f1268108b802"
+      ]
     },
     {
       "id": "SK-063",
@@ -3350,7 +3667,8 @@
         "components/audio-player/audio-player.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/media-publishing-modules.spec.mjs"
       ],
       "showcasePaths": [
         "components/audio-player/example.html",
@@ -3369,15 +3687,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/audio-player.js",
+        "rawBytes": 2634,
+        "gzipBytes": 985,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "49b31621262ed71a1622298a73d7f1268108b802"
+      ]
     },
     {
       "id": "SK-064",
@@ -3402,7 +3727,8 @@
         "components/article-card/article-card.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/editorial-service-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/article-card/example.html",
@@ -3421,15 +3747,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-065",
@@ -3453,7 +3781,8 @@
         "components/author-bio/author-bio.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/editorial-service-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/author-bio/example.html",
@@ -3472,15 +3801,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-066",
@@ -3502,7 +3833,8 @@
         "components/article-metadata/article-metadata.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/editorial-service-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/article-metadata/example.html",
@@ -3521,15 +3853,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-067",
@@ -3551,7 +3885,8 @@
         "components/footnotes/footnotes.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/editorial-service-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/footnotes/example.html",
@@ -3570,15 +3905,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-068",
@@ -3601,7 +3938,8 @@
         "components/share-bar/share-bar.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/media-publishing-modules.spec.mjs"
       ],
       "showcasePaths": [
         "components/share-bar/example.html",
@@ -3620,15 +3958,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/share-bar.js",
+        "rawBytes": 3100,
+        "gzipBytes": 1039,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "49b31621262ed71a1622298a73d7f1268108b802"
+      ]
     },
     {
       "id": "SK-069",
@@ -3650,7 +3995,8 @@
         "components/changelog/changelog.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/editorial-service-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/changelog/example.html",
@@ -3669,15 +4015,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-070",
@@ -3703,7 +4051,8 @@
         "components/block-editor/block-editor.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/domain-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/block-editor/example.html"
@@ -3721,15 +4070,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/block-editor.js",
+        "rawBytes": 10466,
+        "gzipBytes": 3051,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "d573a37017cb92add12d356e8033269d41cdedfd"
+      ]
     },
     {
       "id": "SK-071",
@@ -3755,7 +4111,8 @@
         "components/shopping-cart/shopping-cart.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/domain-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/shopping-cart/example.html"
@@ -3773,15 +4130,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/shopping-cart.js",
+        "rawBytes": 5104,
+        "gzipBytes": 1679,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-072",
@@ -3825,15 +4189,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-073",
@@ -3875,15 +4241,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-074",
@@ -3927,15 +4295,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/variant-selector.js",
+        "rawBytes": 2753,
+        "gzipBytes": 1027,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-075",
@@ -3976,15 +4351,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-076",
@@ -4025,15 +4402,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/coupon-input.js",
+        "rawBytes": 2539,
+        "gzipBytes": 921,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-077",
@@ -4077,15 +4461,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/address-form.js",
+        "rawBytes": 2571,
+        "gzipBytes": 896,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-078",
@@ -4107,7 +4498,8 @@
         "components/payment-method/payment-method.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/domain-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/payment-method/example.html"
@@ -4125,15 +4517,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-079",
@@ -4176,15 +4570,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-080",
@@ -4226,15 +4622,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-081",
@@ -4257,7 +4655,9 @@
         "components/calendar/calendar.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/calendar-gantt.spec.mjs",
+        "tests/browser/hardening.spec.mjs"
       ],
       "showcasePaths": [
         "components/calendar/example.html"
@@ -4275,15 +4675,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/calendar.js",
+        "rawBytes": 12989,
+        "gzipBytes": 3952,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "85e720dbd4e31dc3d7a724ca6604f8b5d011587e"
+      ]
     },
     {
       "id": "SK-082",
@@ -4309,7 +4716,8 @@
         "components/appointment-scheduler/appointment-scheduler.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/transactional-collaboration.spec.mjs"
       ],
       "showcasePaths": [
         "components/appointment-scheduler/example.html"
@@ -4327,15 +4735,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/appointment-scheduler.js",
+        "rawBytes": 4958,
+        "gzipBytes": 1638,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "90fe476d4caf423cc9e32ce279d0febed662c85f"
+      ]
     },
     {
       "id": "SK-083",
@@ -4354,8 +4769,7 @@
       "sourcePaths": [
         "components/comment-thread/comment-thread.schema.json",
         "components/comment-thread/comment-thread.html",
-        "components/comment-thread/comment-thread.css",
-        "components/message-composer/message-composer.js"
+        "components/comment-thread/comment-thread.css"
       ],
       "documentationPaths": [
         "components/comment-thread/comment-thread.md"
@@ -4379,15 +4793,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/message-composer.js",
+        "rawBytes": 9265,
+        "gzipBytes": 2619,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "d573a37017cb92add12d356e8033269d41cdedfd"
+      ]
     },
     {
       "id": "SK-084",
@@ -4410,7 +4831,8 @@
         "components/gantt-chart/gantt-chart.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/calendar-gantt.spec.mjs"
       ],
       "showcasePaths": [
         "components/gantt-chart/example.html"
@@ -4428,15 +4850,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/gantt-chart.js",
+        "rawBytes": 7445,
+        "gzipBytes": 2617,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "85e720dbd4e31dc3d7a724ca6604f8b5d011587e"
+      ]
     },
     {
       "id": "SK-085",
@@ -4461,7 +4890,8 @@
         "components/notification-center/notification-center.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/transactional-collaboration.spec.mjs"
       ],
       "showcasePaths": [
         "components/notification-center/example.html"
@@ -4479,15 +4909,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/notification-center.js",
+        "rawBytes": 4180,
+        "gzipBytes": 1296,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "90fe476d4caf423cc9e32ce279d0febed662c85f"
+      ]
     },
     {
       "id": "SK-086",
@@ -4505,8 +4942,7 @@
       "sourcePaths": [
         "components/message-thread/message-thread.schema.json",
         "components/message-thread/message-thread.html",
-        "components/message-thread/message-thread.css",
-        "components/message-composer/message-composer.js"
+        "components/message-thread/message-thread.css"
       ],
       "documentationPaths": [
         "components/message-thread/message-thread.md"
@@ -4530,15 +4966,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/message-composer.js",
+        "rawBytes": 9265,
+        "gzipBytes": 2619,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "d573a37017cb92add12d356e8033269d41cdedfd"
+      ]
     },
     {
       "id": "SK-087",
@@ -4582,15 +5025,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/message-composer.js",
+        "rawBytes": 9265,
+        "gzipBytes": 2619,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "d573a37017cb92add12d356e8033269d41cdedfd"
+      ]
     },
     {
       "id": "SK-088",
@@ -4612,7 +5062,8 @@
         "components/presence-indicator/presence-indicator.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/transactional-collaboration.spec.mjs"
       ],
       "showcasePaths": [
         "components/presence-indicator/example.html"
@@ -4630,15 +5081,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "90fe476d4caf423cc9e32ce279d0febed662c85f"
+      ]
     },
     {
       "id": "SK-089",
@@ -4663,7 +5116,8 @@
         "components/mention-picker/mention-picker.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/domain-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/mention-picker/example.html"
@@ -4681,15 +5135,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/mention-picker.js",
+        "rawBytes": 6503,
+        "gzipBytes": 2082,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "d573a37017cb92add12d356e8033269d41cdedfd"
+      ]
     },
     {
       "id": "SK-090",
@@ -4715,7 +5176,8 @@
         "components/permission-matrix/permission-matrix.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/transactional-collaboration.spec.mjs"
       ],
       "showcasePaths": [
         "components/permission-matrix/example.html"
@@ -4733,15 +5195,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/permission-matrix.js",
+        "rawBytes": 2264,
+        "gzipBytes": 871,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "90fe476d4caf423cc9e32ce279d0febed662c85f"
+      ]
     },
     {
       "id": "SK-091",
@@ -4759,8 +5228,7 @@
       "sourcePaths": [
         "components/diff-viewer/diff-viewer.schema.json",
         "components/diff-viewer/diff-viewer.html",
-        "components/diff-viewer/diff-viewer.css",
-        "components/log-viewer/log-viewer.js"
+        "components/diff-viewer/diff-viewer.css"
       ],
       "documentationPaths": [
         "components/diff-viewer/diff-viewer.md"
@@ -4785,15 +5253,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/log-viewer.js",
+        "rawBytes": 11594,
+        "gzipBytes": 3408,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "49b31621262ed71a1622298a73d7f1268108b802"
+      ]
     },
     {
       "id": "SK-092",
@@ -4819,7 +5294,8 @@
         "components/log-viewer/log-viewer.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/domain-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/log-viewer/example.html"
@@ -4837,15 +5313,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/log-viewer.js",
+        "rawBytes": 11594,
+        "gzipBytes": 3408,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "49b31621262ed71a1622298a73d7f1268108b802"
+      ]
     },
     {
       "id": "SK-093",
@@ -4886,15 +5369,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/workflow-graph.js",
+        "rawBytes": 6308,
+        "gzipBytes": 2137,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "49b31621262ed71a1622298a73d7f1268108b802"
+      ]
     },
     {
       "id": "SK-094",
@@ -4913,14 +5403,14 @@
       "sourcePaths": [
         "components/terminal-viewer/terminal-viewer.schema.json",
         "components/terminal-viewer/terminal-viewer.html",
-        "components/terminal-viewer/terminal-viewer.css",
-        "components/log-viewer/log-viewer.js"
+        "components/terminal-viewer/terminal-viewer.css"
       ],
       "documentationPaths": [
         "components/terminal-viewer/terminal-viewer.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/domain-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/terminal-viewer/example.html"
@@ -4938,15 +5428,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/log-viewer.js",
+        "rawBytes": 11594,
+        "gzipBytes": 3408,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "49b31621262ed71a1622298a73d7f1268108b802"
+      ]
     },
     {
       "id": "SK-095",
@@ -4964,14 +5461,14 @@
       "sourcePaths": [
         "components/json-viewer/json-viewer.schema.json",
         "components/json-viewer/json-viewer.html",
-        "components/json-viewer/json-viewer.css",
-        "components/log-viewer/log-viewer.js"
+        "components/json-viewer/json-viewer.css"
       ],
       "documentationPaths": [
         "components/json-viewer/json-viewer.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/domain-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/json-viewer/example.html"
@@ -4989,15 +5486,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/log-viewer.js",
+        "rawBytes": 11594,
+        "gzipBytes": 3408,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "49b31621262ed71a1622298a73d7f1268108b802"
+      ]
     },
     {
       "id": "SK-096",
@@ -5040,15 +5544,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-097",
@@ -5067,8 +5573,7 @@
       "sourcePaths": [
         "components/execution-trace/execution-trace.schema.json",
         "components/execution-trace/execution-trace.html",
-        "components/execution-trace/execution-trace.css",
-        "components/workflow-graph/workflow-graph.js"
+        "components/execution-trace/execution-trace.css"
       ],
       "documentationPaths": [
         "components/execution-trace/execution-trace.md"
@@ -5092,15 +5597,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/workflow-graph.js",
+        "rawBytes": 6308,
+        "gzipBytes": 2137,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "49b31621262ed71a1622298a73d7f1268108b802"
+      ]
     },
     {
       "id": "SK-098",
@@ -5125,7 +5637,8 @@
         "components/approval-panel/approval-panel.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/domain-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/approval-panel/example.html"
@@ -5143,15 +5656,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/approval-panel.js",
+        "rawBytes": 2600,
+        "gzipBytes": 907,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-099",
@@ -5191,15 +5711,17 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
       "performanceImpact": null,
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     },
     {
       "id": "SK-100",
@@ -5224,7 +5746,8 @@
         "components/verification-gate/verification-gate.md"
       ],
       "testPaths": [
-        "tests/browser/gap-closure.spec.mjs"
+        "tests/browser/gap-closure.spec.mjs",
+        "tests/browser/domain-components.spec.mjs"
       ],
       "showcasePaths": [
         "components/verification-gate/example.html"
@@ -5242,15 +5765,22 @@
         {
           "gate": "release acceptance",
           "status": "open",
-          "evidence": "VERIFICATION.md"
+          "evidence": "RELEASE-REPORT.md"
         }
       ],
       "knownLimitations": [],
-      "performanceImpact": null,
+      "performanceImpact": {
+        "optionalModule": "modules/verification-gate.js",
+        "rawBytes": 2890,
+        "gzipBytes": 1065,
+        "evidence": "evidence/candidate-186-assets.json"
+      },
       "evidenceReferences": [
-        "VERIFICATION.md"
+        "RELEASE-REPORT.md"
       ],
-      "commitReferences": []
+      "commitReferences": [
+        "28bc485980128a5a1c3b41dc87d79e5cc375f57d"
+      ]
     }
   ]
 }

@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "f9a6eabbaf51ff41877a6d452d8fe35b0b96c9f0",
+  "node": "v24.22.3",
+  "platform": "darwin",
+  "arch": "x64",
+  "compression": "gzip level 9 and Node default Brotli",
+  "assets": [
+    {
+      "path": "sitekit.css",
+      "rawBytes": 220183,
+      "gzipBytes": 26500,
+      "brotliBytes": 20790
+    },
+    {
+      "path": "sitekit.js",
+      "rawBytes": 44911,
+      "gzipBytes": 10962,
+      "brotliBytes": 9655
+    },
+    {
+      "path": "component-manifest.json",
+      "rawBytes": 1324268,
+      "gzipBytes": 215727,
+      "brotliBytes": 141896
+    },
+    {
+      "path": "modules/activity-feed.js",
+      "rawBytes": 1872,
+      "gzipBytes": 724,
+      "brotliBytes": 631
+    },
+    {
+      "path": "modules/address-form.js",
+      "rawBytes": 2571,
+      "gzipBytes": 896,
+      "brotliBytes": 750
+    },
+    {
+      "path": "modules/appointment-scheduler.js",
+      "rawBytes": 4958,
+      "gzipBytes": 1638,
+      "brotliBytes": 1395
+    },
+    {
+      "path": "modules/approval-panel.js",
+      "rawBytes": 2600,
+      "gzipBytes": 907,
+      "brotliBytes": 747
+    },
+    {
+      "path": "modules/audio-player.js",
+      "rawBytes": 2634,
+      "gzipBytes": 985,
+      "brotliBytes": 813
+    },
+    {
+      "path": "modules/before-after.js",
+      "rawBytes": 3414,
+      "gzipBytes": 1229,
+      "brotliBytes": 1041
+    },
+    {
+      "path": "modules/block-editor.js",
+      "rawBytes": 10466,
+      "gzipBytes": 3051,
+      "brotliBytes": 2645
+    },
+    {
+      "path": "modules/calculator-panel.js",
+      "rawBytes": 7153,
+      "gzipBytes": 2375,
+      "brotliBytes": 2048
+    },
+    {
+      "path": "modules/calendar.js",
+      "rawBytes": 12989,
+      "gzipBytes": 3952,
+      "brotliBytes": 3412
+    },
+    {
+      "path": "modules/command-palette.js",
+      "rawBytes": 12215,
+      "gzipBytes": 3672,
+      "brotliBytes": 3146
+    },
+    {
+      "path": "modules/context-menu.js",
+      "rawBytes": 11304,
+      "gzipBytes": 3017,
+      "brotliBytes": 2634
+    },
+    {
+      "path": "modules/countdown.js",
+      "rawBytes": 6291,
+      "gzipBytes": 2176,
+      "brotliBytes": 1877
+    },
+    {
+      "path": "modules/coupon-input.js",
+      "rawBytes": 2539,
+      "gzipBytes": 921,
+      "brotliBytes": 764
+    },
+    {
+      "path": "modules/currency-input.js",
+      "rawBytes": 6438,
+      "gzipBytes": 2129,
+      "brotliBytes": 1825
+    },
+    {
+      "path": "modules/data-table.js",
+      "rawBytes": 11916,
+      "gzipBytes": 3237,
+      "brotliBytes": 2861
+    },
+    {
+      "path": "modules/date-range-picker.js",
+      "rawBytes": 4885,
+      "gzipBytes": 1616,
+      "brotliBytes": 1385
+    },
+    {
+      "path": "modules/filter-builder.js",
+      "rawBytes": 15669,
+      "gzipBytes": 4216,
+      "brotliBytes": 3704
+    },
+    {
+      "path": "modules/gantt-chart.js",
+      "rawBytes": 7445,
+      "gzipBytes": 2617,
+      "brotliBytes": 2292
+    },
+    {
+      "path": "modules/lightbox.js",
+      "rawBytes": 8058,
+      "gzipBytes": 2415,
+      "brotliBytes": 2084
+    },
+    {
+      "path": "modules/line-chart.js",
+      "rawBytes": 17156,
+      "gzipBytes": 4909,
+      "brotliBytes": 4361
+    },
+    {
+      "path": "modules/log-viewer.js",
+      "rawBytes": 11594,
+      "gzipBytes": 3408,
+      "brotliBytes": 2911
+    },
+    {
+      "path": "modules/masked-input.js",
+      "rawBytes": 6428,
+      "gzipBytes": 2055,
+      "brotliBytes": 1745
+    },
+    {
+      "path": "modules/mention-picker.js",
+      "rawBytes": 6503,
+      "gzipBytes": 2082,
+      "brotliBytes": 1783
+    },
+    {
+      "path": "modules/message-composer.js",
+      "rawBytes": 9265,
+      "gzipBytes": 2619,
+      "brotliBytes": 2245
+    },
+    {
+      "path": "modules/multi-select.js",
+      "rawBytes": 9623,
+      "gzipBytes": 2702,
+      "brotliBytes": 2307
+    },
+    {
+      "path": "modules/notification-center.js",
+      "rawBytes": 4180,
+      "gzipBytes": 1296,
+      "brotliBytes": 1115
+    },
+    {
+      "path": "modules/otp-input.js",
+      "rawBytes": 1975,
+      "gzipBytes": 799,
+      "brotliBytes": 681
+    },
+    {
+      "path": "modules/password-input.js",
+      "rawBytes": 3370,
+      "gzipBytes": 1188,
+      "brotliBytes": 1002
+    },
+    {
+      "path": "modules/permission-matrix.js",
+      "rawBytes": 2264,
+      "gzipBytes": 871,
+      "brotliBytes": 715
+    },
+    {
+      "path": "modules/range-slider.js",
+      "rawBytes": 5715,
+      "gzipBytes": 1837,
+      "brotliBytes": 1579
+    },
+    {
+      "path": "modules/resizable-panel.js",
+      "rawBytes": 7645,
+      "gzipBytes": 2379,
+      "brotliBytes": 2037
+    },
+    {
+      "path": "modules/share-bar.js",
+      "rawBytes": 3100,
+      "gzipBytes": 1039,
+      "brotliBytes": 871
+    },
+    {
+      "path": "modules/shopping-cart.js",
+      "rawBytes": 5104,
+      "gzipBytes": 1679,
+      "brotliBytes": 1439
+    },
+    {
+      "path": "modules/sortable-list.js",
+      "rawBytes": 11495,
+      "gzipBytes": 3117,
+      "brotliBytes": 2729
+    },
+    {
+      "path": "modules/tag-input.js",
+      "rawBytes": 9475,
+      "gzipBytes": 2852,
+      "brotliBytes": 2444
+    },
+    {
+      "path": "modules/time-picker.js",
+      "rawBytes": 1941,
+      "gzipBytes": 780,
+      "brotliBytes": 653
+    },
+    {
+      "path": "modules/transfer-list.js",
+      "rawBytes": 5503,
+      "gzipBytes": 1725,
+      "brotliBytes": 1462
+    },
+    {
+      "path": "modules/tree-grid.js",
+      "rawBytes": 9495,
+      "gzipBytes": 2540,
+      "brotliBytes": 2236
+    },
+    {
+      "path": "modules/variant-selector.js",
+      "rawBytes": 2753,
+      "gzipBytes": 1027,
+      "brotliBytes": 876
+    },
+    {
+      "path": "modules/verification-gate.js",
+      "rawBytes": 2890,
+      "gzipBytes": 1065,
+      "brotliBytes": 911
+    },
+    {
+      "path": "modules/virtual-list.js",
+      "rawBytes": 3522,
+      "gzipBytes": 1263,
+      "brotliBytes": 1060
+    },
+    {
+      "path": "modules/wizard.js",
+      "rawBytes": 7490,
+      "gzipBytes": 2254,
+      "brotliBytes": 1932
+    },
+    {
+      "path": "modules/workflow-graph.js",
+      "rawBytes": 6308,
+      "gzipBytes": 2137,
+      "brotliBytes": 1846
+    },
+    {
+      "path": "modules/workspace-tabs.js",
+      "rawBytes": 11335,
+      "gzipBytes": 3159,
+      "brotliBytes": 2797
+    }
+  ]
+}
