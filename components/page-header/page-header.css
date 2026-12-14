@@ -1,0 +1,28 @@
+@layer components {
+  .sk-page-header {
+    display: grid;
+    gap: var(--sk-space-4);
+    min-inline-size: 0;
+    padding-block-end: var(--sk-space-4);
+    border-block-end: var(--sk-border-1) solid var(--sk-border-default);
+  }
+
+  .sk-page-header[data-density="default"] { gap: var(--sk-space-4); }
+  .sk-page-header[data-density="compact"] { gap: var(--sk-space-2); padding-block-end: var(--sk-space-2); }
+
+  .sk-page-header__row {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: inherit;
+  }
+
+  .sk-page-header__heading { flex: 1 1 16em; min-inline-size: 0; }
+  .sk-page-header__heading > :is(h1, h2, h3, p) { margin: 0; overflow-wrap: anywhere; }
+  .sk-page-header__heading > :is(h1, h2, h3, p, .sk-page-header__meta) ~ * { margin-block-start: var(--sk-space-2); }
+
+  .sk-page-header__actions,
+  .sk-page-header__meta { display: flex; flex-wrap: wrap; gap: var(--sk-space-2); align-items: center; min-inline-size: 0; }
+  .sk-page-header__actions > * { min-inline-size: 0; overflow-wrap: anywhere; }
+}

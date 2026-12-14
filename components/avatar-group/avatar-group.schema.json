@@ -1,0 +1,127 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Avatar Group",
+  "description": "An ordered collection of named avatars with an optional overflow count and member details.",
+  "category": "Data Display",
+  "classification": "static-composition",
+  "props": {
+    "layout": "overlap|stacked",
+    "size": "regular|compact"
+  },
+  "variants": [
+    "overlap",
+    "stacked",
+    "compact"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Keep a semantic list. Supply full names for all visible avatars and for members revealed by a disclosure.",
+    "keyboard": "Static avatars are not focusable. Optional native details and member links use ordinary keyboard order.",
+    "focus": "Preserve the theme’s native :focus-visible ring for actionable descendants.",
+    "notes": [
+      "Show a remaining count only when it is known. A disclosure may expand the remaining members inline. Render an appropriate Empty State when the group has no members."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "size.control.md",
+    "space.2",
+    "surface.card",
+    "type.size.xs"
+  ],
+  "responsive": {
+    "strategy": "Overlapping avatars wrap within the available space. Stacked mode arranges the group vertically.",
+    "breakpoints": []
+  },
+  "slots": [
+    "members",
+    "overflow"
+  ],
+  "examples": [
+    {
+      "id": "avatar-group-default",
+      "name": "Basic",
+      "props": {
+        "layout": "overlap",
+        "size": "regular"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "avatar-group-advanced",
+      "name": "Advanced",
+      "props": {
+        "layout": "stacked",
+        "size": "compact"
+      },
+      "htmlFile": "example-advanced.html"
+    }
+  ],
+  "propertyContracts": {
+    "layout": {
+      "type": "string",
+      "required": false,
+      "default": "overlap",
+      "allowedValues": [
+        "overlap",
+        "stacked"
+      ],
+      "binding": {
+        "selector": ".sk-avatar-group",
+        "html": "Set data-layout to overlap horizontal neighbors or stack the avatars."
+      },
+      "stateOwner": "consumer",
+      "example": "overlap"
+    },
+    "size": {
+      "type": "string",
+      "required": false,
+      "default": "regular",
+      "allowedValues": [
+        "regular",
+        "compact"
+      ],
+      "binding": {
+        "selector": ".sk-avatar-group",
+        "html": "Use data-size=\"compact\" for smaller avatars or omit for the regular size."
+      },
+      "stateOwner": "consumer",
+      "example": "regular"
+    }
+  },
+  "variantContracts": {
+    "overlap": {
+      "kind": "implemented",
+      "binding": ".sk-avatar-group[data-layout=\"overlap\"]",
+      "aliasOf": null
+    },
+    "stacked": {
+      "kind": "implemented",
+      "binding": ".sk-avatar-group[data-layout=\"stacked\"]",
+      "aliasOf": null
+    },
+    "compact": {
+      "kind": "implemented",
+      "binding": ".sk-avatar-group[data-size=\"compact\"]",
+      "aliasOf": null
+    }
+  },
+  "slotContracts": {
+    "members": {
+      "owner": "consumer",
+      "content": "A named semantic list of Avatar instances. Use image alternative text or a visually hidden full name when initials are displayed.",
+      "example": "example.html"
+    },
+    "overflow": {
+      "owner": "consumer",
+      "content": "Optional consumer-authored remaining count or a labeled disclosure revealing the remaining members.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Summarize the participants in a workspace, project or review.",
+    "avoid": "Use Team Grid when profiles require full biographies or independent content cards."
+  },
+  "historicalSources": []
+}

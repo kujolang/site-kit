@@ -1,0 +1,113 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Page Header",
+  "description": "A page-specific introduction with breadcrumbs, headings, metadata and local actions.",
+  "category": "Content",
+  "classification": "static-composition",
+  "props": {
+    "density": "default|compact"
+  },
+  "variants": [
+    "default",
+    "compact"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Place this header inside the page main landmark. Use the correct heading level for the context and a labeled Breadcrumbs landmark when present.",
+    "keyboard": "The reading order is breadcrumbs, title and context, then page actions. Links and buttons follow native Tab order.",
+    "focus": "Preserve the theme’s native :focus-visible ring for actionable descendants.",
+    "notes": [
+      "Actions inherit disabled and focus feedback from Button. Badges describe state with text. Omit missing breadcrumbs, metadata or actions."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "space.2",
+    "space.4"
+  ],
+  "responsive": {
+    "strategy": "The title and action groups wrap in source order. Long titles and actions can break inside their own group.",
+    "breakpoints": []
+  },
+  "slots": [
+    "breadcrumbs",
+    "title",
+    "metadata",
+    "actions"
+  ],
+  "examples": [
+    {
+      "id": "page-header-default",
+      "name": "Basic",
+      "props": {
+        "density": "default"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "page-header-advanced",
+      "name": "Advanced",
+      "props": {
+        "density": "compact"
+      },
+      "htmlFile": "example-advanced.html"
+    }
+  ],
+  "propertyContracts": {
+    "density": {
+      "type": "string",
+      "required": false,
+      "default": "default",
+      "allowedValues": [
+        "default",
+        "compact"
+      ],
+      "binding": {
+        "selector": ".sk-page-header",
+        "html": "Set data-density=\"compact\" for reduced spacing."
+      },
+      "stateOwner": "consumer",
+      "example": "default"
+    }
+  },
+  "variantContracts": {
+    "default": {
+      "kind": "implemented",
+      "binding": ".sk-page-header[data-density=\"default\"]",
+      "aliasOf": null
+    },
+    "compact": {
+      "kind": "implemented",
+      "binding": ".sk-page-header[data-density=\"compact\"]",
+      "aliasOf": null
+    }
+  },
+  "slotContracts": {
+    "breadcrumbs": {
+      "owner": "consumer",
+      "content": "Optional Breadcrumbs navigation above the title row.",
+      "example": "example.html"
+    },
+    "title": {
+      "owner": "consumer",
+      "content": "Page title and optional supporting description with heading level determined by its parent context.",
+      "example": "example.html"
+    },
+    "metadata": {
+      "owner": "consumer",
+      "content": "Optional facts such as a Badge, date or definition list. Keep reliable text available.",
+      "example": "example.html"
+    },
+    "actions": {
+      "owner": "consumer",
+      "content": "Native buttons and links relevant to the current page.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Establish the current workspace page and group its primary actions.",
+    "avoid": "Use Header for site-wide branding or Hero for a marketing introduction."
+  },
+  "historicalSources": []
+}

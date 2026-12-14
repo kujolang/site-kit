@@ -1,0 +1,18 @@
+[
+  {
+    "id": "button-group-default",
+    "name": "Basic",
+    "props": {
+      "orientation": "horizontal"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "button-group-advanced",
+    "name": "Advanced",
+    "props": {
+      "orientation": "vertical"
+    },
+    "htmlFile": "example-advanced.html"
+  }
+]

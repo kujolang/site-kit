@@ -1,0 +1,18 @@
+[
+  {
+    "id": "bottom-navigation-default",
+    "name": "Basic",
+    "props": {
+      "placement": "inline"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "bottom-navigation-advanced",
+    "name": "Advanced",
+    "props": {
+      "placement": "sticky"
+    },
+    "htmlFile": "example-advanced.html"
+  }
+]

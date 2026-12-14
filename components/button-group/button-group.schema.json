@@ -1,0 +1,99 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Button Group",
+  "description": "Visually attached actions with native focus order and independent button variants.",
+  "category": "Actions",
+  "classification": "static-composition",
+  "props": {
+    "orientation": "horizontal|vertical"
+  },
+  "variants": [
+    "horizontal",
+    "vertical",
+    "split"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use role=\"group\" with a descriptive accessible name. Use native buttons for commands, native disabled for unavailable commands.",
+    "keyboard": "Tab follows the order of enabled native actions. Enter or Space activates buttons. A composed Dropdown Menu uses its own keyboard contract.",
+    "focus": "Preserve the theme’s native :focus-visible ring for actionable descendants.",
+    "notes": [
+      "Button variants, disabled state, active and focus appearance are inherited from Button. The focused element paints above the adjacent border."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1"
+  ],
+  "responsive": {
+    "strategy": "Horizontal groups can wrap when long labels reach the available width. Vertical groups use one shared width.",
+    "breakpoints": []
+  },
+  "slots": [
+    "actions"
+  ],
+  "examples": [
+    {
+      "id": "button-group-default",
+      "name": "Basic",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "button-group-advanced",
+      "name": "Advanced",
+      "props": {
+        "orientation": "vertical"
+      },
+      "htmlFile": "example-advanced.html"
+    }
+  ],
+  "propertyContracts": {
+    "orientation": {
+      "type": "string",
+      "required": false,
+      "default": "horizontal",
+      "allowedValues": [
+        "horizontal",
+        "vertical"
+      ],
+      "binding": {
+        "selector": ".sk-button-group",
+        "html": "Set data-orientation to choose the attachment axis."
+      },
+      "stateOwner": "consumer",
+      "example": "horizontal"
+    }
+  },
+  "variantContracts": {
+    "horizontal": {
+      "kind": "implemented",
+      "binding": ".sk-button-group[data-orientation=\"horizontal\"]",
+      "aliasOf": null
+    },
+    "vertical": {
+      "kind": "implemented",
+      "binding": ".sk-button-group[data-orientation=\"vertical\"]",
+      "aliasOf": null
+    },
+    "split": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "button-group-advanced"
+    }
+  },
+  "slotContracts": {
+    "actions": {
+      "owner": "consumer",
+      "content": "Direct Button children. A Dropdown Menu root can wrap the secondary button in a split composition.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Group related native buttons or present a primary action beside a distinct menu trigger.",
+    "avoid": "Use a Toolbar when arrow-key movement is part of the interaction or Segmented Control for a selected mode."
+  },
+  "historicalSources": []
+}

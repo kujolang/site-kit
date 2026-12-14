@@ -1,0 +1,15 @@
+@layer components {
+  .sk-kbd {
+    display: inline-block;
+    padding: var(--sk-space-1) var(--sk-space-2);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    color: var(--sk-text-primary);
+    background: var(--sk-surface-raised);
+    font-family: var(--sk-font-mono);
+    font-size: var(--sk-type-size-sm);
+    line-height: var(--sk-type-line-tight);
+    overflow-wrap: anywhere;
+  }
+
+  .sk-kbd__chord { display: inline; }
+}

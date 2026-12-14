@@ -1,0 +1,29 @@
+@layer components {
+  .sk-aspect-ratio {
+    display: grid;
+    inline-size: 100%;
+    min-inline-size: 0;
+    aspect-ratio: 16 / 9;
+    background: var(--sk-surface-subtle);
+  }
+
+  .sk-aspect-ratio[data-ratio="wide"] { aspect-ratio: 16 / 9; }
+  .sk-aspect-ratio[data-ratio="square"] { aspect-ratio: 1; }
+  .sk-aspect-ratio[data-ratio="portrait"] { aspect-ratio: 3 / 4; }
+  .sk-aspect-ratio[data-ratio="custom"] { aspect-ratio: var(--sitekit-aspect-ratio, 16 / 9); }
+
+  .sk-aspect-ratio > :is(img, picture, video, iframe, svg),
+  .sk-aspect-ratio > picture > img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 0;
+    object-fit: contain;
+  }
+
+  .sk-aspect-ratio[data-fit="cover"] > :is(img, video),
+  .sk-aspect-ratio[data-fit="cover"] > picture > img { object-fit: cover; }
+
+  .sk-aspect-ratio > iframe { border: 0; }
+}

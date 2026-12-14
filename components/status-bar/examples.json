@@ -1,0 +1,18 @@
+[
+  {
+    "id": "status-bar-default",
+    "name": "Basic",
+    "props": {
+      "density": "default"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "status-bar-advanced",
+    "name": "Advanced",
+    "props": {
+      "density": "compact"
+    },
+    "htmlFile": "example-advanced.html"
+  }
+]

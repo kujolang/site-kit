@@ -1,0 +1,86 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Keyboard Shortcut",
+  "description": "Native keycaps for documentation and inline keyboard instructions.",
+  "category": "Foundations",
+  "classification": "static-primitive",
+  "props": {},
+  "variants": [
+    "chord",
+    "sequence"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use kbd for user input, including nested kbd to group simultaneous keypresses. Put the human-readable action beside the chord.",
+    "keyboard": "The keycaps have no focus stop. Shortcuts are implemented by the documented application.",
+    "focus": "Preserve the theme’s native :focus-visible ring for actionable descendants.",
+    "notes": [
+      "Keycaps are informational. Write platform names and localized instructions in ordinary text."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "font.mono",
+    "space.1",
+    "space.2",
+    "surface.raised",
+    "text.primary",
+    "type.line.tight",
+    "type.size.sm"
+  ],
+  "responsive": {
+    "strategy": "Each short keycap stays whole. Instructions wrap between words, keycaps and sequence groups.",
+    "breakpoints": []
+  },
+  "slots": [
+    "keys"
+  ],
+  "examples": [
+    {
+      "id": "kbd-default",
+      "name": "Basic",
+      "props": {},
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "kbd-chord",
+      "name": "Advanced",
+      "props": {},
+      "htmlFile": "example-advanced.html"
+    },
+    {
+      "id": "kbd-sequence",
+      "name": "Sequential shortcut",
+      "props": {},
+      "htmlFile": "example-sequence.html"
+    }
+  ],
+  "propertyContracts": {},
+  "variantContracts": {
+    "chord": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "kbd-chord"
+    },
+    "sequence": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "kbd-sequence"
+    }
+  },
+  "slotContracts": {
+    "keys": {
+      "owner": "consumer",
+      "content": "Native kbd elements with localized key names. Nest keycaps in a single kbd to group a chord.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Represent a key, simultaneous chord, or ordered key sequence in instructions.",
+    "avoid": "Use Code Block for commands that users enter as text. Register keyboard behavior separately."
+  },
+  "historicalSources": []
+}

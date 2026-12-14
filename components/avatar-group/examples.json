@@ -1,0 +1,20 @@
+[
+  {
+    "id": "avatar-group-default",
+    "name": "Basic",
+    "props": {
+      "layout": "overlap",
+      "size": "regular"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "avatar-group-advanced",
+    "name": "Advanced",
+    "props": {
+      "layout": "stacked",
+      "size": "compact"
+    },
+    "htmlFile": "example-advanced.html"
+  }
+]

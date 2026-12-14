@@ -1,0 +1,18 @@
+[
+  {
+    "id": "table-of-contents-default",
+    "name": "Basic",
+    "props": {
+      "placement": "inline"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "table-of-contents-advanced",
+    "name": "Advanced",
+    "props": {
+      "placement": "sticky"
+    },
+    "htmlFile": "example-advanced.html"
+  }
+]

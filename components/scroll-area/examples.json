@@ -1,0 +1,18 @@
+[
+  {
+    "id": "scroll-area-default",
+    "name": "Basic",
+    "props": {
+      "axis": "vertical"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "scroll-area-advanced",
+    "name": "Advanced",
+    "props": {
+      "axis": "horizontal"
+    },
+    "htmlFile": "example-advanced.html"
+  }
+]

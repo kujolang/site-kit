@@ -1,0 +1,20 @@
+[
+  {
+    "id": "kbd-default",
+    "name": "Basic",
+    "props": {},
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "kbd-chord",
+    "name": "Advanced",
+    "props": {},
+    "htmlFile": "example-advanced.html"
+  },
+  {
+    "id": "kbd-sequence",
+    "name": "Sequential shortcut",
+    "props": {},
+    "htmlFile": "example-sequence.html"
+  }
+]

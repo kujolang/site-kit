@@ -1,0 +1,20 @@
+[
+  {
+    "id": "aspect-ratio-default",
+    "name": "Basic",
+    "props": {
+      "ratio": "wide",
+      "fit": "contain"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "aspect-ratio-advanced",
+    "name": "Advanced",
+    "props": {
+      "ratio": "custom",
+      "fit": "contain"
+    },
+    "htmlFile": "example-advanced.html"
+  }
+]

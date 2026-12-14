@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Table of Contents",
+  "description": "Nested section links for navigation within a document.",
+  "category": "Navigation",
+  "classification": "static-composition",
+  "props": {
+    "placement": "inline|sticky"
+  },
+  "variants": [
+    "inline",
+    "sticky"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use a labeled nav, nest child lists inside parent list items, and keep visible link text aligned with target headings.",
+    "keyboard": "Tab follows the list, Enter follows the target. Use native anchor behavior and add tabindex=\"-1\" to a target when consumer code moves focus there.",
+    "focus": "Preserve the theme’s native :focus-visible ring for actionable descendants.",
+    "notes": [
+      "Use aria-current=\"location\" on at most one link when the consumer supplies a current section. Text decoration and weight indicate the active entry."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "space.2",
+    "space.4",
+    "space.5",
+    "surface.card",
+    "type.weight.bold"
+  ],
+  "responsive": {
+    "strategy": "Nested links wrap inside the container. Sticky layout is available on wide screens and falls back to ordinary document flow on smaller screens.",
+    "breakpoints": []
+  },
+  "slots": [
+    "title",
+    "sections"
+  ],
+  "examples": [
+    {
+      "id": "table-of-contents-default",
+      "name": "Basic",
+      "props": {
+        "placement": "inline"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "table-of-contents-advanced",
+      "name": "Advanced",
+      "props": {
+        "placement": "sticky"
+      },
+      "htmlFile": "example-advanced.html"
+    }
+  ],
+  "propertyContracts": {
+    "placement": {
+      "type": "string",
+      "required": false,
+      "default": "inline",
+      "allowedValues": [
+        "inline",
+        "sticky"
+      ],
+      "binding": {
+        "selector": ".sk-table-of-contents",
+        "html": "Set data-placement=\"sticky\" for an offset sidebar on wide screens."
+      },
+      "stateOwner": "consumer",
+      "example": "inline"
+    }
+  },
+  "variantContracts": {
+    "inline": {
+      "kind": "implemented",
+      "binding": ".sk-table-of-contents[data-placement=\"inline\"]",
+      "aliasOf": null
+    },
+    "sticky": {
+      "kind": "implemented",
+      "binding": ".sk-table-of-contents[data-placement=\"sticky\"]",
+      "aliasOf": null
+    }
+  },
+  "slotContracts": {
+    "title": {
+      "owner": "consumer",
+      "content": "Short visible heading naming the navigation. Reference its unique ID with aria-labelledby, or supply a nav aria-label.",
+      "example": "example.html"
+    },
+    "sections": {
+      "owner": "consumer",
+      "content": "Ordered or unordered lists of real fragment links nested to reflect document heading hierarchy.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Offer a predictable route through the sections of a long article or guide.",
+    "avoid": "Use Breadcrumbs for parent pages and Navigation or Sidebar for links between pages."
+  },
+  "historicalSources": []
+}

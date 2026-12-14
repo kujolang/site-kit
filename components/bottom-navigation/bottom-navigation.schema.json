@@ -1,0 +1,99 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Bottom Navigation",
+  "description": "A mobile-first row of clearly labeled destinations with safe-area spacing.",
+  "category": "Navigation",
+  "classification": "static-composition",
+  "props": {
+    "placement": "inline|sticky"
+  },
+  "variants": [
+    "inline",
+    "sticky"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use a uniquely named nav and an unordered list. Apply aria-current=\"page\" to the current link. Make counts understandable without color or an icon.",
+    "keyboard": "Tab and Shift+Tab visit native links. Enter follows the focused destination.",
+    "focus": "Preserve the theme’s native :focus-visible ring for actionable descendants.",
+    "notes": [
+      "The active destination has an underline, weight change and aria-current. Optional badges carry consumer-supplied numeric values and contextual text."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "size.control.lg",
+    "space.1",
+    "space.2",
+    "surface.card",
+    "text.primary",
+    "type.weight.bold"
+  ],
+  "responsive": {
+    "strategy": "Flexible items share space and wrap rather than clipping at narrow widths. Safe-area insets add padding on supported devices.",
+    "breakpoints": []
+  },
+  "slots": [
+    "destinations"
+  ],
+  "examples": [
+    {
+      "id": "bottom-navigation-default",
+      "name": "Basic",
+      "props": {
+        "placement": "inline"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "bottom-navigation-advanced",
+      "name": "Advanced",
+      "props": {
+        "placement": "sticky"
+      },
+      "htmlFile": "example-advanced.html"
+    }
+  ],
+  "propertyContracts": {
+    "placement": {
+      "type": "string",
+      "required": false,
+      "default": "inline",
+      "allowedValues": [
+        "inline",
+        "sticky"
+      ],
+      "binding": {
+        "selector": ".sk-bottom-navigation",
+        "html": "Set data-placement=\"sticky\" for bottom docking inside a consumer-managed scrolling shell."
+      },
+      "stateOwner": "consumer",
+      "example": "inline"
+    }
+  },
+  "variantContracts": {
+    "inline": {
+      "kind": "implemented",
+      "binding": ".sk-bottom-navigation[data-placement=\"inline\"]",
+      "aliasOf": null
+    },
+    "sticky": {
+      "kind": "implemented",
+      "binding": ".sk-bottom-navigation[data-placement=\"sticky\"]",
+      "aliasOf": null
+    }
+  },
+  "slotContracts": {
+    "destinations": {
+      "owner": "consumer",
+      "content": "List of links with visible labels, optional decorative icons and optional counters with textual meaning.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Offer a small set of frequent, peer application destinations with icons and visible labels.",
+    "avoid": "Use Sidebar or Navigation for hierarchical navigation and Button Group for commands."
+  },
+  "historicalSources": []
+}

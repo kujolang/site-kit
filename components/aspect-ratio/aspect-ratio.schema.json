@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Aspect Ratio",
+  "description": "A responsive frame that reserves a predictable aspect ratio for media.",
+  "category": "Foundations",
+  "classification": "static-primitive",
+  "props": {
+    "ratio": "wide|square|portrait|custom",
+    "fit": "contain|cover"
+  },
+  "variants": [
+    "wide",
+    "square",
+    "portrait",
+    "custom"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "The frame is a generic wrapper. Media retains its own semantics and accessible name.",
+    "keyboard": "Tab reaches native media controls and interactive embeds in document order.",
+    "focus": "Preserve the theme’s native :focus-visible ring for actionable descendants.",
+    "notes": [
+      "Use contain for essential details. Cover crops images and video without stretching them. Missing assets use the browser’s normal alternate content."
+    ]
+  },
+  "tokenDependencies": [
+    "surface.subtle"
+  ],
+  "responsive": {
+    "strategy": "The frame shrinks to its parent’s inline size and reserves height from its ratio. Keep captions outside the frame.",
+    "breakpoints": []
+  },
+  "slots": [
+    "media"
+  ],
+  "examples": [
+    {
+      "id": "aspect-ratio-default",
+      "name": "Basic",
+      "props": {
+        "ratio": "wide",
+        "fit": "contain"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "aspect-ratio-advanced",
+      "name": "Advanced",
+      "props": {
+        "ratio": "custom",
+        "fit": "contain"
+      },
+      "htmlFile": "example-advanced.html"
+    }
+  ],
+  "propertyContracts": {
+    "ratio": {
+      "type": "string",
+      "required": false,
+      "default": "wide",
+      "allowedValues": [
+        "wide",
+        "square",
+        "portrait",
+        "custom"
+      ],
+      "binding": {
+        "selector": ".sk-aspect-ratio",
+        "html": "Set data-ratio. Use the custom value with a consumer-defined --sitekit-aspect-ratio."
+      },
+      "stateOwner": "consumer",
+      "example": "wide"
+    },
+    "fit": {
+      "type": "string",
+      "required": false,
+      "default": "contain",
+      "allowedValues": [
+        "contain",
+        "cover"
+      ],
+      "binding": {
+        "selector": ".sk-aspect-ratio",
+        "html": "Set data-fit=\"cover\" to crop images and videos. Omit data-fit to contain."
+      },
+      "stateOwner": "consumer",
+      "example": "contain"
+    }
+  },
+  "variantContracts": {
+    "wide": {
+      "kind": "implemented",
+      "binding": ".sk-aspect-ratio[data-ratio=\"wide\"]",
+      "aliasOf": null
+    },
+    "square": {
+      "kind": "implemented",
+      "binding": ".sk-aspect-ratio[data-ratio=\"square\"]",
+      "aliasOf": null
+    },
+    "portrait": {
+      "kind": "implemented",
+      "binding": ".sk-aspect-ratio[data-ratio=\"portrait\"]",
+      "aliasOf": null
+    },
+    "custom": {
+      "kind": "implemented",
+      "binding": ".sk-aspect-ratio[data-ratio=\"custom\"]",
+      "aliasOf": null
+    }
+  },
+  "slotContracts": {
+    "media": {
+      "owner": "consumer",
+      "content": "A single img, picture, video, iframe or SVG with its own accessible name and playback rules.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Reserve space for responsive images, videos and embedded content.",
+    "avoid": "Use Image or Video alone when the media’s intrinsic ratio and existing frame are sufficient."
+  },
+  "historicalSources": []
+}

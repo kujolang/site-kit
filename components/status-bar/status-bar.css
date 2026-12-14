@@ -1,0 +1,30 @@
+@layer components {
+  .sk-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sk-space-3);
+    padding: var(--sk-space-3) var(--sk-space-4);
+    min-inline-size: 0;
+    border-block-start: var(--sk-border-1) solid var(--sk-border-default);
+    background: var(--sk-surface-card);
+  }
+
+  .sk-status-bar[data-density="default"] { padding: var(--sk-space-3) var(--sk-space-4); }
+  .sk-status-bar[data-density="compact"] { padding: var(--sk-space-2) var(--sk-space-3); }
+
+  .sk-status-bar__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sk-space-2) var(--sk-space-4);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-wrap: anywhere;
+  }
+
+  .sk-status-bar__items > li { min-inline-size: 0; }
+  .sk-status-bar__actions { display: flex; flex-wrap: wrap; gap: var(--sk-space-2); }
+}

@@ -1,0 +1,40 @@
+@layer components {
+  .sk-button-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    max-inline-size: 100%;
+  }
+
+  .sk-button-group[data-orientation="horizontal"] { flex-direction: row; }
+  .sk-button-group[data-orientation="vertical"] { flex-direction: column; }
+
+  .sk-button-group > *,
+  .sk-button-group > .sk-dropdown-menu > .sk-button {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .sk-button-group[data-orientation="vertical"] > .sk-dropdown-menu > .sk-button {
+    inline-size: 100%;
+  }
+
+  .sk-button-group:not([data-orientation="vertical"]) > :is(.sk-button, .sk-dropdown-menu) + :is(.sk-button, .sk-dropdown-menu) {
+    margin-inline-start: calc(-1 * var(--sk-border-1));
+  }
+
+  .sk-button-group[data-orientation="vertical"] > :is(.sk-button, .sk-dropdown-menu) + :is(.sk-button, .sk-dropdown-menu) {
+    margin-block-start: calc(-1 * var(--sk-border-1));
+  }
+
+  .sk-button-group > .sk-button,
+  .sk-button-group > .sk-dropdown-menu { position: relative; }
+
+  /* Dropdown Menu sets aria-controls at initialization. Keep the ordinary link usable before that. */
+  .sk-button-group__overflow:not(:has(> [aria-controls])) { display: none; }
+  .sk-button-group:has(> .sk-button-group__overflow > [aria-controls]) > .sk-button-group__fallback { display: none; }
+
+  .sk-button-group > .sk-button:focus-visible,
+  .sk-button-group > .sk-dropdown-menu:focus-within { z-index: 1; }
+}

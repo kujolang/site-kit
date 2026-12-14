@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Scroll Area",
+  "description": "A keyboard-reachable native scrolling surface with optional sticky content.",
+  "category": "Foundations",
+  "classification": "static-primitive",
+  "props": {
+    "axis": "vertical|horizontal|both"
+  },
+  "variants": [
+    "vertical",
+    "horizontal",
+    "both"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Give the region a distinct accessible name with aria-label or aria-labelledby and tabindex=\"0\" when keyboard scrolling is needed.",
+    "keyboard": "Focus the named region with Tab. Arrow and Page keys follow the browser’s native scrolling behavior. Tab can leave the region.",
+    "focus": "Preserve the theme’s native :focus-visible ring for actionable descendants.",
+    "notes": [
+      "Native scrollbars indicate overflow where enabled by the OS. Sticky content stays at the block start while the body scrolls."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "size.control.lg",
+    "space.3",
+    "space.4",
+    "surface.card"
+  ],
+  "responsive": {
+    "strategy": "The area stays within its parent. Text wraps in vertical mode. Horizontal and bidirectional modes preserve authored wide content inside the scroll region.",
+    "breakpoints": []
+  },
+  "slots": [
+    "content",
+    "sticky"
+  ],
+  "examples": [
+    {
+      "id": "scroll-area-default",
+      "name": "Basic",
+      "props": {
+        "axis": "vertical"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "scroll-area-advanced",
+      "name": "Advanced",
+      "props": {
+        "axis": "horizontal"
+      },
+      "htmlFile": "example-advanced.html"
+    }
+  ],
+  "propertyContracts": {
+    "axis": {
+      "type": "string",
+      "required": false,
+      "default": "vertical",
+      "allowedValues": [
+        "vertical",
+        "horizontal",
+        "both"
+      ],
+      "binding": {
+        "selector": ".sk-scroll-area",
+        "html": "Set data-axis; default is vertical when omitted."
+      },
+      "stateOwner": "consumer",
+      "example": "vertical"
+    }
+  },
+  "variantContracts": {
+    "vertical": {
+      "kind": "implemented",
+      "binding": ".sk-scroll-area[data-axis=\"vertical\"]",
+      "aliasOf": null
+    },
+    "horizontal": {
+      "kind": "implemented",
+      "binding": ".sk-scroll-area[data-axis=\"horizontal\"]",
+      "aliasOf": null
+    },
+    "both": {
+      "kind": "implemented",
+      "binding": ".sk-scroll-area[data-axis=\"both\"]",
+      "aliasOf": null
+    }
+  },
+  "slotContracts": {
+    "content": {
+      "owner": "consumer",
+      "content": "Semantic content inside the scrolling region.",
+      "example": "example.html"
+    },
+    "sticky": {
+      "owner": "consumer",
+      "content": "Optional first child with class sk-scroll-area__sticky.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Bound a long inspection list, preserve wider tabular content, or keep a local heading visible while scrolling.",
+    "avoid": "Use ordinary document scrolling for general content and avoid nested scroll regions where possible."
+  },
+  "historicalSources": []
+}

@@ -1,0 +1,103 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Status Bar",
+  "description": "A persistent strip of application conditions, contextual metadata and related actions.",
+  "category": "Feedback",
+  "classification": "static-composition",
+  "props": {
+    "density": "default|compact"
+  },
+  "variants": [
+    "default",
+    "compact"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Give the grouped strip a descriptive name. Use plain text for each status and role=\"status\" only on the specific text that needs polite announcement.",
+    "keyboard": "Static statuses create no focus stop. Links and buttons follow native keyboard order.",
+    "focus": "Preserve the theme’s native :focus-visible ring for actionable descendants.",
+    "notes": [
+      "Show distinct text for online, offline, waiting, working, success or warning. If a background task is running, display textual progress or compose Progress Bar."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "space.2",
+    "space.3",
+    "space.4",
+    "surface.card"
+  ],
+  "responsive": {
+    "strategy": "Items and actions wrap into the space available. The consuming shell controls docking and scrolling.",
+    "breakpoints": []
+  },
+  "slots": [
+    "statuses",
+    "actions"
+  ],
+  "examples": [
+    {
+      "id": "status-bar-default",
+      "name": "Basic",
+      "props": {
+        "density": "default"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "status-bar-advanced",
+      "name": "Advanced",
+      "props": {
+        "density": "compact"
+      },
+      "htmlFile": "example-advanced.html"
+    }
+  ],
+  "propertyContracts": {
+    "density": {
+      "type": "string",
+      "required": false,
+      "default": "default",
+      "allowedValues": [
+        "default",
+        "compact"
+      ],
+      "binding": {
+        "selector": ".sk-status-bar",
+        "html": "Set data-density=\"compact\" to reduce padding without shrinking actions."
+      },
+      "stateOwner": "consumer",
+      "example": "default"
+    }
+  },
+  "variantContracts": {
+    "default": {
+      "kind": "implemented",
+      "binding": ".sk-status-bar[data-density=\"default\"]",
+      "aliasOf": null
+    },
+    "compact": {
+      "kind": "implemented",
+      "binding": ".sk-status-bar[data-density=\"compact\"]",
+      "aliasOf": null
+    }
+  },
+  "slotContracts": {
+    "statuses": {
+      "owner": "consumer",
+      "content": "Short named values, incidental badges, and a narrowly scoped live status when announcements are warranted.",
+      "example": "example.html"
+    },
+    "actions": {
+      "owner": "consumer",
+      "content": "Optional links or buttons related to the displayed conditions.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Keep connectivity, background work, environment or similar application-wide status visible.",
+    "avoid": "Use Alert for prominent feedback that requires attention and Progress Bar for a single progress value."
+  },
+  "historicalSources": []
+}
