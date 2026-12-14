@@ -1,0 +1,24 @@
+[
+  {
+    "id": "resizable-panel-horizontal",
+    "name": "Side-by-side reports",
+    "props": {
+      "orientation": "horizontal",
+      "minimum": 20,
+      "maximum": 80,
+      "initial": 60
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "resizable-panel-vertical",
+    "name": "Stacked plan and notes",
+    "props": {
+      "orientation": "vertical",
+      "minimum": 20,
+      "maximum": 80,
+      "initial": 60
+    },
+    "htmlFile": "example-vertical.html"
+  }
+]

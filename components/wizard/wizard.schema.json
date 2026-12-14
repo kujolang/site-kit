@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Wizard",
+  "description": "A staged form with conditional steps, native validation, optional review and externally managed submission.",
+  "category": "Forms",
+  "classification": "advanced-optional-module",
+  "accessibility": {
+    "semantics": "Use a single native form, direct stages as fieldsets and a named progress list.",
+    "keyboard": "Interactive fields follow native order, and Back/Next moves focus to the subsequent legend. Native validation identifies the first invalid included field.",
+    "focus": "Legend focus indicates the active step and the previous stage remains reachable using Back.",
+    "notes": [
+      "The progress list carries aria-current=step.",
+      "Use a status element for concise, non-sensitive messages."
+    ]
+  },
+  "responsive": {
+    "strategy": "Stages, ordered progress, and action row wrap in source order.",
+    "breakpoints": []
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "focus.offset",
+    "focus.ring",
+    "focus.width",
+    "space.2",
+    "space.3",
+    "space.4",
+    "type.weight.bold"
+  ],
+  "variantContracts": {
+    "default": {
+      "kind": "composition",
+      "binding": null,
+      "example": "wizard-default"
+    }
+  },
+  "guidance": {
+    "use": "Guide users across conditioned stages and a review before requesting submission.",
+    "avoid": "Use Form for a short self-contained form or Progress Indicator for a display-only sequence."
+  },
+  "examples": [
+    {
+      "id": "wizard-default",
+      "name": "Site visit request",
+      "props": {
+        "label": "Request a site visit"
+      },
+      "htmlFile": "example.html"
+    }
+  ],
+  "props": {
+    "label": "string required"
+  },
+  "variants": [
+    "default"
+  ],
+  "requiredFields": [
+    "label"
+  ],
+  "slots": [
+    "progress",
+    "stages",
+    "review",
+    "controls",
+    "status"
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": "form.sk-wizard",
+        "html": "Set a useful aria-label or an aria-labelledby reference."
+      },
+      "stateOwner": "consumer",
+      "example": "Request a site visit"
+    }
+  },
+  "slotContracts": {
+    "progress": {
+      "owner": "consumer",
+      "content": "Ordered progress items, one per stage, with matching case-sensitive keys.",
+      "example": "example.html"
+    },
+    "stages": {
+      "owner": "consumer",
+      "content": "Direct fieldsets with keyed stages and focusable legends. Later stages may be conditional.",
+      "example": "example.html"
+    },
+    "review": {
+      "owner": "consumer",
+      "content": "Optional explicitly bound string outputs in the review stage.",
+      "example": "example.html"
+    },
+    "controls": {
+      "owner": "consumer",
+      "content": "Native Back, Next and Submit controls.",
+      "example": "example.html"
+    },
+    "status": {
+      "owner": "consumer",
+      "content": "Live status for pending, accepted callback completion, and error states.",
+      "example": "example.html"
+    }
+  }
+}

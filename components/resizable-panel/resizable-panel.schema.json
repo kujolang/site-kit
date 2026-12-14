@@ -1,0 +1,168 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Resizable Panel",
+  "description": "Two independently resizable panes with optional collapse, reset and local layout persistence.",
+  "category": "Foundations",
+  "classification": "advanced-optional-module",
+  "accessibility": {
+    "semantics": "Use named section panes and a focusable separator. The module exposes the primary pane size as the separator value.",
+    "keyboard": "Interactive separator uses axis-matched arrow keys, Home and End; Enter toggles primary collapse when enabled.",
+    "focus": "If a collapse would hide focus inside a pane, move focus to the separator first.",
+    "notes": [
+      "Collapse controls are real buttons.",
+      "Direction follows the group writing direction for left-to-right or right-to-left horizontal layouts."
+    ]
+  },
+  "responsive": {
+    "strategy": "Below the small container breakpoint panes stack and the separator is hidden.",
+    "breakpoints": [
+      "sm"
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "breakpoint.sm",
+    "focus.ring",
+    "focus.width",
+    "size.control.sm",
+    "space.2",
+    "space.3",
+    "space.4",
+    "surface.card",
+    "surface.subtle",
+    "text.primary"
+  ],
+  "variantContracts": {
+    "horizontal": {
+      "kind": "implemented",
+      "binding": ".sk-resizable-panel[data-orientation=\"horizontal\"]",
+      "example": "resizable-panel-horizontal"
+    },
+    "vertical": {
+      "kind": "implemented",
+      "binding": ".sk-resizable-panel[data-panel-ready][data-orientation=\"vertical\"]",
+      "example": "resizable-panel-vertical"
+    }
+  },
+  "guidance": {
+    "use": "Allow users to allocate workspace between related panels.",
+    "avoid": "Use application shell regions or plain grid when panel sizes are fixed."
+  },
+  "examples": [
+    {
+      "id": "resizable-panel-horizontal",
+      "name": "Side-by-side reports",
+      "props": {
+        "orientation": "horizontal",
+        "minimum": 20,
+        "maximum": 80,
+        "initial": 60
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "resizable-panel-vertical",
+      "name": "Stacked plan and notes",
+      "props": {
+        "orientation": "vertical",
+        "minimum": 20,
+        "maximum": 80,
+        "initial": 60
+      },
+      "htmlFile": "example-vertical.html"
+    }
+  ],
+  "props": {
+    "orientation": "horizontal|vertical",
+    "minimum": "number from 0 to 100 excluding endpoints",
+    "maximum": "number from 0 to 100 excluding endpoints",
+    "initial": "number from 0 to 100 excluding endpoints"
+  },
+  "variants": [
+    "horizontal",
+    "vertical"
+  ],
+  "requiredFields": [],
+  "slots": [
+    "first",
+    "separator",
+    "second",
+    "controls"
+  ],
+  "propertyContracts": {
+    "orientation": {
+      "type": "string",
+      "required": false,
+      "default": "horizontal",
+      "allowedValues": [
+        "horizontal",
+        "vertical"
+      ],
+      "binding": {
+        "selector": ".sk-resizable-panel",
+        "html": "data-orientation chooses side-by-side or stacked sizing"
+      },
+      "stateOwner": "consumer",
+      "example": "horizontal"
+    },
+    "minimum": {
+      "type": "number",
+      "required": false,
+      "default": 20,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-resizable-panel",
+        "html": "data-panel-min"
+      },
+      "stateOwner": "consumer",
+      "example": 20
+    },
+    "maximum": {
+      "type": "number",
+      "required": false,
+      "default": 80,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-resizable-panel",
+        "html": "data-panel-max"
+      },
+      "stateOwner": "consumer",
+      "example": 80
+    },
+    "initial": {
+      "type": "number",
+      "required": false,
+      "default": 50,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-resizable-panel",
+        "html": "data-panel-default"
+      },
+      "stateOwner": "consumer",
+      "example": 50
+    }
+  },
+  "slotContracts": {
+    "first": {
+      "owner": "consumer",
+      "content": "First pane. Provide a unique ID and a visible title or accessible name.",
+      "example": "example.html"
+    },
+    "separator": {
+      "owner": "consumer",
+      "content": "Named focusable separator between first and second, hidden until enhancement is installed.",
+      "example": "example.html"
+    },
+    "second": {
+      "owner": "consumer",
+      "content": "Second pane. Provide a visible title or accessible name.",
+      "example": "example.html"
+    },
+    "controls": {
+      "owner": "consumer",
+      "content": "Optional collapse buttons and reset button in the controls wrapper, authored hidden.",
+      "example": "example.html"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "wizard-default",
+    "name": "Site visit request",
+    "props": {
+      "label": "Request a site visit"
+    },
+    "htmlFile": "example.html"
+  }
+]
