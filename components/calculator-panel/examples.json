@@ -1,0 +1,14 @@
+[
+  {
+    "id": "calculator-panel-default",
+    "name": "Default example",
+    "props": {},
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "calculator-panel-product",
+    "name": "product",
+    "props": {},
+    "htmlFile": "example-product.html"
+  }
+]

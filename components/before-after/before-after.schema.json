@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Before and After",
+  "category": "Content",
+  "classification": "advanced-optional-module",
+  "description": "An opt-in comparison of two aligned images with a keyboard-operable reveal.",
+  "props": {
+    "orientation": "horizontal|vertical"
+  },
+  "variants": [
+    "horizontal",
+    "vertical"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use native semantic structure, labels and visible text supporting the state.",
+    "keyboard": "Without the module both images are shown in source order. The module overlays the after image and connects the native input to the divider. Drag along the image axis or use the range’s native arrow keys and standard commands.",
+    "focus": "Preserve native keyboard access and visible SiteKit focus treatment.",
+    "notes": [
+      "Align the subject and source dimensions before supplying media. Retain the distinct image descriptions and caption. The widget dispatches the bubbling `sk:comparison-change` event with the numeric reveal value. It does not modify either source image."
+    ]
+  },
+  "tokenDependencies": [
+    "border.2",
+    "border.strong",
+    "space.2",
+    "space.3"
+  ],
+  "responsive": {
+    "strategy": "Use intrinsic surfaces and wrapped controls inside the viewport.",
+    "breakpoints": []
+  },
+  "slots": [
+    "images",
+    "caption",
+    "controls"
+  ],
+  "examples": [
+    {
+      "id": "before-after-default",
+      "name": "Default example",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "before-after-vertical",
+      "name": "vertical",
+      "props": {
+        "orientation": "vertical"
+      },
+      "htmlFile": "example-vertical.html"
+    }
+  ],
+  "propertyContracts": {
+    "orientation": {
+      "type": "string",
+      "required": false,
+      "default": "horizontal",
+      "allowedValues": [
+        "horizontal",
+        "vertical"
+      ],
+      "binding": {
+        "selector": ".sk-before-after",
+        "html": "data-orientation"
+      },
+      "stateOwner": "consumer",
+      "example": "vertical"
+    }
+  },
+  "variantContracts": {
+    "horizontal": {
+      "kind": "alias",
+      "binding": null,
+      "aliasOf": "base",
+      "example": "before-after-default",
+      "notes": "Canonical markup."
+    },
+    "vertical": {
+      "kind": "implemented",
+      "binding": ".sk-before-after[data-sk-comparison-enhanced][data-orientation=\"vertical\"]",
+      "example": "before-after-vertical"
+    }
+  },
+  "slotContracts": {
+    "images": {
+      "owner": "consumer",
+      "content": "Aligned before and after images with distinct accessible alternatives.",
+      "example": "example.html"
+    },
+    "caption": {
+      "owner": "consumer",
+      "content": "Plain text describing the comparison.",
+      "example": "example.html"
+    },
+    "controls": {
+      "owner": "consumer",
+      "content": "Hidden native range control and the displayed reveal amount.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Show visible change in a service, repair or design comparison.",
+    "avoid": "Use Media Gallery for unrelated images or when layers cannot be meaningfully aligned."
+  }
+}

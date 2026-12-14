@@ -1,0 +1,13 @@
+<section class="sk-calculator-panel" aria-labelledby="area-estimate-title">
+  <h2 id="area-estimate-title">Room area estimate</h2>
+  <p>Multiply width by length for the estimated room area.</p>
+  <form class="sk-form" data-sk-calculator-form data-operation="product" action="#manual-estimate">
+    <label class="sk-text-input">Width in metres <input type="number" name="width" data-sk-calculator-value min="0" max="100" step="0.5" value="2" required></label>
+    <label class="sk-text-input">Length in metres <input type="number" name="length" data-sk-calculator-value min="0" max="100" step="0.5" value="3" required></label>
+    <button class="sk-button" type="submit">Calculate estimate</button>
+  </form>
+  <p>Estimated square metres <output data-sk-calculator-result>6</output></p>
+  <dl class="sk-calculator-panel__breakdown" data-sk-calculator-breakdown></dl>
+  <p role="status" data-sk-calculator-feedback></p>
+  <p id="manual-estimate">Manual estimate for the displayed values is 2 × 3 = 6 square metres.</p>
+</section>

@@ -1,0 +1,19 @@
+<section class="sk-pricing-calculator" aria-labelledby="pricing-estimate-title">
+  <h2 id="pricing-estimate-title">Team workspace estimate</h2>
+  <p>Estimated charges exclude taxes and do not create an order.</p>
+  <form class="sk-form" data-sk-calculator-form data-currency="USD" action="#pricing-assumptions">
+    <label class="sk-select">Plan <select data-sk-pricing-plan name="plan">
+      <option value="field" data-monthly-minor="1999" data-yearly-minor="21588">Field</option>
+      <option value="studio" data-monthly-minor="3999" data-yearly-minor="43188">Studio</option>
+    </select></label>
+    <label class="sk-text-input">Seats <input type="number" name="seats" data-sk-pricing-quantity min="1" max="500" step="1" value="3" required></label>
+    <label class="sk-select">Billing period <select data-sk-pricing-period name="period"><option value="monthly">Monthly</option><option value="yearly" selected>Yearly</option></select></label>
+    <label class="sk-checkbox"><input type="checkbox" name="review" data-sk-pricing-extra data-label="Review pack" data-monthly-minor="700" data-yearly-minor="7560"> Review pack</label>
+    <label class="sk-select">Discount <select data-sk-pricing-discount name="discount"><option data-discount-bps="0">None</option><option data-discount-bps="1000">Team estimate 10%</option></select></label>
+    <button class="sk-button" type="submit">Update estimate</button>
+  </form>
+  <p>Estimated total <output data-sk-calculator-result>$647.64</output></p>
+  <dl class="sk-calculator-panel__breakdown" data-sk-calculator-breakdown></dl>
+  <p role="status" data-sk-calculator-feedback></p>
+  <p id="pricing-assumptions">The example starts at three Field seats at $215.88 a seat each year.</p>
+</section>

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "business-hours-default",
+    "name": "Default example",
+    "props": {},
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "business-hours-exception-hours",
+    "name": "exception hours",
+    "props": {},
+    "htmlFile": "example-exception-hours.html"
+  }
+]

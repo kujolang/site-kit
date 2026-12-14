@@ -1,0 +1,93 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Countdown",
+  "category": "Feedback",
+  "classification": "progressively-enhanced",
+  "description": "A live countdown driven by a fixed absolute timestamp and a readable static deadline.",
+  "props": {},
+  "variants": [
+    "default",
+    "utc-deadline"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use native semantic structure, labels and visible text supporting the state.",
+    "keyboard": "JavaScript calculates from the absolute deadline at each tick and refreshes on returning to the page. The fixed deadline is always visible. The widget announces expiration once and stops ticking.",
+    "focus": "Preserve native keyboard access and visible SiteKit focus treatment.",
+    "notes": [
+      "Invalid or offset-free timestamps leave the static deadline intact. The browser clock determines local presentation unless the consuming application provides a trusted clock. The countdown does not enforce server deadlines."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "font.mono",
+    "space.3",
+    "space.4",
+    "surface.card",
+    "type.line.tight",
+    "type.size.lg",
+    "type.weight.bold"
+  ],
+  "responsive": {
+    "strategy": "Use intrinsic surfaces and wrapped controls inside the viewport.",
+    "breakpoints": []
+  },
+  "slots": [
+    "deadline",
+    "value",
+    "status"
+  ],
+  "examples": [
+    {
+      "id": "countdown-default",
+      "name": "Default example",
+      "props": {},
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "countdown-utc-deadline",
+      "name": "utc deadline",
+      "props": {},
+      "htmlFile": "example-utc-deadline.html"
+    }
+  ],
+  "propertyContracts": {},
+  "variantContracts": {
+    "default": {
+      "kind": "alias",
+      "binding": null,
+      "aliasOf": "base",
+      "example": "countdown-default",
+      "notes": "Canonical markup."
+    },
+    "utc-deadline": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "countdown-utc-deadline",
+      "notes": "Use the concrete alternate markup."
+    }
+  },
+  "slotContracts": {
+    "deadline": {
+      "owner": "consumer",
+      "content": "A visible time element carrying an absolute ISO 8601 time with UTC offset.",
+      "example": "example.html"
+    },
+    "value": {
+      "owner": "consumer",
+      "content": "An initially hidden visual countdown value.",
+      "example": "example.html"
+    },
+    "status": {
+      "owner": "consumer",
+      "content": "A polite announcement reserved for expiration.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Communicate a real submission deadline, release window or event start.",
+    "avoid": "Use a time element alone when live time remaining is incidental. Keep the deadline fixed across visits."
+  }
+}

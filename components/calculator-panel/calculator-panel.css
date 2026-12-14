@@ -1,0 +1,14 @@
+@layer components {
+  .sk-calculator-panel, .sk-pricing-calculator {
+    display: grid; min-inline-size: 0; gap: var(--sk-space-3); padding: var(--sk-space-4);
+    border: var(--sk-border-1) solid var(--sk-border-default); background: var(--sk-surface-card);
+  }
+  .sk-calculator-panel :is(h2, h3, p, dl), .sk-pricing-calculator :is(h2, h3, p, dl) { margin: 0; overflow-wrap: anywhere; }
+  .sk-calculator-panel__breakdown > div {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sk-space-2);
+    border-block-start: var(--sk-border-1) solid var(--sk-border-subtle);
+    padding-block: var(--sk-space-2);
+  }
+  .sk-calculator-panel__breakdown dd { margin: 0; }
+  .sk-calculator-panel [data-sk-calculator-feedback]:empty, .sk-pricing-calculator [data-sk-calculator-feedback]:empty { display: none; }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "pricing-calculator-default",
+    "name": "Default example",
+    "props": {},
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "pricing-calculator-yearly",
+    "name": "yearly",
+    "props": {},
+    "htmlFile": "example-yearly.html"
+  }
+]

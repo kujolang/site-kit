@@ -1,0 +1,87 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Pricing Calculator",
+  "category": "Commerce",
+  "classification": "advanced-optional-module",
+  "description": "A minor-unit estimate for plan tiers, quantities, billing periods, add-ons and discounts.",
+  "optionalModuleOwner": "calculator-panel",
+  "props": {},
+  "variants": [
+    "default",
+    "yearly"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use native semantic structure, labels and visible text supporting the state.",
+    "keyboard": "The module calculates the estimate entirely in integer minor units and applies a single discount rounded to the nearest minor unit. The static example names its starting assumptions and retains form controls. Use the billing period to interpret both plan and add-on amounts.",
+    "focus": "Preserve native keyboard access and visible SiteKit focus treatment.",
+    "notes": [
+      "The component does not process payments, taxes, or authoritative subscription changes. The bubbling `sk:calculation` detail includes `amountMinor` as a decimal string, plus `currency` and `period`. Currency display uses locale-aware formatting."
+    ]
+  },
+  "tokenDependencies": [
+    "font.mono",
+    "type.weight.bold"
+  ],
+  "responsive": {
+    "strategy": "Use intrinsic surfaces and wrapped controls inside the viewport.",
+    "breakpoints": []
+  },
+  "slots": [
+    "plan",
+    "addons",
+    "result"
+  ],
+  "examples": [
+    {
+      "id": "pricing-calculator-default",
+      "name": "Default example",
+      "props": {},
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "pricing-calculator-yearly",
+      "name": "yearly",
+      "props": {},
+      "htmlFile": "example-yearly.html"
+    }
+  ],
+  "propertyContracts": {},
+  "variantContracts": {
+    "default": {
+      "kind": "alias",
+      "binding": null,
+      "aliasOf": "base",
+      "example": "pricing-calculator-default",
+      "notes": "Canonical markup."
+    },
+    "yearly": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "pricing-calculator-yearly",
+      "notes": "Use the concrete alternate markup."
+    }
+  },
+  "slotContracts": {
+    "plan": {
+      "owner": "consumer",
+      "content": "Plan and billing-period selects, integer seats and an optional discount selector.",
+      "example": "example.html"
+    },
+    "addons": {
+      "owner": "consumer",
+      "content": "Optional flat or per-unit add-on choices.",
+      "example": "example.html"
+    },
+    "result": {
+      "owner": "consumer",
+      "content": "Estimated total, itemized entries, and readable assumptions.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Show an itemized price estimate before the consumer's checkout or quote process.",
+    "avoid": "Use Pricing Table for fixed plan comparison. Create actual orders and authoritative payable amounts in the application."
+  }
+}

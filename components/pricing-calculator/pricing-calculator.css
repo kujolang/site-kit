@@ -1,0 +1,5 @@
+@layer components {
+  .sk-pricing-calculator [data-sk-calculator-result] {
+    font-family: var(--sk-font-mono); font-weight: var(--sk-type-weight-bold);
+  }
+}

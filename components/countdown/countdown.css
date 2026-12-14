@@ -1,0 +1,8 @@
+@layer components {
+  .sk-countdown {
+    display: grid; min-inline-size: 0; gap: var(--sk-space-3); padding: var(--sk-space-4);
+    border: var(--sk-border-1) solid var(--sk-border-default); background: var(--sk-surface-card);
+  }
+  .sk-countdown :is(h2, h3, p) { margin: 0; overflow-wrap: anywhere; }
+  .sk-countdown__value { font: var(--sk-type-weight-bold) var(--sk-type-size-lg)/var(--sk-type-line-tight) var(--sk-font-mono); }
+}

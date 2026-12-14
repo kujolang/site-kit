@@ -1,0 +1,14 @@
+[
+  {
+    "id": "countdown-default",
+    "name": "Default example",
+    "props": {},
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "countdown-utc-deadline",
+    "name": "utc deadline",
+    "props": {},
+    "htmlFile": "example-utc-deadline.html"
+  }
+]

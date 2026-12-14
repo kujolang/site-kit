@@ -1,0 +1,13 @@
+<section class="sk-calculator-panel" aria-labelledby="estimate-title">
+  <h2 id="estimate-title">Inspection effort estimate</h2>
+  <p>Add the preparation and on-site hours to estimate the total. Travel time is excluded.</p>
+  <form class="sk-form" data-sk-calculator-form data-operation="sum" action="#manual-estimate">
+    <label class="sk-text-input">Preparation hours <input type="number" name="preparation" data-sk-calculator-value min="0" max="100" step="0.5" value="2" required></label>
+    <label class="sk-text-input">On-site hours <input type="number" name="visit" data-sk-calculator-value min="0" max="100" step="0.5" value="3" required></label>
+    <button class="sk-button" type="submit">Calculate estimate</button>
+  </form>
+  <p>Estimated hours <output data-sk-calculator-result>5</output></p>
+  <dl class="sk-calculator-panel__breakdown" data-sk-calculator-breakdown></dl>
+  <p role="status" data-sk-calculator-feedback></p>
+  <p id="manual-estimate">Manual estimate for the displayed values is 2 + 3 = 5 hours.</p>
+</section>

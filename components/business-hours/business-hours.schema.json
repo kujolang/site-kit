@@ -1,0 +1,94 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Business Hours",
+  "category": "Content",
+  "classification": "progressively-enhanced",
+  "description": "A weekly local opening-hours schedule with special dates, overnight periods and a current-state badge.",
+  "optionalModuleOwner": "countdown",
+  "props": {},
+  "variants": [
+    "default",
+    "exception-hours"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use native semantic structure, labels and visible text supporting the state.",
+    "keyboard": "The schedule remains visible without JavaScript. The optional module evaluates the local day and wall-clock time, including breaks and spans across midnight. A calendar exception takes priority over standard hours and suppresses previous-day carryover for that date.",
+    "focus": "Preserve native keyboard access and visible SiteKit focus treatment.",
+    "notes": [
+      "Use `00:00` to `24:00` for an explicit full day. Unlisted days are closed. Make every known exception explicit. The status cannot confirm availability, reservations, or unscheduled closures."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "border.subtle",
+    "font.mono",
+    "space.2",
+    "space.3",
+    "space.4",
+    "surface.card",
+    "type.weight.bold"
+  ],
+  "responsive": {
+    "strategy": "Use intrinsic surfaces and wrapped controls inside the viewport.",
+    "breakpoints": []
+  },
+  "slots": [
+    "week",
+    "exceptions",
+    "status"
+  ],
+  "examples": [
+    {
+      "id": "business-hours-default",
+      "name": "Default example",
+      "props": {},
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "business-hours-exception-hours",
+      "name": "exception hours",
+      "props": {},
+      "htmlFile": "example-exception-hours.html"
+    }
+  ],
+  "propertyContracts": {},
+  "variantContracts": {
+    "default": {
+      "kind": "alias",
+      "binding": null,
+      "aliasOf": "base",
+      "example": "business-hours-default",
+      "notes": "Canonical markup."
+    },
+    "exception-hours": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "business-hours-exception-hours",
+      "notes": "Use the concrete alternate markup."
+    }
+  },
+  "slotContracts": {
+    "week": {
+      "owner": "consumer",
+      "content": "Named weekdays with one or more time periods.",
+      "example": "example.html"
+    },
+    "exceptions": {
+      "owner": "consumer",
+      "content": "Calendar dates replacing ordinary hours, including closed dates.",
+      "example": "example.html"
+    },
+    "status": {
+      "owner": "consumer",
+      "content": "An optional current opening indicator.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Publish a location's ordinary, overnight and holiday operating periods.",
+    "avoid": "Use Appointment Scheduler for real availability or a time element for one fixed event."
+  }
+}

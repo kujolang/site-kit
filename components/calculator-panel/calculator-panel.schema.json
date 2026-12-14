@@ -1,0 +1,97 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Calculator Panel",
+  "category": "Tools",
+  "classification": "advanced-optional-module",
+  "description": "A form-driven calculation panel with visible assumptions, results and an optional breakdown.",
+  "props": {},
+  "variants": [
+    "default",
+    "product"
+  ],
+  "requiredFields": [],
+  "accessibility": {
+    "semantics": "Use native semantic structure, labels and visible text supporting the state.",
+    "keyboard": "The native form validates inputs and the optional module computes on submit. Supported results update an output and optional semantic breakdown. The fallback displays the calculation method and an initial result, and consumers may provide a real form target.",
+    "focus": "Preserve native keyboard access and visible SiteKit focus treatment.",
+    "notes": [
+      "The module has no expression interpreter. It emits `sk:calculation` after a valid submit, with the formatted displayed value. Generic numeric mode is for ordinary estimates; use the minor-unit Pricing Calculator for monetary calculations."
+    ]
+  },
+  "tokenDependencies": [
+    "border.1",
+    "border.default",
+    "border.subtle",
+    "space.2",
+    "space.3",
+    "space.4",
+    "surface.card"
+  ],
+  "responsive": {
+    "strategy": "Use intrinsic surfaces and wrapped controls inside the viewport.",
+    "breakpoints": []
+  },
+  "slots": [
+    "fields",
+    "assumptions",
+    "result",
+    "feedback"
+  ],
+  "examples": [
+    {
+      "id": "calculator-panel-default",
+      "name": "Default example",
+      "props": {},
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "calculator-panel-product",
+      "name": "product",
+      "props": {},
+      "htmlFile": "example-product.html"
+    }
+  ],
+  "propertyContracts": {},
+  "variantContracts": {
+    "default": {
+      "kind": "alias",
+      "binding": null,
+      "aliasOf": "base",
+      "example": "calculator-panel-default",
+      "notes": "Canonical markup."
+    },
+    "product": {
+      "kind": "composition",
+      "binding": null,
+      "aliasOf": null,
+      "example": "calculator-panel-product",
+      "notes": "Use the concrete alternate markup."
+    }
+  },
+  "slotContracts": {
+    "fields": {
+      "owner": "consumer",
+      "content": "A named form containing labeled numeric inputs.",
+      "example": "example.html"
+    },
+    "assumptions": {
+      "owner": "consumer",
+      "content": "An explanation of the formula and conditions.",
+      "example": "example.html"
+    },
+    "result": {
+      "owner": "consumer",
+      "content": "An output and optional itemized result display.",
+      "example": "example.html"
+    },
+    "feedback": {
+      "owner": "consumer",
+      "content": "Polite validation and unsupported-configuration text.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Estimate a bounded quantity using explicit numeric fields and assumptions.",
+    "avoid": "Use ordinary Form for submitting data to a service or Pricing Calculator for money and itemized plans."
+  }
+}

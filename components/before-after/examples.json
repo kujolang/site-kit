@@ -1,0 +1,18 @@
+[
+  {
+    "id": "before-after-default",
+    "name": "Default example",
+    "props": {
+      "orientation": "horizontal"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "before-after-vertical",
+    "name": "vertical",
+    "props": {
+      "orientation": "vertical"
+    },
+    "htmlFile": "example-vertical.html"
+  }
+]
