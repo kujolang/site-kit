@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="kujo-light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fieldwork documentation workspace</title>
+  <link rel="stylesheet" href="../../dist/sitekit.css">
+  <script src="../../dist/sitekit.js" defer></script>
+</head>
+<body>
+<div class="sk-app-shell" data-variant="viewport">
+  <a class="sk-skip-link" href="#guide">Skip to guide</a>
+  <header class="sk-app-shell__header sk-header">
+    <div class="sk-header__inner">
+      <a href="#guide">Fieldwork docs</a>
+      <label>Theme
+        <select class="sk-select" data-sk-theme-select>
+          <option value="kujo-light">Light</option>
+          <option value="kujo-dark">Dark</option>
+          <option value="personal-dark">Personal dark</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <div class="sk-app-shell__workspace">
+    <nav class="sk-app-shell__primary sk-sidebar" aria-label="Documentation" tabindex="0">
+      <div class="sk-sidebar__header">
+        <label class="sk-sidebar__mode"><input type="checkbox"> Compact</label>
+      </div>
+      <div class="sk-sidebar__body">
+        <p class="sk-sidebar__heading">Guide</p>
+        <ul class="sk-sidebar__list" role="list">
+          <li><a class="sk-sidebar__item" href="#guide" aria-current="page">
+            <svg class="sk-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6l-6 6l6 6m8 -12l6 6l-6 6"/></svg>
+            <span class="sk-sidebar__label">Local installation</span>
+          </a></li>
+          <li><details>
+            <summary>Compatibility</summary>
+            <ul class="sk-sidebar__list" role="list"><li><a class="sk-sidebar__item" href="#support">Browser support</a></li></ul>
+          </details></li>
+        </ul>
+      </div>
+    </nav>
+    <main class="sk-app-shell__content" id="guide" tabindex="0">
+      <header class="sk-page-header">
+        <nav class="sk-breadcrumbs" aria-label="Breadcrumbs">
+          <ol><li><a href="index.html">References</a></li><li aria-current="page">Documentation workspace</li></ol>
+        </nav>
+        <div class="sk-page-header__row">
+          <div class="sk-page-header__heading">
+            <h1>Local installation</h1>
+            <p>Set up a source-vendored SiteKit installation that works offline.</p>
+          </div>
+          <div class="sk-page-header__actions"><a class="sk-button" href="#example">Copyable example</a></div>
+        </div>
+      </header>
+      <section id="assets">
+        <h2>Copy the distribution</h2>
+        <p>Keep the stylesheet, the sibling fonts folder, and the distribution manifest together. Use your existing static site server to check relative paths.</p>
+        <h3 id="example">Link the stylesheet</h3>
+        <figure class="sk-code-block">
+          <figcaption><span>HTML example</span><button type="button" data-copy-code>Copy</button></figcaption>
+          <pre><code>&lt;link rel="stylesheet" href="./sitekit/sitekit.css"&gt;</code></pre>
+        </figure>
+      </section>
+      <section id="support">
+        <h2>Verify browser support</h2>
+        <p>Open the local page in each browser target. Press <kbd class="sk-kbd">Tab</kbd> or your platform’s full keyboard-navigation equivalent to reach the skip link and navigation.</p>
+        <details class="sk-collapsible">
+          <summary>What if my font fails to load?</summary>
+          <div class="sk-collapsible__content"><p>Check that the font path resolves relative to the stylesheet and that both font files are present.</p></div>
+        </details>
+      </section>
+    </main>
+    <aside class="sk-app-shell__context" aria-label="Section guide" tabindex="0">
+      <nav class="sk-table-of-contents" aria-label="On this page" data-placement="inline">
+        <p>In this guide</p>
+        <ol>
+          <li><a href="#assets">Copy the distribution</a>
+            <ol><li><a href="#example">Link the stylesheet</a></li></ol>
+          </li>
+          <li><a href="#support">Verify browser support</a></li>
+        </ol>
+      </nav>
+    </aside>
+  </div>
+  <footer class="sk-app-shell__footer">
+    <div class="sk-app-shell__status sk-status-bar" role="group" aria-label="Workspace status">
+      <ul class="sk-status-bar__items" role="list">
+        <li><strong>Source:</strong> Local fixture</li>
+        <li><strong>Network:</strong> Offline assets</li>
+      </ul>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
