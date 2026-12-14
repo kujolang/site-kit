@@ -90,7 +90,7 @@
 </section>
 </div>
 <div data-sk-reference="approval-panel" data-sk-reference-module="modules/approval-panel.js"><section class="sk-approval-panel" aria-labelledby="example-5-approval-heading" data-state="pending">
-  <header><h2 id="example-5-approval-heading">Review the documentation rename</h2><span class="sk-badge" data-variant="neutral">Awaiting decision</span></header>
+  <header><h2 id="example-5-approval-heading">Review the documentation rename</h2><span class="sk-badge" data-variant="neutral" data-sk-approval-badge>Awaiting decision</span></header>
   <dl>
     <div><dt>Requested action</dt><dd>Rename two locally drafted pages.</dd></div>
     <div><dt>Scope</dt><dd>Onboarding documentation in the preview workspace.</dd></div>
@@ -103,8 +103,8 @@
       <label for="example-5-approval-reason">Reason</label>
       <textarea id="example-5-approval-reason" name="reason" rows="2" required></textarea>
       <div class="sk-approval-panel__actions">
-        <button class="sk-button" name="decision" value="approve">Preview approval</button>
-        <button class="sk-button" data-variant="secondary" name="decision" value="reject">Preview rejection</button>
+        <button type="button" class="sk-button" name="decision" value="approve">Preview approval</button>
+        <button type="button" class="sk-button" data-variant="secondary" name="decision" value="reject">Preview rejection</button>
       </div>
     </fieldset>
   </form>
@@ -129,13 +129,13 @@
   <header><h2 id="example-7-gate-title">Documentation release gate</h2><p role="status" data-sk-gate-result>Unknown</p></header>
   <ol class="sk-verification-gate__checks" role="list">
     <li data-sk-check="links" data-status="passed" data-required>
-      <h3>Link integrity</h3><p>Passed · Internal links resolve.</p><a href="#example-7-gate-evidence">Link check evidence</a>
+      <h3>Link integrity</h3><p><span data-sk-check-status>Passed</span> · Internal link scan.</p><a href="#example-7-gate-evidence">Link check evidence</a>
     </li>
     <li data-sk-check="browser" data-status="running" data-required>
-      <h3>Browser checks</h3><p>Running · Chromium completed and WebKit is running.</p>
+      <h3>Browser checks</h3><p><span data-sk-check-status>Running</span> · Chromium and WebKit comparison.</p>
     </li>
     <li data-sk-check="review" data-status="blocked" data-required>
-      <h3>Editorial review</h3><p>Blocked · Reviewer assignment is pending.</p>
+      <h3>Editorial review</h3><p><span data-sk-check-status>Blocked</span> · Reviewer sign-off.</p>
     </li>
   </ol>
   <p id="example-7-gate-evidence">The local link checker visited 26 documented routes.</p>

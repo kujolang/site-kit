@@ -1025,12 +1025,12 @@
       },
       "sourceHashes": {
         "components/approval-panel/approval-panel.schema.json": "03596bdba8c794574844baefd8c09b25b16cd94ca91ccd6c4f273e8d66868678",
-        "components/approval-panel/approval-panel.html": "a3f262836645310ed333ae34884d217ab85c6be194714b5d1de4cf449ef57143",
+        "components/approval-panel/approval-panel.html": "cd1bffc52a5a6822e90339bb08bba53f70454b7bfb16160552c638bde725389d",
         "components/approval-panel/approval-panel.css": "556654b01870d024c5ee56cec22b54576105414d8807b95aa9e342b32d0722aa",
-        "components/approval-panel/approval-panel.md": "6c2eeeb1ec8ae43ff182058dfa7965ec76447ad0a56f8d873d610ab067c00778",
+        "components/approval-panel/approval-panel.md": "248d1d781b42464dbc69e14ef9d81ec3142e51bfa9f70968a87f9aea2f2d8c50",
         "components/approval-panel/examples.json": "9e36940c9d6ad31f20d38bc964ed988d6a554021672e9ed97eb1db21565b6d6b",
-        "components/approval-panel/approval-panel.js": "94cd3919125e3897cf9eaac15c35133e8c93f6653614614a703768cae354b1b4",
-        "components/approval-panel/example.html": "a3f262836645310ed333ae34884d217ab85c6be194714b5d1de4cf449ef57143"
+        "components/approval-panel/approval-panel.js": "0065eb66a3ea8f748cd0da2d0c88f582a5a7e59f6c6216982a359e550b660ff7",
+        "components/approval-panel/example.html": "cd1bffc52a5a6822e90339bb08bba53f70454b7bfb16160552c638bde725389d"
       },
       "properties": {
         "label": {
@@ -1085,6 +1085,7 @@
       "hooks": [
         "data-state",
         "data-variant",
+        "data-sk-approval-badge",
         "data-sk-approval-controls",
         "data-sk-approval-status"
       ],
@@ -1093,6 +1094,7 @@
         "disabled",
         "name",
         "required",
+        "type",
         "value"
       ],
       "dependencies": [
@@ -1120,7 +1122,7 @@
           },
           "htmlFile": "example.html",
           "path": "components/approval-panel/example.html",
-          "html": "<section class=\"sk-approval-panel\" aria-labelledby=\"approval-heading\" data-state=\"pending\">\n  <header><h2 id=\"approval-heading\">Review the documentation rename</h2><span class=\"sk-badge\" data-variant=\"neutral\">Awaiting decision</span></header>\n  <dl>\n    <div><dt>Requested action</dt><dd>Rename two locally drafted pages.</dd></div>\n    <div><dt>Scope</dt><dd>Onboarding documentation in the preview workspace.</dd></div>\n    <div><dt>Expected effect</dt><dd>Existing links need updates before any production change.</dd></div>\n  </dl>\n  <details class=\"sk-collapsible\"><summary>Supporting evidence</summary><div class=\"sk-collapsible__content\"><p>The run identified two stale page titles and their incoming links.</p></div></details>\n  <form class=\"sk-form\" method=\"post\">\n    <fieldset class=\"sk-fieldset\" data-sk-approval-controls disabled>\n      <legend>Decision preview</legend>\n      <label for=\"approval-reason\">Reason</label>\n      <textarea id=\"approval-reason\" name=\"reason\" rows=\"2\" required></textarea>\n      <div class=\"sk-approval-panel__actions\">\n        <button class=\"sk-button\" name=\"decision\" value=\"approve\">Preview approval</button>\n        <button class=\"sk-button\" data-variant=\"secondary\" name=\"decision\" value=\"reject\">Preview rejection</button>\n      </div>\n    </fieldset>\n  </form>\n  <p id=\"approval-preview\" role=\"status\" data-sk-approval-status>Awaiting an application decision handler.</p>\n  <details class=\"sk-collapsible\"><summary>Decision history</summary><div class=\"sk-collapsible__content\"><ol><li><time datetime=\"2026-06-12T09:00:00Z\">June 12, 09:00 UTC</time> · Request created.</li></ol></div></details>\n</section>\n"
+          "html": "<section class=\"sk-approval-panel\" aria-labelledby=\"approval-heading\" data-state=\"pending\">\n  <header><h2 id=\"approval-heading\">Review the documentation rename</h2><span class=\"sk-badge\" data-variant=\"neutral\" data-sk-approval-badge>Awaiting decision</span></header>\n  <dl>\n    <div><dt>Requested action</dt><dd>Rename two locally drafted pages.</dd></div>\n    <div><dt>Scope</dt><dd>Onboarding documentation in the preview workspace.</dd></div>\n    <div><dt>Expected effect</dt><dd>Existing links need updates before any production change.</dd></div>\n  </dl>\n  <details class=\"sk-collapsible\"><summary>Supporting evidence</summary><div class=\"sk-collapsible__content\"><p>The run identified two stale page titles and their incoming links.</p></div></details>\n  <form class=\"sk-form\" method=\"post\">\n    <fieldset class=\"sk-fieldset\" data-sk-approval-controls disabled>\n      <legend>Decision preview</legend>\n      <label for=\"approval-reason\">Reason</label>\n      <textarea id=\"approval-reason\" name=\"reason\" rows=\"2\" required></textarea>\n      <div class=\"sk-approval-panel__actions\">\n        <button type=\"button\" class=\"sk-button\" name=\"decision\" value=\"approve\">Preview approval</button>\n        <button type=\"button\" class=\"sk-button\" data-variant=\"secondary\" name=\"decision\" value=\"reject\">Preview rejection</button>\n      </div>\n    </fieldset>\n  </form>\n  <p id=\"approval-preview\" role=\"status\" data-sk-approval-status>Awaiting an application decision handler.</p>\n  <details class=\"sk-collapsible\"><summary>Decision history</summary><div class=\"sk-collapsible__content\"><ol><li><time datetime=\"2026-06-12T09:00:00Z\">June 12, 09:00 UTC</time> · Request created.</li></ol></div></details>\n</section>\n"
         }
       ]
     },
@@ -1150,7 +1152,7 @@
         "components/area-chart/area-chart.css": "340613a37edb3c77c6f29b0c86bba1c86a4be0994f040d7291c5b32b79d40c76",
         "components/area-chart/area-chart.md": "9a8c8c1f5ba967b4c1acd0ea97f3feef5910b14a3a8e5b7c3960a3b776f44064",
         "components/area-chart/examples.json": "f4ab219664ebb7f23fa56e66995994a59c99d95f0096ca3f7674a7dceeb02e2a",
-        "components/line-chart/line-chart.js": "6b5abe54d8572c1a1e8e53f0cc81e522ffef2d1706f6c90689628038358bffd3",
+        "components/line-chart/line-chart.js": "0fbccdadb75f12c3851b825cb6f9be59d6a8008dbad109cbd2bb5a0edcbff45f",
         "components/area-chart/example.html": "dd198d0d2656230456b8f37ee49191cb22a85329e7f893df40cdbd675acdc639",
         "components/area-chart/example-stacked.html": "26f3368aec2112b13122455513fd63991c761c006324c95f6e655c03b47b9328"
       },
@@ -2404,7 +2406,7 @@
         "components/bar-chart/bar-chart.css": "4d6d8f6eb50d08f2a63e9b9848ebe0f9f4a7f0ee019e1a4a33264d9124b7a94a",
         "components/bar-chart/bar-chart.md": "521d243012280031e841acceaf4384e0f04ac98127f37ab29e1ebf51aab9bf11",
         "components/bar-chart/examples.json": "9cfe6abc5f02dd69291e2033a397f41801cadd80e093efb7d8f2e21b868ffbd4",
-        "components/line-chart/line-chart.js": "6b5abe54d8572c1a1e8e53f0cc81e522ffef2d1706f6c90689628038358bffd3",
+        "components/line-chart/line-chart.js": "0fbccdadb75f12c3851b825cb6f9be59d6a8008dbad109cbd2bb5a0edcbff45f",
         "components/bar-chart/example.html": "eab15cef05d058c0fc4b849dc9ee1a2ab8058c0b44076f7f798730fbd7b074f4",
         "components/bar-chart/example-horizontal.html": "f85391c2a0870e4eae18147ccd581c9b5daad71a96f749d010f1a434a5bdd7d8",
         "components/bar-chart/example-stacked.html": "66a419e3b8f455cb5e84ef68943b172210767a21f46d51354c6940d771439b86",
@@ -8052,7 +8054,7 @@
         "components/diff-viewer/diff-viewer.css": "5d2d9aee6545e87613fca13d5bb51c7b1b3fb994e92ffa0e1317749fcbb95a81",
         "components/diff-viewer/diff-viewer.md": "94874a255e395fc7a8a939f4bde7c5c6aa71ad39f63c7cc37efe1d5ddbb6cb53",
         "components/diff-viewer/examples.json": "2cc1c17736d6988a03deb945e16c4ed800fc80d488e4e5c1d48ed50029fbbfb2",
-        "components/log-viewer/log-viewer.js": "863f33dbf3b0f1d2418b279c9959de5a4b1d636cfafd2becd1efb02fd9dd2512",
+        "components/log-viewer/log-viewer.js": "13d5f99969d3c2847eced24a55b3c5dea4ee0bbb15e601d0f12824b27f217065",
         "components/diff-viewer/example.html": "ba1b01b03d6b8579af7b812316c27a56f860281c6e0f543e3277693e73fdebfa",
         "components/diff-viewer/example-split.html": "19e5b02b81a8e0c143c80794c1e35512e9cea272e86fa3bf48b3f1a90f25a287"
       },
@@ -8189,9 +8191,9 @@
         "components/donut-chart/donut-chart.css": "c8ac77294318919b641a2a676302c2e7a051ca857df5b68ee479ea81d40f0c93",
         "components/donut-chart/donut-chart.md": "1e7f988ab60eb82658e29a00ced9c9c72527e88c09ee5c0d049e93798ed1ea3f",
         "components/donut-chart/examples.json": "2959a6307646ccf8e788b33f32c42f61af328b6273d3870c002b00254903766d",
-        "components/line-chart/line-chart.js": "6b5abe54d8572c1a1e8e53f0cc81e522ffef2d1706f6c90689628038358bffd3",
+        "components/line-chart/line-chart.js": "0fbccdadb75f12c3851b825cb6f9be59d6a8008dbad109cbd2bb5a0edcbff45f",
         "components/donut-chart/example.html": "b3d06afaf974d953b461a83cd4d53db150ca868ddc0b7ce13b87e3a92ecec1e9",
-        "components/donut-chart/example-pie.html": "509e20ac0831546bcf012c623b85315763214c1345a038ef8d6ce59ab177cb9e"
+        "components/donut-chart/example-pie.html": "db98b6b02ccbfcc6376ba761757e37f281089662169bfaa276766bf981315097"
       },
       "properties": {
         "title": {
@@ -8307,7 +8309,7 @@
           },
           "htmlFile": "example-pie.html",
           "path": "components/donut-chart/example-pie.html",
-          "html": "<figure class=\"sk-chart sk-donut-chart\" data-sk-chart=\"donut-chart\" data-variant=\"pie\">\n  <figcaption><strong>Support requests by channel</strong><span> · Requests</span></figcaption>\n  <div class=\"sk-chart__plot\" data-sk-chart-plot><svg viewBox=\"0 0 640 300\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"320\" cy=\"140\" r=\"102\" stroke-width=\"102\" class=\"sk-chart__segment sk-chart__track\"></circle><path class=\"sk-chart__mark\" d=\"M320 140 L320 20 A120 120 0 1 1 263.4323915808803 245.8305517218026 Z\" data-series=\"0\"><title>Email: 74</title></path><path class=\"sk-chart__mark\" d=\"M320 140 L263.4323915808803 245.8305517218026 A120 120 0 0 1 223.61509622232256 68.51608346090805 Z\" data-series=\"1\"><title>Chat: 35</title></path><path class=\"sk-chart__mark\" d=\"M320 140 L223.61509622232256 68.51608346090805 A120 120 0 0 1 319.99999999999994 20 Z\" data-series=\"2\"><title>Phone: 19</title></path></svg></div>\n  <div class=\"sk-chart__inspector\" data-sk-chart-inspector hidden>\n    <label>Inspect plotted values <input type=\"range\" min=\"0\" max=\"0\" value=\"0\"></label>\n    <output aria-live=\"polite\"></output>\n  </div>\n  <div class=\"sk-chart__data\" data-sk-chart-data tabindex=\"0\" role=\"region\" aria-label=\"Support requests by channel data\">\n    <table>\n      <caption>Support requests by channel values</caption>\n      <thead><tr><th scope=\"col\">Category</th><th scope=\"col\">Requests</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\" data-value=\"Email\">Email</th><td>74</td></tr>\n        <tr><th scope=\"row\" data-value=\"Chat\">Chat</th><td>35</td></tr>\n        <tr><th scope=\"row\" data-value=\"Phone\">Phone</th><td>19</td></tr>\n      </tbody>\n    </table>\n  </div>\n</figure>\n"
+          "html": "<figure class=\"sk-chart sk-donut-chart\" data-sk-chart=\"donut-chart\" data-variant=\"pie\">\n  <figcaption><strong>Support requests by channel</strong><span> · Requests</span></figcaption>\n  <div class=\"sk-chart__plot\" data-sk-chart-plot><svg viewBox=\"0 0 640 300\" aria-hidden=\"true\" focusable=\"false\"><path class=\"sk-chart__mark\" d=\"M320 140 L320 20 A120 120 0 1 1 263.4323915808803 245.8305517218026 Z\" data-series=\"0\"><title>Email: 74</title></path><path class=\"sk-chart__mark\" d=\"M320 140 L263.4323915808803 245.8305517218026 A120 120 0 0 1 223.61509622232256 68.51608346090805 Z\" data-series=\"1\"><title>Chat: 35</title></path><path class=\"sk-chart__mark\" d=\"M320 140 L223.61509622232256 68.51608346090805 A120 120 0 0 1 319.99999999999994 20 Z\" data-series=\"2\"><title>Phone: 19</title></path></svg></div>\n  <div class=\"sk-chart__inspector\" data-sk-chart-inspector hidden>\n    <label>Inspect plotted values <input type=\"range\" min=\"0\" max=\"0\" value=\"0\"></label>\n    <output aria-live=\"polite\"></output>\n  </div>\n  <div class=\"sk-chart__data\" data-sk-chart-data tabindex=\"0\" role=\"region\" aria-label=\"Support requests by channel data\">\n    <table>\n      <caption>Support requests by channel values</caption>\n      <thead><tr><th scope=\"col\">Category</th><th scope=\"col\">Requests</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\" data-value=\"Email\">Email</th><td>74</td></tr>\n        <tr><th scope=\"row\" data-value=\"Chat\">Chat</th><td>35</td></tr>\n        <tr><th scope=\"row\" data-value=\"Phone\">Phone</th><td>19</td></tr>\n      </tbody>\n    </table>\n  </div>\n</figure>\n"
         }
       ]
     },
@@ -11056,7 +11058,7 @@
         "components/gauge-chart/gauge-chart.css": "23fd10f272dd3e228ff8041445ea6dda97384a34ebd661526262ff2c503e8166",
         "components/gauge-chart/gauge-chart.md": "9d31968f057f648171e37b4deec4d340db17800201d9a59445d850ac560bf892",
         "components/gauge-chart/examples.json": "56897aa50445e3f4fce90e1ea69348291e10ce6ef7a7ef81cae456533783085d",
-        "components/line-chart/line-chart.js": "6b5abe54d8572c1a1e8e53f0cc81e522ffef2d1706f6c90689628038358bffd3",
+        "components/line-chart/line-chart.js": "0fbccdadb75f12c3851b825cb6f9be59d6a8008dbad109cbd2bb5a0edcbff45f",
         "components/gauge-chart/example.html": "19498c0a542bcab183f3e3fdd1a60b027d089e970b43f489844f394622372952",
         "components/gauge-chart/example-critical.html": "da3881a82e65ae09fe00b76afba85179ab9f3eb613c4746ee98f96ba5334114b"
       },
@@ -11736,7 +11738,7 @@
         "components/heatmap/heatmap.css": "19d83cd7c48b163b2c211bf92435a0acd03e68ee3ae6dada6ee5aa3d8354feb9",
         "components/heatmap/heatmap.md": "098aec9caadf5ff9152ae18be064d9e4145fdbdf46f845870db15572511d2946",
         "components/heatmap/examples.json": "e091d33821cf0d71fe895dbb8a2512ea80071613d068d7c3fe9eefe1c406a295",
-        "components/line-chart/line-chart.js": "6b5abe54d8572c1a1e8e53f0cc81e522ffef2d1706f6c90689628038358bffd3",
+        "components/line-chart/line-chart.js": "0fbccdadb75f12c3851b825cb6f9be59d6a8008dbad109cbd2bb5a0edcbff45f",
         "components/heatmap/example.html": "e86c294c14269fbd04db06535c8d34a2598272f694c310796a867d9c245cefc2"
       },
       "properties": {
@@ -12494,7 +12496,7 @@
         "components/json-viewer/json-viewer.css": "2ccb3bf0aa028cc099e0e358c5e1c1c16c199e70ad3fb3603d967d477ef611ec",
         "components/json-viewer/json-viewer.md": "8e7bc63ed239cc54f411cb816e2a49a539ea8d73bd58d025a6fbca652ff63e90",
         "components/json-viewer/examples.json": "9f04dc830ef08fe80f1c1d07fbdbd80e6b655e1bd5fbec208f29ba6145c774e4",
-        "components/log-viewer/log-viewer.js": "863f33dbf3b0f1d2418b279c9959de5a4b1d636cfafd2becd1efb02fd9dd2512",
+        "components/log-viewer/log-viewer.js": "13d5f99969d3c2847eced24a55b3c5dea4ee0bbb15e601d0f12824b27f217065",
         "components/json-viewer/example.html": "00a5ece47c961009a2c13937131e229ac493689a1f03c641528a5153f08a8c19"
       },
       "properties": {
@@ -13105,10 +13107,10 @@
       "sourceHashes": {
         "components/line-chart/line-chart.schema.json": "c0d6225ca4f0a880d8739bc9384b8c55858d4cfd0edb26e32b46cb7ae0fbd1fb",
         "components/line-chart/line-chart.html": "039ca2f2b243e0fa937800816418b7a8b4ee1421d67ee2f0424c4e17fe6ca8d3",
-        "components/line-chart/line-chart.css": "c415338d8c983f094190aae4e33e816279ec8d59f2a04da68066edc60b4c1fcd",
-        "components/line-chart/line-chart.md": "b85e777f716a54c985fa30a8e68377ab482fa851deba929576e7cbcab3181a3a",
+        "components/line-chart/line-chart.css": "943771c6e0ac12af3c492418f735ed50887d12a5dd6039768d5096949d8f73a7",
+        "components/line-chart/line-chart.md": "582b5bf7debc8735d7516bcca2e6ea00766e647f14a33c157f71982840fb86d2",
         "components/line-chart/examples.json": "309ade798092482fe42788599d75a9b23ca0729b970af2cb1f243ac5ff3a6b5b",
-        "components/line-chart/line-chart.js": "6b5abe54d8572c1a1e8e53f0cc81e522ffef2d1706f6c90689628038358bffd3",
+        "components/line-chart/line-chart.js": "0fbccdadb75f12c3851b825cb6f9be59d6a8008dbad109cbd2bb5a0edcbff45f",
         "components/line-chart/example.html": "039ca2f2b243e0fa937800816418b7a8b4ee1421d67ee2f0424c4e17fe6ca8d3"
       },
       "properties": {
@@ -13627,7 +13629,7 @@
         "components/log-viewer/log-viewer.css": "46f232cc11806abfa63360eaca60c81d974fe8adc124791686b51cbe7cc4327d",
         "components/log-viewer/log-viewer.md": "8520c5e89d19398fb0d61788da03b605173511b7b56e837f9db9e43e770a28a2",
         "components/log-viewer/examples.json": "f5f2e17c17fd534ec8935c7221d6743410f684585e7b7cf4f7bab0fdf0cdd858",
-        "components/log-viewer/log-viewer.js": "863f33dbf3b0f1d2418b279c9959de5a4b1d636cfafd2becd1efb02fd9dd2512",
+        "components/log-viewer/log-viewer.js": "13d5f99969d3c2847eced24a55b3c5dea4ee0bbb15e601d0f12824b27f217065",
         "components/log-viewer/example.html": "17fb63cf54e296e6ce308c27e51e27679d89a9d0ade531d367385007ee3f9835"
       },
       "properties": {
@@ -20594,7 +20596,7 @@
         "components/scatter-plot/scatter-plot.css": "2e5766e17658d559e14a4620c76cf9467bfdd2d42e40a76679cb019fa936240b",
         "components/scatter-plot/scatter-plot.md": "a55cb200536b91f6d8e0c3b88ae7455695a9061778fc0db7028f399cc893769f",
         "components/scatter-plot/examples.json": "190959949eb9db51a7a33a2eb237f54e82ba2d0425ca6b32f17bffec5945f1ab",
-        "components/line-chart/line-chart.js": "6b5abe54d8572c1a1e8e53f0cc81e522ffef2d1706f6c90689628038358bffd3",
+        "components/line-chart/line-chart.js": "0fbccdadb75f12c3851b825cb6f9be59d6a8008dbad109cbd2bb5a0edcbff45f",
         "components/scatter-plot/example.html": "740c38e515ed50964d15eb9bbdaed1d1b0b09b05cc81a564cfb20fe2be903822"
       },
       "properties": {
@@ -22459,7 +22461,7 @@
         "components/sparkline/sparkline.css": "ec18087a4cd50d68782a43ba5ff4fa55cb242e536d89ad9af57a54f50ef86d43",
         "components/sparkline/sparkline.md": "093c3dd3fa5b0d2a4e50d9f7a54993d39599a50c1de4faf7c37bf9330ff53bca",
         "components/sparkline/examples.json": "b0e6ee11af56ca91c10ac52ec8f642b5a0189fa42c83ce04033be84794feedc5",
-        "components/line-chart/line-chart.js": "6b5abe54d8572c1a1e8e53f0cc81e522ffef2d1706f6c90689628038358bffd3",
+        "components/line-chart/line-chart.js": "0fbccdadb75f12c3851b825cb6f9be59d6a8008dbad109cbd2bb5a0edcbff45f",
         "components/sparkline/example.html": "8bac2a837a0d0de8ffd0952690b4c826755c3e6bd55b766ada781d92e0880d1b"
       },
       "properties": {
@@ -24240,7 +24242,7 @@
         "components/terminal-viewer/terminal-viewer.css": "03194dbdf5c88fff84546fd9339739ee757e5d6afdc3e59a49d7400a2172dd18",
         "components/terminal-viewer/terminal-viewer.md": "476fd304bf503be46fb5ca06faed013d7f3f02df8d73185c356d21d42129333c",
         "components/terminal-viewer/examples.json": "b1f6fe6bbd80fe72fd7053fdd1caac6d408a96d5ab029cc00318d1495c94b1de",
-        "components/log-viewer/log-viewer.js": "863f33dbf3b0f1d2418b279c9959de5a4b1d636cfafd2becd1efb02fd9dd2512",
+        "components/log-viewer/log-viewer.js": "13d5f99969d3c2847eced24a55b3c5dea4ee0bbb15e601d0f12824b27f217065",
         "components/terminal-viewer/example.html": "37e15cb130e95949abebbdadc0c6819e8870280b35108d1ed0b4012b5252478d"
       },
       "properties": {
@@ -26087,7 +26089,7 @@
         "components/treemap/treemap.css": "a86a136f3b075931ced31f2fbb0360b24fa3b66d6f85e087e9877617b0579370",
         "components/treemap/treemap.md": "874943c988f5656243aed863621cdf46b1888505185112997256cebc34a3e4be",
         "components/treemap/examples.json": "f0d0c8aef715f08863046f0613b6f8b95163b7a503187bc09a304652bb670f59",
-        "components/line-chart/line-chart.js": "6b5abe54d8572c1a1e8e53f0cc81e522ffef2d1706f6c90689628038358bffd3",
+        "components/line-chart/line-chart.js": "0fbccdadb75f12c3851b825cb6f9be59d6a8008dbad109cbd2bb5a0edcbff45f",
         "components/treemap/example.html": "43fcf2fd22a197e4791299d83999f7134fd14cbc022254bef8ad3d5152487fa6"
       },
       "properties": {
@@ -26445,12 +26447,12 @@
       },
       "sourceHashes": {
         "components/verification-gate/verification-gate.schema.json": "2b301dbd6ea2972ec16892020c9cca195264075826fbc53295c71e55b89a004b",
-        "components/verification-gate/verification-gate.html": "7c3fc56c1b6f96628b4e20bf485277f802c10e38c55f69617048bccef2f151b3",
+        "components/verification-gate/verification-gate.html": "8552f6a933a5e2e381128845c4d2a8a76ec3c77f2d2184cff5ff17295cad1e4f",
         "components/verification-gate/verification-gate.css": "896bbdbdb1af5751e194007794f8fc792b91a3bbb1ee78acac2a2f64fb984af3",
-        "components/verification-gate/verification-gate.md": "f501116de0405e76cf50e3a0c2c47fd9b85642ab414cb1795fdf61918070efd0",
+        "components/verification-gate/verification-gate.md": "7900a641fb7c2d88c02911c78b510337faa3fa4c0591a739e0e5db488642ead4",
         "components/verification-gate/examples.json": "8840958f546d218e49da0c38766ffa9d935c0978cdf6196b55aa0d7b0a4b8d40",
-        "components/verification-gate/verification-gate.js": "67258969f4a973af15b1af49fc6e3cbe2bac9695feff2d10f999cad2f7b63358",
-        "components/verification-gate/example.html": "7c3fc56c1b6f96628b4e20bf485277f802c10e38c55f69617048bccef2f151b3"
+        "components/verification-gate/verification-gate.js": "6f5de7714e6a3b33448ecd9081528bfcffd3135f38f223721a431b1fefc09409",
+        "components/verification-gate/example.html": "8552f6a933a5e2e381128845c4d2a8a76ec3c77f2d2184cff5ff17295cad1e4f"
       },
       "properties": {
         "label": {
@@ -26507,7 +26509,8 @@
         "data-sk-gate-result",
         "data-sk-check",
         "data-status",
-        "data-required"
+        "data-required",
+        "data-sk-check-status"
       ],
       "nativeAttributes": [
         "required"
@@ -26533,7 +26536,7 @@
           },
           "htmlFile": "example.html",
           "path": "components/verification-gate/example.html",
-          "html": "<section class=\"sk-verification-gate\" aria-labelledby=\"gate-title\" data-sk-verification>\n  <header><h2 id=\"gate-title\">Documentation release gate</h2><p role=\"status\" data-sk-gate-result>Unknown</p></header>\n  <ol class=\"sk-verification-gate__checks\" role=\"list\">\n    <li data-sk-check=\"links\" data-status=\"passed\" data-required>\n      <h3>Link integrity</h3><p>Passed · Internal links resolve.</p><a href=\"#gate-evidence\">Link check evidence</a>\n    </li>\n    <li data-sk-check=\"browser\" data-status=\"running\" data-required>\n      <h3>Browser checks</h3><p>Running · Chromium completed and WebKit is running.</p>\n    </li>\n    <li data-sk-check=\"review\" data-status=\"blocked\" data-required>\n      <h3>Editorial review</h3><p>Blocked · Reviewer assignment is pending.</p>\n    </li>\n  </ol>\n  <p id=\"gate-evidence\">The local link checker visited 26 documented routes.</p>\n</section>\n"
+          "html": "<section class=\"sk-verification-gate\" aria-labelledby=\"gate-title\" data-sk-verification>\n  <header><h2 id=\"gate-title\">Documentation release gate</h2><p role=\"status\" data-sk-gate-result>Unknown</p></header>\n  <ol class=\"sk-verification-gate__checks\" role=\"list\">\n    <li data-sk-check=\"links\" data-status=\"passed\" data-required>\n      <h3>Link integrity</h3><p><span data-sk-check-status>Passed</span> · Internal link scan.</p><a href=\"#gate-evidence\">Link check evidence</a>\n    </li>\n    <li data-sk-check=\"browser\" data-status=\"running\" data-required>\n      <h3>Browser checks</h3><p><span data-sk-check-status>Running</span> · Chromium and WebKit comparison.</p>\n    </li>\n    <li data-sk-check=\"review\" data-status=\"blocked\" data-required>\n      <h3>Editorial review</h3><p><span data-sk-check-status>Blocked</span> · Reviewer sign-off.</p>\n    </li>\n  </ol>\n  <p id=\"gate-evidence\">The local link checker visited 26 documented routes.</p>\n</section>\n"
         }
       ]
     },

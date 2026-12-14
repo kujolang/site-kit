@@ -2459,7 +2459,8 @@
   .sk-chart [data-series="3"] { --sitekit-series: var(--sitekit-series-fourth); stroke-dasharray: 10 4 2 4; }
 
   .sk-chart__segment[data-series] { stroke-dasharray: var(--sitekit-dash, none); }
-  .sk-chart [data-chart-selected] { stroke: var(--sk-focus-ring); stroke-width: 3; }
+  .sk-chart [data-chart-selected] { stroke: var(--sk-focus-ring); }
+  .sk-chart [data-chart-selected]:not(.sk-chart__segment) { stroke-width: 3; }
 
   .sk-chart__data { max-inline-size: 100%; overflow-x: auto; }
   .sk-chart__data table { border-collapse: collapse; inline-size: 100%; }

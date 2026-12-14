@@ -127,7 +127,7 @@
   });
 
   const palette = { 31: 'danger', 32: 'success', 33: 'warning', 37: 'normal', 39: 'normal' };
-  const escapes = /\x1b\][\s\S]*?(?:\x07|\x1b\\|$)|\x1b(?:P|\^|_)[\s\S]*?(?:\x1b\\|$)|\x1b\[[0-?]*[ -/]*[@-~]|\x1b.|[\x00-\x08\x0b-\x1f\x7f-\x9f]/g;
+  const escapes = /(?:\x1b\]|\x9d)[\s\S]*?(?:\x07|\x1b\\|\x9c|$)|(?:\x1b[PX^_]|[\x90\x98\x9e\x9f])[\s\S]*?(?:\x1b\\|\x9c|$)|(?:\x1b\[|\x9b)[0-?]*[ -/]*[@-~]|\x1b[ -/]*[0-~]|[\x00-\x08\x0b-\x1f\x7f-\x9f]/g;
 
   modules['terminal-viewer'] = (root, options = {}) => mount(root, (listen, signal) => {
     const output = root.querySelector('[data-sk-terminal-output]');
@@ -135,7 +135,7 @@
     const status = root.querySelector('[data-sk-terminal-status]');
     if (!output || !copy || !status) return;
     const raw = output.textContent;
-    let source = typeof options.text === 'string' ? options.text.slice(-32000) : raw;
+    let source = (typeof options.text === 'string' ? options.text : raw).slice(-32000);
     function render() {
       const fragment = document.createDocumentFragment();
       let tone = 'normal';
