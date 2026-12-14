@@ -16,7 +16,7 @@ The default variant shows full labels. To let a user switch to compact mode, pla
 | Destination | `a.sk-sidebar__item` containing optional decorative `.sk-icon`, meaningful `.sk-sidebar__label` and optional count |
 | Footer | `.sk-sidebar__footer` for help and utilities |
 
-Use `aria-current="page"` on the active route. Consumer-generated links own their route and current state. Include visible status text if a badge's significance would otherwise be unclear. Tab reaches each control, and Enter or Space toggles a native group. Groups remain labeled in compact mode. There are no library events; observe native checkbox `change` or group `toggle` if needed.
+Use `aria-current="page"` on the active route. The active item shows an inline border even when its label is visually hidden. Consumer-generated links own their route and current state. Include visible status text if a badge's significance would otherwise be unclear. Tab reaches each control, and Enter or Space toggles a native group. Groups remain labeled in compact mode. There are no library events; observe native checkbox `change` or group `toggle` if needed.
 
 ## Mobile and optional persistence
 

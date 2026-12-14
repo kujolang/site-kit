@@ -20,7 +20,9 @@ test('sidebar compact and group controls preserve names and isolate state', asyn
   await compact.focus();
   await page.keyboard.press('Space');
   await expect(compact).toBeChecked();
-  await expect(project.getByRole('link', { name: 'Overview' })).toHaveAttribute('aria-current', 'page');
+  const current = project.getByRole('link', { name: 'Overview' });
+  await expect(current).toHaveAttribute('aria-current', 'page');
+  await expect(current).not.toHaveCSS('border-inline-start-color', 'rgba(0, 0, 0, 0)');
   await expect(project.getByText('Overview', { exact: true })).toHaveCSS('position', 'absolute');
   await project.getByText('Projects', { exact: true }).focus();
   await page.keyboard.press('Enter');

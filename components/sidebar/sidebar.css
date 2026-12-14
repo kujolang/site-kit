@@ -53,6 +53,7 @@
     align-items: center;
     gap: var(--sk-space-2);
     color: var(--sk-text-primary);
+    border-inline-start: var(--sk-border-2) solid transparent;
     text-decoration: none;
   }
 
@@ -62,6 +63,7 @@
 
   .sk-sidebar__item[aria-current="page"] {
     background: var(--sk-surface-subtle);
+    border-inline-start-color: currentColor;
     font-weight: var(--sk-type-weight-bold);
     text-decoration: underline;
   }

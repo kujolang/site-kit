@@ -19,6 +19,7 @@
   },
   "tokenDependencies": [
     "border.1",
+    "border.2",
     "border.default",
     "focus.ring",
     "focus.width",

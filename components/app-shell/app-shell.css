@@ -20,9 +20,10 @@
     scroll-margin-block: var(--sk-space-4);
   }
 
-  .sk-app-shell__primary {
+  .sk-app-shell__workspace > .sk-app-shell__primary {
     display: flex;
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: flex-start;
   }
 
