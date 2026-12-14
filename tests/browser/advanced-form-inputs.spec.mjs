@@ -17,9 +17,9 @@ async function load(page, markup, { theme = 'kujo-light', modules = [] } = {}) {
 
 async function paste(locator, value) {
   await locator.evaluate((input, text) => {
-    const clipboardData = new DataTransfer();
-    clipboardData.setData('text/plain', text);
-    input.dispatchEvent(new ClipboardEvent('paste', { clipboardData, cancelable: true, bubbles: true }));
+    const event = new Event('paste', { cancelable: true, bubbles: true });
+    Object.defineProperty(event, 'clipboardData', { value: { getData: () => text } });
+    input.dispatchEvent(event);
   }, value);
 }
 
