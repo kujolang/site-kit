@@ -83,8 +83,17 @@
       block-size: 100dvb;
     }
 
+    .sk-app-shell[data-variant="viewport"] > .sk-app-shell__header {
+      grid-row: 1;
+    }
+
     .sk-app-shell[data-variant="viewport"] > .sk-app-shell__workspace {
+      grid-row: 2;
       overflow: auto;
+    }
+
+    .sk-app-shell[data-variant="viewport"] > .sk-app-shell__footer {
+      grid-row: 3;
     }
 
     @container (min-width: 48rem) {

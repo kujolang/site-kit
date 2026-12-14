@@ -12,7 +12,7 @@ The `open` boolean attribute controls initial state. Omit it for closed disclosu
 
 Tab focuses the summary. Enter and Space toggle it. The browser exposes the expanded state and hides closed content from sequential navigation. Preserve visible focus and the native semantics by leaving the summary as a native control.
 
-SiteKit does not require a script to open or close a disclosure. An application can synchronize its state using the native `open` property and `toggle` event. The event fires after a native state change; browsers can coalesce synchronous changes. Read the current state from `open`.
+SiteKit does not require a script to open or close a disclosure. An application can synchronize its state using the native `open` property and `toggle` event. The event fires after a native state change; browsers can coalesce synchronous changes. Read the current state from `open`. To mirror that state in an external label, add a `<span id="delivery-state">Closed</span>` and run the integration after the disclosure markup.
 
 ```js
 function setDisclosureOpen(disclosure, open) {

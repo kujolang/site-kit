@@ -93,6 +93,10 @@ test('Application Shell keeps viewport scrolling independent and removes absent 
   const workspace = await page.locator('.sk-app-shell__workspace').boundingBox();
   const center = await content.boundingBox();
   expect(center.x + center.width).toBeCloseTo(workspace.x + workspace.width);
+
+  await page.locator('.sk-app-shell__header').evaluate((element) => element.remove());
+  await footer.evaluate((element) => element.remove());
+  expect((await content.boundingBox()).height).toBeCloseTo(900);
 });
 
 test('Collapsible opens with keyboard or pointer and leaves other instances independent', async ({ page }) => {
