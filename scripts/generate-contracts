@@ -5,9 +5,12 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
+const classifications = require('../schemas/component.schema.json').properties.classification.enum;
 function validateContract(s, examples, css) {
   assert(typeof s.name === 'string' && s.name.trim());
   assert(typeof s.description === 'string' && s.description.trim());
+  assert(typeof s.category === 'string' && s.category.trim(), 'missing component category');
+  if (Object.hasOwn(s, 'classification')) assert(classifications.includes(s.classification), 'invalid component classification');
   assert(Array.isArray(s.variants) && new Set(s.variants).size === s.variants.length);
   assert(Array.isArray(s.slots) && new Set(s.slots).size === s.slots.length);
   assert.deepEqual(Object.keys(s.slotContracts).sort(), [...s.slots].sort());
@@ -62,7 +65,7 @@ function generate() {
     const paths=[...Object.values(source),...examples.map(e=>prefix+e.htmlFile)];
     const records=examples.map(e=>{const html=read(prefix+e.htmlFile);assert(!/\{\{/.test(html));assert(!/<script|\son\w+\s*=|(?:href|src)\s*=\s*["']javascript:/i.test(html));return {...e,path:prefix+e.htmlFile,html};});
     const template=read(source.template);
-    return {slug,name:s.name,category:s.category,description:s.description,version:json('package.json').version,guidance:s.guidance,source,sourceHashes:Object.fromEntries(paths.map(p=>[p,hash(p)])),properties:s.propertyContracts,variants:s.variantContracts,slots:s.slotContracts,accessibility:s.accessibility,responsive:s.responsive,selectors:[...new Set(css.match(/\.sk-[\w-]+/g)||[])],hooks:[...new Set((template.match(/data-[\w-]+/g)||[]))],nativeAttributes:[...new Set((template.match(/\b(?:disabled|required|readonly|type|name|value|min|max|step|checked|autocomplete|controls)\b/g)||[]))],dependencies:[...new Set((template.match(/\bsk-[a-z][\w-]*/g)||[]).filter(c=>c!=='sk-'+slug && fs.existsSync(path.join(root,'components',c.slice(3)))))],tokenReferences:[...new Set(css.match(/--sk-[\w-]+/g)||[])],examples:records};
+    return {slug,name:s.name,category:s.category,description:s.description,...(s.classification && { classification: s.classification }),version:json('package.json').version,guidance:s.guidance,source,sourceHashes:Object.fromEntries(paths.map(p=>[p,hash(p)])),properties:s.propertyContracts,variants:s.variantContracts,slots:s.slotContracts,accessibility:s.accessibility,responsive:s.responsive,selectors:[...new Set(css.match(/\.sk-[\w-]+/g)||[])],hooks:[...new Set((template.match(/data-[\w-]+/g)||[]))],nativeAttributes:[...new Set((template.match(/\b(?:disabled|required|readonly|type|name|value|min|max|step|checked|autocomplete|controls)\b/g)||[]))],dependencies:[...new Set((template.match(/\bsk-[a-z][\w-]*/g)||[]).filter(c=>c!=='sk-'+slug && fs.existsSync(path.join(root,'components',c.slice(3)))))],tokenReferences:[...new Set(css.match(/--sk-[\w-]+/g)||[])],examples:records};
   });
   const dest='docs/sitekit-gap-closure/';
   const write=(p,value)=>fs.writeFileSync(path.join(root,p),JSON.stringify(value,null,2)+'\n');

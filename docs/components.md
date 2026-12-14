@@ -47,9 +47,9 @@ Use a component when its semantics and behavior match the content. Do not use a 
 
 ## Navigation
 
-- **Mobile Menu** (`components/mobile-menu`): A full-screen modal navigation flyout with native dialog focus and explicit dismissal.
 - **Breadcrumbs** (`components/breadcrumbs`): A navigational trail that shows the current page location.
 - **Header** (`components/header`): A top-level site header with navigation and primary action.
+- **Mobile Menu** (`components/mobile-menu`): A full-screen modal navigation flyout with native dialog focus and explicit dismissal.
 - **Navigation** (`components/navigation`): A semantic navigation region for primary or secondary links.
 - **Tabs** (`components/tabs`): A keyboard navigable view switcher for related panels.
 - **Tree View** (`components/tree-view`): A hierarchical navigation or selection tree.

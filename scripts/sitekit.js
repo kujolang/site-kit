@@ -99,38 +99,23 @@ The optional \`compat/bzby.css\` palette requires an explicit consumer opt-in. S
   console.log('generated dist/sitekit.css and dist/sitekit.js');
 }
 
-function generateComponentIndex() {
-  const categories = {
-    Foundations: ['heading', 'icon', 'link', 'separator', 'skip-link', 'visually-hidden'],
-    Actions: ['button', 'dropdown-menu', 'pagination', 'segmented-control'],
-    Forms: ['checkbox', 'color-picker', 'combobox', 'date-input', 'date-picker', 'fieldset', 'file', 'file-upload', 'form', 'form-field', 'label', 'radio-button', 'rich-text-editor', 'search-input', 'select', 'slider', 'stepper', 'text-input', 'textarea', 'toggle'],
-    Navigation: ['mobile-menu', 'breadcrumbs', 'header', 'navigation', 'tabs', 'tree-view'],
-    Overlays: ['drawer', 'modal', 'popover', 'tooltip'],
-    Feedback: ['accordion', 'alert', 'empty-state', 'error-state', 'progress-bar', 'progress-indicator', 'skeleton', 'spinner', 'toast'],
-    'Data Display': ['avatar', 'badge', 'carousel', 'code-block', 'command-strip', 'ecosystem-map', 'image', 'list', 'metadata-panel', 'rating', 'roadmap', 'stats-bar', 'table', 'video'],
-    Commerce: ['checkout-summary', 'pricing-table', 'product-card', 'product-grid', 'product-showcase', 'promo-banner', 'trust-strip'],
-    Content: ['bento-grid', 'card', 'content-section', 'cta', 'feature-grid', 'footer', 'hero', 'newsletter-signup', 'partners-strip', 'quote', 'recent-posts', 'resource-links', 'stack', 'team-grid', 'testimonial-rail'],
-    Tools: ['generator-panel'],
-  };
-  const allComponents = fs.readdirSync(path.join(root, 'components')).filter((name) => fs.existsSync(path.join(root, 'components', name, `${name}.schema.json`))).sort();
-  const categorized = Object.values(categories).flat();
-  const missing = allComponents.filter((name) => !categorized.includes(name));
-  const duplicates = categorized.filter((name, index) => categorized.indexOf(name) !== index);
-  if (missing.length || duplicates.length) throw new Error(`component index categories invalid; missing: ${missing.join(', ') || 'none'}; duplicates: ${duplicates.join(', ') || 'none'}`);
+function generateComponentIndex(components) {
+  const groups = Object.groupBy(components, ({ schema }) => schema.category);
+  const categoryOrder = ['Foundations', 'Actions', 'Forms', 'Navigation', 'Overlays', 'Feedback', 'Data Display', 'Commerce', 'Content', 'Tools'];
+  const categories = [
+    ...categoryOrder.filter((category) => Object.hasOwn(groups, category)),
+    ...Object.keys(groups).filter((category) => !categoryOrder.includes(category)).sort(),
+  ];
   const lines = [
     '# SiteKit component index', '',
-    `Generated from all ${allComponents.length} component schemas by \`npm run build\` for SiteKit ${packageInfo.version}. Use this index to choose an existing contract before creating a new pattern.`, '',
+    `Generated from all ${components.length} component schemas by \`npm run build\` for SiteKit ${packageInfo.version}. Use this index to choose an existing contract before creating a new pattern.`, '',
     '## Selection guidance', '',
     'Use a component when its semantics and behavior match the content. Do not use a component when a native element is clearer, when the surface is only decorative, or when the required keyboard/focus contract cannot be provided. Every component folder contains the schema, template, CSS, docs, and examples.', '',
   ];
-  for (const [category, names] of Object.entries(categories)) {
+  for (const category of categories) {
     lines.push(`## ${category}`, '');
-    for (const name of names) {
-      const file = path.join(root, 'components', name, `${name}.schema.json`);
-      if (fs.existsSync(file)) {
-        const schema = read(`components/${name}/${name}.schema.json`);
-        lines.push(`- **${schema.name}** (\`components/${name}\`): ${schema.description}`);
-      }
+    for (const { slug, schema } of groups[category]) {
+      lines.push(`- **${schema.name}** (\`components/${slug}\`): ${schema.description}`);
     }
     lines.push('');
   }
@@ -151,7 +136,7 @@ function generateComponentIndex() {
 
 function generateDesign() {
   const dirs = fs.readdirSync(path.join(root, 'components')).filter((name) => fs.existsSync(path.join(root, 'components', name, `${name}.schema.json`))).sort();
-  const components = dirs.map((name) => read(`components/${name}/${name}.schema.json`));
+  const components = dirs.map((slug) => ({ slug, schema: read(`components/${slug}/${slug}.schema.json`) }));
   const themes = fs.readdirSync(path.join(root, 'tokens/themes')).filter((file) => file.endsWith('.json')).sort().map((file) => read(`tokens/themes/${file}`));
   const recipes = fs.readdirSync(path.join(root, 'recipes')).filter((file) => file.endsWith('.json')).sort().map((file) => read(`recipes/${file}`));
   const md = [
@@ -177,7 +162,7 @@ function generateDesign() {
     '## Semantic HTML Standard', '', 'Use landmarks, ordered headings, real buttons, real links, lists for lists, and tables for tabular data. ARIA only fills gaps that native HTML cannot express.', '',
     '## Token System', '', 'Tokens are split into primitive tokens in tokens/core.json, semantic tokens in tokens/semantic.json, and theme overrides in tokens/themes/*.json. Component CSS consumes semantic tokens and never owns theme values.', '',
     '## Themes', '', ...themes.map((theme) => `- ${theme.name}: ${theme.description}`), '',
-    '## Components', '', ...components.map((component) => `- ${component.name}: ${component.description}`), '',
+    '## Components', '', ...components.map(({ schema }) => `- ${schema.name}: ${schema.description}`), '',
     '## Layout Recipes', '', ...recipes.map((recipe) => `- ${recipe.name}: ${recipe.description}`), '',
     '## Agent Rules', '', '1. Read this file and relevant component schemas before generating UI.', '2. Use existing components before creating new patterns.', '3. Use tokens instead of raw visual values.', '4. Preserve semantic HTML and accessibility behavior.', '5. Run npm run build and npm run lint after changes.', '',
     '## Anti-Patterns', '', '- One-off card styles.', '- Raw hex colors in component CSS.', '- Clickable divs.', '- Skipped heading hierarchy.', '- Inaccessible modals or tabs.', '- Decorative motion without reduced-motion fallback.', '- Generic purple AI gradients or unrelated visual language.', '',
@@ -185,7 +170,7 @@ function generateDesign() {
     '## Extension Process', '', 'Add a component folder with schema, template, CSS, docs, and examples. Add token dependencies to semantic tokens if a visual decision must be themeable. Add or update recipes only after component contracts exist.', '',
   ];
   fs.writeFileSync(path.join(root, 'DESIGN.md'), md.join('\n'));
-  generateComponentIndex();
+  generateComponentIndex(components);
   require('./generate-contracts').generate();
   console.log('generated DESIGN.md and docs/components.md');
 }

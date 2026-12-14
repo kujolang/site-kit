@@ -159,6 +159,16 @@
           }
         }
       }
+    },
+    "classification": {
+      "enum": [
+        "static-primitive",
+        "static-composition",
+        "progressively-enhanced",
+        "stateful-widget",
+        "advanced-optional-module"
+      ],
+      "description": "Delivery and interaction model. Omitted when a legacy contract has not yet been classified."
     }
   },
   "$defs": {
