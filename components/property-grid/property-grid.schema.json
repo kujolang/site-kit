@@ -1,0 +1,96 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Property Grid",
+  "category": "Forms",
+  "classification": "static-composition",
+  "description": "Categorized, responsive property editors built with native form fields and disclosures.",
+  "props": {
+    "label": "string required"
+  },
+  "requiredFields": [
+    "label"
+  ],
+  "variants": [],
+  "slots": [
+    "category",
+    "field",
+    "instructions"
+  ],
+  "tokenDependencies": [
+    "space.2",
+    "space.3",
+    "space.16",
+    "border.1",
+    "border.default",
+    "surface.card",
+    "surface.raised",
+    "surface.subtle",
+    "state.danger",
+    "size.control.lg",
+    "type.weight.bold",
+    "type.size.sm",
+    "text.muted",
+    "text.primary",
+    "focus.width",
+    "focus.ring",
+    "focus.offset"
+  ],
+  "accessibility": {
+    "semantics": "Use native details groups, labeled form controls, validation and readonly state.",
+    "keyboard": "Tab follows authored controls. Enter and Space toggle native details. Inputs use their native keyboard controls.",
+    "focus": "Use persistent visible labels, focus styles and descriptions for browser validation.",
+    "notes": [
+      "Preserve explicit native labels and names."
+    ]
+  },
+  "responsive": {
+    "strategy": "Rows switch from paired fields to source-order stacking based on available inline width.",
+    "breakpoints": []
+  },
+  "examples": [
+    {
+      "id": "publishing-properties",
+      "name": "Publishing profile settings",
+      "props": {
+        "label": "Publishing profile"
+      },
+      "htmlFile": "example.html"
+    }
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-property-grid",
+        "html": "Name the root with an accessible name."
+      },
+      "stateOwner": "consumer",
+      "example": "Publishing profile"
+    }
+  },
+  "variantContracts": {},
+  "slotContracts": {
+    "category": {
+      "owner": "consumer",
+      "content": "Native details and summary group related properties.",
+      "example": "example.html"
+    },
+    "field": {
+      "owner": "consumer",
+      "content": "Use an explicit label and a native editable or readonly value.",
+      "example": "example.html"
+    },
+    "instructions": {
+      "owner": "consumer",
+      "content": "Connect visible field help with aria-describedby.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Group configured settings and show editable and readonly fields in the same inspector.",
+    "avoid": "Use a simple Form for short interactions or Metadata Panel for read-only reference."
+  }
+}

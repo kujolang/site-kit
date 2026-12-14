@@ -1,0 +1,74 @@
+@layer components {
+  .sk-property-grid {
+    display: grid;
+    container-type: inline-size;
+    min-inline-size: 0;
+    gap: var(--sk-space-3);
+    overflow-wrap: anywhere;
+  }
+
+  .sk-property-grid__group {
+    min-inline-size: 0;
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    background: var(--sk-surface-card);
+  }
+
+  .sk-property-grid__group > summary {
+    min-block-size: var(--sk-size-control-lg);
+    padding: var(--sk-space-3);
+    cursor: pointer;
+    font-weight: var(--sk-type-weight-bold);
+  }
+
+  .sk-property-grid__fields {
+    display: grid;
+    padding: 0 var(--sk-space-3);
+  }
+
+  .sk-property-grid__row {
+    display: grid;
+    min-inline-size: 0;
+    gap: var(--sk-space-2);
+    align-items: center;
+    padding-block: var(--sk-space-3);
+    border-block-start: var(--sk-border-1) solid var(--sk-border-default);
+  }
+
+  /* Match the core sm breakpoint. Container queries cannot read custom properties. */
+  @container (min-width: 36rem) {
+    .sk-property-grid__row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  }
+
+  .sk-property-grid__row :is(input, select):not([type="checkbox"]) {
+    max-inline-size: 100%;
+    inline-size: 100%;
+    min-block-size: var(--sk-size-control-lg);
+    padding: var(--sk-space-2);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    color: var(--sk-text-primary);
+    background: var(--sk-surface-raised);
+    font: inherit;
+  }
+
+  .sk-property-grid__row input[type="color"] { inline-size: var(--sk-space-16); }
+  .sk-property-grid__row input[type="checkbox"] { justify-self: start; }
+  .sk-property-grid__row input[readonly] { background: var(--sk-surface-subtle); }
+  .sk-property-grid__row :is(input, select):user-invalid { border-color: var(--sk-state-danger); }
+
+  .sk-property-grid__help {
+    margin: var(--sk-space-2) 0 0;
+    color: var(--sk-text-muted);
+    font-size: var(--sk-type-size-sm);
+  }
+
+  .sk-property-grid__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sk-space-2);
+  }
+
+  .sk-property-grid :is(summary, button, input, select):focus-visible {
+    outline: var(--sk-focus-width) solid var(--sk-focus-ring);
+    outline-offset: var(--sk-focus-offset);
+  }
+}

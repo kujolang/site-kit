@@ -1,0 +1,43 @@
+<form class="sk-property-grid" aria-label="Publishing profile">
+  <h2>Publishing profile</h2>
+  <details class="sk-property-grid__group" open>
+    <summary>Identity</summary>
+    <div class="sk-property-grid__fields">
+      <div class="sk-property-grid__row">
+        <label for="property-profile-name">Display name</label>
+        <input id="property-profile-name" name="title" type="text" required maxlength="80" value="Fieldwork notes">
+      </div>
+      <div class="sk-property-grid__row">
+        <label for="property-profile-divider">Accent color</label>
+        <input id="property-profile-divider" name="accent" type="color" value="#304866">
+      </div>
+      <div class="sk-property-grid__row">
+        <label for="property-profile-revision">Source revision</label>
+        <input id="property-profile-revision" type="text" readonly value="Revision 27">
+      </div>
+    </div>
+  </details>
+  <details class="sk-property-grid__group">
+    <summary>Delivery</summary>
+    <div class="sk-property-grid__fields">
+      <div class="sk-property-grid__row">
+        <label for="property-profile-channel">Channel</label>
+        <select id="property-profile-channel" name="channel"><option value="draft">Draft</option><option value="review">Review</option></select>
+      </div>
+      <div class="sk-property-grid__row">
+        <label for="property-profile-reminders">Send reminders</label>
+        <input id="property-profile-reminders" name="reminders" type="checkbox" checked>
+      </div>
+      <div class="sk-property-grid__row">
+        <label for="property-profile-limit">Items per summary</label>
+        <div>
+          <input id="property-profile-limit" name="limit" type="number" min="1" max="100" step="1" value="12" aria-describedby="property-profile-hint">
+          <p id="property-profile-hint" class="sk-property-grid__help">Enter a whole number from 1 to 100.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+  <div class="sk-property-grid__actions">
+    <button class="sk-button" data-variant="secondary" type="reset">Reset profile</button>
+  </div>
+</form>

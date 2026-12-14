@@ -1,0 +1,137 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Tree Grid",
+  "category": "Data Display",
+  "classification": "advanced-optional-module",
+  "description": "A semantic table with optional hierarchical row navigation, expansion and selection.",
+  "props": {
+    "label": "string required",
+    "selectable": "boolean optional"
+  },
+  "requiredFields": [
+    "label"
+  ],
+  "variants": [
+    "browse",
+    "select"
+  ],
+  "slots": [
+    "caption",
+    "row",
+    "branch",
+    "selection",
+    "status"
+  ],
+  "tokenDependencies": [
+    "space.3",
+    "space.12",
+    "text.muted",
+    "type.size.sm",
+    "type.weight.bold",
+    "focus.width",
+    "focus.ring"
+  ],
+  "accessibility": {
+    "semantics": "Start with a native captioned table. Enhancement exposes hierarchical treegrid rows and optional row selection.",
+    "keyboard": "Up and Down move between visible rows, Home and End jump, direction-aware arrows traverse branches, and Enter and Space expand or select.",
+    "focus": "One visible row receives the grid tab stop. Pointer actions return focus to the relevant row.",
+    "notes": [
+      "Preserve explicit native labels and names."
+    ]
+  },
+  "responsive": {
+    "strategy": "Wide native tables scroll within their named viewport.",
+    "breakpoints": []
+  },
+  "examples": [
+    {
+      "id": "document-select",
+      "name": "Selectable documentation tree",
+      "props": {
+        "label": "Documentation files",
+        "selectable": true
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "document-browse",
+      "name": "Browse a directory without selection",
+      "props": {
+        "label": "Documentation files",
+        "selectable": false
+      },
+      "htmlFile": "example-readonly.html"
+    }
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-tree-grid",
+        "html": "Name the root with an accessible name."
+      },
+      "stateOwner": "consumer",
+      "example": "Documentation files"
+    },
+    "selectable": {
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-tree-grid",
+        "html": "Set data-selectable and supply labeled checkboxes for eligible rows."
+      },
+      "stateOwner": "consumer",
+      "example": true
+    }
+  },
+  "variantContracts": {
+    "browse": {
+      "kind": "composition",
+      "binding": null,
+      "example": "document-browse",
+      "notes": "The grid exposes hierarchy and row navigation."
+    },
+    "select": {
+      "kind": "composition",
+      "binding": null,
+      "example": "document-select",
+      "notes": "The grid also offers selectable rows."
+    }
+  },
+  "slotContracts": {
+    "caption": {
+      "owner": "consumer",
+      "content": "Use a descriptive caption for the native table.",
+      "example": "example.html"
+    },
+    "row": {
+      "owner": "consumer",
+      "content": "A native row with stable ID, parent ID if applicable and scoped identifying header.",
+      "example": "example.html"
+    },
+    "branch": {
+      "owner": "consumer",
+      "content": "Optional native branch button for pointer interaction.",
+      "example": "example.html"
+    },
+    "selection": {
+      "owner": "consumer",
+      "content": "Optional selection cells with labeled native checkboxes.",
+      "example": "example.html"
+    },
+    "status": {
+      "owner": "consumer",
+      "content": "A polite live status announces selection and expansion.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Display hierarchical data with several related columns and branch controls.",
+    "avoid": "Use Tree View for plain hierarchy or Table for independent rows."
+  }
+}

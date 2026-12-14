@@ -1,0 +1,10 @@
+[
+  {
+    "id": "publishing-properties",
+    "name": "Publishing profile settings",
+    "props": {
+      "label": "Publishing profile"
+    },
+    "htmlFile": "example.html"
+  }
+]

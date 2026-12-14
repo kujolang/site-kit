@@ -1,0 +1,28 @@
+@layer components {
+  .sk-tree-grid { min-inline-size: 0; }
+
+  .sk-tree-grid__scroll {
+    overflow: auto;
+    max-inline-size: 100%;
+  }
+
+  .sk-tree-grid .sk-table tbody th[scope="row"] {
+    padding-inline-start: calc(var(--sk-space-3) + min(var(--sk-space-12), var(--sitekit-tree-grid-depth, 0) * var(--sk-space-3)));
+    overflow-wrap: anywhere;
+  }
+
+  .sk-tree-grid__path {
+    color: var(--sk-text-muted);
+    font-size: var(--sk-type-size-sm);
+  }
+
+  .sk-tree-grid tr[aria-selected="true"] th[scope="row"] {
+    text-decoration: underline;
+    font-weight: var(--sk-type-weight-bold);
+  }
+
+  .sk-tree-grid :is(tr, button, input, [tabindex]):focus-visible {
+    outline: var(--sk-focus-width) solid var(--sk-focus-ring);
+    outline-offset: calc(-1 * var(--sk-focus-width));
+  }
+}

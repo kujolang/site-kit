@@ -1,0 +1,20 @@
+[
+  {
+    "id": "document-select",
+    "name": "Selectable documentation tree",
+    "props": {
+      "label": "Documentation files",
+      "selectable": true
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "document-browse",
+    "name": "Browse a directory without selection",
+    "props": {
+      "label": "Documentation files",
+      "selectable": false
+    },
+    "htmlFile": "example-readonly.html"
+  }
+]
