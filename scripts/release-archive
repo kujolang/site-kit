@@ -79,6 +79,8 @@ const tar = Buffer.concat([
   Buffer.alloc(1024, 0),
 ]);
 const archive = zlib.gzipSync(tar, { level: 9, mtime: 0 });
+// RFC 1952 OS byte. The archive carries the same POSIX tar on every build host.
+archive[9] = 255;
 fs.mkdirSync(outputDir, { recursive: true });
 fs.writeFileSync(archivePath, archive);
 fs.writeFileSync(checksumPath, `${sha256(archive)}  ${path.basename(archivePath)}\n`);

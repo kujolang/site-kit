@@ -15,6 +15,7 @@ const runArchive = () => execFileSync(process.execPath, ['scripts/release-archiv
 
 runArchive();
 const first = digest(archive);
+assert.equal(fs.readFileSync(archive)[9], 255, 'gzip header declares a host-specific OS');
 runArchive();
 assert.equal(digest(archive), first, 'release archive is not byte-for-byte deterministic');
 
