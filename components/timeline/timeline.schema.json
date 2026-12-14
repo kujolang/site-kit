@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Timeline",
+  "category": "Data Display",
+  "classification": "static-composition",
+  "description": "Ordered events with timestamps, state labels and native expandable details.",
+  "props": {
+    "label": "string"
+  },
+  "requiredFields": [
+    "label"
+  ],
+  "variants": [],
+  "slots": [
+    "events",
+    "details"
+  ],
+  "tokenDependencies": [
+    "space.2",
+    "space.3",
+    "space.4",
+    "border.1",
+    "border.default",
+    "surface.card",
+    "text.muted",
+    "type.weight.bold"
+  ],
+  "accessibility": {
+    "semantics": "Use an ordered list with event headings and native time values.",
+    "keyboard": "Tab reaches optional disclosure summaries and links.",
+    "focus": "Preserve visible focus on interactive descendants.",
+    "notes": [
+      "Set item order in the source and keep all states readable without color."
+    ]
+  },
+  "responsive": {
+    "strategy": "Wrap long text and keep content in semantic source order; horizontal rows stack at narrow widths.",
+    "breakpoints": [
+      "md"
+    ]
+  },
+  "examples": [
+    {
+      "id": "timeline-default",
+      "name": "Reference",
+      "props": {
+        "label": "Service history"
+      },
+      "htmlFile": "example.html"
+    }
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-timeline",
+        "html": "Match aria-labelledby to a visible heading"
+      },
+      "stateOwner": "consumer",
+      "example": "Service history"
+    }
+  },
+  "variantContracts": {},
+  "slotContracts": {
+    "events": {
+      "owner": "consumer",
+      "content": "Ordered event items.",
+      "example": "example.html"
+    },
+    "details": {
+      "owner": "consumer",
+      "content": "Optional native disclosure content.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Display a chronological or reverse chronological history.",
+    "avoid": "Use Roadmap for future planning and Activity Feed for actor-centered updates."
+  }
+}

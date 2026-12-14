@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Activity Feed",
+  "category": "Data Display",
+  "classification": "progressively-enhanced",
+  "description": "Actor, action and object updates with chronological groups and an optional native category filter.",
+  "props": {
+    "label": "string"
+  },
+  "requiredFields": [
+    "label"
+  ],
+  "variants": [],
+  "slots": [
+    "groups",
+    "filter",
+    "empty"
+  ],
+  "tokenDependencies": [
+    "space.2",
+    "space.3",
+    "space.4",
+    "border.1",
+    "border.default",
+    "surface.card",
+    "text.muted",
+    "type.weight.bold"
+  ],
+  "accessibility": {
+    "semantics": "Use group headings, ordered lists, timestamps and links.",
+    "keyboard": "Activate and change the native filter select with ordinary keyboard shortcuts.",
+    "focus": "Preserve visible focus on interactive descendants.",
+    "notes": [
+      "Keep grouped results readable offline and announce updated result counts."
+    ]
+  },
+  "responsive": {
+    "strategy": "Wrap long text and keep content in semantic source order; horizontal rows stack at narrow widths.",
+    "breakpoints": [
+      "md"
+    ]
+  },
+  "examples": [
+    {
+      "id": "activity-feed-default",
+      "name": "Reference",
+      "props": {
+        "label": "Project activity"
+      },
+      "htmlFile": "example.html"
+    }
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-activity-feed",
+        "html": "Match aria-labelledby to a visible heading"
+      },
+      "stateOwner": "consumer",
+      "example": "Project activity"
+    }
+  },
+  "variantContracts": {},
+  "slotContracts": {
+    "groups": {
+      "owner": "consumer",
+      "content": "Titled groups of activity records.",
+      "example": "example.html"
+    },
+    "filter": {
+      "owner": "consumer",
+      "content": "Native category selector and polite status.",
+      "example": "example.html"
+    },
+    "empty": {
+      "owner": "consumer",
+      "content": "Empty filter result text.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Show activities that apply to the current workspace.",
+    "avoid": "Use Timeline for milestone history and Notification Center for individually addressed notifications."
+  }
+}

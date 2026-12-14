@@ -1,0 +1,10 @@
+[
+  {
+    "id": "timeline-default",
+    "name": "Reference",
+    "props": {
+      "label": "Service history"
+    },
+    "htmlFile": "example.html"
+  }
+]

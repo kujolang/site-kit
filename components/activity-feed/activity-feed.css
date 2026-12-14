@@ -1,0 +1,21 @@
+@layer components {
+  .sk-activity-feed { min-inline-size: 0; overflow-wrap: anywhere; }
+
+  .sk-activity-feed ol {
+    list-style: none;
+    display: grid;
+    gap: var(--sk-space-3);
+    margin: 0;
+    padding: 0;
+  }
+
+  .sk-activity-feed li {
+    padding: var(--sk-space-3);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    background: var(--sk-surface-card);
+  }
+
+  .sk-activity-feed li p { margin: 0; }
+  .sk-activity-feed time { color: var(--sk-text-muted); }
+  .sk-activity-feed [data-sk-activity-status]:empty { display: none; }
+}

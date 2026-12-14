@@ -1,0 +1,20 @@
+[
+  {
+    "id": "data-list-default",
+    "name": "Reference",
+    "props": {
+      "label": "Agreement details",
+      "layout": "horizontal"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "data-list-vertical",
+    "name": "Stacked fields",
+    "props": {
+      "label": "Agreement details",
+      "layout": "vertical"
+    },
+    "htmlFile": "example-vertical.html"
+  }
+]

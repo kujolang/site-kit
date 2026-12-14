@@ -1,0 +1,27 @@
+<section class="sk-activity-feed" aria-labelledby="activity-title">
+  <h2 id="activity-title">Project activity</h2>
+  <label data-sk-activity-controls hidden>Activity type
+    <select class="sk-select">
+      <option value="">All activity</option>
+      <option value="comment">Comments</option>
+      <option value="review">Reviews</option>
+      <option value="delivery">Deliveries</option>
+    </select>
+  </label>
+  <p role="status" data-sk-activity-status aria-live="polite"></p>
+  <section data-sk-activity-group>
+    <h3>June 12</h3>
+    <ol role="list">
+      <li data-sk-activity="comment">
+        <p><strong>Avery Morgan</strong> commented on <a href="#activity-checklist">the launch checklist</a>.</p>
+        <time datetime="2026-06-12T14:30:00Z">14:30 UTC</time>
+      </li>
+      <li data-sk-activity="review">
+        <p><strong>Jordan Reed</strong> reviewed <a href="#activity-checklist">the release notes</a>.</p>
+        <time datetime="2026-06-12T11:15:00Z">11:15 UTC</time>
+      </li>
+    </ol>
+  </section>
+  <p data-sk-activity-empty hidden>No activity matches this filter.</p>
+  <p id="activity-checklist">The launch checklist is visible to all workspace members.</p>
+</section>

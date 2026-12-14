@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Data List",
+  "category": "Data Display",
+  "classification": "static-composition",
+  "description": "Grouped record fields with horizontal and vertical description-list layouts.",
+  "props": {
+    "label": "string",
+    "layout": "horizontal|vertical"
+  },
+  "requiredFields": [
+    "label"
+  ],
+  "variants": [
+    "vertical",
+    "horizontal"
+  ],
+  "slots": [
+    "groups",
+    "actions"
+  ],
+  "tokenDependencies": [
+    "space.2",
+    "space.3",
+    "space.4",
+    "border.1",
+    "border.default",
+    "surface.card",
+    "text.muted",
+    "type.weight.bold"
+  ],
+  "accessibility": {
+    "semantics": "Group native description lists under visible headings.",
+    "keyboard": "Use ordinary Tab order for inline actions.",
+    "focus": "Preserve visible focus on interactive descendants.",
+    "notes": [
+      "Keep terms and values next to one another in source order."
+    ]
+  },
+  "responsive": {
+    "strategy": "Wrap long text and keep content in semantic source order; horizontal rows stack at narrow widths.",
+    "breakpoints": [
+      "md"
+    ]
+  },
+  "examples": [
+    {
+      "id": "data-list-default",
+      "name": "Reference",
+      "props": {
+        "label": "Agreement details",
+        "layout": "horizontal"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "data-list-vertical",
+      "name": "Stacked fields",
+      "props": {
+        "label": "Agreement details",
+        "layout": "vertical"
+      },
+      "htmlFile": "example-vertical.html"
+    }
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-data-list",
+        "html": "Match aria-labelledby to a visible heading"
+      },
+      "stateOwner": "consumer",
+      "example": "Agreement details"
+    },
+    "layout": {
+      "type": "string",
+      "required": false,
+      "default": "vertical",
+      "allowedValues": [
+        "horizontal",
+        "vertical"
+      ],
+      "binding": {
+        "selector": ".sk-data-list",
+        "html": "data-layout"
+      },
+      "stateOwner": "consumer",
+      "example": "horizontal"
+    }
+  },
+  "variantContracts": {
+    "vertical": {
+      "kind": "alias",
+      "aliasOf": "base",
+      "binding": null,
+      "example": "data-list-vertical"
+    },
+    "horizontal": {
+      "kind": "implemented",
+      "binding": ".sk-data-list[data-layout=\"horizontal\"]",
+      "example": "data-list-default"
+    }
+  },
+  "slotContracts": {
+    "groups": {
+      "owner": "consumer",
+      "content": "Titled groups of description-list entries.",
+      "example": "example.html"
+    },
+    "actions": {
+      "owner": "consumer",
+      "content": "Links or buttons embedded beside the corresponding value.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Display labeled details for an application record.",
+    "avoid": "Use Table when comparing many records."
+  }
+}

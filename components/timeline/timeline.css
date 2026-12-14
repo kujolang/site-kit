@@ -1,0 +1,32 @@
+@layer components {
+  .sk-timeline { min-inline-size: 0; overflow-wrap: anywhere; }
+
+  .sk-timeline__events {
+    list-style: none;
+    margin: 0;
+    padding-inline-start: var(--sk-space-2);
+  }
+
+  .sk-timeline__event {
+    position: relative;
+    display: grid;
+    gap: var(--sk-space-2);
+    border-inline-start: var(--sk-border-1) solid var(--sk-border-default);
+    padding-inline-start: var(--sk-space-5);
+    padding-block: var(--sk-space-3);
+  }
+
+  .sk-timeline__event::before {
+    content: '';
+    position: absolute;
+    inset-block-start: var(--sk-space-4);
+    inset-inline-start: calc(var(--sk-space-2) / -2);
+    inline-size: var(--sk-space-2);
+    block-size: var(--sk-space-2);
+    background: var(--sk-surface-card);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+  }
+
+  .sk-timeline__event :is(h3, p) { margin: 0; }
+  .sk-timeline__event time { color: var(--sk-text-muted); }
+}

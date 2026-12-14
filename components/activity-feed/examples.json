@@ -1,0 +1,10 @@
+[
+  {
+    "id": "activity-feed-default",
+    "name": "Reference",
+    "props": {
+      "label": "Project activity"
+    },
+    "htmlFile": "example.html"
+  }
+]
