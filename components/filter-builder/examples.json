@@ -1,0 +1,18 @@
+[
+  {
+    "id": "assignment-conditions",
+    "name": "Nested assignment conditions",
+    "props": {
+      "label": "Assignment filters"
+    },
+    "htmlFile": "example.html"
+  },
+  {
+    "id": "unfiltered-conditions",
+    "name": "Empty issue filter",
+    "props": {
+      "label": "Issue filters"
+    },
+    "htmlFile": "example-empty.html"
+  }
+]

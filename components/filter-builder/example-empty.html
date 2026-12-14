@@ -1,0 +1,22 @@
+<section class="sk-filter-builder" aria-label="Issue filters">
+  <h2>Issue filters</h2>
+  <p data-sk-filter-fallback>No filter is currently selected.</p>
+  <template data-sk-filter-fields>
+    <span data-field="owner" data-type="text" data-operators="contains equals is-empty">Owner</span>
+    <span data-field="status" data-type="choice" data-operators="equals not-equals">Status
+      <span data-choice="open">Open</span><span data-choice="closed">Closed</span>
+    </span>
+    <span data-field="priority" data-type="number" data-operators="equals greater-than-or-equal less-than-or-equal">Priority</span>
+  </template>
+  <input type="hidden" name="assignment_filters" data-sk-filter-value disabled value='{"kind":"group","combinator":"and","children":[]}'>
+  <div class="sk-filter-builder__editor" data-sk-filter-editor hidden></div>
+  <div class="sk-filter-builder__actions" data-sk-filter-controls hidden>
+    <button class="sk-button" type="button" data-sk-filter-apply>Apply filters</button>
+    <button class="sk-button" data-variant="secondary" type="button" data-sk-filter-reset>Reset filters</button>
+  </div>
+  <p data-sk-filter-status role="status" hidden></p>
+  <details data-sk-filter-controls hidden>
+    <summary>Inspect applied filter</summary>
+    <pre class="sk-filter-builder__output" data-sk-filter-output>No filter applied.</pre>
+  </details>
+</section>

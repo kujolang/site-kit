@@ -1,0 +1,105 @@
+{
+  "$schema": "../../schemas/component.schema.json",
+  "name": "Filter Builder",
+  "category": "Data Display",
+  "description": "A nested editor for validated field and value conditions and serializable AND/OR groups.",
+  "variants": [],
+  "variantContracts": {},
+  "tokenDependencies": [
+    "space.2",
+    "space.3",
+    "space.12",
+    "border.1",
+    "border.default",
+    "surface.card",
+    "state.danger",
+    "type.weight.bold",
+    "focus.width",
+    "focus.ring",
+    "focus.offset"
+  ],
+  "accessibility": {
+    "semantics": "Group conditions with native fieldsets and legends and label all field, operator and value controls.",
+    "keyboard": "Use native Tab order, selection and activation. Adding a group or condition focuses its first control and removing returns focus to its parent group.",
+    "focus": "Show validation in a live status and focus the first missing or invalid value when applying. Preserve usable native controls in narrow layouts.",
+    "notes": [
+      "A static summary remains readable without scripts.",
+      "The application owns when and how the filter is applied to data."
+    ]
+  },
+  "responsive": {
+    "strategy": "Fieldsets and controls wrap with their available width. The structured preview wraps long values.",
+    "breakpoints": []
+  },
+  "examples": [
+    {
+      "id": "assignment-conditions",
+      "name": "Nested assignment conditions",
+      "props": {
+        "label": "Assignment filters"
+      },
+      "htmlFile": "example.html"
+    },
+    {
+      "id": "unfiltered-conditions",
+      "name": "Empty issue filter",
+      "props": {
+        "label": "Issue filters"
+      },
+      "htmlFile": "example-empty.html"
+    }
+  ],
+  "propertyContracts": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "default": null,
+      "allowedValues": null,
+      "binding": {
+        "selector": ".sk-filter-builder",
+        "html": "Use aria-label or aria-labelledby for the name used by the section."
+      },
+      "stateOwner": "consumer",
+      "example": "Assignment filters"
+    }
+  },
+  "slotContracts": {
+    "summary": {
+      "owner": "consumer",
+      "content": "Required static fallback that describes the initial filter.",
+      "example": "example.html"
+    },
+    "configuration": {
+      "owner": "consumer",
+      "content": "Template of allowed field and option definitions and optional initial JSON in the hidden input.",
+      "example": "example.html"
+    },
+    "editor": {
+      "owner": "consumer",
+      "content": "Empty hidden container for generated groups and conditions.",
+      "example": "example.html"
+    },
+    "status": {
+      "owner": "consumer",
+      "content": "Live status and optional local read-only applied definition.",
+      "example": "example.html"
+    }
+  },
+  "guidance": {
+    "use": "Author nested, explicit conditions for application-managed filters.",
+    "avoid": "Use a simple search input or a single select when only one criterion is needed."
+  },
+  "classification": "advanced-optional-module",
+  "slots": [
+    "summary",
+    "configuration",
+    "editor",
+    "status"
+  ],
+  "requiredFields": [
+    "label"
+  ],
+  "props": {
+    "label": "string required"
+  }
+}

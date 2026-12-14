@@ -1,0 +1,55 @@
+@layer components {
+  .sk-filter-builder,
+  .sk-filter-builder__editor,
+  .sk-filter-builder__group,
+  .sk-filter-builder__items {
+    display: grid;
+    min-inline-size: 0;
+    gap: var(--sk-space-3);
+    overflow-wrap: anywhere;
+  }
+
+  .sk-filter-builder__group,
+  .sk-filter-builder__rule {
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--sk-space-3);
+    border: var(--sk-border-1) solid var(--sk-border-default);
+    background: var(--sk-surface-card);
+  }
+
+  .sk-filter-builder__group legend,
+  .sk-filter-builder__rule legend {
+    padding-inline: var(--sk-space-2);
+    font-weight: var(--sk-type-weight-bold);
+  }
+
+  .sk-filter-builder__rule,
+  .sk-filter-builder__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--sk-space-2);
+  }
+
+  .sk-filter-builder__rule > label {
+    flex: 1 1 var(--sk-space-12);
+    min-inline-size: min(100%, var(--sk-space-12));
+  }
+
+  .sk-filter-builder__rule input[aria-invalid="true"],
+  .sk-filter-builder__rule select[aria-invalid="true"] {
+    border-color: var(--sk-state-danger);
+  }
+
+  .sk-filter-builder__output {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  .sk-filter-builder :is(button, input, select, summary):focus-visible {
+    outline: var(--sk-focus-width) solid var(--sk-focus-ring);
+    outline-offset: var(--sk-focus-offset);
+  }
+}
