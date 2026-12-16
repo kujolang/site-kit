@@ -1345,7 +1345,8 @@
       },
       "consumers": [
         "cta",
-        "hero"
+        "hero",
+        "message-composer"
       ]
     },
     {
@@ -1475,6 +1476,7 @@
         "personal-dark": "0.25rem"
       },
       "consumers": [
+        "activity-feed",
         "before-after",
         "block-editor",
         "bottom-navigation",
@@ -1490,6 +1492,7 @@
         "kbd",
         "line-chart",
         "log-viewer",
+        "message-composer",
         "multi-select",
         "notification-center",
         "presence-indicator",
@@ -1516,6 +1519,7 @@
         "personal-dark": "0.5rem"
       },
       "consumers": [
+        "activity-feed",
         "address-form",
         "agent-card",
         "appointment-scheduler",
@@ -1575,6 +1579,7 @@
         "mega-menu",
         "mention-picker",
         "menubar",
+        "message-composer",
         "metric-card",
         "mobile-menu",
         "multi-select",
@@ -1834,6 +1839,7 @@
         "location-card",
         "mega-menu",
         "menubar",
+        "message-composer",
         "metadata-panel",
         "metric-card",
         "mobile-menu",
@@ -2067,6 +2073,9 @@
         "personal-dark": "42rem"
       },
       "consumers": [
+        "activity-feed",
+        "approval-panel",
+        "range-slider",
         "toolbar"
       ]
     },
@@ -2127,6 +2136,7 @@
         "personal-dark": "2rem"
       },
       "consumers": [
+        "agent-card",
         "alert",
         "block-editor",
         "calendar",
@@ -2331,6 +2341,7 @@
         "mega-menu",
         "mention-picker",
         "menubar",
+        "message-composer",
         "message-thread",
         "metadata-panel",
         "metric-card",
@@ -4013,6 +4024,7 @@
         "execution-trace",
         "kanban-board",
         "location-card",
+        "message-composer",
         "metadata-panel",
         "pricing-table",
         "skeleton",

@@ -255,6 +255,19 @@
   .sk-activity-feed li p { margin: 0; }
   .sk-activity-feed time { color: var(--sk-text-muted); }
   .sk-activity-feed [data-sk-activity-status]:empty { display: none; }
+
+  .sk-activity-feed, .sk-activity-feed [data-sk-activity-group]:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sk-space-3);
+  }
+  .sk-activity-feed :is(h2, h3, p) { margin: 0; }
+  .sk-activity-feed [data-sk-activity-controls]:not([hidden]) {
+    display: grid;
+    gap: var(--sk-space-2);
+    max-inline-size: var(--sk-size-content-sm);
+  }
+  .sk-activity-feed time { display: block; margin-block-start: var(--sk-space-1); }
 }
 
 @layer components {
@@ -278,11 +291,12 @@
   .sk-agent-card header {
     display: flex;
     flex-wrap: wrap;
-    align-items: start;
-    justify-content: space-between;
+    align-items: center;
     gap: var(--sk-space-3);
   }
 
+  .sk-agent-card header > .sk-avatar + div { flex: 1 1 calc(4 * var(--sk-size-control-sm)); min-inline-size: 0; }
+  .sk-agent-card header > .sk-badge { margin-inline-start: auto; }
   .sk-agent-card :is(h2, h3, p, dl, dd) { margin: 0; }
   .sk-agent-card dt { font-weight: var(--sk-type-weight-bold); }
   .sk-agent-card dl { display: grid; gap: var(--sk-space-3); }
@@ -445,15 +459,23 @@
   .sk-appointment-scheduler fieldset label {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
+    align-content: center;
     gap: var(--sk-space-2);
     min-block-size: var(--sk-size-control-lg);
   }
 
-  .sk-appointment-scheduler fieldset input[type="radio"] { inline-size: auto; }
+  .sk-appointment-scheduler fieldset input[type="radio"]:not(.sk-radio-button__input) { inline-size: auto; }
   .sk-appointment-scheduler p { margin: 0; }
   .sk-appointment-scheduler [hidden],
   .sk-appointment-scheduler [data-appointment-status]:empty { display: none; }
+
+  .sk-appointment-scheduler fieldset label:has(> .sk-radio-button__input) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 0;
+  }
+  .sk-appointment-scheduler fieldset .sk-radio-button__input { grid-row: 1 / span 2; }
 }
 
 @layer components {
@@ -484,6 +506,9 @@
   .sk-approval-panel__actions { display: flex; flex-wrap: wrap; gap: var(--sk-space-2); }
   .sk-approval-panel textarea { display: block; inline-size: 100%; }
   .sk-approval-panel [aria-busy="true"] button { cursor: progress; }
+
+  .sk-approval-panel__actions .sk-button { flex: 1 1 auto; max-inline-size: 100%; white-space: normal; }
+  .sk-approval-panel__actions { max-inline-size: var(--sk-size-content-sm); }
 }
 
 @layer components {
@@ -3462,6 +3487,21 @@
   .sk-message-composer :is(textarea, input[type="search"]) { max-inline-size: 100%; inline-size: 100%; }
   .sk-message-composer [role="status"]:empty { display: none; }
   .sk-message-composer :is(ol, ul) { padding-inline-start: var(--sk-space-5); }
+
+  .sk-message-composer > fieldset {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--sk-space-4);
+    gap: var(--sk-space-2);
+    border: var(--sk-border-1) solid var(--sk-border-subtle);
+  }
+  .sk-message-composer fieldset > p { margin: 0; line-height: var(--sk-type-line-loose); }
+  .sk-message-composer fieldset > input[type="file"] { min-inline-size: 0; }
+  .sk-message-composer fieldset > .sk-button { margin-block-start: var(--sk-space-1); }
+
+  .sk-message-composer > [role="status"] { margin: 0; }
 }
 
 @layer components {
@@ -3987,6 +4027,14 @@
 
   .sk-password-input p { margin: 0; }
   .sk-password-input [hidden] { display: none; }
+
+  .sk-password-input [data-password-feedback]:not([hidden]) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--sk-space-2);
+  }
+  .sk-password-input meter { flex: 0 1 calc(3 * var(--sk-size-control-sm)); }
 }
 
 @layer components {
@@ -4729,7 +4777,7 @@
   }
 
   .sk-range-slider__numbers input {
-    inline-size: min(100%, calc(5 * var(--sk-size-control-sm)));
+    inline-size: 100%;
     min-block-size: var(--sk-size-control-lg);
     padding: var(--sk-space-2);
     border: var(--sk-border-1) solid var(--sk-border-default);
@@ -4744,6 +4792,13 @@
     .sk-range-slider__indicator::before { background: Highlight; }
     .sk-range-slider__track > input::-webkit-slider-thumb { background: Canvas; border-color: CanvasText; }
     .sk-range-slider__track > input::-moz-range-thumb { background: Canvas; border-color: CanvasText; }
+  }
+
+  .sk-range-slider__numbers { container: range-fields / inline-size; max-inline-size: var(--sk-size-content-sm); }
+
+  @container range-fields (width >= 22rem) {
+    .sk-range-slider__numbers label { grid-column: 1; align-self: center; }
+    .sk-range-slider__numbers input { grid-column: 2; max-inline-size: calc(5 * var(--sk-size-control-sm)); }
   }
 }
 
@@ -6147,6 +6202,14 @@
   .sk-virtual-list__viewport[data-sk-virtual-all-visible] { max-block-size: none; }
   .sk-virtual-list ol { list-style: none; padding-inline-start: 0; margin: 0; }
   .sk-virtual-list li { box-sizing: border-box; display: flex; align-items: center; padding: var(--sk-space-2); border-block-end: var(--sk-border-1) solid var(--sk-border-default); overflow: hidden; }
+
+  .sk-virtual-list [data-sk-virtual-controls]:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sk-space-2) var(--sk-space-3);
+  }
+  .sk-virtual-list [data-sk-virtual-status] { margin: 0; }
 }
 
 @layer components { .sk-visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }  .sk-visually-hidden a:focus-visible, .sk-visually-hidden button:focus-visible, .sk-visually-hidden input:focus-visible, .sk-visually-hidden select:focus-visible, .sk-visually-hidden textarea:focus-visible, .sk-visually-hidden summary:focus-visible, .sk-visually-hidden [role="tab"]:focus-visible { outline: var(--sk-focus-width) solid var(--sk-focus-ring); outline-offset: var(--sk-focus-offset); } }
@@ -6171,7 +6234,7 @@
     font-weight: var(--sk-type-weight-bold);
   }
 
-  .sk-wizard input[type="checkbox"] { inline-size: auto; }
+  .sk-wizard input[type="checkbox"]:not(.sk-checkbox__input) { inline-size: auto; }
 
   .sk-wizard > fieldset:focus-visible {
     outline: var(--sk-focus-width) solid var(--sk-focus-ring);
@@ -6692,6 +6755,20 @@
   }
 
   :is(.sk-notification-center, .sk-calendar, .sk-gantt-chart) > h3 { margin-block: 0; }
+
+  /* Avoid compounding the panel inset with a second form frame. */
+  :is(.sk-calculator-panel, .sk-pricing-calculator, .sk-approval-panel) > .sk-form {
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :is(.sk-calculator-panel, .sk-pricing-calculator, .sk-approval-panel, .sk-wizard, .sk-appointment-scheduler) .sk-button {
+    margin-block-start: 0;
+  }
+  :is(.sk-property-grid, .sk-virtual-list, .sk-calculator-panel, .sk-pricing-calculator) > h2,
+  .sk-agent-card > header h2 { margin-block: 0; }
+  .sk-calculator-panel__breakdown:empty { display: none; }
 }
 
 @layer utilities { .sk-container { inline-size: min(100% - (2 * var(--sk-space-4)), var(--sk-size-content-xl)); margin-inline: auto; } .sk-stack { display: grid; grid-template-columns: minmax(0, 1fr); min-inline-size: 0; gap: var(--sk-space-4); } .sk-stack > * { min-inline-size: 0; overflow-wrap: anywhere; } .sk-cluster { display: flex; flex-wrap: wrap; gap: var(--sk-space-3); align-items: center; } .sk-grid { display: grid; gap: var(--sk-component-grid-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); } .sk-muted { color: var(--sk-text-muted); } .sk-sr-only { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; } }

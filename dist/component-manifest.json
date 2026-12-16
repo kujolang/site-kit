@@ -163,7 +163,7 @@
       "sourceHashes": {
         "components/activity-feed/activity-feed.schema.json": "5b20d7cbe780cc25c686899a62084183dd549ec853396aafa584f10699696830",
         "components/activity-feed/activity-feed.html": "96076c3fe9375f94d7ccd400424f60bfcf623e0daf0f0d606e8ea3a95589b1ec",
-        "components/activity-feed/activity-feed.css": "07bddca39fd181d27b98a2d1b07c81e6fe350c436cd555d6542dd31be4f6678f",
+        "components/activity-feed/activity-feed.css": "80ec4f7f5ef9d62d1dd85f4c2c61a2ad56aa825dbf33cdada069c8c4a49c01a6",
         "components/activity-feed/activity-feed.md": "4db5b8f377c7b59a0257fafcfc3047c2f02aea3dbed3b9b21e21d4b91a4b9fb8",
         "components/activity-feed/examples.json": "ab11ddbf52b7ef22d758ab1f0959b1704ed7692bd70983b3bb00a339cec3f960",
         "components/activity-feed/activity-feed.js": "d57b307f47fd8b6efa19f13bc7d4b2403b0d6b8c3b88a743384be36c469bc763",
@@ -238,7 +238,10 @@
         "--sk-border-1",
         "--sk-border-default",
         "--sk-surface-card",
-        "--sk-text-muted"
+        "--sk-text-muted",
+        "--sk-space-2",
+        "--sk-size-content-sm",
+        "--sk-space-1"
       ],
       "examples": [
         {
@@ -381,7 +384,7 @@
       "sourceHashes": {
         "components/agent-card/agent-card.schema.json": "f20c818508ca527d18c229a47e32cdc7563d8c939b61a0f76e3c0731cc811e0e",
         "components/agent-card/agent-card.html": "21a3b50c6a42f4de9a14ced72d7b7d81ccf6633ebad654d60f2de7e80cad6da1",
-        "components/agent-card/agent-card.css": "e48edf4ef0a45bf3ceb9b6bc709e5118d224f6ee96b11acdf5943cbfca8d5c6a",
+        "components/agent-card/agent-card.css": "c21671648925a209a970f58aa21a15dc37d964518968e7a2682fb30dfa2a68fb",
         "components/agent-card/agent-card.md": "3e891aace7744bbbf5aa54d3433f2bf19c367e0e1c7b3af5c9de6baa7b4c0308",
         "components/agent-card/examples.json": "23ba4da60093a901ff7a539086f6e6ba0d659f1c5b6e6438e95dd91df35e7f3a",
         "components/agent-card/example.html": "21a3b50c6a42f4de9a14ced72d7b7d81ccf6633ebad654d60f2de7e80cad6da1"
@@ -434,6 +437,8 @@
       },
       "selectors": [
         ".sk-agent-card",
+        ".sk-avatar",
+        ".sk-badge",
         ".sk-agent-card__capabilities"
       ],
       "hooks": [
@@ -452,6 +457,7 @@
         "--sk-border-1",
         "--sk-border-default",
         "--sk-surface-card",
+        "--sk-size-control-sm",
         "--sk-type-weight-bold",
         "--sk-space-2"
       ],
@@ -883,7 +889,7 @@
       "sourceHashes": {
         "components/appointment-scheduler/appointment-scheduler.schema.json": "9fc337903410175ebcc861c4da122f5a8ae3aa17159337f6bb3c01ea227ccc96",
         "components/appointment-scheduler/appointment-scheduler.html": "c81c343a89f03785f147ac38e2da39b23879173f100a015ff5101d62f466857c",
-        "components/appointment-scheduler/appointment-scheduler.css": "74d0c2ce6c0140b3b5625313a74692104c1d7d5fac021c40c04c59bc752f3b9e",
+        "components/appointment-scheduler/appointment-scheduler.css": "d4a58624c836e59b4043102282966d84febdf617419cf5715fd37078b3f11b3f",
         "components/appointment-scheduler/appointment-scheduler.md": "c26572204f1868d94d1d3064c64b8f68bbfa9b74d720c9733f2feb3888b2fe8a",
         "components/appointment-scheduler/examples.json": "5b562e1b1dd21037a6c97ac5ab63819e14f4361e739a41c0031a6b5d9bb14f9a",
         "components/appointment-scheduler/appointment-scheduler.js": "2de1a2882911541a59e1b7e1e1b41746a67e3526edf6aca59723a50b1be17157",
@@ -962,7 +968,8 @@
         "breakpoints": []
       },
       "selectors": [
-        ".sk-appointment-scheduler"
+        ".sk-appointment-scheduler",
+        ".sk-radio-button__input"
       ],
       "hooks": [
         "data-locale",
@@ -1028,7 +1035,7 @@
       "sourceHashes": {
         "components/approval-panel/approval-panel.schema.json": "03596bdba8c794574844baefd8c09b25b16cd94ca91ccd6c4f273e8d66868678",
         "components/approval-panel/approval-panel.html": "c98adffd208e8589f8845fda3b110d6c8a50947dc113ae1cdc5c71db728ad7a5",
-        "components/approval-panel/approval-panel.css": "556654b01870d024c5ee56cec22b54576105414d8807b95aa9e342b32d0722aa",
+        "components/approval-panel/approval-panel.css": "dcb3d7ca69cc85d3876a9d218fa49dfd3f573151d4de699b7ef12676e692e4cd",
         "components/approval-panel/approval-panel.md": "248d1d781b42464dbc69e14ef9d81ec3142e51bfa9f70968a87f9aea2f2d8c50",
         "components/approval-panel/examples.json": "9e36940c9d6ad31f20d38bc964ed988d6a554021672e9ed97eb1db21565b6d6b",
         "components/approval-panel/approval-panel.js": "0065eb66a3ea8f748cd0da2d0c88f582a5a7e59f6c6216982a359e550b660ff7",
@@ -1082,7 +1089,8 @@
       },
       "selectors": [
         ".sk-approval-panel",
-        ".sk-approval-panel__actions"
+        ".sk-approval-panel__actions",
+        ".sk-button"
       ],
       "hooks": [
         "data-state",
@@ -1113,7 +1121,8 @@
         "--sk-border-default",
         "--sk-surface-card",
         "--sk-type-weight-bold",
-        "--sk-space-2"
+        "--sk-space-2",
+        "--sk-size-content-sm"
       ],
       "examples": [
         {
@@ -14562,7 +14571,7 @@
       "sourceHashes": {
         "components/message-composer/message-composer.schema.json": "d0e4362b2be43f1c7146acaba5518838e8d92379d0cffa240c2f4d84af33b3a3",
         "components/message-composer/message-composer.html": "8e28689ab391a2b6e196109ca29512d46e60c77068bfaa0e3a7c8e1454ba5bf8",
-        "components/message-composer/message-composer.css": "953acb263ea84dbc8c8984bfa30e8480ed3e79c9bea999e0a14fac4d93bc5558",
+        "components/message-composer/message-composer.css": "a2a6a61468cdde2a2f61884cceefc0e712385e90fb176fca9629640ab54dc9c2",
         "components/message-composer/message-composer.md": "d5220e7fe09d0f18bc61a32bd5e78d2de65052e3da49d874219a703595ba10dd",
         "components/message-composer/examples.json": "227b8ceb79e69b087b0947ff916bd77fc4e575af0c7e22a3ff2ae2cde1582f9c",
         "components/message-composer/message-composer.js": "aeee944305f0957bba331b56884ca6aa32ddba01adac955c6c083bc2bc0adfc4",
@@ -14615,7 +14624,8 @@
         ]
       },
       "selectors": [
-        ".sk-message-composer"
+        ".sk-message-composer",
+        ".sk-button"
       ],
       "hooks": [
         "data-sk-composer-controls",
@@ -14636,7 +14646,13 @@
       ],
       "tokenReferences": [
         "--sk-space-3",
-        "--sk-space-5"
+        "--sk-space-5",
+        "--sk-space-4",
+        "--sk-space-2",
+        "--sk-border-1",
+        "--sk-border-subtle",
+        "--sk-type-line-loose",
+        "--sk-space-1"
       ],
       "examples": [
         {
@@ -16907,7 +16923,7 @@
       "sourceHashes": {
         "components/password-input/password-input.schema.json": "419376e3eaa5dff9cfc39e55fde3f3d7d046a881d5d9ddcc8e4209ee80a6ec75",
         "components/password-input/password-input.html": "ba55377ac32f7a91d8efd7e0f2b4e5cdb62458055ac5937305ef2f06b33f8049",
-        "components/password-input/password-input.css": "c4648ce48d5b68b9919d2800be380355253e59840feb0b59cb6872466059b895",
+        "components/password-input/password-input.css": "3e2abaa6d921a061ecf15ad69b56621591fb08e8a8e5c814ce8d8312795f90d6",
         "components/password-input/password-input.md": "cbe46beddeca6c3c75e15116686fd5abd2cb380565b964b04217cd17cabf6bd1",
         "components/password-input/examples.json": "555fecc0204956cc96265dc3185a86cda07af8f1f3b5a55b4a2a0a79a597d4b4",
         "components/password-input/password-input.js": "762c3798dd779022c6879f779f444e3e22599c56a5001265c6f6b80f32d695ba",
@@ -19657,7 +19673,7 @@
       "sourceHashes": {
         "components/range-slider/range-slider.schema.json": "5b6ef017ee15a3d09dd3d319db4092952bc908eb88a6b28fa8bfdacce212c769",
         "components/range-slider/range-slider.html": "5797d49e000decd7ab578fb1ca51a3931b7f0215fb62d631c2c8994f091c63e8",
-        "components/range-slider/range-slider.css": "b3888b4f0c8a29219493e6613b5d88d6a1e22c5713d3fb0cd883b219c467686e",
+        "components/range-slider/range-slider.css": "3e98b0927e1d816554cb3049a686be2f9142fe7d9a650dd48cd929e29875f454",
         "components/range-slider/range-slider.md": "3e73fe33a1d261263aa82ee66cc554d9011e82a95aeb1f916aff0bda36c9fbee",
         "components/range-slider/examples.json": "1cb19cd13bf4e50a855d36fa6604945377e781b1ca8bacd5a89ba95dd9b6f12c",
         "components/range-slider/range-slider.js": "54f8c85508961453e6dc47f662a6eb5f196a146bbc3c4bcb9425a29223f4aa39",
@@ -19791,7 +19807,8 @@
         "--sk-border-2",
         "--sk-surface-card",
         "--sk-space-2",
-        "--sk-text-primary"
+        "--sk-text-primary",
+        "--sk-size-content-sm"
       ],
       "examples": [
         {
@@ -26968,7 +26985,7 @@
       "sourceHashes": {
         "components/virtual-list/virtual-list.schema.json": "7a92002cb7418b1fd4457c58cb9d7ab7585637443a4ea53cc8ea55dfd1ec63cf",
         "components/virtual-list/virtual-list.html": "47b91de29b8d53ad0d55de5e50a687e151ff32d2dc41da2f455d57bcecc50e24",
-        "components/virtual-list/virtual-list.css": "15833b7b20c90788e0fabcc5f60b38f6f6c68d5183b9b5e67dd57a2d82d78387",
+        "components/virtual-list/virtual-list.css": "25371f3068005c968ef2b5fea10cf27a2b157394bd7640321244f1aeb5cd624c",
         "components/virtual-list/virtual-list.md": "b95c476f1899f08701df64b56b9222b2916c9e5bc35c91c5fa61455107315be0",
         "components/virtual-list/examples.json": "2d31e912059116a2c386e5237472c50f00ec9ffd371a5dc52edef60284231655",
         "components/virtual-list/virtual-list.js": "a37bef5631f0dfa30f9ab8ea024b258e692c209ce198f87489a9c2547f440719",
@@ -27207,7 +27224,7 @@
       "sourceHashes": {
         "components/wizard/wizard.schema.json": "d5d4779381a169631399e617ff7c46ee4f6905fca995fbe6896fd2282476443b",
         "components/wizard/wizard.html": "6f5470dbecf0e9ff2a2e0bedc6f7e2c81b993a6c886d4220da32c3bc6f68ef2d",
-        "components/wizard/wizard.css": "40a5fb10ce7f2562a272e5b0dd365d55dca85c189b3b40689c13675c3d7405ed",
+        "components/wizard/wizard.css": "462b5723e2c3ea6cbe910953ca4bbfb9d82b426083b9d3d28411a29da5106c18",
         "components/wizard/wizard.md": "07ea4603e60446457a2fad735363398b55e5bf54b6ffac9161795122fbcf7dec",
         "components/wizard/examples.json": "7a07dac41cad6c6938ae262f77cd2457e24b8dd2e719fa08330bcd195105c6b0",
         "components/wizard/wizard.js": "116324531ad8057379dfd707b78c81fa6e255a757c22fd85d2296b11074a6869",
@@ -27275,7 +27292,8 @@
         "breakpoints": []
       },
       "selectors": [
-        ".sk-wizard"
+        ".sk-wizard",
+        ".sk-checkbox__input"
       ],
       "hooks": [
         "data-wizard-progress",
