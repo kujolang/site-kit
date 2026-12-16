@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Reflow calendar events, dense records, grouped controls, workspace tabs and process markers in narrow containers.
+- Improve chart axes, legends, series contrast, selected values and compact graph layouts. Refine application actions, navigation, commerce and developer tools.
+- Include offline landscape and product imagery in the media examples, with a draggable comparison and native cover selection.
+
 ## [1.3.0] - 2026-12-14
 
 - Compose application controls and disclosures from the shared Checkbox, Radio Button, Button and Icon styles. Improve toolbar alignment, status-bar grouping, bottom navigation and spacing between example regions.

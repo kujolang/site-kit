@@ -100,6 +100,34 @@
       return pair && neighbor && pair.pinned === neighbor.pinned ? neighbor : null;
     }
 
+    // Track native scrolling without moving the page when the chooser or the host changes tabs.
+    const track = document.createElement("div");
+    track.className = "sk-workspace-tabs__track";
+    track.setAttribute("aria-hidden", "true");
+    const thumb = document.createElement("span");
+    track.append(thumb);
+    strip.after(track);
+    function showOverflow() {
+      const total = strip.scrollWidth;
+      track.hidden = total <= strip.clientWidth;
+      if (track.hidden) return;
+      thumb.style.inlineSize = (100 * strip.clientWidth / total) + "%";
+      thumb.style.marginInlineStart = (100 * Math.min(Math.abs(strip.scrollLeft), total - strip.clientWidth) / total) + "%";
+    }
+
+    function revealActive() {
+      const tab = selectedPair()?.tab;
+      if (tab && strip.scrollWidth > strip.clientWidth) {
+        const bounds = strip.getBoundingClientRect();
+        const item = tab.getBoundingClientRect();
+        const padding = parseFloat(window.getComputedStyle(strip).paddingInlineStart) || 0;
+        const left = item.left - bounds.left - padding;
+        const right = item.right - bounds.right + padding;
+        if (left < 0 || right > 0) strip.scrollLeft += left < 0 ? left : right;
+      }
+      showOverflow();
+    }
+
     function refresh() {
       const authored = read();
       const availableTabs = new Set(authored.map(pair => pair.tab));
@@ -145,6 +173,7 @@
       previous.disabled = !availableMove(index, -1);
       next.disabled = !availableMove(index, 1);
       if (!selected) status.textContent = messages.empty;
+      revealActive();
     }
 
     function activate(pair, focus) {
@@ -244,6 +273,9 @@
     listen(previous, "click", () => move(selectedPair(), -1));
     listen(next, "click", () => move(selectedPair(), 1));
 
+    listen(strip, "scroll", showOverflow);
+    const resize = new ResizeObserver(revealActive);
+    resize.observe(strip);
     const observer = new MutationObserver(refresh);
     observer.observe(strip, { childList: true, subtree: true, characterData: true, attributes: true,
       attributeFilter: ["data-pinned", "data-dirty", "href", "id"] });
@@ -256,6 +288,8 @@
 
     function dispose() {
       observer.disconnect();
+      resize.disconnect();
+      track.remove();
       lifecycle.abort();
       for (const pair of pairs) {
         restore(pair.tab);

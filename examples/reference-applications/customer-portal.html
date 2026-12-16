@@ -30,12 +30,12 @@
 <div data-sk-reference="order-history"><section class="sk-order-history" aria-labelledby="example-2-history-title">
   <h2 id="example-2-history-title">Purchases</h2>
   <div class="sk-table sk-order-history__table" tabindex="0" role="region" aria-label="Purchase history">
-    <table>
+    <table role="table" data-sk-stacked>
       <caption>Orders placed in June 2026</caption>
-      <thead><tr><th scope="col">Order</th><th scope="col">Placed</th><th scope="col">Total</th><th scope="col">Status</th><th scope="col">Invoice</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">J-1024</th><td><time datetime="2026-06-12">June 12</time></td><td><data value="83.52">$83.52 USD</data></td><td>Shipped</td><td><a href="#example-2-invoice-j1024">Invoice J-1024</a></td></tr>
-        <tr><th scope="row">J-1019</th><td><time datetime="2026-06-06">June 6</time></td><td><data value="24.00">$24.00 USD</data></td><td>Delivered</td><td><a href="#example-2-invoice-j1019">Invoice J-1019</a></td></tr>
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Order</th><th role="columnheader" scope="col">Placed</th><th role="columnheader" scope="col">Total</th><th role="columnheader" scope="col">Status</th><th role="columnheader" scope="col">Invoice</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th role="rowheader" scope="row"><span class="sk-order-history__label" aria-hidden="true">Order</span>J-1024</th><td role="cell"><span class="sk-order-history__label" aria-hidden="true">Placed</span><time datetime="2026-06-12">June 12</time></td><td role="cell"><span class="sk-order-history__label" aria-hidden="true">Total</span><data value="83.52">$83.52 USD</data></td><td role="cell"><span class="sk-order-history__label" aria-hidden="true">Status</span>Shipped</td><td role="cell"><span class="sk-order-history__label" aria-hidden="true">Invoice</span><a href="#example-2-invoice-j1024">Invoice J-1024</a></td></tr>
+        <tr role="row"><th role="rowheader" scope="row"><span class="sk-order-history__label" aria-hidden="true">Order</span>J-1019</th><td role="cell"><span class="sk-order-history__label" aria-hidden="true">Placed</span><time datetime="2026-06-06">June 6</time></td><td role="cell"><span class="sk-order-history__label" aria-hidden="true">Total</span><data value="24.00">$24.00 USD</data></td><td role="cell"><span class="sk-order-history__label" aria-hidden="true">Status</span>Delivered</td><td role="cell"><span class="sk-order-history__label" aria-hidden="true">Invoice</span><a href="#example-2-invoice-j1019">Invoice J-1019</a></td></tr>
       </tbody>
     </table>
   </div>

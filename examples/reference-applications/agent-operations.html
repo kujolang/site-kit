@@ -71,13 +71,13 @@
   <label data-sk-trace-controls hidden>Trace view <select class="sk-select"><option value="tree">Hierarchy</option><option value="timeline">Timeline</option></select></label>
   <div data-sk-trace-view="tree">
     <ol role="list">
-      <li><details class="sk-collapsible" open><summary class="sk-disclosure-trigger">Check documentation · Passed · 840 ms <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary>
+      <li><details class="sk-collapsible" open><summary class="sk-disclosure-trigger"><span class="sk-execution-trace__span"><span>Check documentation</span> <span>Passed</span> <span>840 ms</span></span> <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary>
         <div class="sk-collapsible__content">
           <dl><dt>Span</dt><dd><code>run-214/check</code></dd><dt>Parent</dt><dd>None</dd><dt>Input</dt><dd>Documentation source</dd><dt>Output</dt><dd>Verified routes</dd><dt>Provenance</dt><dd><a href="#example-4-trace-receipt">Run receipt</a></dd></dl>
-          <ol role="list"><li>Read source · Passed · 240 ms</li><li>Check anchors · Passed · 600 ms</li></ol>
+          <ol role="list"><li><span class="sk-execution-trace__span"><span>Read source</span> <span>Passed</span> <span>240 ms</span></span></li><li><span class="sk-execution-trace__span"><span>Check anchors</span> <span>Passed</span> <span>600 ms</span></span></li></ol>
         </div>
       </details></li>
-      <li><details class="sk-collapsible"><summary class="sk-disclosure-trigger">Browser checks · Unknown duration <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary><div class="sk-collapsible__content"><p>Child spans were unavailable when the receipt was recorded.</p></div></details></li>
+      <li><details class="sk-collapsible"><summary class="sk-disclosure-trigger"><span class="sk-execution-trace__span"><span>Browser checks</span> <span>Incomplete</span> <span>Unknown duration</span></span> <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary><div class="sk-collapsible__content"><p>Child spans were unavailable when the receipt was recorded.</p></div></details></li>
     </ol>
   </div>
   <div data-sk-trace-view="timeline">
@@ -130,14 +130,14 @@
 <div data-sk-reference="verification-gate" data-sk-reference-module="modules/verification-gate.js"><section class="sk-verification-gate" aria-labelledby="example-7-gate-title" data-sk-verification>
   <header><h2 id="example-7-gate-title">Documentation release gate</h2><p role="status" data-sk-gate-result>Unknown</p></header>
   <ol class="sk-verification-gate__checks" role="list">
-    <li data-sk-check="links" data-status="passed" data-required>
-      <h3>Link integrity</h3><p><span data-sk-check-status>Passed</span> · Internal link scan.</p><a href="#example-7-gate-evidence">Link check evidence</a>
+    <li data-sk-check="review" data-status="blocked" data-required>
+      <h3>Editorial review</h3><p><span data-sk-check-status>Blocked</span> · Reviewer sign-off.</p>
     </li>
     <li data-sk-check="browser" data-status="running" data-required>
       <h3>Browser checks</h3><p><span data-sk-check-status>Running</span> · Chromium and WebKit comparison.</p>
     </li>
-    <li data-sk-check="review" data-status="blocked" data-required>
-      <h3>Editorial review</h3><p><span data-sk-check-status>Blocked</span> · Reviewer sign-off.</p>
+    <li data-sk-check="links" data-status="passed" data-required>
+      <h3>Link integrity</h3><p><span data-sk-check-status>Passed</span> · Internal link scan.</p><a href="#example-7-gate-evidence">Link check evidence</a>
     </li>
   </ol>
   <p id="example-7-gate-evidence">The local link checker visited 26 documented routes.</p>
@@ -210,9 +210,8 @@
   <header><h2 id="example-10-metric-title">Median response time</h2><p>Support requests answered this week</p></header>
   <p class="sk-metric-card__value"><data value="18">18</data> <span>minutes</span></p>
   <p class="sk-metric-card__comparison" data-outcome="positive">
-    <span aria-hidden="true">↓</span>
-    <span>Down 6 minutes compared with the previous week</span>
-    <span class="sk-badge" data-variant="neutral">Improved</span>
+    <span><span aria-hidden="true">↓</span> Down 6 minutes</span>
+    <span>Improved since last week</span>
   </p>
 </article>
 </div></main></div><footer class="sk-app-shell__footer"><div class="sk-status-bar" data-density="compact" role="group" aria-label="Workspace status"><ul class="sk-status-bar__items" role="list"><li>Environment <span class="sk-badge" data-variant="neutral">Local preview</span></li></ul></div></footer></div>

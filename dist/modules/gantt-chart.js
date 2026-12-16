@@ -56,17 +56,35 @@
     const compactDate = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', month: 'short', day: 'numeric' });
     const monthDate = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', month: 'short', year: '2-digit' });
 
+    let lastWidth;
+    const hint = document.createElement('small');
+    hint.textContent = 'Scroll horizontally for more dates →';
+    canvas.after(hint);
+
     function render() {
+      canvas.hidden = tasks.length === 0;
+      lastWidth = canvas.clientWidth;
+      hint.hidden = true;
       if (tasks.length === 0) {
         status.textContent = 'No tasks scheduled.';
         return;
       }
       const scale = Object.hasOwn(scales, select.value) ? select.value : 'week';
       const step = scales[scale];
-      const width = labelWidth + (end - start + 1) * step + margin;
+      const days = end - start + 1;
+      const naturalWidth = labelWidth + days * step + margin;
+      // Fit week and month views until milestones would collide. Keep daily zoom readable.
+      const compact = lastWidth < 500;
+      const gutter = compact ? 118 : labelWidth;
+      const minimum = scale === 'day' ? step : scale === 'week' ? 12 : 5;
+      const width = Math.max(lastWidth, gutter + days * minimum + margin);
+      const unit = (width - gutter - margin) / days;
+      hint.hidden = width <= lastWidth;
       const height = axisHeight + tasks.length * rowHeight + margin;
-      const grid = svg('svg', { width, height, viewBox: `0 0 ${width} ${height}`, 'aria-hidden': 'true', focusable: 'false' });
-      const x = day => labelWidth + (day - start) * step;
+      const grid = svg('svg', { width: naturalWidth, height, viewBox: `0 0 ${width} ${height}`, 'aria-hidden': 'true', focusable: 'false' });
+      grid.style.inlineSize = width + 'px';
+      const x = day => gutter + (day - start) * unit;
+      let lastTick = -Infinity;
       const y = row => axisHeight + (row + 0.5) * rowHeight;
       for (let day = start; day <= end; day++) {
         const date = new Date(day * dayLength);
@@ -74,7 +92,10 @@
         if (!show) continue;
         const print = scale === 'month' ? monthDate : compactDate;
         grid.append(svg('line', { class: 'sk-gantt-chart__gridline', x1: x(day), x2: x(day), y1: axisHeight - 4, y2: height - margin }));
-        grid.append(svg('text', { x: x(day) + 3, y: axisHeight - 9, 'font-size': 11 }, print.format(date)));
+        if (x(day) - lastTick >= 60 && x(day) + 54 <= width) {
+          grid.append(svg('text', { x: x(day) + 3, y: axisHeight - 9, 'font-size': 12 }, print.format(date)));
+          lastTick = x(day);
+        }
       }
 
       let missing = 0;
@@ -84,8 +105,8 @@
           const from = index.get(dependency);
           if (from === undefined || from === position) { missing++; continue; }
           const previous = tasks[from];
-          const sourceX = previous.milestone ? x(previous.start) + step / 2 : x(previous.end + 1);
-          const targetX = task.milestone ? x(task.start) + step / 2 : x(task.start);
+          const sourceX = previous.milestone ? x(previous.start) + unit / 2 : x(previous.end + 1);
+          const targetX = task.milestone ? x(task.start) + unit / 2 : x(task.start);
           const horizontal = Math.max(sourceX + 5, targetX - 9);
           edges.append(svg('path', { class: 'sk-gantt-chart__dependency', d: `M ${sourceX} ${y(from)} H ${horizontal} V ${y(position)} H ${targetX}` }));
           const sign = horizontal > targetX ? 1 : -1;
@@ -97,18 +118,21 @@
       tasks.forEach((task, position) => {
         const mark = svg('g', { 'data-gantt-task': task.id });
         const letters = Array.from(task.label);
-        const label = letters.length > 19 ? letters.slice(0, 18).join('') + '…' : task.label;
+        const limit = compact ? 14 : 19;
+        const label = letters.length > limit ? letters.slice(0, limit - 1).join('') + '…' : task.label;
         mark.append(svg('text', { x: 8, y: y(position) + 4, 'font-size': 12 }, label));
         const left = x(task.start);
         const top = y(position) - barHeight / 2;
         if (task.milestone) {
-          const center = left + step / 2;
+          const center = left + unit / 2;
           const pivot = y(position);
           mark.append(svg('path', { class: 'sk-gantt-chart__milestone', d: `M ${center} ${pivot - 7} l 7 7 -7 7 -7 -7 z` }));
         } else {
-          const span = Math.max(1, x(task.end + 1) - left - 2);
-          mark.append(svg('rect', { class: 'sk-gantt-chart__bar', x: left, y: top, width: span, height: barHeight }));
-          if (task.progress > 0) mark.append(svg('rect', { class: 'sk-gantt-chart__progress', x: left, y: top, width: span * task.progress / 100, height: barHeight }));
+          const span = Math.max(1, (task.end - task.start + 1) * step - 2);
+          const ratio = Math.max(1, x(task.end + 1) - left - 2) / span;
+          const transform = 'translate(' + left + ' 0) scale(' + ratio + ' 1)';
+          mark.append(svg('rect', { class: 'sk-gantt-chart__bar', x: 0, transform, y: top, width: span, height: barHeight }));
+          if (task.progress > 0) mark.append(svg('rect', { class: 'sk-gantt-chart__progress', x: 0, transform, y: top, width: span * task.progress / 100, height: barHeight }));
         }
         grid.append(mark);
       });
@@ -120,11 +144,17 @@
 
     controls.hidden = tasks.length === 0;
     render();
+    const observer = new ResizeObserver(() => {
+      if (canvas.clientWidth !== lastWidth && !life.signal.aborted) render();
+    });
+    observer.observe(canvas);
     select.addEventListener('change', render, { signal: life.signal });
     function dispose() {
       if (instances.get(root) !== dispose) return;
       instances.delete(root);
       life.abort();
+      observer.disconnect();
+      hint.remove();
       controls.hidden = authored.controls;
       canvas.hidden = authored.canvas;
       canvas.replaceChildren(...authored.children);

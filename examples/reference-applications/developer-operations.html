@@ -31,7 +31,7 @@
 </div>
 <div data-sk-reference="terminal-viewer" data-sk-reference-module="modules/log-viewer.js"><figure class="sk-terminal-viewer">
   <figcaption>Build output · Read only</figcaption>
-  <button class="sk-button" type="button" data-sk-terminal-copy hidden>Copy output</button>
+  <button class="sk-button" type="button" data-variant="secondary" data-sk-terminal-copy hidden>Copy output</button>
   <p role="status" data-sk-terminal-status></p>
   <p><kbd>npm run build</kbd></p>
   <pre tabindex="0" role="region" aria-label="Build output"><code data-sk-terminal-output>Source registry generated.
@@ -49,8 +49,8 @@ Build completed successfully.</code></pre>
   <p role="status" data-sk-log-status></p>
   <div class="sk-log-viewer__viewport" tabindex="0" role="region" aria-label="Import records">
     <ol data-sk-log-records role="list">
-      <li><time datetime="2026-06-12T09:00:00Z">09:00 UTC</time> <strong>Info</strong> · import · Received three source records.</li>
-      <li><time datetime="2026-06-12T09:01:00Z">09:01 UTC</time> <strong>Warning</strong> · parser · One row is missing a label.</li>
+      <li data-source="import"><time datetime="2026-06-12T09:00:00Z">09:00 UTC</time> <strong>Info</strong> <span data-sk-log-source>import</span> <span data-sk-log-message>Received three source records.</span></li>
+      <li data-source="parser"><time datetime="2026-06-12T09:01:00Z">09:01 UTC</time> <strong>Warning</strong> <span data-sk-log-source>parser</span> <span data-sk-log-message>One row is missing a label.</span></li>
     </ol>
   </div>
 </section>
@@ -60,7 +60,9 @@ Build completed successfully.</code></pre>
   <label data-sk-json-tools hidden>Search keys <input class="sk-search-input" type="search" data-sk-json-search></label>
   <p role="status" data-sk-json-status></p>
   <div data-sk-json-tree></div>
-  <pre tabindex="0" aria-label="Raw JSON" data-sk-json-source>{
+  <details class="sk-collapsible">
+    <summary class="sk-disclosure-trigger">Raw JSON <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary>
+    <pre tabindex="0" aria-label="Raw JSON" data-sk-json-source>{
   "run": 214,
   "status": "passed",
   "artifacts": [
@@ -68,6 +70,7 @@ Build completed successfully.</code></pre>
     {"path": "logs.txt", "checked": false}
   ]
 }</pre>
+  </details>
 </section>
 </div>
 <div data-sk-reference="diff-viewer" data-sk-reference-module="modules/log-viewer.js"><figure class="sk-diff-viewer" data-variant="unified">
@@ -90,10 +93,10 @@ Build completed successfully.</code></pre>
   <div class="sk-status-bar" data-density="default" role="group" aria-label="Workspace status">
     <ul class="sk-status-bar__items" role="list">
       <li><span>Connection</span> <span class="sk-badge" data-variant="success">Online</span></li>
-      <li><span>Environment</span> <span class="sk-badge" data-variant="neutral">Preview</span></li>
       <li><span class="sk-status-bar__message" role="status"><svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5l10 -10"/></svg><span>All changes saved</span></span></li>
+      <li><span>Environment</span> <span class="sk-badge" data-variant="neutral">Preview</span></li>
+      <li><div class="sk-status-bar__actions"><a class="sk-button" data-variant="secondary" href="#example-6-status-details"><svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></svg> Status details</a></div></li>
     </ul>
-    <div class="sk-status-bar__actions"><a class="sk-button" data-variant="secondary" href="#example-6-status-details"><svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></svg> Status details</a></div>
   </div>
   <section aria-labelledby="example-6-status-details">
     <h2 id="example-6-status-details">Status details</h2>
@@ -106,13 +109,13 @@ Build completed successfully.</code></pre>
   <label data-sk-trace-controls hidden>Trace view <select class="sk-select"><option value="tree">Hierarchy</option><option value="timeline">Timeline</option></select></label>
   <div data-sk-trace-view="tree">
     <ol role="list">
-      <li><details class="sk-collapsible" open><summary class="sk-disclosure-trigger">Check documentation · Passed · 840 ms <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary>
+      <li><details class="sk-collapsible" open><summary class="sk-disclosure-trigger"><span class="sk-execution-trace__span"><span>Check documentation</span> <span>Passed</span> <span>840 ms</span></span> <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary>
         <div class="sk-collapsible__content">
           <dl><dt>Span</dt><dd><code>run-214/check</code></dd><dt>Parent</dt><dd>None</dd><dt>Input</dt><dd>Documentation source</dd><dt>Output</dt><dd>Verified routes</dd><dt>Provenance</dt><dd><a href="#example-7-trace-receipt">Run receipt</a></dd></dl>
-          <ol role="list"><li>Read source · Passed · 240 ms</li><li>Check anchors · Passed · 600 ms</li></ol>
+          <ol role="list"><li><span class="sk-execution-trace__span"><span>Read source</span> <span>Passed</span> <span>240 ms</span></span></li><li><span class="sk-execution-trace__span"><span>Check anchors</span> <span>Passed</span> <span>600 ms</span></span></li></ol>
         </div>
       </details></li>
-      <li><details class="sk-collapsible"><summary class="sk-disclosure-trigger">Browser checks · Unknown duration <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary><div class="sk-collapsible__content"><p>Child spans were unavailable when the receipt was recorded.</p></div></details></li>
+      <li><details class="sk-collapsible"><summary class="sk-disclosure-trigger"><span class="sk-execution-trace__span"><span>Browser checks</span> <span>Incomplete</span> <span>Unknown duration</span></span> <svg class="sk-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"/></svg></summary><div class="sk-collapsible__content"><p>Child spans were unavailable when the receipt was recorded.</p></div></details></li>
     </ol>
   </div>
   <div data-sk-trace-view="timeline">
@@ -175,9 +178,8 @@ Build completed successfully.</code></pre>
   <header><h2 id="example-9-metric-title">Median response time</h2><p>Support requests answered this week</p></header>
   <p class="sk-metric-card__value"><data value="18">18</data> <span>minutes</span></p>
   <p class="sk-metric-card__comparison" data-outcome="positive">
-    <span aria-hidden="true">↓</span>
-    <span>Down 6 minutes compared with the previous week</span>
-    <span class="sk-badge" data-variant="neutral">Improved</span>
+    <span><span aria-hidden="true">↓</span> Down 6 minutes</span>
+    <span>Improved since last week</span>
   </p>
 </article>
 </div></main></div><footer class="sk-app-shell__footer"><div class="sk-status-bar" data-density="compact" role="group" aria-label="Workspace status"><ul class="sk-status-bar__items" role="list"><li>Environment <span class="sk-badge" data-variant="neutral">Local preview</span></li></ul></div></footer></div>
