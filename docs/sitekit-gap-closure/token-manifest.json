@@ -944,7 +944,9 @@
         "personal-dark": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
       },
       "consumers": [
+        "avatar-group",
         "bottom-navigation",
+        "scroll-area",
         "status-bar",
         "toolbar",
         "transfer-list",
@@ -1126,6 +1128,7 @@
         "personal-dark": "0.875rem"
       },
       "consumers": [
+        "avatar-group",
         "before-after",
         "bottom-navigation",
         "button",
@@ -1195,6 +1198,7 @@
         "promo-banner",
         "quote",
         "rating",
+        "scroll-area",
         "shopping-cart",
         "trust-strip"
       ]
@@ -1310,6 +1314,7 @@
         "label",
         "metadata-panel",
         "radio-button",
+        "scroll-area",
         "search-input",
         "select",
         "slider",
@@ -1477,6 +1482,7 @@
       },
       "consumers": [
         "activity-feed",
+        "avatar-group",
         "before-after",
         "block-editor",
         "bottom-navigation",
@@ -1533,6 +1539,7 @@
         "bottom-navigation",
         "breadcrumbs",
         "business-hours",
+        "button-group",
         "calculator-panel",
         "calendar",
         "card",
@@ -1659,6 +1666,7 @@
         "article-metadata",
         "audio-player",
         "author-bio",
+        "avatar-group",
         "before-after",
         "block-editor",
         "bottom-navigation",
@@ -1681,6 +1689,7 @@
         "comment-thread",
         "comparison-matrix",
         "content-section",
+        "context-menu",
         "countdown",
         "cta",
         "data-list",
@@ -1940,6 +1949,7 @@
         "recent-posts",
         "rich-text-editor",
         "roadmap",
+        "scroll-area",
         "service-card",
         "skeleton",
         "table-of-contents",
@@ -2075,6 +2085,8 @@
       "consumers": [
         "activity-feed",
         "approval-panel",
+        "button-group",
+        "date-range-picker",
         "range-slider",
         "toolbar"
       ]
@@ -2208,6 +2220,7 @@
       "consumers": [
         "appointment-scheduler",
         "avatar",
+        "avatar-group",
         "bottom-navigation",
         "collapsible",
         "color-picker",
@@ -4015,18 +4028,23 @@
         "personal-dark": "#a69f94"
       },
       "consumers": [
+        "avatar-group",
         "bottom-navigation",
         "business-hours",
         "calculator-panel",
         "checkout-summary",
+        "collapsible",
         "comparison-matrix",
         "content-section",
+        "context-menu",
+        "date-range-picker",
         "execution-trace",
         "kanban-board",
         "location-card",
         "message-composer",
         "metadata-panel",
         "pricing-table",
+        "resizable-panel",
         "skeleton",
         "stats-bar",
         "toolbar",
@@ -4390,6 +4408,7 @@
       },
       "consumers": [
         "button",
+        "context-menu",
         "toolbar",
         "transfer-list"
       ]

@@ -2083,7 +2083,7 @@
       "sourceHashes": {
         "components/avatar-group/avatar-group.schema.json": "95b481a5bc1651f3ea5817bdacd3ab0cf731d65a46bc4001f14dc9557337cbec",
         "components/avatar-group/avatar-group.html": "137f2b8a5471d9a68169d924830901c762bf8b1021cecefdf41fed142abfca3b",
-        "components/avatar-group/avatar-group.css": "71cebb3d53ee17d5eaac75e046f44c3a9b5002e73ad89457c291d5f10b377a3e",
+        "components/avatar-group/avatar-group.css": "291202f7c5428edd4049329710613554e138581ed1d09c3ed9b960a016d829b4",
         "components/avatar-group/avatar-group.md": "d2df519302cf098bf7e265442577d4a6296dcdf4a2154bf90ad6962182ca9d55",
         "components/avatar-group/examples.json": "e57a58e6dda8cb6b658c578d7c253a44be3862896cf0ba8b6884bfd70fd9df8d",
         "components/avatar-group/example.html": "137f2b8a5471d9a68169d924830901c762bf8b1021cecefdf41fed142abfca3b",
@@ -2177,11 +2177,17 @@
       ],
       "tokenReferences": [
         "--sk-space-2",
+        "--sk-space-1",
         "--sk-size-control-md",
         "--sk-type-size-xs",
+        "--sk-size-control-lg",
         "--sk-border-1",
         "--sk-border-default",
-        "--sk-surface-card"
+        "--sk-surface-card",
+        "--sk-space-3",
+        "--sk-border-subtle",
+        "--sk-font-ui",
+        "--sk-type-size-sm"
       ],
       "examples": [
         {
@@ -3756,7 +3762,7 @@
       "sourceHashes": {
         "components/button-group/button-group.schema.json": "17a8ed2889fc96c122d55c7dfc8a4479a8a50ad2d7a35e918e2a9baa415cab7c",
         "components/button-group/button-group.html": "276ae59ece4e583d41203421bc914f93073f817518cff04a402ce94f8ccbaf0b",
-        "components/button-group/button-group.css": "0de9351550000b33d14bfa30060996e7599ae0a0db7b3b56693243e1a5ef8673",
+        "components/button-group/button-group.css": "fa80765d70759a66bb5250a1152333a099e815962db2a34a3d7bff1bf5c9a23e",
         "components/button-group/button-group.md": "46909b6c328f352cb185bf4d33b8f5cba277a6d0c940dd0d86d01b8ba1a2edab",
         "components/button-group/examples.json": "b97c5348bfc23fb94716bd7256eb2498dc3036c46348e1c4074ecc0ec54ba58c",
         "components/button-group/example.html": "276ae59ece4e583d41203421bc914f93073f817518cff04a402ce94f8ccbaf0b",
@@ -3839,11 +3845,13 @@
         "sk-button"
       ],
       "tokenReferences": [
+        "--sk-size-content-sm",
         "--sk-border-1",
         "--sk-space-3",
         "--sk-space-5",
         "--sk-border-default",
-        "--sk-surface-card"
+        "--sk-surface-card",
+        "--sk-space-2"
       ],
       "examples": [
         {
@@ -5358,7 +5366,7 @@
       "sourceHashes": {
         "components/collapsible/collapsible.schema.json": "22e3e86b970a23cb688fa25e6c73b547485ae0975de13b36d701da4d6fa35c3f",
         "components/collapsible/collapsible.html": "a3499702ecd288fb39a36339099da9741c80ebea674bf9359acaede1d3e05961",
-        "components/collapsible/collapsible.css": "e90f8a2373c30fdf3f602a0cfd7b100dcb196e7bb865b96bad149bd4bcf05ece",
+        "components/collapsible/collapsible.css": "75be3e1b20c01597f8b4cacbf33955587f74da93506f8814157f7707e7fd9167",
         "components/collapsible/collapsible.md": "a3d0baa20758b6a1a91a5cc8d01b61d98029444fd2aa28962829fdc95acda0dd",
         "components/collapsible/examples.json": "abc689203e2df77e233ab1cebfed0c41bfbbc8565aac453645c787d661019fd0",
         "components/collapsible/example.html": "4bb01f72b7c4113da4a35fe9ad9f345f9c2601572fd8c723cb76b89c64ffcb5a",
@@ -5456,6 +5464,7 @@
         "--sk-type-weight-bold",
         "--sk-focus-width",
         "--sk-focus-ring",
+        "--sk-border-subtle",
         "--sk-space-2"
       ],
       "examples": [
@@ -6620,7 +6629,7 @@
       "sourceHashes": {
         "components/context-menu/context-menu.schema.json": "9dd524ffcb87536e5def77469c40bdf14b0af56609405364282433da3b93087d",
         "components/context-menu/context-menu.html": "ebc6b027d18ad30b34d551ccff004ec6131d0b92c0b7c6aa1685a3a18dd02534",
-        "components/context-menu/context-menu.css": "3d7f8f4b30c64d691954c90bdde1c228e2f2eb5c963053c6a7417ccc3e0b1824",
+        "components/context-menu/context-menu.css": "1dc72eb2c34fe7dc8d8e3445c682d6eb280c5aa892b90144fe10d0e1a47042f3",
         "components/context-menu/context-menu.md": "b8832cbfd7339d48965b7f9b1c2db23b3df05753855bf3d82df538eecf612404",
         "components/context-menu/examples.json": "acccbeccf80edce54aa84a2608aac95d41991d5ec0c41ab25ae5d2682158f843",
         "components/context-menu/context-menu.js": "d791af130e81a268da1378156ec2e58bc1536e376a4e0b5de08bfe1ac77292a0",
@@ -6669,7 +6678,8 @@
       },
       "selectors": [
         ".sk-context-menu__list",
-        ".sk-context-menu"
+        ".sk-context-menu",
+        ".sk-button"
       ],
       "hooks": [
         "data-sk-menu",
@@ -6695,7 +6705,10 @@
         "--sk-z-dropdown",
         "--sk-space-4",
         "--sk-focus-width",
-        "--sk-focus-ring"
+        "--sk-focus-ring",
+        "--sk-space-3",
+        "--sk-component-button-height",
+        "--sk-border-subtle"
       ],
       "examples": [
         {
@@ -6852,7 +6865,7 @@
       "sourceHashes": {
         "components/coupon-input/coupon-input.schema.json": "bfdda765d22f7128f8938925e26dbb59d5577067c6706bcc410bee200a5e3348",
         "components/coupon-input/coupon-input.html": "138c6787f46b2c84549132242fa0c345c06d8e6b9f5de5231c1d7f59664d6518",
-        "components/coupon-input/coupon-input.css": "9a21b85c91f3df9cefd62aebb0d75038f67980d361b4c4dc64ac5cc3285845ec",
+        "components/coupon-input/coupon-input.css": "c5bb91cf1320c70e15bf8c59a5f8938cf9664805602dff7776af9194c64a181c",
         "components/coupon-input/coupon-input.md": "e672be7ce499f979e2e7958a47ab81994195a8b13ef225f3b2aafb547556ea75",
         "components/coupon-input/examples.json": "d918319b073c5950f2f6ab61e48877964780cf9406302d8d26bc0ab3c846c0c1",
         "components/coupon-input/coupon-input.js": "969d9afe06cbc42d21d245cd8adb0e393ee6f2a927e075e8939d547425e31146",
@@ -6901,7 +6914,8 @@
       },
       "selectors": [
         ".sk-coupon-input",
-        ".sk-coupon-input__actions"
+        ".sk-coupon-input__actions",
+        ".sk-button"
       ],
       "hooks": [
         "data-sk-coupon-controls",
@@ -7979,7 +7993,7 @@
       "sourceHashes": {
         "components/date-range-picker/date-range-picker.schema.json": "76cfc164c46c879416eba6be5b019df650ee03bb1b5b67d5b7cef4ef0517c857",
         "components/date-range-picker/date-range-picker.html": "9d3a5dc9704552758eb95f367c2ce98128ec801235e0a315195c4b059b2556d6",
-        "components/date-range-picker/date-range-picker.css": "25d0601f47f2ba4d3a6afadfdd2a9dba05cd511948eef4fa9f9a5f78cc00963a",
+        "components/date-range-picker/date-range-picker.css": "b2c1c655a826913fdb21ef9afd0f6707799e6517733d12dad7c8b567ae02efb4",
         "components/date-range-picker/date-range-picker.md": "87d503936582aaf10c97b1447a9ed6ed5ae620ccdbc5eaddc203d0e73f8a3125",
         "components/date-range-picker/examples.json": "f6f73ef0bfbdf3432a8ae225428ea01cd9ca6aa585a12c12e1322038f0d8f386",
         "components/date-range-picker/date-range-picker.js": "c029894c2cd25d7dd1fbe871363fd0bc0653969a4ca80943953addff401e774a",
@@ -8060,7 +8074,8 @@
       "selectors": [
         ".sk-date-range-picker",
         ".sk-date-range-picker__dates",
-        ".sk-date-range-picker__presets"
+        ".sk-date-range-picker__presets",
+        ".sk-button"
       ],
       "hooks": [
         "data-locale",
@@ -8089,7 +8104,9 @@
         "--sk-space-4",
         "--sk-border-1",
         "--sk-border-default",
-        "--sk-space-2"
+        "--sk-space-2",
+        "--sk-border-subtle",
+        "--sk-size-content-sm"
       ],
       "examples": [
         {
@@ -10129,7 +10146,7 @@
       "sourceHashes": {
         "components/filter-builder/filter-builder.schema.json": "f3683a4030977d01175edced7984bd2e749cd27ffc3e4ffccc0eefd24a72931b",
         "components/filter-builder/filter-builder.html": "7dcbad23dbf305e59357f429f2d28b487aa819c075ecde38b4dc1494356d2990",
-        "components/filter-builder/filter-builder.css": "060b4a1e0133884bc6a1dafdafb907993fe985169898bff40c8869f866cc5583",
+        "components/filter-builder/filter-builder.css": "6c6bc8f015671e65eaad70896c287274c67ff8a92c03ebfe22dc679673fb6935",
         "components/filter-builder/filter-builder.md": "9e53ae48a811cdd13a10274647766a374bf784750918cf2b086d961b0e710c88",
         "components/filter-builder/examples.json": "caf4f62fdf5677310ca83a73f20e8a85f596d8d9dfb7a64b3b0b3b7532173b4e",
         "components/filter-builder/filter-builder.js": "f3be9b64618cd93df8e75ad01947ca2fd6708362816532fa017d7c72b9afd826",
@@ -10193,7 +10210,8 @@
         ".sk-filter-builder__items",
         ".sk-filter-builder__rule",
         ".sk-filter-builder__actions",
-        ".sk-filter-builder__output"
+        ".sk-filter-builder__output",
+        ".sk-button"
       ],
       "hooks": [
         "data-sk-filter-fallback",
@@ -12851,7 +12869,7 @@
       "sourceHashes": {
         "components/kbd/kbd.schema.json": "1d29e59e1a64fe08e980c2c940c1eac52a983e139761d6b9356dd2443b59baea",
         "components/kbd/kbd.html": "5b984ec81ea594fa6030acfe54c10f8509cd8cab03c4697db51f40c911ee66b2",
-        "components/kbd/kbd.css": "d18890fdc4a6048e3603a5b56ac3cef89d542f1687b815e636ae62f2896e2409",
+        "components/kbd/kbd.css": "aee6287a88e5405154eab64d69219a6e76502b2f7640d07187c2ff4e79df2473",
         "components/kbd/kbd.md": "7eb972241bacbdebe27e38838d2f8fd0165c4c01121c98a1553b7bc057c7df12",
         "components/kbd/examples.json": "bceca3451b0078db41d34d378e8246801c162a09aa8fd915807a64bea9310f3f",
         "components/kbd/example.html": "5b984ec81ea594fa6030acfe54c10f8509cd8cab03c4697db51f40c911ee66b2",
@@ -20143,7 +20161,7 @@
       "sourceHashes": {
         "components/resizable-panel/resizable-panel.schema.json": "92be721f82bba6e13cbd85a9f1d69a0595da8abc6aade477166c61319722a2d1",
         "components/resizable-panel/resizable-panel.html": "0a0937905a05dc206735373fc01397fe914c3a34603d42147aadf41511cf7e25",
-        "components/resizable-panel/resizable-panel.css": "dc6c48cdf340f33ff66ea5c56ec17b2d4794d881130158deffac735d8255403d",
+        "components/resizable-panel/resizable-panel.css": "7fff4fc293b29c4c11c7c762af949eba0deabef975c162c2b50ef2d1e3af3643",
         "components/resizable-panel/resizable-panel.md": "3234736a4bcf49a988206f9fde7f955c74777318d04ae211d83dbcf13bc831dc",
         "components/resizable-panel/examples.json": "177b4f0624d46a8a5dc6f7c31ced6146825f4ea13730278604cccb6bc678f9de",
         "components/resizable-panel/resizable-panel.js": "701f340149cb4f5555d8650ee5b9e70d1794c502f93537c4333c8dc496493e09",
@@ -20257,7 +20275,8 @@
         ".sk-resizable-panel__split",
         ".sk-resizable-panel__pane",
         ".sk-resizable-panel__separator",
-        ".sk-resizable-panel__controls"
+        ".sk-resizable-panel__controls",
+        ".sk-button"
       ],
       "hooks": [
         "data-orientation",
@@ -20293,7 +20312,8 @@
         "--sk-space-2",
         "--sk-space-3",
         "--sk-size-control-sm",
-        "--sk-breakpoint-sm"
+        "--sk-breakpoint-sm",
+        "--sk-border-subtle"
       ],
       "examples": [
         {
@@ -20920,7 +20940,7 @@
       "sourceHashes": {
         "components/scroll-area/scroll-area.schema.json": "b2f432d3aebdf01dc89b86728c050c0c878b15077fbac1a0280215878b4bc110",
         "components/scroll-area/scroll-area.html": "a5cdecb4c99d15619bd32b3c043e2759c9ca6c22563554fb01069aee355dbdc2",
-        "components/scroll-area/scroll-area.css": "87d8984fc272b08b168288debdab951851ec60892bbf3e447f0b513e36500c08",
+        "components/scroll-area/scroll-area.css": "bbc4a569d0e0054773b3134dd1111948470dc46ac12d5cb914c8af03e4a8dd33",
         "components/scroll-area/scroll-area.md": "1c3d1a3109d134723d791de6c2d745247d9f8e8a0115044f23e10ebb041fbb83",
         "components/scroll-area/examples.json": "e8e2ce3b4995c767a2571520b1aa30008d457d3cba306a0040c65fb1623e5c7f",
         "components/scroll-area/example.html": "a5cdecb4c99d15619bd32b3c043e2759c9ca6c22563554fb01069aee355dbdc2",
@@ -21001,7 +21021,11 @@
         "--sk-border-default",
         "--sk-surface-card",
         "--sk-space-4",
-        "--sk-space-3"
+        "--sk-space-3",
+        "--sk-space-5",
+        "--sk-font-ui",
+        "--sk-type-size-lg",
+        "--sk-type-line-tight"
       ],
       "examples": [
         {
@@ -25606,7 +25630,7 @@
       "sourceHashes": {
         "components/toolbar/toolbar.schema.json": "fa91c89e117e2943da0fd5b9a2aab7c1071769554578e4f3c2510d89f477a5bb",
         "components/toolbar/toolbar.html": "e98f567733efbfe3e1eee30c956118f753e30ae109e9c58724061d69a1d44071",
-        "components/toolbar/toolbar.css": "ad3efddc6e536dd6b43f62adafa4d899d3b52ecf47e882841e32741491793a43",
+        "components/toolbar/toolbar.css": "47ec7c335fcd26689e50de9234e3ab56ec2bbb36707d4c575ab3dac157745c6b",
         "components/toolbar/toolbar.md": "c4179b27ec896f10fb79e28b64ead0795bfd898a1537900e8a367864bbc0c8af",
         "components/toolbar/examples.json": "f4525b143efad79a1da68b5f7c660e56004b7704042f133a9c6e0f3ef7fc8825",
         "components/toolbar/example.html": "e98f567733efbfe3e1eee30c956118f753e30ae109e9c58724061d69a1d44071",
@@ -27494,7 +27518,7 @@
       "sourceHashes": {
         "components/workspace-tabs/workspace-tabs.schema.json": "7600897e19e0e3131ec96e5376a02536c429504f36e9b1591b7e291d9f6d8e28",
         "components/workspace-tabs/workspace-tabs.html": "cfcfac1a81857d0e5fffbf4c0fe1db36d3291fe7154ffddfe69427f04e1a7641",
-        "components/workspace-tabs/workspace-tabs.css": "227b50622e0b8bc357d6005fc1f92a821fbf514b593df051482a575ab78f93cc",
+        "components/workspace-tabs/workspace-tabs.css": "d71723e3adb5d4db594d37116644afab13b8f6bc42a963d01801c9d21f0c3951",
         "components/workspace-tabs/workspace-tabs.md": "ac0fd6c338bf8fac1863fab7869597a86668cabfb5cebe7ec59d62ecf9d894d5",
         "components/workspace-tabs/examples.json": "8ceee0235bf41f06b1eb39d924b972858bf6d283fcfdfde6ba77a247209c9eea",
         "components/workspace-tabs/workspace-tabs.js": "3c1d43f4583456d041e56e0da1197729d350a0a91ed1a7e907ede0f53f99de12",
