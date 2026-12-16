@@ -2978,7 +2978,7 @@
       "sourceHashes": {
         "components/block-editor/block-editor.schema.json": "90ade79b4b61fb7d5466150e527ff3725d755a5f70ddec27cb34880ae5e277c5",
         "components/block-editor/block-editor.html": "242cff5dedc047cb85932aba078cc5e5c7b34ee6f13a2046d75bcc182d7c7fd6",
-        "components/block-editor/block-editor.css": "01dd518ff03a4d212e90d665ec4e1351f0bd195dec32d6e324b394104ea89940",
+        "components/block-editor/block-editor.css": "2f43a424a993ae19d2906fcb1046c78d0657b85cd57657fb929e7a8282523e28",
         "components/block-editor/block-editor.md": "9848f085d965537e7a1e8dd162fbca17663781ad386ca98600ade81ece73fd16",
         "components/block-editor/examples.json": "436a5edc37af15b9003a7ec3be71eb8c1789124b192d99988d80921be4255b8b",
         "components/block-editor/block-editor.js": "21f1e7faaf5ce13757dc2769afc10016b5b73afbc5281504bb53993affb75bad",
@@ -3098,7 +3098,7 @@
       "sourceHashes": {
         "components/bottom-navigation/bottom-navigation.schema.json": "6ff3b143f8f9291fccd6762e9c93e44d6b93ff0218483da6a5baf812dd5a664e",
         "components/bottom-navigation/bottom-navigation.html": "cbe3a1d1dd0663ad457a7fedab792f9b3a2759997f1a4df49f30167a78f7ee7e",
-        "components/bottom-navigation/bottom-navigation.css": "041dc5593a328d944ec776b62ad468ef85a8fdf249632dc8bf2042f49435f298",
+        "components/bottom-navigation/bottom-navigation.css": "80d5822bd03288b8daa286ac83b1477f587f154749add730995c5399fd2fed5d",
         "components/bottom-navigation/bottom-navigation.md": "1f0d52e760a686a84f06c9aa72c93ce79206decbb606f9089c2cde31424282d9",
         "components/bottom-navigation/examples.json": "f89c84b2a8014f9ec05c5b23c1ba488adffe9410ffa7330fd000c4f8bbd27342",
         "components/bottom-navigation/example.html": "1818ee1899e084a0c994e6c91f66c5375a3148b3850665398aa53625f929ae07",
@@ -10990,7 +10990,7 @@
       "sourceHashes": {
         "components/gantt-chart/gantt-chart.schema.json": "9dadd808545383ffe3cbe79b14d31db19c4b201e87288079ea7702144d480a9d",
         "components/gantt-chart/gantt-chart.html": "4784f20454944c6a9ca749fa3e8878e1fe450e7a65bac1003db1adc43bd3bd4c",
-        "components/gantt-chart/gantt-chart.css": "0bdde8a91504484369e4a8aab087cf8293c56759b7dee25ab2e29d2d6781e45e",
+        "components/gantt-chart/gantt-chart.css": "856c5ec5eb4267b62bba679bd2326980e4433bed6432bb8a5fc5289ae7182897",
         "components/gantt-chart/gantt-chart.md": "2c800677d1343fa9068ba7a13126382aeb083abdbb0d1342aa5f0904521e3909",
         "components/gantt-chart/examples.json": "a673a7a0bef9d7e97abaf9e9b29aa6daec44e3b3bacdec70065834d69e4cd947",
         "components/gantt-chart/gantt-chart.js": "922f3f43db7f33cb1d9f8dc4dbf708d5da8927b0e377219a5810b4608d2a7f4f",
@@ -11067,7 +11067,8 @@
         ".sk-gantt-chart__progress",
         ".sk-gantt-chart__milestone",
         ".sk-gantt-chart__dependency",
-        ".sk-gantt-chart__arrow"
+        ".sk-gantt-chart__arrow",
+        ".sk-table"
       ],
       "hooks": [
         "data-locale",
@@ -11100,7 +11101,8 @@
         "--sk-size-control-lg",
         "--sk-font-mono",
         "--sk-surface-subtle",
-        "--sk-text-link"
+        "--sk-text-link",
+        "--sk-space-2"
       ],
       "examples": [
         {
@@ -13219,7 +13221,7 @@
       "sourceHashes": {
         "components/line-chart/line-chart.schema.json": "c0d6225ca4f0a880d8739bc9384b8c55858d4cfd0edb26e32b46cb7ae0fbd1fb",
         "components/line-chart/line-chart.html": "0bcdd992691d9232f1e24fa9608da0a7088a6580c7e5d9653ae39f09a6caf303",
-        "components/line-chart/line-chart.css": "4d8213621440adc6d512bcdbec7398f7a38cec6b9a57a593d08df3baad94133b",
+        "components/line-chart/line-chart.css": "448af2593cbd157b596589d0e5a0ab769088e3bc90e2f5ca266268097fc88e8a",
         "components/line-chart/line-chart.md": "538bc746df071b74a1be3e7dfc92314ab810c243ad92238f9dd409f636e34a7a",
         "components/line-chart/examples.json": "309ade798092482fe42788599d75a9b23ca0729b970af2cb1f243ac5ff3a6b5b",
         "components/line-chart/line-chart.js": "8ec867c373ba692e47fbf6cc92cf39142bce8cd76ae6e904a5971474d5d1e239",
@@ -13335,6 +13337,7 @@
         "--sk-space-6",
         "--sk-border-2",
         "--sk-radius-2",
+        "--sk-space-1",
         "--sk-action-primary",
         "--sk-size-control-sm",
         "--sk-type-weight-medium",
@@ -13342,8 +13345,7 @@
         "--sk-type-weight-bold",
         "--sk-type-size-xl",
         "--sk-type-size-2xl",
-        "--sk-type-size-xs",
-        "--sk-space-1"
+        "--sk-type-size-xs"
       ],
       "examples": [
         {
@@ -15968,7 +15970,7 @@
       "sourceHashes": {
         "components/notification-center/notification-center.schema.json": "154d702923c62cb861ff2e2c990a6e129d84aec26db358795e72cf201415e52f",
         "components/notification-center/notification-center.html": "88d5a099c52ed77c7f763950254538c6712a63fa52dae4feb036f3b2c1cba59e",
-        "components/notification-center/notification-center.css": "358fe64e67f0a128c4e0ae2527d9065b6765cba6d946e0b8bde977a0630186bb",
+        "components/notification-center/notification-center.css": "428a1112e685d275f7aa8759e265d99e7b37ef90f5388f7918a93d2b0648211b",
         "components/notification-center/notification-center.md": "94a058eae188ec64f72c48c1a929061f34b143ae98e2ba61f3afaeb504004280",
         "components/notification-center/examples.json": "caf201272f77b66fcad1cca810addfedbd925ffd57a6ec3e38f0a388d8a4df4e",
         "components/notification-center/notification-center.js": "c21f4aeb42e36bfbc91e1a134872a9d43ae0d89b8defad2db0ac69837f7befae",
@@ -23202,7 +23204,7 @@
       "sourceHashes": {
         "components/status-bar/status-bar.schema.json": "b50f2794962a8ba6f1d8c51f1d57d63929e624e31ba831c67c0231bc7b907c04",
         "components/status-bar/status-bar.html": "32ef97b6db690b55b8450d3387e0aa4f1643476e5e005ff42cad4c5063e86bb2",
-        "components/status-bar/status-bar.css": "01324357bb0c9db36a150cc8d7cec1e4e884ef1a14f9524267ce87df889d640d",
+        "components/status-bar/status-bar.css": "97d5009a03a4d3f34683bb8dbd5f31ce49ecfcac98c14f3fe8c3fcb9fe471f62",
         "components/status-bar/status-bar.md": "394b9dbe5927cde1f2c123dae4aec005149ba602b0247c49e25900922c23e2b1",
         "components/status-bar/examples.json": "27cb47d48d7ad31f17bd5d75d465ecfb477b12e6bed7d3c3e2070bf032c9b1f9",
         "components/status-bar/example.html": "32ef97b6db690b55b8450d3387e0aa4f1643476e5e005ff42cad4c5063e86bb2",
@@ -24155,7 +24157,7 @@
       "sourceHashes": {
         "components/tag-input/tag-input.schema.json": "e82c2ea4f43f2238038aa2eb6b188d07d9e7be940b6031ee100bad05155b11c9",
         "components/tag-input/tag-input.html": "c6034278d652bd475f0945e4afbcf73d81d3f8891ee7f0ba773131a51ab90ea3",
-        "components/tag-input/tag-input.css": "6148a0101605fccc7713b1359129038d2a06585da74a4abe9b11d676634ba27e",
+        "components/tag-input/tag-input.css": "9fd6169aff81c2aca05dc82ca04232797b3a68c210dafd9a7e980a2427b24ff6",
         "components/tag-input/tag-input.md": "c9f5fa31c9ba0cd5b02db1e415531d48a235dba3f280302a516c0ba88d062cc2",
         "components/tag-input/examples.json": "59bfe9d649405f786d6f1a4de64433e85ce14d193d1238ef38cc9a764b43fc7d",
         "components/tag-input/tag-input.js": "867d7826635a4bf0a2f2e4b11d7fcee58ea7b65d156c7ba30acd597acb4bb6df",
@@ -25587,7 +25589,7 @@
       "sourceHashes": {
         "components/toolbar/toolbar.schema.json": "fa91c89e117e2943da0fd5b9a2aab7c1071769554578e4f3c2510d89f477a5bb",
         "components/toolbar/toolbar.html": "e98f567733efbfe3e1eee30c956118f753e30ae109e9c58724061d69a1d44071",
-        "components/toolbar/toolbar.css": "0053e21b7964a1908a6f5ff8c6fca8dfdf1eb5e5c84992687ce1489de5105adb",
+        "components/toolbar/toolbar.css": "ad3efddc6e536dd6b43f62adafa4d899d3b52ecf47e882841e32741491793a43",
         "components/toolbar/toolbar.md": "c4179b27ec896f10fb79e28b64ead0795bfd898a1537900e8a367864bbc0c8af",
         "components/toolbar/examples.json": "f4525b143efad79a1da68b5f7c660e56004b7704042f133a9c6e0f3ef7fc8825",
         "components/toolbar/example.html": "e98f567733efbfe3e1eee30c956118f753e30ae109e9c58724061d69a1d44071",
@@ -25895,7 +25897,7 @@
       "sourceHashes": {
         "components/transfer-list/transfer-list.schema.json": "21978635dec52c7be4a4d8a4e088f32735a594787110051503ac48caea648860",
         "components/transfer-list/transfer-list.html": "45130ecc99d583d5cc2af9ad1af48bb0ecfd6f2094e44470dd19a724f03faa4b",
-        "components/transfer-list/transfer-list.css": "9c7da5f491066ac22ebbea0d8ef2ff555d705df3839357e638b94bbde749feaa",
+        "components/transfer-list/transfer-list.css": "a75c20a8175f3507c157263ee7c07d0e295e7ad19349df7cb0eab6edae222308",
         "components/transfer-list/transfer-list.md": "c15df86f6b52d7ba5cf196481dcaa56fcb69c5acf7e949bed1e09a4e2a6b3159",
         "components/transfer-list/examples.json": "28e20fbc2249597e0eeca33179c309c12e0378813e40c55620ed3dcbf0b8103c",
         "components/transfer-list/transfer-list.js": "70455dbe9d7598857c5f8eb1ca8691e1bb001121f2b30095ad60634369bd1324",
@@ -25999,7 +26001,8 @@
         "--sk-text-primary",
         "--sk-font-ui",
         "--sk-size-control-sm",
-        "--sk-type-weight-medium"
+        "--sk-type-weight-medium",
+        "--sk-component-button-height"
       ],
       "examples": [
         {
