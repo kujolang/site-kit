@@ -40,4 +40,25 @@
     outline: var(--sk-focus-width) solid var(--sk-focus-ring);
     outline-offset: calc(-1 * var(--sk-focus-width));
   }
+
+  .sk-context-menu {
+    container: context-actions / inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: var(--sk-space-3) var(--sk-space-2);
+  }
+  .sk-context-menu > :is(h2, p) { flex: 1 1 100%; margin: 0; }
+  .sk-context-menu > details { min-inline-size: 0; }
+  .sk-context-menu > [data-sk-context-target],
+  .sk-context-menu > details > summary.sk-button {
+    padding: var(--sk-space-2);
+    min-block-size: var(--sk-component-button-height);
+    border-color: var(--sk-border-subtle);
+  }
+  @container context-actions (width < 20rem) {
+    .sk-context-menu > [data-sk-context-target],
+    .sk-context-menu > details,
+    .sk-context-menu > details > summary.sk-button { inline-size: 100%; }
+  }
 }

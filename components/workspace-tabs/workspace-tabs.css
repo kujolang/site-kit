@@ -69,6 +69,18 @@
     .sk-workspace-tabs__actions .sk-button { padding-inline: var(--sk-space-2); }
   }
 
+  @container workspace-tabs (width < 20rem) {
+    .sk-workspace-tabs .sk-workspace-tabs__strip > a {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      justify-content: center;
+      flex-grow: 1;
+      gap: 0;
+      padding: var(--sk-space-1);
+      text-decoration: none;
+    }
+  }
+
   .sk-workspace-tabs__strip > a:focus-visible {
     outline: var(--sk-focus-width) solid var(--sk-focus-ring);
     outline-offset: var(--sk-focus-offset);

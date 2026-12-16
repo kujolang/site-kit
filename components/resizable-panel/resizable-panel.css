@@ -69,4 +69,14 @@
     .sk-resizable-panel[data-panel-ready][data-orientation="vertical"] > .sk-resizable-panel__split > [data-panel-separator] { grid-area: 2 / 1; }
     .sk-resizable-panel[data-panel-ready][data-orientation="vertical"] > .sk-resizable-panel__split > [data-panel-second] { grid-area: 3 / 1; }
   }
+
+  .sk-resizable-panel__pane > :last-child { margin-block-end: 0; }
+  .sk-resizable-panel__controls .sk-button {
+    border-color: var(--sk-border-subtle);
+    padding-inline: var(--sk-space-2);
+    white-space: normal;
+  }
+  @container (width < 30rem) {
+    .sk-resizable-panel__controls:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr); }
+  }
 }

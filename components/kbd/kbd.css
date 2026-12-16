@@ -12,4 +12,6 @@
   }
 
   .sk-kbd__chord { display: inline; }
+
+  p:has(> .sk-kbd) { text-wrap: pretty; }
 }

@@ -131,3 +131,54 @@ for (const width of [320, 390, 1440]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
 }
+
+for (const width of [320, 360, 390, 768, 1440]) {
+  test(`attached actions and reviewer disclosure stay aligned at ${width}px`, async ({ page }) => {
+    await render(page, ['button-group', 'avatar-group', 'collapsible', 'scroll-area', 'toolbar'], [], width);
+    const group = page.locator('.sk-button-group');
+    const bounds = await group.boundingBox();
+    const rows = await group.locator(':scope > .sk-button').evaluateAll((buttons) => {
+      const lines = new Map();
+      for (const button of buttons) {
+        const { top, left, right } = button.getBoundingClientRect();
+        if (!lines.has(top)) lines.set(top, [left, right]);
+        lines.get(top)[1] = right;
+      }
+      return [...lines.values()];
+    });
+    if (width >= 360) expect(rows).toHaveLength(1);
+    for (const [left, right] of rows) {
+      expect(left).toBeCloseTo(bounds.x, 0);
+      expect(right).toBeCloseTo(bounds.x + bounds.width, 0);
+    }
+    const more = page.locator('.sk-avatar-group__overflow summary');
+    const avatar = await page.locator('.sk-avatar-group .sk-avatar').first().boundingBox();
+    const closed = await more.boundingBox();
+    expect(closed.height).toBe(avatar.height);
+    expect(closed.y).toBe(avatar.y);
+    await more.press('Enter');
+    await expect(page.getByText('Mika Solberg')).toBeVisible();
+    expect(await more.boundingBox()).toEqual(closed);
+    const sticky = await page.locator('.sk-scroll-area__sticky').boundingBox();
+    const area = await page.locator('.sk-scroll-area').boundingBox();
+    expect(sticky.x - area.x).toBeLessThanOrEqual(1);
+    const disclosure = page.locator('.sk-collapsible summary').first();
+    await disclosure.press('Space');
+    await expect(page.getByText(/Leave parcels/)).toBeVisible();
+    await page.locator('.sk-toolbar summary').click();
+    const menu = await page.locator('.sk-toolbar__overflow-list').boundingBox();
+    const actions = await page.locator('.sk-toolbar__actions').boundingBox();
+    if (width <= 390) {
+      expect(menu.x).toBeCloseTo(actions.x, 0);
+      expect(menu.width).toBeCloseTo(actions.width, 0);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}
+
+test('workspace markers fit above the action row on small phones', async ({ page }) => {
+  await render(page, ['workspace-tabs'], ['workspace-tabs'], 320);
+  const strip = page.locator('.sk-workspace-tabs__strip');
+  await expect(strip.getByRole('tab')).toHaveCount(3);
+  expect(await strip.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
+});

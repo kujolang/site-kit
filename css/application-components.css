@@ -50,7 +50,7 @@
   }
 
   :is(
-    .sk-resizable-panel, .sk-scroll-area,
+    .sk-resizable-panel,
     .sk-mega-menu, .sk-context-menu, .sk-menubar, .sk-table-of-contents,
     .sk-sparkline, .sk-variant-selector, .sk-comparison-matrix,
     .sk-coupon-input, .sk-address-form, .sk-message-composer
@@ -58,7 +58,7 @@
     --sk-panel-gutter: var(--sk-space-4);
   }
 
-  :is(.sk-sidebar, .sk-collapsible) { --sk-panel-gutter: var(--sk-space-0); }
+  :is(.sk-sidebar, .sk-collapsible, .sk-scroll-area) { --sk-panel-gutter: var(--sk-space-0); }
 
   /* Data and navigation surfaces use quiet dividers instead of a border around every item. */
   :is(.sk-data-table, .sk-tree-grid, .sk-order-history, .sk-permission-matrix, .sk-comparison-matrix, .sk-gantt-chart, .sk-chart) table {
@@ -169,6 +169,7 @@
   }
 
   :is(
+    .sk-resizable-panel__controls, .sk-date-range-picker__presets, .sk-context-menu,
     .sk-toolbar, .sk-button-group, .sk-command-palette__dialog, .sk-data-table,
     .sk-kanban-board, .sk-filter-builder, .sk-sortable-list, .sk-tree-grid, .sk-wizard,
     .sk-service-card, .sk-case-study-card, .sk-location-card, .sk-calculator-panel, .sk-pricing-calculator,
@@ -190,10 +191,6 @@
     border-block-end-width: var(--sk-border-2);
     background-color: color-mix(in srgb, var(--sk-text-primary) 6%, var(--sk-surface-card));
     font-size: var(--sk-type-size-sm);
-  }
-
-  .sk-avatar-group .sk-avatar {
-    outline: var(--sk-border-2) solid var(--sk-surface-card);
   }
 
   .sk-presence-indicator { gap: var(--sk-space-2); }

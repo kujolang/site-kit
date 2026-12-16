@@ -26,4 +26,13 @@
     border-block-end: var(--sk-border-1) solid var(--sk-border-default);
     background: var(--sk-surface-card);
   }
+
+  .sk-scroll-area__content > :first-child { margin-block-start: 0; }
+  .sk-scroll-area__content > :last-child { margin-block-end: 0; }
+  .sk-scroll-area__content > :is(ol, ul) { padding-inline-start: var(--sk-space-5); }
+  .sk-scroll-area > .sk-scroll-area__sticky {
+    font-family: var(--sk-font-ui);
+    font-size: var(--sk-type-size-lg);
+    line-height: var(--sk-type-line-tight);
+  }
 }

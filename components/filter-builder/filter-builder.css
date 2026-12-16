@@ -63,4 +63,8 @@
     .sk-filter-builder__rule > label { flex-basis: 100%; }
     .sk-filter-builder__group { padding-inline-start: var(--sk-space-2); }
   }
+
+  @container rules (width < 24rem) {
+    .sk-filter-builder__actions .sk-button { flex: 1 1 auto; padding-inline: var(--sk-space-2); }
+  }
 }

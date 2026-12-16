@@ -88,12 +88,13 @@
     .sk-toolbar:not([data-orientation="vertical"]) > .sk-toolbar__separator:has(+ .sk-toolbar__actions) { display: none; }
     .sk-toolbar:not([data-orientation="vertical"]) > .sk-toolbar__actions {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--sk-component-button-height) * 3)), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--sk-component-button-height) * 3.25)), 1fr));
       flex-basis: 100%;
       border-block-start: var(--sk-border-1) solid var(--sk-border-subtle);
       padding-block-start: var(--sk-space-3);
     }
 
+    .sk-toolbar:not([data-orientation="vertical"]) .sk-toolbar__actions .sk-button { padding-inline: var(--sk-space-2); }
     .sk-toolbar:not([data-orientation="vertical"]) .sk-toolbar__overflow > summary { inline-size: 100%; }
 
     .sk-toolbar:not([data-orientation="vertical"]) .sk-toolbar__overflow-list {
@@ -102,14 +103,11 @@
     .sk-toolbar:not([data-orientation="vertical"]) .sk-toolbar__actions > .sk-toolbar__overflow:nth-child(2):last-child .sk-toolbar__overflow-list {
       inline-size: 100cqi;
       max-inline-size: 100cqi;
-      margin-inline-start: 100%;
-      translate: -100% 0;
+      margin-inline-start: calc(100% - 100cqi);
     }
-    .sk-toolbar:not([data-orientation="vertical"]) .sk-toolbar__actions > .sk-toolbar__overflow:nth-child(2):last-child .sk-toolbar__overflow-list:dir(rtl) { translate: 100% 0; }
   }
 
   @container sk-toolbar (width < 18rem) {
-    .sk-toolbar:not([data-orientation="vertical"]) > .sk-toolbar__group { justify-content: start; }
     .sk-toolbar__group.sk-checkbox > label { padding-inline: 0; gap: var(--sk-space-1); }
   }
 

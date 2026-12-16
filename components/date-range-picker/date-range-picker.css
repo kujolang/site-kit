@@ -18,4 +18,11 @@
   .sk-date-range-picker [hidden],
   .sk-date-range-picker [data-date-range-error]:empty { display: none; }
   .sk-date-range-picker p { margin: 0; }
+
+  .sk-date-range-picker__presets .sk-button {
+    flex: 1 1 auto;
+    padding-inline: var(--sk-space-2);
+    border-color: var(--sk-border-subtle);
+  }
+  .sk-date-range-picker__presets { max-inline-size: var(--sk-size-content-sm); }
 }

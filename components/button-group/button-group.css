@@ -3,10 +3,12 @@
     display: inline-flex;
     flex-wrap: wrap;
     align-items: stretch;
+    justify-self: start;
     max-inline-size: 100%;
   }
 
   .sk-button-group[data-orientation="horizontal"] { flex-direction: row; }
+  .sk-button-group:not([data-orientation="vertical"]) { justify-self: stretch; max-inline-size: min(100%, var(--sk-size-content-sm)); }
   .sk-button-group[data-orientation="vertical"] { flex-direction: column; }
 
   .sk-button-group > *,
@@ -18,10 +20,6 @@
 
   .sk-button-group[data-orientation="vertical"] > .sk-button-group__split > .sk-button {
     inline-size: 100%;
-  }
-
-  .sk-button-group:not([data-orientation="vertical"]) > :is(.sk-button, .sk-button-group__split) + :is(.sk-button, .sk-button-group__split) {
-    margin-inline-start: calc(-1 * var(--sk-border-1));
   }
 
   .sk-button-group[data-orientation="vertical"] > :is(.sk-button, .sk-button-group__split) + :is(.sk-button, .sk-button-group__split) {
@@ -42,4 +40,13 @@
 
   .sk-button-group > .sk-button:focus-visible,
   .sk-button-group > .sk-button-group__split:focus-within { z-index: 1; }
+
+  .sk-button-group:not([data-orientation="vertical"]) > :is(.sk-button, .sk-button-group__split) {
+    flex: 1 1 auto;
+  }
+  .sk-button-group:not([data-orientation="vertical"]) > .sk-button { padding-inline: var(--sk-space-2); }
+  .sk-button-group__split > summary.sk-button { inline-size: 100%; }
+  .sk-button-group .sk-button[data-variant="secondary"]:not(:hover) {
+    border-color: color-mix(in srgb, var(--sk-border-default) 53%, var(--sk-surface-card));
+  }
 }

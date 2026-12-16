@@ -4,4 +4,8 @@
   .sk-coupon-input__actions { display: flex; flex-wrap: wrap; gap: var(--sk-space-2); }
   .sk-coupon-input__actions input { max-inline-size: 100%; }
   .sk-coupon-input [data-sk-coupon-result]:empty { display: none; }
+
+  .sk-coupon-input > fieldset { display: grid; gap: var(--sk-space-2); margin: 0; }
+  .sk-coupon-input__actions .sk-button { margin-block-start: 0; }
+  .sk-coupon-input > p { margin: 0; }
 }
