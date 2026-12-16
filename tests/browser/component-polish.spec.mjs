@@ -53,3 +53,56 @@ test('compact business and developer surfaces preserve values and disclosure acc
   expect((await page.locator('[data-sk-terminal-copy]').boundingBox()).width).toBeLessThan(180);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
+
+test('nested form actions use one gutter and a single row gap', async ({ page }) => {
+  await render(page, ['tag-input', 'multi-select'], ['tag-input', 'multi-select']);
+  for (const form of await page.locator('.sk-form').all()) {
+    const input = await form.locator('[data-sk-tag-entry], [data-sk-multi-query]').first().boundingBox();
+    const reset = await form.locator('[type="reset"]').boundingBox();
+    expect(input.x).toBe(reset.x);
+    for (const button of await form.locator('button:visible').all()) await expect(button).toHaveCSS('margin-top', '0px');
+  }
+});
+
+test('compact panels align navigation, editor blocks and chart captions', async ({ page }) => {
+  await render(page, ['bottom-navigation', 'block-editor', 'gantt-chart', 'status-bar'], ['block-editor']);
+  const edges = async (selector, edge) => page.locator(selector).evaluateAll((nodes, key) =>
+    nodes.map((node) => Math.round(node.getBoundingClientRect()[key])), edge);
+  for (const [selector, edge] of [
+    ['.sk-bottom-navigation__example h2', 'left'],
+    ['.sk-status-bar__items .sk-badge', 'right'],
+    ['.sk-block-editor > h2, .sk-block-editor__blocks > li', 'left'],
+  ]) {
+    const positions = await edges(selector, edge);
+    expect(positions.length).toBeGreaterThan(1);
+    expect(new Set(positions).size).toBe(1);
+  }
+  const viewport = await page.locator('.sk-gantt-chart__data').boundingBox();
+  const caption = await page.locator('.sk-gantt-chart caption').boundingBox();
+  expect(caption.width).toBeLessThanOrEqual(viewport.width);
+});
+
+test('toolbar menu stays inside a narrow pane with different action counts and directions', async ({ page }) => {
+  await render(page, ['toolbar'], []);
+  await page.locator('summary').click();
+  const toolbar = page.locator('.sk-toolbar');
+  const actions = page.locator('.sk-toolbar__actions');
+  for (const direction of ['ltr', 'rtl']) {
+    await toolbar.evaluate((node, dir) => node.dir = dir, direction);
+    for (const count of [1, 2, 3]) {
+      await actions.evaluate((row, size) => {
+        const menu = row.querySelector('details');
+        row.replaceChildren(menu);
+        for (let i = 1; i < size; i++) {
+          const button = document.createElement('button');
+          button.textContent = 'Action';
+          row.prepend(button);
+        }
+      }, count);
+      const pane = await toolbar.boundingBox();
+      const menu = await page.locator('.sk-toolbar__overflow-list').boundingBox();
+      expect(menu.x).toBeGreaterThanOrEqual(pane.x);
+      expect(menu.x + menu.width).toBeLessThanOrEqual(pane.x + pane.width);
+    }
+  }
+});

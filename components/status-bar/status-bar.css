@@ -64,7 +64,7 @@
   @container sk-status (width < 38rem) {
     .sk-status-bar__items:has(.sk-status-bar__actions) {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+      grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
       gap: var(--sk-space-2);
     }
     .sk-status-bar__items:has(.sk-status-bar__actions) > li {
@@ -72,9 +72,10 @@
       padding-block: 0;
     }
     .sk-status-bar__items:has(.sk-status-bar__actions) > li:nth-child(even) { justify-self: end; }
+    .sk-status-bar__items > li > .sk-badge { margin-inline-start: auto; }
     .sk-status-bar__message { gap: var(--sk-space-1); }
   }
-  @container sk-status (width < 18rem) {
+  @container sk-status (width < 19rem) {
     .sk-status-bar__items:has(.sk-status-bar__actions) { grid-template-columns: minmax(0, 1fr); }
     .sk-status-bar__items:has(.sk-status-bar__actions) > li:nth-child(even) { justify-self: start; margin-inline-start: 0; }
   }

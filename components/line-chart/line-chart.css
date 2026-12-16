@@ -92,7 +92,12 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     align-items: center;
   }
-  .sk-chart__inspector label { flex-wrap: wrap; }
+  .sk-chart__inspector label { flex-wrap: wrap; gap: var(--sk-space-3); }
+  .sk-chart .sk-chart__data caption { padding-block: var(--sk-space-1) var(--sk-space-2); }
+  @container sitekit-chart (width >= 34rem) {
+    .sk-chart .sk-chart__inspector { column-gap: var(--sk-space-6); }
+    .sk-chart__inspector output { text-align: end; }
+  }
   .sk-chart__inspector input {
     accent-color: var(--sk-action-primary);
     min-block-size: var(--sk-size-control-sm);

@@ -346,4 +346,20 @@
       border: var(--sk-border-1) solid CanvasText;
     }
   }
+
+  /* The form already supplies the frame and row gap for these controls. */
+  .sk-form > :is(.sk-tag-input, .sk-multi-select) {
+    padding: 0;
+    border: 0;
+  }
+
+  .sk-form :is(.sk-tag-input, .sk-multi-select) .sk-button,
+  .sk-form > :is(.sk-tag-input, .sk-multi-select) + .sk-button[type="reset"] {
+    margin-block-start: 0;
+    font-family: var(--sk-font-ui);
+    font-size: var(--sk-type-size-sm);
+    text-transform: none;
+  }
+
+  :is(.sk-notification-center, .sk-calendar, .sk-gantt-chart) > h3 { margin-block: 0; }
 }

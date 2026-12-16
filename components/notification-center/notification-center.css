@@ -47,4 +47,11 @@
     color: var(--sk-action-primary-text);
   }
   .sk-notification-center__entries [data-notification-read] { min-block-size: var(--sk-size-control-sm); }
+
+  .sk-notification-center { container: notifications / inline-size; }
+  .sk-notification-center__entries [data-notification-read] { margin-inline-start: auto; }
+  @container notifications (width < 24rem) {
+    .sk-notification-center__entries a { flex-basis: 100%; }
+    .sk-notification-center__entries [data-notification-read] { margin-inline-start: 0; }
+  }
 }

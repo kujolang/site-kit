@@ -48,4 +48,14 @@
   .sk-gantt-chart__gridline { stroke: color-mix(in srgb, var(--sk-border-default) 53%, var(--sk-surface-card)); }
   .sk-gantt-chart [data-gantt-controls] { max-inline-size: 18rem; }
   .sk-gantt-chart__data :is(th, td) { overflow-wrap: normal; }
+
+  .sk-gantt-chart__data { container-type: inline-size; }
+  .sk-gantt-chart__data caption {
+    max-inline-size: 100cqi;
+    text-align: start;
+    white-space: normal;
+  }
+  @container (width < 24rem) {
+    .sk-gantt-chart__data .sk-table :is(th, td) { padding: var(--sk-space-2); }
+  }
 }

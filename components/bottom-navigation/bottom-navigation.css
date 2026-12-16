@@ -89,4 +89,10 @@
     border-block-end: 0;
     margin-block-end: calc(-1 * var(--sk-space-4));
   }
+
+  .sk-bottom-navigation__example > section + nav + section {
+    padding: var(--sk-space-4);
+    background: var(--sk-surface-card);
+    border: var(--sk-border-1) solid var(--sk-border-subtle);
+  }
 }
