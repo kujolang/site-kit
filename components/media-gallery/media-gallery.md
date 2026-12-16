@@ -42,3 +42,7 @@ Columns flow down each column in source order. Supply captions or an equivalent 
 ## References
 
 [PhotoSwipe gallery patterns](https://photoswipe.com/) and [native video content](https://html.spec.whatwg.org/multipage/media.html#the-video-element).
+
+## Example media
+
+The source example uses local WebP fixtures in `examples/media`. The generated manifest includes the images inline for offline use. Replace them with your own image URLs and matching alternative text.

@@ -36,3 +36,7 @@ Native controls retain their standard keyboard interactions and the active theme
 ## Limits and events
 
 Align the subject and source dimensions before supplying media. Retain the distinct image descriptions and caption. The widget dispatches the bubbling `sk:comparison-change` event with the numeric reveal value. It does not modify either source image.
+
+## Example media
+
+The source example uses local WebP fixtures in `examples/media`. The generated manifest includes the images inline for offline use. Replace them with your own image URLs and matching alternative text.

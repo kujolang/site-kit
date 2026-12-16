@@ -38,7 +38,7 @@ test.describe('static application foundations', () => {
   test('media reserves the declared ratio and native scrolling is keyboard reachable', async ({ page }) => {
     await page.setViewportSize(viewports[0]);
     await render(page, example('aspect-ratio') + example('aspect-ratio', 'example-advanced.html') + example('scroll-area'));
-    for (const [index, ratio] of [16 / 9, 4 / 3].entries()) {
+    for (const [index, ratio] of [16 / 9, 1, 4 / 3].entries()) {
       const bounds = await page.locator('.sk-aspect-ratio').nth(index).boundingBox();
       expect(bounds.width / bounds.height).toBeCloseTo(ratio, 1);
     }

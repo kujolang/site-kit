@@ -20,3 +20,14 @@
   .sk-lightbox__viewport[data-zoomed] img { inline-size: 200%; max-inline-size: none; max-block-size: none; }
   .sk-lightbox__dialog :focus-visible { outline: var(--sk-focus-width) solid var(--sk-focus-ring); outline-offset: var(--sk-focus-offset); }
 }
+
+@layer components {
+  .sk-lightbox__items > li { flex: 1 1 min(100%, 18rem); min-inline-size: 0; }
+  .sk-lightbox__items a { display: block; cursor: zoom-in; }
+  .sk-lightbox__items img { inline-size: 100%; }
+  .sk-lightbox__items figcaption, .sk-lightbox__dialog [data-sk-lightbox-caption] {
+    padding-block-start: var(--sk-space-2);
+    color: var(--sk-text-secondary);
+    font-size: var(--sk-type-size-sm);
+  }
+}

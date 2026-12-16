@@ -9,7 +9,7 @@ const root = path.resolve(__dirname, '../..');
 test('generation reads each source once, preserves bytes, and reloads between invocations', () => {
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'sitekit-generation-'));
   try {
-    for (const name of ['components', 'schemas', 'tokens', 'package.json']) fs.cpSync(path.join(root, name), path.join(temporary, name), { recursive: true });
+    for (const name of ['components', 'examples/media', 'schemas', 'tokens', 'package.json']) fs.cpSync(path.join(root, name), path.join(temporary, name), { recursive: true });
     for (const name of ['scripts', 'docs/sitekit-gap-closure', 'examples/component-lab']) fs.mkdirSync(path.join(temporary, name), { recursive: true });
     fs.copyFileSync(path.join(root, 'scripts/generate-contracts'), path.join(temporary, 'scripts/generate-contracts'));
     fs.copyFileSync(path.join(root, 'scripts/sitekit-behavior.js'), path.join(temporary, 'scripts/sitekit-behavior.js'));
@@ -35,6 +35,9 @@ test('generation reads each source once, preserves bytes, and reloads between in
       const manifest = JSON.parse(fs.readFileSync(outputs[0]));
       assert.equal(manifest.libraryVersion, '1.0.1');
       assert(manifest.components.every(c => c.version === '1.0.1'));
+      const gallery = manifest.components.find(c => c.slug === "media-gallery");
+      assert(gallery.examples[0].html.includes("data:image/webp;base64,"));
+      assert.equal(gallery.sourceHashes["examples/media/lake.webp"], require("node:crypto").createHash("sha256").update(fs.readFileSync("examples/media/lake.webp")).digest("hex"));
       fs.writeFileSync('tokens/core.json', '{invalid');
       assert.throws(() => generate(), SyntaxError, 'later invalid input must not use stale cache');
     `;

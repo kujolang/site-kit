@@ -41,3 +41,7 @@ The optional initializer accepts up to 80 valid authored items. It assigns valid
 ## References
 
 [PhotoSwipe gallery anatomy](https://photoswipe.com/) and the [WAI-ARIA dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
+
+## Example media
+
+The source example uses local WebP fixtures in `examples/media`. The generated manifest includes the images inline for offline use. Replace them with your own image URLs and matching alternative text.

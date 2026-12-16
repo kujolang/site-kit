@@ -57,3 +57,7 @@ The frame reserves an outer ratio. It cannot control layout, navigation or acces
 ## Reference
 
 [shadcn/ui Aspect Ratio](https://ui.shadcn.com/docs/components/aspect-ratio).
+
+## Example media
+
+The source example uses local WebP fixtures in `examples/media`. The generated manifest includes the images inline for offline use. Replace them with your own image URLs and matching alternative text.

@@ -21,7 +21,7 @@ async function initialise(page, slug, owner = slug) {
 
 test('lightbox navigates images, zooms, and restores focus and fallback links', async ({ page }) => {
   await render(page, 'lightbox');
-  const opener = page.getByRole('link', { name: /Loop showing the north route/ });
+  const opener = page.getByRole('link', { name: /A timber cabin/ });
   await expect(opener).toHaveAttribute('href', '#lightbox-north');
   await initialise(page, 'lightbox');
   await opener.click();
@@ -30,7 +30,7 @@ test('lightbox navigates images, zooms, and restores focus and fallback links', 
   await expect(dialog.getByRole('status')).toHaveText('1 of 2');
   await page.keyboard.press('ArrowRight');
   await expect(dialog.getByRole('status')).toHaveText('2 of 2');
-  await expect(dialog.getByRole('img', { name: /Three connected checkpoints/ })).toBeVisible();
+  await expect(dialog.getByRole('img', { name: /A boardwalk through evergreens/ })).toBeVisible();
   await dialog.getByRole('button', { name: 'Zoom image' }).click();
   await expect(dialog.getByRole('region', { name: 'Expanded media view' })).toBeFocused();
   await expect(dialog.getByRole('button', { name: 'Zoom image' })).toHaveAttribute('aria-pressed', 'true');
@@ -109,4 +109,28 @@ test('share bar exposes native actions without leaking ambient query or hash val
   await page.evaluate(() => window.disposeMediaModule());
   await expect(page.getByRole('button', { name: 'Copy link' })).toBeHidden();
   await expect(email).toBeVisible();
+});
+
+test('product photography follows the native cover selection without JavaScript', async ({ page }) => {
+  await render(page, 'product-detail');
+  const paper = page.getByRole('img', { name: /ivory paper/ });
+  const linen = page.getByRole('img', { name: /midnight blue/ });
+  await expect(paper).toBeVisible();
+  await expect(linen).toBeHidden();
+  await page.getByLabel('Cover', { exact: true }).selectOption('linen');
+  await expect(linen).toBeVisible();
+  await expect(paper).toBeHidden();
+  await expect.poll(() => linen.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+});
+
+test('gallery images and video share aligned frames in the grid', async ({ page }) => {
+  await render(page, 'media-gallery');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const boxes = await page.locator('figure img, figure video').evaluateAll(nodes =>
+    nodes.map(node => node.getBoundingClientRect().toJSON()));
+  expect(boxes).toHaveLength(3);
+  for (const box of boxes) {
+    expect(box.y).toBeCloseTo(boxes[0].y, 0);
+    expect(box.height).toBeCloseTo(boxes[0].height, 0);
+  }
 });

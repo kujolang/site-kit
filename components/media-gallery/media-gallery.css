@@ -11,3 +11,16 @@
   .sk-media-gallery figcaption { padding-block-start: var(--sk-space-2); overflow-wrap: anywhere; }
   .sk-media-gallery [data-sk-gallery-status] { margin: 0; }
 }
+
+@layer components {
+  .sk-media-gallery__items a[data-sk-lightbox-item]:has(img) { display: block; cursor: zoom-in; }
+  .sk-media-gallery[data-layout="grid"] .sk-media-gallery__items :is(img, video) {
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: var(--sk-surface-subtle);
+  }
+  .sk-media-gallery__items figure { display: grid; align-content: start; gap: var(--sk-space-2); }
+  .sk-media-gallery__items figcaption { padding: 0; color: var(--sk-text-secondary); font-size: var(--sk-type-size-sm); }
+  .sk-media-gallery__items [data-media-type="video"] { order: 1; justify-self: start; }
+}

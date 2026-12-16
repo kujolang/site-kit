@@ -27,3 +27,15 @@
 
   .sk-aspect-ratio > iframe { border: 0; }
 }
+
+@layer components {
+  .sk-aspect-ratio-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 16fr) minmax(0, 9fr);
+    gap: var(--sk-space-4);
+    align-items: start;
+  }
+  .sk-aspect-ratio-pair .sk-image { min-inline-size: 0; }
+  .sk-aspect-ratio-pair .sk-aspect-ratio { border: 0; }
+  .sk-aspect-ratio-pair .sk-aspect-ratio img { block-size: 100%; }
+}

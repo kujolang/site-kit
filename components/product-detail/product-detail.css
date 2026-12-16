@@ -6,3 +6,11 @@
     .sk-product-detail { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
   }
 }
+
+@layer components {
+  .sk-product-detail__description { display: grid; gap: var(--sk-space-3); align-content: start; }
+  .sk-product-detail__description > :is(h2, p) { margin: 0; }
+  .sk-product-detail__description .sk-image img { inline-size: 100%; }
+  .sk-product-detail:has(select[name="cover"] option[value="linen"]:checked) img[data-cover="paper"],
+  .sk-product-detail:has(select[name="cover"] option[value="paper"]:checked) img[data-cover="linen"] { display: none; }
+}
