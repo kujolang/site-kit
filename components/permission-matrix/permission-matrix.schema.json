@@ -7,14 +7,21 @@
   "tokenDependencies": [
     "size.control.lg",
     "space.2",
-    "space.4"
+    "space.4",
+    "type.size.sm",
+    "space.3",
+    "border.1",
+    "surface.card",
+    "text.primary",
+    "text.secondary",
+    "border.default"
   ],
   "guidance": {
     "use": "Show role and capability relationships and accept explicit requested edits.",
     "avoid": "Use a generic Table for records without authority state."
   },
   "responsive": {
-    "strategy": "Maintain semantic reading order and keep content within the available parent width.",
+    "strategy": "Pair each role with its permission below the capability in compact labeled tables. Other tables scroll within their named region.",
     "breakpoints": []
   },
   "variantContracts": {

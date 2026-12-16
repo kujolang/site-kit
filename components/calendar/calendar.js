@@ -75,6 +75,9 @@
     const localDate = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', dateStyle: 'full' });
     const monthTitle = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', month: 'long', year: 'numeric' });
     const weekday = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', weekday: 'short' });
+    const narrowWeekday = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', weekday: 'narrow' });
+    const compactGrid = () => getComputedStyle(output).getPropertyValue('--sitekit-calendar-compact').trim() === '1';
+    let compact = compactGrid();
     const dayNumber = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', day: 'numeric' });
     let eventTime;
     let events;
@@ -136,7 +139,9 @@
       table.createCaption().textContent = title;
       const header = table.createTHead().insertRow();
       for (let column = 0; column < days; column++) {
-        const cell = node('th', weekday.format(dateOf(rangeStart + column)));
+        const day = dateOf(rangeStart + column);
+        const cell = node('th', (compact ? narrowWeekday : weekday).format(day));
+        if (compact) cell.setAttribute('aria-label', weekday.format(day));
         cell.scope = 'col';
         header.append(cell);
       }
@@ -158,6 +163,11 @@
           cell.append(button);
           const entries = eventsOn(day);
           if (!entries.length) continue;
+          if (compact) {
+            button.dataset.calendarEvents = String(entries.length);
+            button.setAttribute('aria-description', entries.length === 1 ? '1 event' : entries.length + ' events');
+            continue;
+          }
           cell.append(eventList(entries, day, 3));
           if (entries.length > 3) {
             const more = node('button', (entries.length - 3) + ' more');
@@ -204,6 +214,11 @@
         : mode === 'week' ? grid(startOfWeek(selected), days, title)
         : agenda(selected, mode === 'agenda' ? 14 : 1);
       output.replaceChildren(calendar);
+      if (compact && (mode === 'month' || mode === 'week')) {
+        const list = agenda(selected, 1);
+        list.className = 'sk-calendar__agenda';
+        output.append(list);
+      }
       date.value = iso(selected);
       if (focus) output.querySelector('[data-calendar-day][tabindex="0"], h4')?.focus();
       if (notify) {
@@ -256,9 +271,20 @@
     controls.hidden = false;
     source.open = false;
     render();
+
+    // The CSS container query also works inside narrow panes on wide screens.
+    const resize = new ResizeObserver(() => {
+      if (life.signal.aborted) return;
+      const next = compactGrid();
+      if (next === compact) return;
+      compact = next;
+      if (view.value === 'month' || view.value === 'week') render(output.contains(document.activeElement));
+    });
+    resize.observe(root);
     function dispose() {
       if (instances.get(root) !== dispose) return;
       instances.delete(root);
+      resize.disconnect();
       life.abort();
       controls.hidden = original.controls;
       source.open = original.open;

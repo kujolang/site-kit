@@ -25,7 +25,9 @@
     "border.default",
     "size.controlLg",
     "focus.width",
-    "focus.ring"
+    "focus.ring",
+    "size.control.lg",
+    "z.dropdown"
   ],
   "accessibility": {
     "semantics": "Native disclosures, links and buttons remain usable without scripts. Opt-in JavaScript supplies menu roles.",

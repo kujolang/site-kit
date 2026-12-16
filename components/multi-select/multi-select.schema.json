@@ -28,7 +28,11 @@
     "space.2",
     "space.3",
     "space.4",
-    "surface.card"
+    "surface.card",
+    "type.size.sm",
+    "type.weight.medium",
+    "type.weight.bold",
+    "space.1"
   ],
   "responsive": {
     "strategy": "Action controls and selected rows wrap. Longer option names remain readable in the same item.",

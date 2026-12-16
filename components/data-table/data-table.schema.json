@@ -30,7 +30,9 @@
     "focus.width",
     "focus.ring",
     "focus.offset",
-    "size.control.lg"
+    "size.control.lg",
+    "space.1",
+    "size.control.sm"
   ],
   "accessibility": {
     "semantics": "Use a native captioned table and scoped row and column headers, real buttons, and labeled checkboxes.",

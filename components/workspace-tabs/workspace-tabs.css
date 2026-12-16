@@ -1,6 +1,8 @@
 @layer components {
   .sk-workspace-tabs {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    container: workspace-tabs / inline-size;
     min-inline-size: 0;
     gap: var(--sk-space-3);
     border: var(--sk-border-1) solid var(--sk-border-default);
@@ -23,6 +25,18 @@
     scroll-padding-inline: var(--sk-space-2);
   }
 
+  .sk-workspace-tabs__track {
+    block-size: var(--sk-border-heavy);
+    margin-block-start: calc(-1 * var(--sk-space-2));
+    background: var(--sk-border-subtle);
+    overflow: hidden;
+  }
+
+  .sk-workspace-tabs__track > span {
+    display: block;
+    border-block-end: var(--sk-border-heavy) solid var(--sk-text-primary);
+  }
+
   .sk-workspace-tabs__strip > a {
     display: flex;
     align-items: center;
@@ -39,7 +53,20 @@
 
   .sk-workspace-tabs__strip > a[aria-selected="true"] {
     font-weight: var(--sk-type-weight-bold);
+    background: var(--sk-action-primary);
+    color: var(--sk-action-primary-text);
     border-block-end: var(--sk-border-2) solid var(--sk-border-strong);
+  }
+
+  @container workspace-tabs (width < 32rem) {
+    .sk-workspace-tabs .sk-workspace-tabs__strip { gap: var(--sk-space-1); padding-inline: var(--sk-space-1); }
+    .sk-workspace-tabs .sk-workspace-tabs__strip > a { padding-inline: var(--sk-space-2); gap: var(--sk-space-1); }
+    .sk-workspace-tabs .sk-workspace-tabs__actions:not([hidden]) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sk-workspace-tabs__actions > label { grid-column: 1 / -1; }
+    .sk-workspace-tabs__actions .sk-button { padding-inline: var(--sk-space-2); }
   }
 
   .sk-workspace-tabs__strip > a:focus-visible {
@@ -52,6 +79,13 @@
     flex-wrap: wrap;
     gap: var(--sk-space-2);
     align-items: end;
+  }
+
+  .sk-workspace-tabs__actions .sk-button {
+    font-family: var(--sk-font-ui);
+    font-weight: var(--sk-type-weight-medium);
+    text-transform: none;
+    border-color: color-mix(in srgb, var(--sk-border-default) 53%, var(--sk-surface-card));
   }
 
   .sk-workspace-tabs__actions :is(label, button) { max-inline-size: 100%; overflow-wrap: anywhere; }

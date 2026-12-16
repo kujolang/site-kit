@@ -1,5 +1,6 @@
 @layer components {
   .sk-tag-input {
+    container: tag-input / inline-size;
     display: grid;
     min-inline-size: 0;
     gap: var(--sk-space-3);
@@ -9,9 +10,7 @@
     display: grid;
     min-inline-size: 0;
     gap: var(--sk-space-3);
-    padding: var(--sk-space-4);
-    border: var(--sk-border-1) solid var(--sk-border-default);
-    background: var(--sk-surface-card);
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .sk-tag-input__entry {
@@ -38,8 +37,24 @@
     gap: var(--sk-space-2);
     min-inline-size: 0;
     overflow-wrap: anywhere;
+    border-block-start: var(--sk-border-1) solid color-mix(in srgb, var(--sk-border-default) 17%, var(--sk-surface-card));
+    padding-block-start: var(--sk-space-3);
   }
 
   .sk-tag-input__list > li > span { flex: 1 1 8em; min-inline-size: 0; }
+  @container tag-input (width < 26rem) {
+    .sk-tag-input__list > li > span { flex-basis: 100%; font-weight: var(--sk-type-weight-medium); }
+    .sk-tag-input__list > li > .sk-button { flex: 1 1 40%; padding-inline: var(--sk-space-2); }
+    .sk-tag-input__entry > .sk-button { flex: 1 1 auto; }
+  }
+
   .sk-tag-input [data-sk-tag-status] { margin: 0; }
+
+  .sk-tag-input .sk-button {
+    font: inherit;
+    font-size: var(--sk-type-size-sm);
+    font-weight: var(--sk-type-weight-medium);
+    text-transform: none;
+    border-color: color-mix(in srgb, var(--sk-border-default) 53%, var(--sk-surface-card));
+  }
 }

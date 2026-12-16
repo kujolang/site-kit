@@ -52,4 +52,21 @@
     outline: var(--sk-focus-width) solid var(--sk-focus-ring);
     outline-offset: var(--sk-focus-offset);
   }
+
+  .sk-data-table__scroll {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: auto;
+  }
+
+  .sk-data-table__scroll table { overflow-wrap: normal; }
+  .sk-data-table__scroll :is(td, th)[data-sk-table-controls] { inline-size: var(--sk-size-control-lg); text-align: center; }
+  .sk-data-table__scroll tbody td[data-sk-table-column] { min-inline-size: 8rem; }
+  .sk-data-table__scroll thead th { white-space: nowrap; }
+  .sk-data-table__scroll tbody th[scope="row"] { min-inline-size: 12rem; }
+  .sk-data-table__scroll .sk-button[data-sk-table-sort] {
+    min-block-size: var(--sk-size-control-sm);
+    margin-inline-start: var(--sk-space-1);
+    padding-inline: var(--sk-space-2);
+  }
 }

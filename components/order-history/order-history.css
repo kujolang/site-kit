@@ -2,4 +2,44 @@
   .sk-order-history { display: grid; gap: var(--sk-space-3); min-inline-size: 0; }
   .sk-order-history__table { overflow-x: auto; }
   .sk-order-history__table td { overflow-wrap: anywhere; }
+
+  .sk-order-history { container: order-history / inline-size; }
+  .sk-order-history table { min-inline-size: 35rem; }
+  .sk-order-history__label { display: none; }
+
+  /* Legacy tables without inline labels keep their scrollable column headers. */
+  @container order-history (width < 35rem) {
+    .sk-order-history table[data-sk-stacked] {
+      display: block;
+      min-inline-size: 0;
+      border: 0;
+    }
+    .sk-order-history table[data-sk-stacked] thead {
+      position: absolute;
+      clip-path: inset(50%);
+      inline-size: var(--sk-border-1);
+      block-size: var(--sk-border-1);
+      overflow: hidden;
+    }
+    .sk-order-history table[data-sk-stacked] :is(caption, tbody, tbody tr) {
+      display: block;
+    }
+    .sk-order-history table[data-sk-stacked] tbody :is(th, td) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: center;
+      gap: var(--sk-space-2);
+      padding: var(--sk-space-2) var(--sk-space-3);
+      border: 0;
+      border-block-end: var(--sk-border-1) solid color-mix(in srgb, var(--sk-border-default) 17%, var(--sk-surface-card));
+      overflow-wrap: anywhere;
+    }
+    .sk-order-history table[data-sk-stacked] tbody th { background: color-mix(in srgb, var(--sk-text-primary) 4%, var(--sk-surface-card)); }
+    .sk-order-history table[data-sk-stacked] tbody tr + tr { margin-block-start: var(--sk-space-3); }
+    .sk-order-history table[data-sk-stacked] .sk-order-history__label {
+      display: block;
+      font-size: var(--sk-type-size-sm);
+      color: var(--sk-text-secondary);
+    }
+  }
 }

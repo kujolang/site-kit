@@ -13,7 +13,7 @@
     ]
   },
   "responsive": {
-    "strategy": "Scroll bounded date tables and offer list-based day and agenda alternatives.",
+    "strategy": "Show event markers and a selected-day agenda in compact containers. Keep very narrow grids locally scrollable.",
     "breakpoints": []
   },
   "tokenDependencies": [
@@ -22,7 +22,17 @@
     "space.1",
     "space.2",
     "space.3",
-    "type.weight.bold"
+    "type.weight.bold",
+    "type.size.sm",
+    "type.weight.medium",
+    "border.2",
+    "focus.width",
+    "surface.card",
+    "text.primary",
+    "action.primary",
+    "action.primaryText",
+    "border.default",
+    "border.strong"
   ],
   "variantContracts": {
     "default": {

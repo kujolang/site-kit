@@ -25,4 +25,12 @@
     outline: var(--sk-focus-width) solid var(--sk-focus-ring);
     outline-offset: calc(-1 * var(--sk-focus-width));
   }
+
+  .sk-tree-grid__scroll table { min-inline-size: 34rem; }
+  .sk-tree-grid__scroll thead th { white-space: nowrap; }
+  .sk-tree-grid__scroll table :is(th, td) { overflow-wrap: normal; }
+  .sk-tree-grid__scroll th[scope="row"] { min-inline-size: 12rem; }
+  .sk-tree-grid__path { display: block; margin-block-start: var(--sk-space-1); }
+  .sk-tree-grid__scroll [data-sk-tree-grid-selection] { text-align: center; }
+  .sk-tree-grid__scroll .sk-button[data-sk-tree-toggle] { min-inline-size: var(--sk-size-control-sm); padding: var(--sk-space-1); }
 }

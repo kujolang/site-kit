@@ -25,7 +25,9 @@
     "border.default",
     "surface.card",
     "text.secondary",
-    "type.weight.bold"
+    "type.weight.bold",
+    "type.size.sm",
+    "text.primary"
   ],
   "accessibility": {
     "semantics": "Use native sections, headings and form, list or table markup for its content.",
@@ -36,7 +38,7 @@
     ]
   },
   "responsive": {
-    "strategy": "Use wrapped native relationships and labeled scrollable regions for wide records.",
+    "strategy": "Opt into localized stacked records using data-sk-stacked and inline column labels, or scroll the table locally.",
     "breakpoints": [
       "md"
     ]

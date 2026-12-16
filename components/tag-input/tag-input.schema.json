@@ -27,7 +27,9 @@
     "space.2",
     "space.3",
     "space.4",
-    "surface.card"
+    "surface.card",
+    "type.size.sm",
+    "type.weight.medium"
   ],
   "responsive": {
     "strategy": "The editor, list rows and action controls wrap at narrow widths without removing text or actions.",

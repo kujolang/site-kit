@@ -31,6 +31,6 @@ Bubbling `sk:workspace-activate`, `sk:workspace-pin`, `sk:workspace-reorder`, `s
 
 ## Presentation and limitations
 
-The component scrolls only the tab strip on narrow screens and wraps its action controls. Tokens follow the active theme. Pinned and unsaved states use text as well as styling. The enhancement expects up to 100 open documents with existing, locally rendered panels. It does not fetch document bodies or enforce application permissions.
+The component scrolls only the tab strip on narrow screens and groups its action controls below. When the strip overflows, a track shows the visible portion and updates as you scroll. Selecting a document from the chooser reveals its tab without moving the page. Tokens follow the active theme. Pinned and unsaved states use text as well as styling. The enhancement expects up to 100 open documents with existing, locally rendered panels. It does not fetch document bodies or enforce application permissions.
 
 See [Tabs](../tabs/tabs.md), the [WAI-ARIA tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) and [VS Code UX guidelines](https://code.visualstudio.com/api/ux-guidelines/overview).

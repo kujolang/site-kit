@@ -1,5 +1,6 @@
 @layer components {
   .sk-multi-select {
+    container: multi-select / inline-size;
     display: grid;
     min-inline-size: 0;
     gap: var(--sk-space-3);
@@ -9,23 +10,38 @@
     display: grid;
     min-inline-size: 0;
     gap: var(--sk-space-3);
-    padding: var(--sk-space-4);
-    border: var(--sk-border-1) solid var(--sk-border-default);
-    background: var(--sk-surface-card);
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .sk-multi-select__options {
     display: grid;
     gap: var(--sk-space-2);
     min-inline-size: 0;
-    padding: var(--sk-space-2);
-    border: var(--sk-border-1) solid var(--sk-border-default);
+    border-block-start: var(--sk-border-1) solid color-mix(in srgb, var(--sk-border-default) 17%, var(--sk-surface-card));
+    padding-block-start: var(--sk-space-3);
   }
 
-  .sk-multi-select__options fieldset { min-inline-size: 0; }
-  .sk-multi-select__option {
+  .sk-multi-select__options fieldset {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--sk-space-2);
+    min-inline-size: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+
+  .sk-multi-select__options legend {
+    font-weight: var(--sk-type-weight-bold);
+    margin-block-end: var(--sk-space-1);
+    padding: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .sk-multi-select__options [hidden] { display: none; }
+  .sk-multi-select__options label.sk-multi-select__option:not([hidden]) {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: var(--sk-space-2);
     min-block-size: var(--sk-size-control-md);
     overflow-wrap: anywhere;
@@ -44,4 +60,17 @@
 
   .sk-multi-select__selection { list-style: none; padding: 0; margin: 0; }
   .sk-multi-select [data-sk-multi-status] { margin: 0; }
+
+  @container multi-select (width < 24rem) {
+    .sk-multi-select__actions > button { flex: 1 1 100%; }
+    .sk-multi-select__selection > li { flex: 1 1 100%; justify-content: space-between; }
+  }
+
+  .sk-multi-select .sk-button {
+    font: inherit;
+    font-size: var(--sk-type-size-sm);
+    font-weight: var(--sk-type-weight-medium);
+    text-transform: none;
+    border-color: color-mix(in srgb, var(--sk-border-default) 53%, var(--sk-surface-card));
+  }
 }

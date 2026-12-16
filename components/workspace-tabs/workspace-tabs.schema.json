@@ -39,10 +39,18 @@
     "surface.card",
     "surface.subtle",
     "type.size.xs",
-    "type.weight.bold"
+    "type.weight.bold",
+    "font.ui",
+    "type.weight.medium",
+    "space.1",
+    "border.heavy",
+    "text.primary",
+    "action.primary",
+    "action.primaryText",
+    "border.subtle"
   ],
   "responsive": {
-    "strategy": "Keep wide tab strips horizontally scrollable within the workspace and wrap the ordinary action controls below.",
+    "strategy": "Show a position track when the strip overflows. Keep the active document in view and group controls below.",
     "breakpoints": []
   },
   "slots": [

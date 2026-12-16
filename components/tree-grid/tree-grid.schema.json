@@ -29,7 +29,9 @@
     "type.size.sm",
     "type.weight.bold",
     "focus.width",
-    "focus.ring"
+    "focus.ring",
+    "space.1",
+    "size.control.sm"
   ],
   "accessibility": {
     "semantics": "Start with a native captioned table. Enhancement exposes hierarchical treegrid rows and optional row selection.",

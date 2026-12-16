@@ -29,7 +29,9 @@
     "space.4",
     "space.6",
     "surface.card",
-    "type.weight.bold"
+    "type.weight.bold",
+    "space.5",
+    "text.secondary"
   ],
   "responsive": {
     "strategy": "Use intrinsic layout, wrapped controls and content inside the available inline dimension.",

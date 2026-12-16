@@ -41,4 +41,6 @@
     outline: var(--sk-focus-width) solid var(--sk-focus-ring);
     outline-offset: calc(-1 * var(--sk-focus-width));
   }
+
+  .sk-menubar__bar + :is(h1, h2, h3, h4, p) { margin-block-start: var(--sk-space-4); }
 }
