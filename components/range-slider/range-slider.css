@@ -79,7 +79,7 @@
   }
 
   .sk-range-slider__numbers input {
-    inline-size: min(100%, calc(5 * var(--sk-size-control-sm)));
+    inline-size: 100%;
     min-block-size: var(--sk-size-control-lg);
     padding: var(--sk-space-2);
     border: var(--sk-border-1) solid var(--sk-border-default);
@@ -94,5 +94,12 @@
     .sk-range-slider__indicator::before { background: Highlight; }
     .sk-range-slider__track > input::-webkit-slider-thumb { background: Canvas; border-color: CanvasText; }
     .sk-range-slider__track > input::-moz-range-thumb { background: Canvas; border-color: CanvasText; }
+  }
+
+  .sk-range-slider__numbers { container: range-fields / inline-size; max-inline-size: var(--sk-size-content-sm); }
+
+  @container range-fields (width >= 22rem) {
+    .sk-range-slider__numbers label { grid-column: 1; align-self: center; }
+    .sk-range-slider__numbers input { grid-column: 2; max-inline-size: calc(5 * var(--sk-size-control-sm)); }
   }
 }

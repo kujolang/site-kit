@@ -26,4 +26,7 @@
   .sk-approval-panel__actions { display: flex; flex-wrap: wrap; gap: var(--sk-space-2); }
   .sk-approval-panel textarea { display: block; inline-size: 100%; }
   .sk-approval-panel [aria-busy="true"] button { cursor: progress; }
+
+  .sk-approval-panel__actions .sk-button { flex: 1 1 auto; max-inline-size: 100%; white-space: normal; }
+  .sk-approval-panel__actions { max-inline-size: var(--sk-size-content-sm); }
 }

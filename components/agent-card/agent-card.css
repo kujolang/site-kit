@@ -12,11 +12,12 @@
   .sk-agent-card header {
     display: flex;
     flex-wrap: wrap;
-    align-items: start;
-    justify-content: space-between;
+    align-items: center;
     gap: var(--sk-space-3);
   }
 
+  .sk-agent-card header > .sk-avatar + div { flex: 1 1 calc(4 * var(--sk-size-control-sm)); min-inline-size: 0; }
+  .sk-agent-card header > .sk-badge { margin-inline-start: auto; }
   .sk-agent-card :is(h2, h3, p, dl, dd) { margin: 0; }
   .sk-agent-card dt { font-weight: var(--sk-type-weight-bold); }
   .sk-agent-card dl { display: grid; gap: var(--sk-space-3); }

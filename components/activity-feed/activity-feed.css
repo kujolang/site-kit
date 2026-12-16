@@ -18,4 +18,17 @@
   .sk-activity-feed li p { margin: 0; }
   .sk-activity-feed time { color: var(--sk-text-muted); }
   .sk-activity-feed [data-sk-activity-status]:empty { display: none; }
+
+  .sk-activity-feed, .sk-activity-feed [data-sk-activity-group]:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sk-space-3);
+  }
+  .sk-activity-feed :is(h2, h3, p) { margin: 0; }
+  .sk-activity-feed [data-sk-activity-controls]:not([hidden]) {
+    display: grid;
+    gap: var(--sk-space-2);
+    max-inline-size: var(--sk-size-content-sm);
+  }
+  .sk-activity-feed time { display: block; margin-block-start: var(--sk-space-1); }
 }

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Restore square choice controls in scheduling and wizard forms. Align agent identities, list controls, calculator fields and message composition across screen sizes.
 - Align grouped form controls, compact navigation, editor actions and notification cards. Keep chart captions within narrow panels and balance inspector spacing.
 - Reflow calendar events, dense records, grouped controls, workspace tabs and process markers in narrow containers.
 - Improve chart axes, legends, series contrast, selected values and compact graph layouts. Refine application actions, navigation, commerce and developer tools.

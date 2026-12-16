@@ -18,7 +18,7 @@
     font-weight: var(--sk-type-weight-bold);
   }
 
-  .sk-wizard input[type="checkbox"] { inline-size: auto; }
+  .sk-wizard input[type="checkbox"]:not(.sk-checkbox__input) { inline-size: auto; }
 
   .sk-wizard > fieldset:focus-visible {
     outline: var(--sk-focus-width) solid var(--sk-focus-ring);

@@ -106,3 +106,28 @@ test('toolbar menu stays inside a narrow pane with different action counts and d
     }
   }
 });
+
+for (const width of [320, 390, 1440]) {
+  test(`choice controls and agent identity keep their geometry at ${width}px`, async ({ page }) => {
+    await render(page, ['wizard', 'appointment-scheduler', 'agent-card', 'message-composer', 'calculator-panel'], [], width);
+    const choices = page.locator('.sk-checkbox__input, .sk-radio-button__input');
+    await expect(choices).toHaveCount(4);
+    for (const choice of await choices.all()) {
+      const box = await choice.boundingBox();
+      expect(box.width).toBe(box.height);
+      expect(box.width).toBeGreaterThanOrEqual(20);
+    }
+    await choices.first().check();
+    await choices.nth(1).check();
+    await expect(choices.last()).toBeDisabled();
+    const avatar = await page.locator('.sk-agent-card .sk-avatar').boundingBox();
+    const name = await page.locator('.sk-agent-card h2').boundingBox();
+    expect(name.x - avatar.x - avatar.width).toBeCloseTo(12, 0);
+    const calculator = page.locator('.sk-calculator-panel');
+    expect((await calculator.locator('input').first().boundingBox()).x).toBe((await calculator.locator('h2').boundingBox()).x);
+    const send = await page.locator('.sk-message-composer button').boundingBox();
+    const help = await page.locator('.sk-message-composer fieldset p').boundingBox();
+    expect(help.y - send.y - send.height).toBeGreaterThanOrEqual(8);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}

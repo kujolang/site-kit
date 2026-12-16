@@ -14,13 +14,21 @@
   .sk-appointment-scheduler fieldset label {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
+    align-content: center;
     gap: var(--sk-space-2);
     min-block-size: var(--sk-size-control-lg);
   }
 
-  .sk-appointment-scheduler fieldset input[type="radio"] { inline-size: auto; }
+  .sk-appointment-scheduler fieldset input[type="radio"]:not(.sk-radio-button__input) { inline-size: auto; }
   .sk-appointment-scheduler p { margin: 0; }
   .sk-appointment-scheduler [hidden],
   .sk-appointment-scheduler [data-appointment-status]:empty { display: none; }
+
+  .sk-appointment-scheduler fieldset label:has(> .sk-radio-button__input) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 0;
+  }
+  .sk-appointment-scheduler fieldset .sk-radio-button__input { grid-row: 1 / span 2; }
 }

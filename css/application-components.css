@@ -362,4 +362,18 @@
   }
 
   :is(.sk-notification-center, .sk-calendar, .sk-gantt-chart) > h3 { margin-block: 0; }
+
+  /* Avoid compounding the panel inset with a second form frame. */
+  :is(.sk-calculator-panel, .sk-pricing-calculator, .sk-approval-panel) > .sk-form {
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :is(.sk-calculator-panel, .sk-pricing-calculator, .sk-approval-panel, .sk-wizard, .sk-appointment-scheduler) .sk-button {
+    margin-block-start: 0;
+  }
+  :is(.sk-property-grid, .sk-virtual-list, .sk-calculator-panel, .sk-pricing-calculator) > h2,
+  .sk-agent-card > header h2 { margin-block: 0; }
+  .sk-calculator-panel__breakdown:empty { display: none; }
 }
