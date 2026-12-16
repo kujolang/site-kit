@@ -14,7 +14,8 @@
     min-inline-size: 0;
     margin: 0;
     padding: var(--sk-space-3);
-    border: var(--sk-border-1) solid var(--sk-border-default);
+    border: 0;
+    border-inline-start: var(--sk-border-2) solid color-mix(in srgb, var(--sk-border-default) 17%, var(--sk-surface-card));
     background: var(--sk-surface-card);
   }
 
@@ -33,8 +34,8 @@
   }
 
   .sk-filter-builder__rule > label {
-    flex: 1 1 var(--sk-space-12);
-    min-inline-size: min(100%, var(--sk-space-12));
+    flex: 1 1 calc(3 * var(--sk-size-control-lg));
+    min-inline-size: min(100%, calc(3 * var(--sk-size-control-lg)));
   }
 
   .sk-filter-builder__rule input[aria-invalid="true"],
@@ -51,5 +52,15 @@
   .sk-filter-builder :is(button, input, select, summary):focus-visible {
     outline: var(--sk-focus-width) solid var(--sk-focus-ring);
     outline-offset: var(--sk-focus-offset);
+  }
+
+  .sk-filter-builder__items { container: rules / inline-size; }
+  .sk-filter-builder__group { padding-inline-end: 0; }
+  .sk-filter-builder__rule { background: var(--sk-surface-subtle); border-radius: var(--sk-radius-2); }
+  .sk-filter-builder__rule > label { display: grid; gap: var(--sk-space-1); }
+  .sk-filter-builder__rule > label :is(input, select) { inline-size: 100%; }
+  @container rules (width < 40rem) {
+    .sk-filter-builder__rule > label { flex-basis: 100%; }
+    .sk-filter-builder__group { padding-inline-start: var(--sk-space-2); }
   }
 }

@@ -9,4 +9,22 @@
   .sk-log-viewer__viewport { overflow: auto; max-block-size: 26rem; }
   .sk-log-viewer ol { margin: 0; padding-inline-start: var(--sk-space-5); }
   .sk-log-viewer li { border-block-end: var(--sk-border-1) solid var(--sk-border-default); padding-block: var(--sk-space-2); }
+
+  .sk-log-viewer { container: logs / inline-size; }
+  .sk-log-viewer [data-sk-log-tools]:not([hidden]) { display: flex; flex-wrap: wrap; gap: var(--sk-space-3); align-items: end; }
+  .sk-log-viewer [data-sk-log-tools] label:has(input[type="search"], select) { display: grid; gap: var(--sk-space-1); min-inline-size: 0; flex: 1 1 calc(4 * var(--sk-size-control-lg)); }
+  .sk-log-viewer ol { padding-inline: var(--sk-space-3); list-style: none; }
+  .sk-log-viewer li:has([data-sk-log-message]) {
+    display: grid;
+    grid-template-columns: minmax(0, 23ch) minmax(0, 10ch) minmax(0, 12ch) minmax(0, 1fr);
+    gap: var(--sk-space-2);
+    border-color: color-mix(in srgb, var(--sk-border-default) 17%, var(--sk-surface-card));
+    font-size: var(--sk-type-size-sm);
+  }
+  .sk-log-viewer time { font-variant-numeric: tabular-nums; color: var(--sk-text-secondary); }
+  .sk-log-viewer details { grid-column: 1 / -1; }
+  @container logs (width < 42rem) {
+    .sk-log-viewer li:has([data-sk-log-message]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .sk-log-viewer :is(time, [data-sk-log-message]) { grid-column: 1 / -1; }
+  }
 }

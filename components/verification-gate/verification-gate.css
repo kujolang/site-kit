@@ -26,4 +26,29 @@
   .sk-verification-gate__checks { display: grid; gap: var(--sk-space-3); padding-inline-start: var(--sk-space-5); }
   .sk-verification-gate[data-gate-outcome="passed"] [data-sk-gate-result] { color: var(--sk-text-success); }
   .sk-verification-gate[data-gate-outcome="failed"] [data-sk-gate-result] { color: var(--sk-text-danger); }
+
+  .sk-verification-gate [data-sk-check-status],
+  .sk-verification-gate [data-sk-gate-result] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sk-space-2);
+    font-weight: var(--sk-type-weight-bold);
+  }
+  .sk-verification-gate [data-sk-gate-result] {
+    padding: var(--sk-space-1) var(--sk-space-2);
+    border: var(--sk-border-1) solid currentColor;
+    border-radius: var(--sk-radius-2);
+  }
+  .sk-verification-gate [data-status="passed"] [data-sk-check-status] { color: var(--sk-text-success); }
+  .sk-verification-gate [data-status="failed"] [data-sk-check-status],
+  .sk-verification-gate [data-status="blocked"] [data-sk-check-status],
+  .sk-verification-gate[data-gate-outcome="blocked"] [data-sk-gate-result] { color: var(--sk-text-danger); }
+  .sk-verification-gate [data-status="running"] [data-sk-check-status] { color: var(--sk-text-primary); }
+  .sk-verification-gate [data-sk-check-status]::before { content: "?"/""; }
+  .sk-verification-gate [data-status="passed"] [data-sk-check-status]::before { content: "✓"/""; }
+  .sk-verification-gate [data-status="failed"] [data-sk-check-status]::before { content: "×"/""; }
+  .sk-verification-gate [data-status="blocked"] [data-sk-check-status]::before { content: "⊘"/""; }
+  .sk-verification-gate [data-status="running"] [data-sk-check-status]::before { content: "◐"/""; }
+  .sk-verification-gate [data-status="pending"] [data-sk-check-status]::before { content: "○"/""; }
+  .sk-verification-gate [data-status="skipped"] [data-sk-check-status]::before { content: "–"/""; }
 }

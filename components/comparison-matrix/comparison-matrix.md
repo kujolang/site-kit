@@ -38,3 +38,5 @@ Use explicit values such as Included, Add-on, Unavailable or Unknown. A scrollab
 ## Related components
 
 [table](../table/table.md), [pricing-table](../pricing-table/pricing-table.md).
+
+For compact plan rows, use `data-stack-plans` on the table and repeat the column name inside each cell as an aria-hidden `sk-comparison-matrix__plan` label. Keep the real column headers in the table. Matrices without the opt-in attribute retain horizontal scrolling.

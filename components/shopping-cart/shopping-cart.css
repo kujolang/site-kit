@@ -1,7 +1,44 @@
 @layer components {
   .sk-shopping-cart { display: grid; gap: var(--sk-space-3); overflow-wrap: anywhere; }
   .sk-shopping-cart__lines { display: grid; gap: var(--sk-space-3); list-style: none; margin: 0; padding: 0; }
-  .sk-shopping-cart__lines > li { padding: var(--sk-space-3); border: var(--sk-border-1) solid var(--sk-border-default); background: var(--sk-surface-card); }
+  .sk-shopping-cart__lines > li { padding: var(--sk-space-3); border: 0; background: var(--sk-surface-card); }
   .sk-shopping-cart__lines label { display: block; }
-  .sk-shopping-cart__lines input { max-inline-size: var(--sk-space-12); }
+  .sk-shopping-cart__lines input { inline-size: min(100%, calc(2 * var(--sk-size-control-lg))); }
+
+  .sk-shopping-cart { container: cart / inline-size; }
+  .sk-shopping-cart .sk-form { border: 0; padding: 0; }
+  .sk-shopping-cart .sk-shopping-cart__lines > li:not([hidden]) {
+    padding-inline: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+    align-items: center;
+  }
+  .sk-shopping-cart__lines h3,
+  .sk-shopping-cart__lines h3 + p,
+  .sk-shopping-cart__lines [data-sk-cart-remove] { grid-column: 1 / -1; }
+  .sk-shopping-cart__lines input[data-sk-cart-quantity] { justify-self: end; }
+  .sk-shopping-cart__lines p:has([data-sk-cart-line-total]) { grid-column: 1 / -1; }
+  .sk-shopping-cart p:has(> output) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--sk-space-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .sk-shopping-cart p:has([data-sk-cart-total]) {
+    padding-block: var(--sk-space-3);
+    border-block-end: var(--sk-border-1) solid color-mix(in srgb, var(--sk-border-default) 17%, var(--sk-surface-card));
+    font-weight: var(--sk-type-weight-bold);
+    font-size: var(--sk-type-size-lg);
+  }
+  @container cart (width >= 36rem) {
+    .sk-shopping-cart .sk-shopping-cart__lines > li:not([hidden]) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .sk-shopping-cart__lines h3,
+    .sk-shopping-cart__lines h3 + p { grid-column: 1; }
+    .sk-shopping-cart__lines label { grid-area: 1 / 2; }
+    .sk-shopping-cart__lines input[data-sk-cart-quantity] { grid-area: 2 / 2; justify-self: start; }
+    .sk-shopping-cart__lines p:has([data-sk-cart-line-total]) { grid-area: 1 / 3; justify-content: end; }
+    .sk-shopping-cart .sk-shopping-cart__lines [data-sk-cart-remove] { grid-area: 2 / 3; justify-self: end; }
+  }
 }

@@ -12,4 +12,15 @@
   .sk-diff-viewer code { white-space: pre-wrap; }
   .sk-diff-viewer [data-change="added"] { border-inline-start: var(--sk-border-1) solid var(--sk-text-success); }
   .sk-diff-viewer [data-change="removed"] { border-inline-start: var(--sk-border-1) solid var(--sk-text-danger); }
+
+  .sk-diff-viewer [data-sk-diff-tools]:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sk-space-3); }
+  .sk-diff-viewer [data-sk-diff-status]:empty { display: none; }
+  .sk-diff-viewer[data-variant="unified"] :is(th,td):nth-child(-n + 2):not([colspan]) {
+    inline-size: calc(2 * var(--sk-size-control-sm));
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    color: var(--sk-text-secondary);
+  }
+  .sk-diff-viewer [data-change="added"] { background: color-mix(in srgb, var(--sk-text-success) 10%, var(--sk-surface-card)); }
+  .sk-diff-viewer [data-change="removed"] { background: color-mix(in srgb, var(--sk-text-danger) 10%, var(--sk-surface-card)); }
 }

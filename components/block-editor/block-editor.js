@@ -95,6 +95,7 @@
       button.type = 'button';
       button.className = 'sk-button';
       button.dataset.skBlockAction = action;
+      button.dataset.variant = 'secondary';
       if (accessibleName) button.setAttribute('aria-label', accessibleName);
       return button;
     }

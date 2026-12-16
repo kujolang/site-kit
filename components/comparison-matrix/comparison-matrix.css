@@ -15,4 +15,26 @@
     outline: var(--sk-focus-width) solid var(--sk-focus-ring);
     outline-offset: var(--sk-focus-offset);
   }
+
+  .sk-comparison-matrix { container: matrix / inline-size; }
+  .sk-comparison-matrix__plan { display: none; }
+  @container matrix (width < 36rem) {
+    .sk-comparison-matrix [data-stack-plans] :is(tbody, tr, th) { display: block; }
+    .sk-comparison-matrix [data-stack-plans] { display: block; overflow-wrap: break-word; }
+    .sk-comparison-matrix [data-stack-plans] caption { display: block; }
+    .sk-comparison-matrix [data-stack-plans] thead {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .sk-comparison-matrix [data-stack-plans] td {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: var(--sk-space-3);
+      padding-block: var(--sk-space-2);
+    }
+    .sk-comparison-matrix [data-stack-plans] .sk-comparison-matrix__plan { display: block; color: var(--sk-text-secondary); }
+  }
 }

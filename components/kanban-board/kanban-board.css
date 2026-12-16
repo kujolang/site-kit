@@ -6,7 +6,7 @@
 
   .sk-kanban-board__columns {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sk-breakpoint-sm) / 2), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(5 * var(--sk-size-control-lg))), 1fr));
     gap: var(--sk-space-3);
   }
 
@@ -50,4 +50,23 @@
     outline: var(--sk-focus-width) solid var(--sk-focus-ring);
     outline-offset: var(--sk-focus-offset);
   }
+
+  .sk-kanban-board .sk-kanban-board__lane [data-sk-reorder-item] { padding: var(--sk-space-3); }
+  .sk-kanban-board__cards > .sk-card::before,
+  .sk-kanban-board__cards > .sk-card::after { content: none; }
+  .sk-kanban-board__cards > .sk-card > .sk-kanban-board__controls { align-items: center; gap: var(--sk-space-1); }
+  .sk-kanban-board__controls .sk-button {
+    min-block-size: var(--sk-size-control-sm);
+    padding-inline: var(--sk-space-1);
+    border-color: var(--sk-border-subtle);
+  }
+  .sk-kanban-board__controls [data-sk-reorder-move]:has(svg) {
+    inline-size: var(--sk-size-control-sm);
+    padding: 0;
+  }
+  .sk-kanban-board [data-sk-reorder-move="up"] svg { rotate: 180deg; }
+  .sk-kanban-board [data-sk-reorder-move="previous"] svg,
+  .sk-kanban-board [data-sk-reorder-move="next"]:dir(rtl) svg { rotate: 90deg; }
+  .sk-kanban-board [data-sk-reorder-move="next"] svg,
+  .sk-kanban-board [data-sk-reorder-move="previous"]:dir(rtl) svg { rotate: -90deg; }
 }

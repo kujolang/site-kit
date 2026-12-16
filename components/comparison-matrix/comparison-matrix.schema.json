@@ -32,7 +32,7 @@
     "type.weight.bold"
   ],
   "responsive": {
-    "strategy": "Keep two-dimensional comparisons inside a bounded local scrolling region.",
+    "strategy": "Stack labeled plan values below each feature when data-stack-plans is present. Other matrices retain a bounded scrolling region.",
     "breakpoints": []
   },
   "slots": [

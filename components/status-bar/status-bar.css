@@ -53,4 +53,29 @@
     max-inline-size: 100%;
     block-size: var(--sk-space-2);
   }
+
+  .sk-status-bar { container: sk-status / inline-size; }
+  .sk-status-bar__items:has(.sk-status-bar__actions) { flex: 1; align-items: center; }
+  .sk-status-bar__items > li:has(.sk-status-bar__actions) { margin-inline-start: auto; }
+  .sk-status-bar__items .sk-status-bar__actions .sk-button {
+    padding-inline: var(--sk-space-2);
+    min-block-size: var(--sk-size-control-sm);
+  }
+  @container sk-status (width < 38rem) {
+    .sk-status-bar__items:has(.sk-status-bar__actions) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+      gap: var(--sk-space-2);
+    }
+    .sk-status-bar__items:has(.sk-status-bar__actions) > li {
+      gap: var(--sk-space-1);
+      padding-block: 0;
+    }
+    .sk-status-bar__items:has(.sk-status-bar__actions) > li:nth-child(even) { justify-self: end; }
+    .sk-status-bar__message { gap: var(--sk-space-1); }
+  }
+  @container sk-status (width < 18rem) {
+    .sk-status-bar__items:has(.sk-status-bar__actions) { grid-template-columns: minmax(0, 1fr); }
+    .sk-status-bar__items:has(.sk-status-bar__actions) > li:nth-child(even) { justify-self: start; margin-inline-start: 0; }
+  }
 }

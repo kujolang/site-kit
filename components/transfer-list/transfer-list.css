@@ -35,4 +35,31 @@
   .sk-transfer-list button { white-space: normal; overflow-wrap: anywhere; }
   .sk-transfer-list p { margin: 0; }
   .sk-transfer-list [hidden], .sk-transfer-list [data-transfer-status]:empty { display: none; }
+
+  .sk-transfer-list { container: transfer / inline-size; }
+  .sk-transfer-list__moves { align-self: center; }
+  .sk-transfer-list__moves .sk-button {
+    padding-inline: var(--sk-space-2);
+    font-family: var(--sk-font-ui);
+    text-transform: none;
+  }
+  .sk-transfer-list__moves [data-transfer-all] {
+    min-block-size: var(--sk-size-control-sm);
+    font-family: var(--sk-font-ui);
+    font-weight: var(--sk-type-weight-medium);
+    text-transform: none;
+    border-color: color-mix(in srgb, var(--sk-border-default) 17%, var(--sk-surface-card));
+  }
+  .sk-transfer-list__moves :not([data-transfer-all]) + [data-transfer-all] { margin-block-start: var(--sk-space-3); }
+  .sk-transfer-list__layout > section > h3 { margin: 0; }
+  @container transfer (width >= 42rem) {
+    .sk-transfer-list__layout { grid-template-columns: minmax(0, 1fr) calc(4 * var(--sk-size-control-lg)) minmax(0, 1fr); }
+    .sk-transfer-list__layout > section { grid-row: span 6; grid-template-rows: subgrid; }
+    .sk-transfer-list__moves { grid-row: 1 / span 6; grid-column: 2; }
+  }
+  @container transfer (width < 42rem) {
+    .sk-transfer-list__layout { grid-template-columns: minmax(0, 1fr); }
+    .sk-transfer-list__moves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sk-transfer-list__moves [data-transfer-all] { align-self: end; margin-block-start: var(--sk-space-2); }
+  }
 }

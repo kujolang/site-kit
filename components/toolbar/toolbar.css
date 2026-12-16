@@ -73,14 +73,14 @@
     width: max-content;
     max-inline-size: 100%;
     margin: var(--sk-space-2) 0 0;
-    padding: var(--sk-space-1);
+    padding: var(--sk-space-2);
     border: var(--sk-border-1) solid var(--sk-border-subtle);
     border-radius: var(--sk-radius-2);
     background: var(--sk-surface-raised);
     list-style: none;
   }
 
-  .sk-toolbar__overflow-list .sk-button { justify-content: start; inline-size: 100%; }
+  .sk-toolbar__overflow-list .sk-button { justify-content: start; inline-size: 100%; border-color: transparent; padding-inline: var(--sk-space-2); }
 
   /* Size the action row against the toolbar, including when mounted in a narrow pane. */
   @container sk-toolbar (width < 38rem) {
@@ -93,10 +93,16 @@
       padding-block-start: var(--sk-space-3);
     }
 
-    .sk-toolbar:not([data-orientation="vertical"]) .sk-toolbar__overflow > summary,
+    .sk-toolbar:not([data-orientation="vertical"]) .sk-toolbar__overflow > summary { inline-size: 100%; }
+
     .sk-toolbar:not([data-orientation="vertical"]) .sk-toolbar__overflow-list {
-      inline-size: 100%;
+      inline-size: max-content;
+      min-inline-size: 100%;
+      max-inline-size: 100cqi;
+      margin-inline-start: 100%;
+      translate: -100% 0;
     }
+    .sk-toolbar:not([data-orientation="vertical"]) .sk-toolbar__overflow-list:dir(rtl) { translate: 100% 0; }
   }
 
   @container sk-toolbar (width >= 38rem) {

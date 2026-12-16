@@ -80,7 +80,13 @@
         time.textContent = record.time;
         if (Number.isFinite(Date.parse(record.time))) time.dateTime = record.time;
         severity.textContent = record.level;
-        item.append(time, ' ', severity, ' · ' + record.source + ' · ' + record.text);
+        const source = document.createElement('span');
+        source.dataset.skLogSource = '';
+        source.textContent = record.source;
+        const message = document.createElement('span');
+        message.dataset.skLogMessage = '';
+        message.textContent = record.text;
+        item.append(time, ' ', severity, ' ', source, ' ', message);
         if (record.details) {
           const details = document.createElement('details');
           const summary = document.createElement('summary');
@@ -231,11 +237,14 @@
         const copy = document.createElement('button');
         copy.type = 'button';
         copy.className = 'sk-button';
-        copy.textContent = 'Copy value';
+        copy.dataset.variant = 'ghost';
+        copy.textContent = 'Copy';
         copy.setAttribute('aria-label', 'Copy ' + String(key));
         listen(copy, 'click', copyText(() => code.textContent, status, signal));
         const kind = value === null ? 'null' : typeof value;
-        row.append(label, ' · ' + kind + ' ', code, ' ', copy);
+        const valueLabel = document.createElement('span');
+        valueLabel.append(label, ' · ' + kind + ' ', code);
+        row.append(valueLabel, copy);
       }
       return row;
     }
