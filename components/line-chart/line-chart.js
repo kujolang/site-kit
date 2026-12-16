@@ -3,11 +3,11 @@
 
   const SVG = 'http://www.w3.org/2000/svg';
   const chartWidth = 640;
-  const chartHeight = 300;
-  const left = 52;
-  const right = 616;
-  const top = 18;
-  const bottom = 248;
+  const chartHeight = 382;
+  const left = 88;
+  const right = 602;
+  const top = 53;
+  const bottom = 286;
   const plots = new WeakMap();
 
   function element(tag, attributes, text) {
@@ -56,38 +56,45 @@
     return (value) => start + (value - min) * (end - start) / (max - min);
   }
 
-  function label(svg, x, y, text, anchor = 'middle') {
-    svg.append(element('text', { x, y, 'text-anchor': anchor, class: 'sk-chart__label' }, String(text).slice(0, 30)));
+  function label(svg, x, y, text, anchor = 'middle', role = '') {
+    svg.append(element('text', { x, y, 'text-anchor': anchor, class: ('sk-chart__label ' + role).trim() }, String(text).slice(0, 30)));
   }
 
   function limitLabel(text, length = 13) {
     return text.length > length ? text.slice(0, length - 1) + '…' : text;
   }
 
+  // Expand the plotted domain to whole steps instead of interpolating arbitrary extrema.
+  function ticks([min, max]) {
+    const rough = (max - min) / 4;
+    const unit = 10 ** Math.floor(Math.log10(rough));
+    const step = [1, 2, 2.5, 5, 10].find((factor) => factor * unit >= rough) * unit;
+    if (!Number.isFinite(step) || step <= 0) return [min, max];
+    const start = Math.floor(min / step);
+    const count = Math.ceil(max / step) - start + 1;
+    if (!Number.isSafeInteger(start) || count < 2 || count > 8) return [min, max];
+    return Array.from({ length: count }, (_, i) => Number(((start + i) * step).toPrecision(15)));
+  }
+
   function grid(svg, range, format, horizontal = false) {
-    const axis = scale(range, horizontal ? left : bottom, horizontal ? right : top);
-    for (let step = 0; step <= 4; step++) {
-      const amount = range[0] + (range[1] - range[0]) * step / 4;
+    const values = ticks(range);
+    const axis = scale([values[0], values.at(-1)], horizontal ? 162 : bottom, horizontal ? right : top);
+    for (const amount of values) {
       const at = axis(amount);
+      const line = amount === 0 ? 'sk-chart__zero' : 'sk-chart__grid';
       svg.append(element('line', horizontal
-        ? { x1: at, x2: at, y1: top, y2: bottom, class: 'sk-chart__grid' }
-        : { x1: left, x2: right, y1: at, y2: at, class: 'sk-chart__grid' }));
-      if (horizontal) label(svg, at, bottom + 21, format(amount));
-      else label(svg, left - 6, at + 5, format(amount), 'end');
-    }
-    if (range[0] < 0 && range[1] > 0) {
-      const zero = axis(0);
-      svg.append(element('line', horizontal
-        ? { x1: zero, x2: zero, y1: top, y2: bottom, class: 'sk-chart__zero' }
-        : { x1: left, x2: right, y1: zero, y2: zero, class: 'sk-chart__zero' }));
+        ? { x1: at, x2: at, y1: top, y2: bottom, class: line }
+        : { x1: left, x2: right, y1: at, y2: at, class: line }));
+      if (horizontal) label(svg, at, bottom + 41, format(amount));
+      else label(svg, left - 14, at + 8, format(amount), 'end');
     }
     return axis;
   }
 
-  function categories(svg, rows, metric, y = bottom + 22) {
-    const every = Math.ceil(rows.length / 8);
+  function categories(svg, rows, metric, y = bottom + 41) {
+    const every = Math.ceil(rows.length / 6);
     rows.forEach((row, index) => {
-      if (index % every === 0) label(svg, metric(index), y, limitLabel(row.label));
+      if (index % every === 0) label(svg, metric(index), y, limitLabel(row.label, rows.length > 4 ? 5 : 10));
     });
   }
 
@@ -118,7 +125,7 @@
     const sparkline = settings.type === 'sparkline';
     const stacks = stacked ? stackValues(rows, false) : undefined;
     const range = stacks ? domain(stacks.flat().flat()) : domain(rows.flatMap((row) => row.values), area);
-    const x = scale([0, Math.max(1, rows.length - 1)], left, right);
+    const x = scale([0, Math.max(1, rows.length - 1)], left + 16, right - 10);
     const y = sparkline ? scale(range, bottom, top) : grid(svg, range, settings.formatAxis);
     if (!sparkline) categories(svg, rows, x);
     const baseline = Math.max(0, range[0]);
@@ -162,7 +169,7 @@
     const bar = band * .8 / (stacked ? 1 : headers.length);
     if (!horizontal) categories(svg, rows, (index) => left + band * (index + .5));
     rows.forEach((row, index) => {
-      if (horizontal && index % Math.ceil(rows.length / 10) === 0) label(svg, left - 5, top + band * (index + .5) + 5, limitLabel(row.label, 7), 'end');
+      if (horizontal && index % Math.ceil(rows.length / 7) === 0) label(svg, 144, top + band * (index + .5) + 8, limitLabel(row.label, 10), 'end');
       row.values.forEach((amount, series) => {
         if (amount === null) return;
         const [start, end] = stacks?.[index][series] ?? [0, amount];
@@ -177,18 +184,24 @@
 
   function drawScatter(svg, rows, headers, settings, add) {
     const xs = rows.map((row) => value(row.key));
-    const xRange = domain(xs, false);
-    const x = scale(xRange, left, right);
+    const xsTicks = ticks(domain(xs, false));
+    const x = scale([xsTicks[0], xsTicks.at(-1)], left + 10, right - 10);
     const y = grid(svg, domain(rows.flatMap((row) => row.values), false), settings.formatAxis);
-    for (let step = 0; step <= 4; step++) {
-      const amount = xRange[0] + (xRange[1] - xRange[0]) * step / 4;
-      label(svg, x(amount), bottom + 22, settings.formatAxis(amount));
-    }
+    for (const amount of xsTicks) label(svg, x(amount), bottom + 41, settings.formatAxis(amount));
     rows.forEach((row, index) => {
       if (xs[index] === null) return;
       row.values.forEach((amount, series) => {
         if (amount === null) return;
-        add('circle', { cx: x(xs[index]), cy: y(amount), r: 5 + series, 'data-series': series },
+        const cx = x(xs[index]);
+        const cy = y(amount);
+        const shapes = [
+          ['circle', { cx, cy, r: 7 }],
+          ['rect', { x: cx - 6, y: cy - 6, width: 12, height: 12 }],
+          ['path', { d: 'M' + cx + ' ' + (cy - 9) + 'l8 15h-16Z' }],
+          ['path', { d: 'M' + cx + ' ' + (cy - 9) + 'l9 9-9 9-9-9Z' }],
+        ];
+        const [shape, attrs] = shapes[series];
+        add(shape, { ...attrs, 'data-series': series },
           `${headers[series]}: ${settings.format(xs[index])}, ${settings.format(amount)}`);
       });
     });
@@ -199,13 +212,18 @@
     const intensity = scale(range, .12, 1);
     const width = (right - left) / Math.max(1, headers.length);
     const height = (bottom - top) / Math.max(1, rows.length);
-    headers.forEach((name, index) => label(svg, left + width * (index + .5), bottom + 22, limitLabel(name)));
+    headers.forEach((name, index) => label(svg, left + width * (index + .5), bottom + 41, limitLabel(name, 10)));
     rows.forEach((row, index) => {
       if (index % Math.ceil(rows.length / 10) === 0) label(svg, left - 5, top + height * (index + .5) + 5, limitLabel(row.label, 7), 'end');
       row.values.forEach((amount, series) => {
-        if (amount === null) return;
+        const x = left + width * series;
+        const y = top + height * index;
+        if (amount === null) {
+          svg.append(element('path', { d: 'M' + x + ' ' + y + 'l' + width + ' ' + height + 'm0 -' + height + 'l-' + width + ' ' + height, class: 'sk-chart__missing' }));
+          return;
+        }
         add('rect', {
-          x: left + width * series, y: top + height * index, width, height,
+          x, y, width, height,
           'fill-opacity': intensity(amount), 'data-series': amount < 0 ? 3 : 0,
         }, `${row.label}, ${headers[series]}: ${settings.format(amount)}`);
       });
@@ -235,7 +253,10 @@
       }
       start += portion;
     });
-    if (!pie) label(svg, 320, 145, settings.format(total));
+    if (!pie) {
+      label(svg, 320, 139, limitLabel(settings.formatAxis(total), 6), 'middle', 'sk-chart__total');
+      label(svg, 320, 184, limitLabel(_headers[0], 11));
+    }
   }
 
   function drawGauge(svg, rows, _headers, settings, add) {
@@ -249,8 +270,14 @@
     const state = tone === 3 ? 'Critical' : tone === 2 ? 'Warning' : 'Normal';
     add('path', { d: path, pathLength: 1, style: `--sitekit-dash:${ratio} ${1 - ratio}`, 'stroke-width': 36, class: 'sk-chart__segment', 'data-series': tone },
       `${settings.format(amount)} of ${settings.format(max)}: ${state}`);
-    label(svg, 320, 195, settings.format(amount));
-    label(svg, 320, 220, state);
+    for (const threshold of [warning, danger]) {
+      if (threshold === null || threshold <= min || threshold >= max) continue;
+      const angle = 180 * (threshold - min) / (max - min);
+      svg.append(element('line', { x1: 104, x2: 154, y1: 236, y2: 236,
+        transform: 'rotate(' + angle + ' 320 236)', class: 'sk-chart__threshold' }));
+    }
+    label(svg, 320, 174, settings.formatAxis(amount) + settings.unit, 'middle', 'sk-chart__total');
+    label(svg, 320, 218, state, 'middle', 'sk-chart__state');
     label(svg, 130, 269, settings.format(min));
     label(svg, 510, 269, settings.format(max));
   }
@@ -270,13 +297,13 @@
     for (const [name, records] of groups) {
       const weight = records.reduce((sum, row) => sum + row.values[0], 0);
       const width = (right - left) * weight / total;
-      let y = top + 22;
-      if (width >= 40) label(svg, x + width / 2, top + 15, limitLabel(name, Math.max(4, Math.floor(width / 8))));
+      let y = top;
+      if (width >= 75) label(svg, x + width / 2, top - 18, limitLabel(name, Math.floor(width / 16)));
       for (const row of records) {
-        const height = (bottom - top - 22) * row.values[0] / weight;
-        add('rect', { x, y, width, height, 'data-series': groupIndex % 4 }, `${name}: ${row.label}, ${settings.format(row.values[0])}`);
-        if (width > 64 && height > 24) {
-          const caption = element('text', { x: x + 6, y: y + 18, class: 'sk-chart__label', style: 'fill:var(--sk-surface-card)' }, limitLabel(row.label, Math.floor(width / 8)));
+        const height = (bottom - top) * row.values[0] / weight;
+        add('rect', { x, y, width, height, 'data-series': groupIndex % 4 }, `${row.label}: ${settings.format(row.values[0])}`);
+        if (width > 90 && height > 38) {
+          const caption = element('text', { x: x + 12, y: y + 28, class: 'sk-chart__label sk-chart__leaf' }, limitLabel(row.key, Math.floor((width - 24) / 16)));
           svg.append(caption);
         }
         y += height;
@@ -328,6 +355,7 @@
     const settings = {
       type,
       variant: root.dataset.variant || '',
+      unit: root.dataset.unit || '',
       locale: typeof options.locale === 'string' ? options.locale : document.documentElement.lang || 'en',
       min: value(root.dataset.min ?? 0) ?? 0,
       max: value(root.dataset.max ?? 100) ?? 100,
@@ -348,11 +376,13 @@
       const abbreviated = compact.format(amount);
       return abbreviated.length <= 5 ? abbreviated : amount.toExponential(0);
     };
-    const svg = element('svg', { viewBox: `0 0 ${chartWidth} ${chartHeight}`, 'aria-hidden': 'true', focusable: 'false' });
-    const xLabel = root.dataset.xLabel;
-    const yLabel = root.dataset.yLabel;
-    if (xLabel) label(svg, 320, 291, xLabel);
-    if (yLabel) label(svg, left + 8, 15, yLabel, 'start');
+    const height = ['donut-chart', 'gauge-chart', 'treemap', 'sparkline'].includes(type) ? 310 : chartHeight;
+    const svg = element('svg', { viewBox: '0 0 ' + chartWidth + ' ' + height, 'aria-hidden': 'true', focusable: 'false' });
+    const horizontal = settings.variant.startsWith('horizontal');
+    const xLabel = horizontal ? root.dataset.yLabel : root.dataset.xLabel;
+    const yLabel = horizontal ? root.dataset.xLabel : root.dataset.yLabel;
+    if (xLabel) label(svg, 320, 369, xLabel);
+    if (yLabel) label(svg, horizontal ? 12 : left, 29, yLabel, 'start');
     const marks = [];
     function add(tag, attrs, description) {
       const mark = element(tag, { class: 'sk-chart__mark', ...attrs });
@@ -364,6 +394,45 @@
     if (!marks.length) label(svg, 320, 148, 'No data available');
     const original = Array.from(plot.childNodes);
     plot.replaceChildren(svg);
+    const legend = document.createElement('div');
+    legend.className = 'sk-chart__legend';
+    function key(text, index) {
+      const entry = document.createElement('span');
+      if (index !== undefined) entry.dataset.series = index % 4;
+      entry.textContent = text;
+      legend.append(entry);
+    }
+    if (type === 'donut-chart') {
+      const total = rows.reduce((sum, row) => sum + Math.max(0, row.values[0] || 0), 0);
+      const percent = new Intl.NumberFormat(settings.locale, { style: 'percent', maximumFractionDigits: 1 });
+      rows.forEach((row, i) => {
+        if (row.values[0] > 0) key(row.label + ' · ' + percent.format(row.values[0] / total), i);
+      });
+    } else if (type === 'heatmap') {
+      const [low, high] = domain(rows.flatMap((row) => row.values));
+      key(settings.format(low) + ' – ' + settings.format(high));
+      if (rows.some((row) => row.values.includes(null))) key('× Missing');
+    } else if (type === 'gauge-chart') {
+      if (settings.warning !== null) key('Warning ≥ ' + settings.format(settings.warning) + settings.unit, 2);
+      if (settings.danger !== null) key('Critical ≥ ' + settings.format(settings.danger) + settings.unit, 3);
+    } else if (type === 'treemap') {
+      const labels = new Set(Array.from(svg.querySelectorAll('.sk-chart__leaf'), (leaf) => leaf.textContent));
+      for (const row of rows) {
+        if (row.values[0] > 0 && !labels.has(row.key)) key(row.label + ' · ' + settings.format(row.values[0]));
+      }
+    } else if (type !== 'sparkline') headers.forEach(key);
+    if (legend.childElementCount && marks.length) plot.prepend(legend);
+
+    // Keep the full table available without script. Enhanced inline trends can disclose it.
+    let disclosure;
+    const dataRegion = table.closest('[data-sk-chart-data]');
+    if (type === 'sparkline' && dataRegion && marks.length) {
+      disclosure = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = table.caption?.textContent || 'Trend data';
+      dataRegion.before(disclosure);
+      disclosure.append(summary, dataRegion);
+    }
     let selected = null;
     function select(index) {
       const next = marks[index];
@@ -372,7 +441,9 @@
       next.mark.setAttribute('data-chart-selected', '');
       selected = next;
       output.textContent = next.description;
+      range.setAttribute('aria-valuetext', next.description);
     }
+    const oldText = range.getAttribute('aria-valuetext');
     const oldMax = range.getAttribute('max');
     const oldValue = range.value;
     inspector.hidden = !marks.length;
@@ -388,8 +459,11 @@
       if (oldMax === null) range.removeAttribute('max');
       else range.setAttribute('max', oldMax);
       range.value = oldValue;
+      if (oldText === null) range.removeAttribute('aria-valuetext');
+      else range.setAttribute('aria-valuetext', oldText);
       inspector.hidden = true;
       output.textContent = '';
+      if (disclosure) disclosure.replaceWith(dataRegion);
       plot.replaceChildren(...original);
       plots.delete(root);
     };

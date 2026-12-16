@@ -15,3 +15,7 @@ Load the shared classic script `modules/line-chart.js` and call the `line-chart`
 The chart uses a responsive SVG and semantic colors from the active theme. The keyboard inspector is a native range with a text result. The caption and table supply meaning independent of shape, color and input method. The cleanup function restores the authored static plot, and consumers can reinitialize after replacing the source rows. The module does not submit or fetch data.
 
 The default example covers the primary data contract.
+
+## Chart styling
+
+The shared renderer draws rounded intervals and a distinct zero line. Pair visual series keys with the matching column headings. Maintain the same series order when supplying a static SVG. In a custom theme, override `--sitekit-series-first`, `--sitekit-series-second`, `--sitekit-series-third` and `--sitekit-series-fourth` on the figure. Preserve contrast against the card and retain the line patterns or marker shapes. The table remains the precise alternative to compact axis labels.

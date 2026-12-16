@@ -41,3 +41,11 @@
     .sk-gantt-chart__progress { fill: Highlight; }
   }
 }
+
+@layer components {
+  .sk-gantt-chart__graphics > svg { display: block; }
+  .sk-gantt-chart__graphics .sk-gantt-chart__bar { vector-effect: non-scaling-stroke; }
+  .sk-gantt-chart__gridline { stroke: color-mix(in srgb, var(--sk-border-default) 53%, var(--sk-surface-card)); }
+  .sk-gantt-chart [data-gantt-controls] { max-inline-size: 18rem; }
+  .sk-gantt-chart__data :is(th, td) { overflow-wrap: normal; }
+}

@@ -1,7 +1,14 @@
 @layer components {
-  .sk-sparkline { min-inline-size: 0; }
-}
+  .sk-chart.sk-sparkline {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+    align-items: center;
+    max-inline-size: 38rem;
+  }
 
-@layer components {
+  .sk-chart.sk-sparkline figcaption { display: grid; gap: var(--sk-space-1); padding: 0; }
+  .sk-sparkline figcaption data { font-size: var(--sk-type-size-2xl); font-weight: var(--sk-type-weight-bold); }
+  .sk-sparkline :is(details, .sk-chart__data, .sk-chart__inspector) { grid-column: 1 / -1; min-inline-size: 0; }
+  .sk-sparkline summary { cursor: pointer; padding-block: var(--sk-space-2); }
+  .sk-sparkline .sk-chart__line { stroke-width: 6; }
   .sk-sparkline .sk-chart__plot > svg { max-block-size: 8rem; }
 }

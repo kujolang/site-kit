@@ -15,3 +15,5 @@ Load the shared classic script `modules/line-chart.js` and call the `gauge-chart
 The chart uses a responsive SVG and semantic colors from the active theme. The keyboard inspector is a native range with a text result. The caption and table supply meaning independent of shape, color and input method. The cleanup function restores the authored static plot, and consumers can reinitialize after replacing the source rows. The module does not submit or fetch data.
 
 - [critical example](example-critical.html)
+
+Use `data-unit="%"` for a percentage or omit it for raw counts. If the custom formatter already includes the unit, omit the suffix. Thresholds are marked on the arc and listed numerically beside the state key.

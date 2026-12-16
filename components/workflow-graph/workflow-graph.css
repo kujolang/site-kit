@@ -12,3 +12,14 @@
   .sk-workflow-graph__edge { stroke: var(--sk-text-primary); stroke-width: 2; fill: none; }
   .sk-workflow-graph__node { stroke: var(--sk-border-default); fill: var(--sk-surface-card); }
 }
+
+@layer components {
+  .sk-workflow-graph__viewport svg { min-inline-size: 0; max-inline-size: none; margin-inline: auto; }
+  .sk-workflow-graph .sk-workflow-graph__node { stroke: color-mix(in srgb, var(--sk-border-default) 53%, var(--sk-surface-card)); }
+  .sk-workflow-graph__title, .sk-workflow-graph figcaption { font-weight: var(--sk-type-weight-bold); }
+  .sk-workflow-graph svg [data-state="passed"] { fill: var(--sk-text-success); }
+  .sk-workflow-graph svg :is([data-state="blocked"], [data-state="failed"]) { fill: var(--sk-text-danger); }
+  .sk-workflow-graph [data-sk-graph-zoom] { accent-color: var(--sk-action-primary); min-block-size: var(--sk-size-control-sm); flex: 1; min-inline-size: 0; }
+  .sk-workflow-graph [data-sk-graph-tools] label { display: flex; align-items: center; gap: var(--sk-space-3); max-inline-size: 18rem; }
+  .sk-workflow-graph [data-sk-graph-list] { display: grid; gap: var(--sk-space-2); margin: 0; padding-inline-start: var(--sk-space-5); }
+}

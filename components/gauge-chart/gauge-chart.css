@@ -3,5 +3,5 @@
 }
 
 @layer components {
-  .sk-gauge-chart [data-series="2"] { --sitekit-series: var(--sk-text-warning); }
+  .sk-chart.sk-gauge-chart [data-series="2"] { --sitekit-series: var(--sk-text-warning); }
 }

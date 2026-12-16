@@ -1,3 +1,10 @@
 @layer components {
-  .sk-heatmap { min-inline-size: 0; }
+  .sk-heatmap .sk-chart__legend span:first-child::before {
+    content: "";
+    block-size: var(--sk-space-3);
+    inline-size: var(--sk-space-12);
+    background: linear-gradient(to right, var(--sk-surface-subtle), var(--sk-text-primary));
+    border: var(--sk-border-1) solid color-mix(in srgb, var(--sk-border-default) 17%, var(--sk-surface-card));
+  }
+  .sk-heatmap .sk-chart__mark { stroke-width: 3; }
 }

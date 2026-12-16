@@ -15,3 +15,5 @@ Load the shared classic script `modules/line-chart.js` and call the `treemap` in
 The chart uses a responsive SVG and semantic colors from the active theme. The keyboard inspector is a native range with a text result. The caption and table supply meaning independent of shape, color and input method. The cleanup function restores the authored static plot, and consumers can reinitialize after replacing the source rows. The module does not submit or fetch data.
 
 The default example covers the primary data contract.
+
+Put a short leaf name in the row heading’s `data-value` and retain the full path in its text. Small tiles that cannot accommodate a label are identified in the adjacent key. Keep the complete data table available.

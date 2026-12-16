@@ -19,3 +19,20 @@
   .sk-metric-card__comparison[data-outcome="positive"] { color: var(--sk-text-success); }
   .sk-metric-card__comparison[data-outcome="negative"] { color: var(--sk-text-danger); }
 }
+
+@layer components {
+  .sk-metric-card header { display: grid; gap: var(--sk-space-2); }
+  .sk-metric-card header p { color: var(--sk-text-secondary); }
+  .sk-metric-card__value, .sk-metric-card__comparison {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--sk-space-2);
+  }
+  .sk-metric-card__comparison {
+    border-block-start: var(--sk-border-1) solid color-mix(in srgb, var(--sk-border-default) 17%, var(--sk-surface-card));
+    padding-block-start: var(--sk-space-3);
+    font-size: var(--sk-type-size-sm);
+  }
+  .sk-metric-card__comparison > span:first-child { font-weight: var(--sk-type-weight-bold); }
+}

@@ -105,3 +105,49 @@ test('activity filter updates only its own authored group and restores fallback'
   await expect(feed.getByRole('combobox')).toHaveCount(0);
   await expect(feed.getByText('Avery Morgan')).toBeVisible();
 });
+
+test('compact charts retain legible keys, marks and reversible value inspection', async ({ page }) => {
+  await fixture(page, plots.map(example).join('') + example('metric-card'));
+  await page.addScriptTag({ url: '/dist/modules/line-chart.js' });
+  await page.evaluate((ids) => {
+    window.resetPlots = ids.map((id) => window.SiteKitModules[id](document.querySelector('.sk-' + id)));
+  }, plots);
+  await expect(page.locator('.sk-line-chart .sk-chart__legend span')).toHaveText(['North team', 'South team']);
+  await expect(page.locator('.sk-bar-chart .sk-chart__zero')).toHaveCount(1);
+  await expect(page.locator('.sk-heatmap .sk-chart__missing')).toHaveCount(1);
+  await expect(page.locator('.sk-gauge-chart .sk-chart__total')).toHaveText('76%');
+  await expect(page.locator('.sk-gauge-chart .sk-chart__threshold')).toHaveCount(2);
+  await expect(page.locator('.sk-scatter-plot rect.sk-chart__mark')).not.toHaveCount(0);
+  await expect(page.locator('.sk-donut-chart .sk-chart__legend')).toContainText('Email · 57.8%');
+  await expect(page.locator('.sk-treemap .sk-chart__leaf').first()).toHaveText('Reports');
+  await expect(page.locator('.sk-metric-card__comparison')).toContainText('Down 6 minutes');
+  await expect(page.locator('.sk-sparkline table')).toBeHidden();
+  await page.locator('.sk-sparkline summary').click();
+  await expect(page.locator('.sk-sparkline table')).toBeVisible();
+  await page.evaluate(() => window.resetPlots.forEach((dispose) => dispose()));
+  await expect(page.locator('.sk-sparkline details')).toHaveCount(0);
+  await expect(page.locator('.sk-sparkline table')).toBeVisible();
+});
+
+test('workflow stages reorient on resize and short week schedules fit their viewport', async ({ page }) => {
+  await fixture(page, example('workflow-graph') + example('gantt-chart'));
+  for (const id of ['workflow-graph', 'gantt-chart']) {
+    await page.addScriptTag({ url: '/dist/modules/' + id + '.js' });
+    await page.evaluate((name) => {
+      window[name] = window.SiteKitModules[name](document.querySelector('.sk-' + name));
+    }, id);
+  }
+  const nodes = page.locator('.sk-workflow-graph__node');
+  const coordinate = (attribute) => nodes.evaluateAll((items, key) => new Set(items.map((item) => item.getAttribute(key))).size, attribute);
+  await expect.poll(() => coordinate('x')).toBe(1);
+  await expect(page.locator('.sk-workflow-graph [data-state="passed"]')).toContainText('Passed');
+  const timeline = page.locator('[data-gantt-render]');
+  expect(await timeline.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await page.getByLabel('Date scale').selectOption('day');
+  await expect(page.getByText('Scroll horizontally for more dates', { exact: false })).toBeVisible();
+  await page.setViewportSize({ width: 960, height: 844 });
+  await expect.poll(() => coordinate('y')).toBe(1);
+  await page.evaluate(() => { window['workflow-graph'](); window['gantt-chart'](); });
+  await expect(nodes).toHaveCount(0);
+  await expect(timeline).toBeHidden();
+});

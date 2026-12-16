@@ -1,3 +1,7 @@
 @layer components {
-  .sk-treemap { min-inline-size: 0; }
+  .sk-treemap .sk-chart__mark { stroke-width: 4; }
+  .sk-treemap .sk-chart__leaf { fill: var(--sk-surface-card); pointer-events: none; }
+  @media (forced-colors: active) {
+    .sk-treemap .sk-chart__leaf { fill: Canvas; }
+  }
 }

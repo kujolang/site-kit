@@ -46,41 +46,51 @@
       }
       layer++;
     }
-    const vertical = options.layout === 'vertical';
-    const rows = new Map();
-    const xStep = 182;
-    const yStep = 85;
-    let width = 230;
-    let height = 105;
-    for (const item of byId.values()) {
-      const row = rows.get(item.level) || 0;
-      rows.set(item.level, row + 1);
-      item.x = 14 + (vertical ? row : item.level) * xStep;
-      item.y = 14 + (vertical ? item.level : row) * yStep;
-      width = Math.max(width, item.x + 165);
-      height = Math.max(height, item.y + 82);
+    let vertical;
+    let svg;
+    function render() {
+      const next = options.layout === 'vertical' || (!options.layout && viewport.clientWidth < 510);
+      if (vertical === next) return;
+      vertical = next;
+      const rows = new Map();
+      const xStep = 182;
+      const yStep = 85;
+      let width = 168;
+      let height = 82;
+      for (const item of byId.values()) {
+        const row = rows.get(item.level) || 0;
+        rows.set(item.level, row + 1);
+        item.x = 14 + (vertical ? row : item.level) * xStep;
+        item.y = 14 + (vertical ? item.level : row) * yStep;
+        width = Math.max(width, item.x + 154);
+        height = Math.max(height, item.y + 68);
+      }
+      svg = node('svg', { viewBox: `0 0 ${width} ${height}`, 'aria-hidden': 'true', focusable: 'false' });
+      for (const edge of edges) {
+        const from = byId.get(edge.from);
+        const to = byId.get(edge.to);
+        const a = [from.x + (vertical ? 70 : 140), from.y + (vertical ? 54 : 27)];
+        const b = [to.x + (vertical ? 70 : 0), to.y + (vertical ? 0 : 27)];
+        svg.append(node('path', { d: `M ${a.join(' ')} L ${b.join(' ')}`, class: 'sk-workflow-graph__edge' }));
+        svg.append(node('path', { d: vertical
+          ? `M${b[0] - 5} ${b[1] - 8}l5 8 5 -8`
+          : `M${b[0] - 8} ${b[1] - 5}l8 5 -8 5`, class: 'sk-workflow-graph__edge' }));
+        if (typeof edge.label === 'string') svg.append(node('text', {
+          x: (a[0] + b[0]) / 2 + (vertical ? 8 : 0), y: (a[1] + b[1]) / 2 - 5, 'text-anchor': vertical ? 'start' : 'middle', class: 'sk-workflow-graph__edge-label',
+        }, edge.label.slice(0, vertical ? 8 : 6)));
+      }
+      for (const item of byId.values()) {
+        svg.append(node('rect', { x: item.x, y: item.y, width: 140, height: 54, class: 'sk-workflow-graph__node' }));
+        const status = item.status.toLowerCase();
+        const icon = { passed: '✓', running: '▶', failed: '×', pending: '○', blocked: '⊘' };
+        const state = Object.hasOwn(icon, status) ? status : 'other';
+        svg.append(node('text', { x: item.x + 12, y: item.y + 21, class: 'sk-workflow-graph__title' }, item.label.slice(0, 16)));
+        svg.append(node('text', { x: item.x + 12, y: item.y + 42, 'data-state': state }, (icon[state] || '·') + ' ' + item.status.slice(0, 14)));
+      }
+      if (!byId.size) svg.append(node('text', { x: 15, y: 30 }, 'No workflow stages.'));
+      viewport.replaceChildren(svg);
+      update();
     }
-    const svg = node('svg', { viewBox: `0 0 ${width} ${height}`, 'aria-hidden': 'true', focusable: 'false' });
-    for (const edge of edges) {
-      const from = byId.get(edge.from);
-      const to = byId.get(edge.to);
-      const a = [from.x + (vertical ? 70 : 140), from.y + (vertical ? 54 : 27)];
-      const b = [to.x + (vertical ? 70 : 0), to.y + (vertical ? 0 : 27)];
-      svg.append(node('path', { d: `M ${a.join(' ')} L ${b.join(' ')}`, class: 'sk-workflow-graph__edge' }));
-      svg.append(node('path', { d: vertical
-        ? `M${b[0] - 5} ${b[1] - 8}l5 8 5 -8`
-        : `M${b[0] - 8} ${b[1] - 5}l8 5 -8 5`, class: 'sk-workflow-graph__edge' }));
-      if (typeof edge.label === 'string' && a[0] !== b[0]) svg.append(node('text', {
-        x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 - 6, 'text-anchor': 'middle', class: 'sk-workflow-graph__edge-label',
-      }, edge.label.slice(0, 22)));
-    }
-    for (const item of byId.values()) {
-      svg.append(node('rect', { x: item.x, y: item.y, width: 140, height: 54, class: 'sk-workflow-graph__node' }));
-      svg.append(node('text', { x: item.x + 8, y: item.y + 20 }, item.label.slice(0, 18)));
-      svg.append(node('text', { x: item.x + 8, y: item.y + 39 }, item.status.slice(0, 18)));
-    }
-    if (!byId.size) svg.append(node('text', { x: 15, y: 30 }, 'No workflow stages.'));
-    viewport.replaceChildren(svg);
     if (supplied) list.replaceChildren(...Array.from(byId.values(), (item) => {
       const row = document.createElement('li');
       const predecessors = edges.filter((edge) => edge.to === item.id).map((edge) => {
@@ -90,12 +100,24 @@
       row.textContent = `${item.label} · ${item.status}${predecessors.length ? '. Depends on ' + predecessors.join(', ') : '. Starts here.'}`;
       return row;
     }));
-    const update = () => { svg.style.inlineSize = Number(zoom.value) + '%'; };
+    function update() {
+      const factor = Number(zoom.value) / 100;
+      const natural = svg.viewBox.baseVal.width;
+      svg.style.inlineSize = Math.max(natural, Math.min(viewport.clientWidth, natural * 1.4)) * factor + 'px';
+    }
+    render();
+    const observer = new ResizeObserver(() => {
+      if (!mounted.has(root)) return;
+      render();
+      update();
+    });
+    observer.observe(viewport);
     tools.hidden = false;
     zoom.addEventListener('input', update);
     update();
     const cleanup = () => {
       if (mounted.get(root) !== cleanup) return;
+      observer.disconnect();
       zoom.removeEventListener('input', update);
       tools.hidden = true;
       viewport.replaceChildren(...originals.graphic);
