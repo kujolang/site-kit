@@ -43,4 +43,16 @@
   }
 
   .sk-menubar__bar + :is(h1, h2, h3, h4, p) { margin-block-start: var(--sk-space-4); }
+
+  .sk-menubar__bar > li > details > summary.sk-button {
+    min-block-size: var(--sk-size-control-md);
+    padding-inline: var(--sk-space-3);
+    border-color: transparent;
+  }
+  .sk-menubar__bar > li > details[open] > summary {
+    background: var(--sk-action-primary);
+    color: var(--sk-action-primary-text);
+  }
+  .sk-menubar__bar > li > details > ul { margin-block-start: var(--sk-space-1); }
+  .sk-menubar > :last-child { margin-block-end: 0; }
 }

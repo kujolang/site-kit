@@ -112,3 +112,26 @@ test('context disclosure is viewport bounded and Escape stays inside its parent 
   await expect(menu).toBeHidden();
   await expect(page.getByRole('dialog', { name: 'Workspace overlay' })).toBeVisible();
 });
+
+for (const slug of ['menubar', 'context-menu']) {
+  test(slug + ' keeps pointer focus inside nested export actions', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await show(page, slug);
+    const root = page.locator('.sk-' + slug);
+    await root.locator('summary').first().click();
+    await root.getByRole('menuitem', { name: 'Export', exact: true }).click();
+    const action = root.getByRole('menuitem', { name: /PDF/ });
+    await expect(action).toBeVisible();
+    await expect(action).toBeDisabled();
+    await expect(action).toHaveClass(/sk-button/);
+    const link = root.getByRole('menuitem', { name: /Markdown/ });
+    await expect(link).toBeFocused();
+    const [a, b] = await Promise.all([action.boundingBox(), link.boundingBox()]);
+    expect(a.x).toBeCloseTo(b.x, 0);
+    expect(a.width).toBeCloseTo(b.width, 0);
+    expect(a.y + a.height).toBeLessThanOrEqual(640);
+    await page.keyboard.press('Escape');
+    await expect(action).toBeHidden();
+    await expect(root.getByRole('menuitem', { name: 'Export', exact: true })).toBeFocused();
+  });
+}

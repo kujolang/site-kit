@@ -23,6 +23,7 @@
 
   .sk-context-menu[data-sk-menu-ready] > details > ul {
     position: absolute;
+    inline-size: min(16rem, 100vi - var(--sk-space-4));
     z-index: var(--sk-z-dropdown);
     max-inline-size: min(100vi - var(--sk-space-4), 24rem);
     max-block-size: min(70vb, 28rem);

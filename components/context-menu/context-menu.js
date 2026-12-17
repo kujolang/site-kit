@@ -112,6 +112,11 @@
         const anchor = record.trigger.getBoundingClientRect();
         position(record, point || { x: anchor.left, y: anchor.bottom });
       }
+      // A nested disclosure can increase the height after initial placement.
+      if (!isMenubar && parent) {
+        const { left, top } = tops[0].menu.getBoundingClientRect();
+        position(tops[0], { x: left, y: top });
+      }
       const candidates = items(record.menu);
       const item = edge < 0 ? candidates.at(-1) : candidates[0];
       if (edge) (item || record.trigger).focus();
@@ -234,9 +239,13 @@
       if (key === 'Escape') event.stopPropagation();
     }, { signal: controller.signal });
 
-    root.addEventListener('focusout', () => queueMicrotask(() => {
-      if (!controller.signal.aborted && !root.contains(document.activeElement)) closeAll();
-    }), { signal: controller.signal });
+    root.addEventListener('focusout', (event) => {
+      // During pointer focus changes activeElement can still be the body.
+      if (root.contains(event.relatedTarget)) return;
+      queueMicrotask(() => {
+        if (!controller.signal.aborted && !root.contains(document.activeElement)) closeAll();
+      });
+    }, { signal: controller.signal });
 
     const cleanup = () => {
       if (controller.signal.aborted) return;
