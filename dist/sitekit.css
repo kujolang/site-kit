@@ -1180,7 +1180,11 @@
   .sk-button-group > .sk-button-group__split:focus-within { z-index: 1; }
 
   .sk-button-group:not([data-orientation="vertical"]) > :is(.sk-button, .sk-button-group__split) {
-    flex: 1 1 auto;
+    /* Wrap between words before moving an entire action to a new row. */
+    flex: 1 1 min-content;
+    overflow-wrap: break-word;
+    min-inline-size: min(100%, var(--sk-size-control-md));
+    text-align: center;
   }
   .sk-button-group:not([data-orientation="vertical"]) > .sk-button { padding-inline: var(--sk-space-2); }
   .sk-button-group__split > summary.sk-button { inline-size: 100%; }

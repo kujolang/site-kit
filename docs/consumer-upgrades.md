@@ -18,7 +18,7 @@ A version label alone does not identify an old unreleased build. Record the rele
 
 1. Verify the candidate archive checksum, extract it separately, and audit its `dist/` directory.
 2. Copy the **entire** directory, including fonts, icons, licenses, README, compatibility assets and manifest. Do not merge it over an existing vendor directory.
-3. Use a new asset directory such as `/assets/sitekit/1.3.0-<manifest-sha256>/`. Preserve relative paths within that directory; CSS font URLs rely on them. Use the full manifest digest returned by the audit, not the version alone.
+3. Use a new asset directory such as `/assets/sitekit/1.3.1-<manifest-sha256>/`. Preserve relative paths within that directory; CSS font URLs rely on them. Use the full manifest digest returned by the audit, not the version alone.
 4. Switch CSS, optional JavaScript, icon sprite and font preload references together in staging. Check relative paths for nested pages and any base URL.
 5. Run the consumer's build, accessibility and keyboard checks, representative screenshots at mobile/tablet/desktop, theme persistence and network checks for missing fonts/icons. Review overrides against the changed-file report.
 6. Deploy the new directory before switching HTML. Cache immutable asset URLs long term; revalidate HTML. Retain the old directory and references for rollback and older cached pages.
