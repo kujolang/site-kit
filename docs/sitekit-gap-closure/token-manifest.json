@@ -748,7 +748,9 @@
         "kujo-light": "#060606",
         "personal-dark": "#060606"
       },
-      "consumers": []
+      "consumers": [
+        "command-palette"
+      ]
     },
     {
       "id": "color.white",
@@ -1134,6 +1136,7 @@
         "button",
         "calendar",
         "code-block",
+        "command-palette",
         "content-section",
         "form-field",
         "generator-panel",
@@ -1482,6 +1485,7 @@
       },
       "consumers": [
         "activity-feed",
+        "audio-player",
         "avatar-group",
         "before-after",
         "block-editor",
@@ -1498,6 +1502,7 @@
         "kbd",
         "line-chart",
         "log-viewer",
+        "menubar",
         "message-composer",
         "multi-select",
         "notification-center",
@@ -1532,6 +1537,7 @@
         "approval-panel",
         "article-card",
         "article-metadata",
+        "audio-player",
         "avatar-group",
         "badge",
         "before-after",
@@ -1724,6 +1730,7 @@
         "media-gallery",
         "mega-menu",
         "mention-picker",
+        "menubar",
         "message-composer",
         "message-thread",
         "metadata-panel",
@@ -2189,6 +2196,7 @@
         "personal-dark": "2.5rem"
       },
       "consumers": [
+        "audio-player",
         "avatar-group",
         "before-after",
         "code-block",
@@ -2198,6 +2206,7 @@
         "form-field",
         "generator-panel",
         "icon",
+        "menubar",
         "multi-select",
         "newsletter-signup",
         "stepper",
@@ -2318,6 +2327,7 @@
         "cta",
         "currency-input",
         "data-list",
+        "data-table",
         "date-input",
         "date-picker",
         "date-range-picker",
@@ -3310,7 +3320,6 @@
       },
       "consumers": [
         "before-after",
-        "command-palette",
         "lightbox",
         "modal"
       ]
@@ -3495,6 +3504,7 @@
         "card",
         "carousel",
         "checkout-summary",
+        "command-palette",
         "comparison-matrix",
         "content-section",
         "cta",
@@ -3714,6 +3724,7 @@
         "fieldset",
         "file-upload",
         "line-chart",
+        "menubar",
         "mobile-menu",
         "notification-center",
         "pagination",
@@ -3749,6 +3760,7 @@
         "dropdown-menu",
         "file-upload",
         "header",
+        "menubar",
         "mobile-menu",
         "notification-center",
         "pagination",
@@ -3897,6 +3909,7 @@
         "cta",
         "currency-input",
         "data-list",
+        "data-table",
         "date-input",
         "date-picker",
         "date-range-picker",
@@ -4028,6 +4041,7 @@
         "personal-dark": "#a69f94"
       },
       "consumers": [
+        "audio-player",
         "avatar-group",
         "bottom-navigation",
         "business-hours",

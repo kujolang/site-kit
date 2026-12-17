@@ -1699,7 +1699,7 @@
       "sourceHashes": {
         "components/audio-player/audio-player.schema.json": "3e68fc342ee3c49a9418167b1896fda0a5a66a8dd7f5a7e92a9a22a2d4576361",
         "components/audio-player/audio-player.html": "adf150c4a21b8cb7df7ade4cb2e2ae54c89fe50c804c9b3bc35958bf0ad73dae",
-        "components/audio-player/audio-player.css": "8718f021e4417201292e7c61877139b3724b1993f09ec77d51624aa63862b2c1",
+        "components/audio-player/audio-player.css": "5de6782903f15e602a53a66359dbf92680ccc218ef64dfc2c3cd72678b8932f2",
         "components/audio-player/audio-player.md": "dcb448a0dce33e956af6eda3cba981ca08e2eaf13b00941103d535da1df4b110",
         "components/audio-player/examples.json": "de59026ee23e65564cc8d5c4ce91993cf1907213b2d0b6db89e2c03dc260a130",
         "components/audio-player/audio-player.js": "06bfc2fbc2eb7e2583360432bdd10920bb278a170051b329040cdb50394c5af2",
@@ -1775,7 +1775,11 @@
         "--sk-border-1",
         "--sk-border-default",
         "--sk-surface-card",
-        "--sk-type-weight-bold"
+        "--sk-type-weight-bold",
+        "--sk-space-1",
+        "--sk-size-control-md",
+        "--sk-border-subtle",
+        "--sk-space-2"
       ],
       "examples": [
         {
@@ -5849,7 +5853,7 @@
       "sourceHashes": {
         "components/command-palette/command-palette.schema.json": "21de8027a9b5669504541956ed3a22ebb2789aaa45090a0720477a36f34987ea",
         "components/command-palette/command-palette.html": "58470f2679b9f6ecc9e18c49c7b174f0f137b1f27862f0efd2256448fdeeeafd",
-        "components/command-palette/command-palette.css": "7a499cab236de11c5cb1117b6aef43da73e6b949fe7ab58bbd59bee8691c0b95",
+        "components/command-palette/command-palette.css": "6639904edab60e3c40af77f423183e11537b6fe0fa1f609d716cb9f3cd5a7fa8",
         "components/command-palette/command-palette.md": "d1ebd9ff929aaf61f897c3b6281e11aa1b7667901d1a241fbd357535681afa0f",
         "components/command-palette/examples.json": "0a621ee5d4b1cc733c5e8d42bf014d9ea5f62eca4f88f77eed47a91d175d66bf",
         "components/command-palette/command-palette.js": "f8095d47494fc0a5d3d236a29482aac6ec604ee7c826033ad4a292bf933653d9",
@@ -5953,7 +5957,7 @@
         "--sk-border-default",
         "--sk-surface-raised",
         "--sk-text-primary",
-        "--sk-surface-inverse",
+        "--sk-color-black",
         "--sk-space-2",
         "--sk-space-3",
         "--sk-font-mono",
@@ -5964,7 +5968,9 @@
         "--sk-surface-subtle",
         "--sk-focus-width",
         "--sk-focus-ring",
-        "--sk-focus-offset"
+        "--sk-focus-offset",
+        "--sk-text-secondary",
+        "--sk-type-size-sm"
       ],
       "examples": [
         {
@@ -6628,12 +6634,12 @@
       },
       "sourceHashes": {
         "components/context-menu/context-menu.schema.json": "9dd524ffcb87536e5def77469c40bdf14b0af56609405364282433da3b93087d",
-        "components/context-menu/context-menu.html": "ebc6b027d18ad30b34d551ccff004ec6131d0b92c0b7c6aa1685a3a18dd02534",
-        "components/context-menu/context-menu.css": "1dc72eb2c34fe7dc8d8e3445c682d6eb280c5aa892b90144fe10d0e1a47042f3",
+        "components/context-menu/context-menu.html": "56493ada0f3fea7cdd2bb93887f156a5ad8a04d0e3ae4cbaeca851b8ca47e8fe",
+        "components/context-menu/context-menu.css": "6293d821b9eee44f224d39801a9cccefc8a937e5e643bffc401c3b40e9e0a184",
         "components/context-menu/context-menu.md": "b8832cbfd7339d48965b7f9b1c2db23b3df05753855bf3d82df538eecf612404",
         "components/context-menu/examples.json": "acccbeccf80edce54aa84a2608aac95d41991d5ec0c41ab25ae5d2682158f843",
-        "components/context-menu/context-menu.js": "d791af130e81a268da1378156ec2e58bc1536e376a4e0b5de08bfe1ac77292a0",
-        "components/context-menu/example.html": "ebc6b027d18ad30b34d551ccff004ec6131d0b92c0b7c6aa1685a3a18dd02534"
+        "components/context-menu/context-menu.js": "ee07d4bda27aadb60422a602ec875435114f090ba3ae4246b2d778ded831cca7",
+        "components/context-menu/example.html": "56493ada0f3fea7cdd2bb93887f156a5ad8a04d0e3ae4cbaeca851b8ca47e8fe"
       },
       "properties": {
         "label": {
@@ -6702,8 +6708,8 @@
         "--sk-text-primary",
         "--sk-surface-card",
         "--sk-size-control-lg",
-        "--sk-z-dropdown",
         "--sk-space-4",
+        "--sk-z-dropdown",
         "--sk-focus-width",
         "--sk-focus-ring",
         "--sk-space-3",
@@ -6719,7 +6725,7 @@
           },
           "htmlFile": "example.html",
           "path": "components/context-menu/example.html",
-          "html": "<section class=\"sk-context-menu\" data-sk-menu=\"context\" aria-label=\"Document actions\">\n  <a class=\"sk-button\" data-variant=\"secondary\" href=\"#context-document\" data-sk-context-target>document.md</a>\n  <details data-sk-menu-branch>\n    <summary class=\"sk-button sk-disclosure-trigger\" data-variant=\"ghost\">Document actions <svg class=\"sk-glyph\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 9l6 6l6 -6\"/></svg></summary>\n    <ul class=\"sk-context-menu__list\">\n      <li><a href=\"#context-document\">Open document</a></li>\n      <li data-sk-menu-divider></li>\n      <li>\n        <details data-sk-menu-branch>\n          <summary class=\"sk-button sk-disclosure-trigger\" data-variant=\"ghost\">Export <svg class=\"sk-glyph\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 9l6 6l6 -6\"/></svg></summary>\n          <ul>\n            <li><a href=\"#context-export\">Markdown export</a></li>\n            <li><button type=\"button\" disabled>PDF export</button></li>\n          </ul>\n        </details>\n      </li>\n    </ul>\n  </details>\n  <h2 id=\"context-document\">Document preview</h2>\n  <p id=\"context-export\">The Markdown export contains the current document.</p>\n</section>\n"
+          "html": "<section class=\"sk-context-menu\" data-sk-menu=\"context\" aria-label=\"Document actions\">\n  <a class=\"sk-button\" data-variant=\"secondary\" href=\"#context-document\" data-sk-context-target>document.md</a>\n  <details data-sk-menu-branch>\n    <summary class=\"sk-button sk-disclosure-trigger\" data-variant=\"ghost\">Document actions <svg class=\"sk-glyph\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 9l6 6l6 -6\"/></svg></summary>\n    <ul class=\"sk-context-menu__list\">\n      <li><a href=\"#context-document\">Open document</a></li>\n      <li data-sk-menu-divider></li>\n      <li>\n        <details data-sk-menu-branch>\n          <summary class=\"sk-button sk-disclosure-trigger\" data-variant=\"ghost\">Export <svg class=\"sk-glyph\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 9l6 6l6 -6\"/></svg></summary>\n          <ul>\n            <li><a href=\"#context-export\">Markdown export</a></li>\n            <li><button class=\"sk-button\" data-variant=\"ghost\" type=\"button\" disabled>PDF export</button></li>\n          </ul>\n        </details>\n      </li>\n    </ul>\n  </details>\n  <h2 id=\"context-document\">Document preview</h2>\n  <p id=\"context-export\">The Markdown export contains the current document.</p>\n</section>\n"
         }
       ]
     },
@@ -6865,7 +6871,7 @@
       "sourceHashes": {
         "components/coupon-input/coupon-input.schema.json": "bfdda765d22f7128f8938925e26dbb59d5577067c6706bcc410bee200a5e3348",
         "components/coupon-input/coupon-input.html": "138c6787f46b2c84549132242fa0c345c06d8e6b9f5de5231c1d7f59664d6518",
-        "components/coupon-input/coupon-input.css": "c5bb91cf1320c70e15bf8c59a5f8938cf9664805602dff7776af9194c64a181c",
+        "components/coupon-input/coupon-input.css": "db7941245e7a63e1237e352da70cea09c799745e21b7da6df1989b3de7e0ba46",
         "components/coupon-input/coupon-input.md": "e672be7ce499f979e2e7958a47ab81994195a8b13ef225f3b2aafb547556ea75",
         "components/coupon-input/examples.json": "d918319b073c5950f2f6ab61e48877964780cf9406302d8d26bc0ab3c846c0c1",
         "components/coupon-input/coupon-input.js": "969d9afe06cbc42d21d245cd8adb0e393ee6f2a927e075e8939d547425e31146",
@@ -7455,7 +7461,7 @@
       "sourceHashes": {
         "components/data-table/data-table.schema.json": "5edc619c4bbc0895543c493619ffeabb0795837f8fa0d035dfff04dc5b51b918",
         "components/data-table/data-table.html": "82eb2f4ca092e9b82e44de46cee3a51bd6b37339c2a99189a7c47cdf38a7551b",
-        "components/data-table/data-table.css": "4329aa41e675eee7fdf2d8c652ba469228459fb30b21d4cde9a4b1eccce544bb",
+        "components/data-table/data-table.css": "c0c0d973b39a75b67fc60ca41fee3637fb9b4413f322d4eb9921f23c4b520c21",
         "components/data-table/data-table.md": "729845341a39a95c5625379ac72cb20ab9e2826a160ab3aa9c4ec4932d438ea1",
         "components/data-table/examples.json": "55a81810a103db13e693a5847111c44334bb36308c9e45409a220b8473ed0c6f",
         "components/data-table/data-table.js": "bb3f0912761d23d7b2cddadc018a93c4ee7f4c85ca74d5bf62a1f9d8ffd7e7b3",
@@ -7560,7 +7566,8 @@
         ".sk-data-table__pagination",
         ".sk-data-table__scroll",
         ".sk-table",
-        ".sk-button"
+        ".sk-button",
+        ".sk-text-input"
       ],
       "hooks": [
         "data-table",
@@ -7608,7 +7615,9 @@
         "--sk-focus-ring",
         "--sk-focus-offset",
         "--sk-size-control-sm",
-        "--sk-space-1"
+        "--sk-space-1",
+        "--sk-border-1",
+        "--sk-border-default"
       ],
       "examples": [
         {
@@ -14215,7 +14224,7 @@
       "sourceHashes": {
         "components/mega-menu/mega-menu.schema.json": "190ac1c07c05233ab81209f0016148fe2fafa7f76d38aa943a2323b1c42b8973",
         "components/mega-menu/mega-menu.html": "9c67e000ad1cb5b9c6974329b8578500fbf2037db1800044dec642f5e18191d7",
-        "components/mega-menu/mega-menu.css": "ad1000286cb724d851a9e7da33d1a8808c5f2e1e2f7d50aae5f2c1b9eab77daf",
+        "components/mega-menu/mega-menu.css": "c89946e29cc8b62a18d363cd5326bef33fb455bcfe6410571b504b4f7d18fdc2",
         "components/mega-menu/mega-menu.md": "8b0c105dfab073932994cb93aa2d76e6d9cf21c8f72d149b85b2c54819651595",
         "components/mega-menu/examples.json": "2d695e1d6af5ecba1cb757438e77e81e2d3b02640440a45ed964c4880310064d",
         "components/mega-menu/example.html": "2159d6fbcc39d3eab074c8889183f695d76ed4c603968f019b7d7a626516074d"
@@ -14295,7 +14304,8 @@
         ".sk-mega-menu__panel",
         ".sk-mega-menu__direct",
         ".sk-mega-menu__item",
-        ".sk-mega-menu__feature"
+        ".sk-mega-menu__feature",
+        ".sk-button"
       ],
       "hooks": [
         "data-variant"
@@ -14474,12 +14484,12 @@
       },
       "sourceHashes": {
         "components/menubar/menubar.schema.json": "03d9eab64e2157cfb02fec65ac6c82e2f3714d2301bf6ea26d1e3c37b96e14b3",
-        "components/menubar/menubar.html": "08bc09c278ed1b79c9f4330955fc806bbee021240abde6d1ac4772eff92226e1",
-        "components/menubar/menubar.css": "e728e1e79b7d213bc05258e1d6f4d71b2494e072e5789df6fd7f297764900666",
+        "components/menubar/menubar.html": "cae12d36b7ea2fe5fe07abce37828562143038fd06431343353f166d79b96b65",
+        "components/menubar/menubar.css": "fec81a0b2241026ec8e5e2acc7259a2c08948fdc6e1cb89b863aa370ed5e58c1",
         "components/menubar/menubar.md": "feed7cddedcdf5b474142fd54633d50d6738c6f9620758b10f2bf556d911a24f",
         "components/menubar/examples.json": "632e017044f2531b25b7bcf15abbcb74e637605efbdf1737a671a9d7509451e4",
-        "components/context-menu/context-menu.js": "d791af130e81a268da1378156ec2e58bc1536e376a4e0b5de08bfe1ac77292a0",
-        "components/menubar/example.html": "08bc09c278ed1b79c9f4330955fc806bbee021240abde6d1ac4772eff92226e1"
+        "components/context-menu/context-menu.js": "ee07d4bda27aadb60422a602ec875435114f090ba3ae4246b2d778ded831cca7",
+        "components/menubar/example.html": "cae12d36b7ea2fe5fe07abce37828562143038fd06431343353f166d79b96b65"
       },
       "properties": {
         "label": {
@@ -14524,7 +14534,8 @@
       },
       "selectors": [
         ".sk-menubar__bar",
-        ".sk-menubar"
+        ".sk-menubar",
+        ".sk-button"
       ],
       "hooks": [
         "data-sk-menu",
@@ -14551,7 +14562,12 @@
         "--sk-z-dropdown",
         "--sk-space-4",
         "--sk-focus-width",
-        "--sk-focus-ring"
+        "--sk-focus-ring",
+        "--sk-size-control-md",
+        "--sk-space-3",
+        "--sk-action-primary",
+        "--sk-action-primary-text",
+        "--sk-space-1"
       ],
       "examples": [
         {
@@ -14562,7 +14578,7 @@
           },
           "htmlFile": "example.html",
           "path": "components/menubar/example.html",
-          "html": "<section class=\"sk-menubar\" data-sk-menu=\"menubar\" aria-label=\"Document workspace\">\n  <ul class=\"sk-menubar__bar\" data-sk-menubar aria-label=\"Workspace commands\">\n    <li>\n      <details data-sk-menu-branch>\n        <summary class=\"sk-button sk-disclosure-trigger\" data-variant=\"ghost\">File <svg class=\"sk-glyph\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 9l6 6l6 -6\"/></svg></summary>\n        <ul>\n          <li><a href=\"#menubar-source\">Open source</a></li>\n          <li data-sk-menu-divider></li>\n          <li><details data-sk-menu-branch>\n            <summary class=\"sk-button sk-disclosure-trigger\" data-variant=\"ghost\">Export <svg class=\"sk-glyph\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 9l6 6l6 -6\"/></svg></summary>\n            <ul>\n              <li><a href=\"#menubar-export\">Export Markdown <kbd class=\"sk-kbd\" aria-label=\"Shortcut Shift E\">⇧ E</kbd></a></li>\n              <li><button type=\"button\" disabled>Export PDF</button></li>\n            </ul>\n          </details></li>\n        </ul>\n      </details>\n    </li>\n    <li>\n      <details data-sk-menu-branch>\n        <summary class=\"sk-button sk-disclosure-trigger\" data-variant=\"ghost\">View <svg class=\"sk-glyph\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 9l6 6l6 -6\"/></svg></summary>\n        <ul><li><a href=\"#menubar-guide\">Editing guide</a></li></ul>\n      </details>\n    </li>\n  </ul>\n  <h2 id=\"menubar-source\">Workspace source</h2>\n  <p id=\"menubar-export\">The source is available as Markdown.</p>\n  <p id=\"menubar-guide\">Review changes before sharing.</p>\n</section>\n"
+          "html": "<section class=\"sk-menubar\" data-sk-menu=\"menubar\" aria-label=\"Document workspace\">\n  <ul class=\"sk-menubar__bar\" data-sk-menubar aria-label=\"Workspace commands\">\n    <li>\n      <details data-sk-menu-branch>\n        <summary class=\"sk-button sk-disclosure-trigger\" data-variant=\"ghost\">File <svg class=\"sk-glyph\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 9l6 6l6 -6\"/></svg></summary>\n        <ul>\n          <li><a href=\"#menubar-source\">Open source</a></li>\n          <li data-sk-menu-divider></li>\n          <li><details data-sk-menu-branch>\n            <summary class=\"sk-button sk-disclosure-trigger\" data-variant=\"ghost\">Export <svg class=\"sk-glyph\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 9l6 6l6 -6\"/></svg></summary>\n            <ul>\n              <li><a href=\"#menubar-export\">Export Markdown <kbd class=\"sk-kbd\" aria-label=\"Shortcut Shift E\">⇧ E</kbd></a></li>\n              <li><button class=\"sk-button\" data-variant=\"ghost\" type=\"button\" disabled>Export PDF</button></li>\n            </ul>\n          </details></li>\n        </ul>\n      </details>\n    </li>\n    <li>\n      <details data-sk-menu-branch>\n        <summary class=\"sk-button sk-disclosure-trigger\" data-variant=\"ghost\">View <svg class=\"sk-glyph\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 9l6 6l6 -6\"/></svg></summary>\n        <ul><li><a href=\"#menubar-guide\">Editing guide</a></li></ul>\n      </details>\n    </li>\n  </ul>\n  <h2 id=\"menubar-source\">Workspace source</h2>\n  <p id=\"menubar-export\">The source is available as Markdown.</p>\n  <p id=\"menubar-guide\">Review changes before sharing.</p>\n</section>\n"
         }
       ]
     },
@@ -16941,7 +16957,7 @@
       "sourceHashes": {
         "components/password-input/password-input.schema.json": "419376e3eaa5dff9cfc39e55fde3f3d7d046a881d5d9ddcc8e4209ee80a6ec75",
         "components/password-input/password-input.html": "ba55377ac32f7a91d8efd7e0f2b4e5cdb62458055ac5937305ef2f06b33f8049",
-        "components/password-input/password-input.css": "3e2abaa6d921a061ecf15ad69b56621591fb08e8a8e5c814ce8d8312795f90d6",
+        "components/password-input/password-input.css": "d1d942374ec76c6a289c2b3e2d80ee4d28db5bc9458dd81f280f6657bfa00bea",
         "components/password-input/password-input.md": "cbe46beddeca6c3c75e15116686fd5abd2cb380565b964b04217cd17cabf6bd1",
         "components/password-input/examples.json": "555fecc0204956cc96265dc3185a86cda07af8f1f3b5a55b4a2a0a79a597d4b4",
         "components/password-input/password-input.js": "762c3798dd779022c6879f779f444e3e22599c56a5001265c6f6b80f32d695ba",
@@ -24513,7 +24529,7 @@
       "sourceHashes": {
         "components/terminal-viewer/terminal-viewer.schema.json": "78644d2b3c08441768cf66fc5b8cc0ee3baa789a1f9117fc79ac64a960dac914",
         "components/terminal-viewer/terminal-viewer.html": "f6e73cbe8a7510637d9260668abc0fd0af022815e9768de193e82c7f7e68a26a",
-        "components/terminal-viewer/terminal-viewer.css": "d0ae728e6af9675e24a9e36c25c090f66e7381a9e5d65f7ac0b6d5aa7161f8c9",
+        "components/terminal-viewer/terminal-viewer.css": "a4c61acc55b51356fb51a5e619802ca2c0d04002046c2575e6e682a8aaf847dc",
         "components/terminal-viewer/terminal-viewer.md": "476fd304bf503be46fb5ca06faed013d7f3f02df8d73185c356d21d42129333c",
         "components/terminal-viewer/examples.json": "b1f6fe6bbd80fe72fd7053fdd1caac6d408a96d5ab029cc00318d1495c94b1de",
         "components/log-viewer/log-viewer.js": "fcc45b26515bb41445029bb07a0176217c09f1e60b47ec88a79e100a9ae8df3a",
