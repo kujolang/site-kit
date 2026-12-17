@@ -7,4 +7,17 @@
   .sk-audio-player__tools { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sk-space-3); }
   .sk-audio-player :is(p, figcaption) { margin: 0; overflow-wrap: anywhere; }
   .sk-audio-player figcaption { font-weight: var(--sk-type-weight-bold); }
+
+  .sk-audio-player__tools > p:has([data-sk-audio-duration]) {
+    display: flex;
+    align-items: center;
+    gap: var(--sk-space-1);
+    min-block-size: var(--sk-size-control-md);
+  }
+  .sk-audio-player__tools > [role="status"]:empty { display: none; }
+  .sk-audio-player > details > summary {
+    min-block-size: var(--sk-size-control-md);
+    border-block-start: var(--sk-border-1) solid var(--sk-border-subtle);
+    padding-block-start: var(--sk-space-2);
+  }
 }

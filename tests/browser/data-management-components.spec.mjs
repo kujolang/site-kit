@@ -197,3 +197,20 @@ test.describe('data management with JavaScript disabled', () => {
     await expect(page.getByRole('button', { name: 'Apply filters' })).toHaveCount(0);
   });
 });
+
+test('Table controls stay aligned when column options expand', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await display(page, 'data-table');
+  const controls = page.locator('.sk-data-table__controls');
+  const search = controls.locator('input[type="search"]');
+  const summary = controls.locator('summary');
+  const clear = controls.getByRole('button', { name: 'Clear selection' });
+  for (const expanded of [false, true]) {
+    if (expanded) await summary.click();
+    const top = (await search.boundingBox()).y;
+    for (const item of [summary, clear]) expect((await item.boundingBox()).y).toBeCloseTo(top, 0);
+  }
+  await page.setViewportSize({ width: 360, height: 800 });
+  expect((await search.boundingBox()).width).toBeCloseTo((await summary.boundingBox()).width, 0);
+  await expect(controls.locator('details label').first()).toHaveCSS('display', 'flex');
+});

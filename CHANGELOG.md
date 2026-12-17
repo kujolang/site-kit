@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Preserve pointer focus when opening nested menus and align disabled actions, search controls, field feedback and media controls.
 - Keep attached actions aligned in narrow panels, match reviewer disclosure and avatar heights, and remove redundant scroll-area insets.
 - Restore square choice controls in scheduling and wizard forms. Align agent identities, list controls, calculator fields and message composition across screen sizes.
 - Align grouped form controls, compact navigation, editor actions and notification cards. Keep chart captions within narrow panels and balance inspector spacing.

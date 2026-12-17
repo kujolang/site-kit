@@ -17,4 +17,9 @@
   .sk-terminal-viewer p:has(kbd) { padding-block-start: var(--sk-space-3); border-block-start: var(--sk-border-1) solid color-mix(in srgb, var(--sk-border-default) 17%, var(--sk-surface-card)); }
   .sk-terminal-viewer kbd { font-weight: var(--sk-type-weight-bold); }
   .sk-terminal-viewer pre { white-space: pre-wrap; border-inline-start: var(--sk-border-2) solid color-mix(in srgb, var(--sk-border-default) 17%, var(--sk-surface-card)); }
+  .sk-terminal-viewer { container: terminal / inline-size; }
+  @container terminal (width < 19rem) {
+    .sk-terminal-viewer > figcaption { grid-column: 1 / -1; }
+    .sk-terminal-viewer [data-sk-terminal-copy] { grid-column: 1 / -1; justify-self: start; max-inline-size: 100%; }
+  }
 }

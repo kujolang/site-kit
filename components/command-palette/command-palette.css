@@ -10,7 +10,7 @@
   }
 
   .sk-command-palette__dialog::backdrop {
-    background: color-mix(in srgb, var(--sk-surface-inverse) 72%, transparent);
+    background: color-mix(in srgb, var(--sk-color-black) 62%, transparent);
   }
 
   .sk-command-palette__header,
@@ -54,4 +54,12 @@
     outline: var(--sk-focus-width) solid var(--sk-focus-ring);
     outline-offset: var(--sk-focus-offset);
   }
+
+  .sk-command-palette__dialog [data-sk-palette-status] {
+    margin: var(--sk-space-3) 0 0;
+    color: var(--sk-text-secondary);
+    font-size: var(--sk-type-size-sm);
+  }
+  .sk-command-palette__dialog [role="listbox"] { margin-block-end: 0; }
+  .sk-command-palette__dialog [role="group"] { margin: 0; }
 }

@@ -78,4 +78,8 @@
     outline: var(--sk-focus-width) solid var(--sk-focus-ring);
     outline-offset: var(--sk-focus-offset);
   }
+  .sk-mega-menu__item > summary.sk-button { border-color: transparent; }
+  @media (max-width: 48rem) {
+    .sk-mega-menu__item > summary.sk-button { inline-size: 100%; }
+  }
 }
