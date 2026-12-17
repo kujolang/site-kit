@@ -4,6 +4,8 @@ Visually attached actions with native focus order and independent button variant
 
 ## Selection
 
+Horizontal groups allow labels to wrap between words before moving whole actions onto another row.
+
 Group related native buttons or present a primary action beside a distinct menu trigger.
 
 Use a Toolbar when arrow-key movement is part of the interaction or Segmented Control for a selected mode.

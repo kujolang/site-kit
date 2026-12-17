@@ -132,6 +132,18 @@ for (const width of [320, 390, 1440]) {
   });
 }
 
+test('wider fallback text keeps attached actions together without clipping', async ({ page }) => {
+  await render(page, ['button-group'], [], 360);
+  await page.addStyleTag({ content: '.sk-button-group > .sk-button { font: 15px monospace; }' });
+  const actions = await page.locator('.sk-button-group > .sk-button').evaluateAll(buttons =>
+    buttons.map(button => [button.offsetTop, button.scrollWidth - button.clientWidth]));
+  expect(actions).toHaveLength(3);
+  for (const [top, overflow] of actions) {
+    expect(top).toBe(actions[0][0]);
+    expect(overflow).toBeLessThanOrEqual(1);
+  }
+});
+
 for (const width of [320, 360, 390, 768, 1440]) {
   test(`attached actions and reviewer disclosure stay aligned at ${width}px`, async ({ page }) => {
     await render(page, ['button-group', 'avatar-group', 'collapsible', 'scroll-area', 'toolbar'], [], width);
