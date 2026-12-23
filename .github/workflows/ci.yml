@@ -108,9 +108,9 @@ jobs:
           persist-credentials: false
       - name: Install released Kujo runtime
         id: kujo
-        uses: kujolang/kujo/.github/actions/setup-kujo@fc53093f35e4236682bbbf5ab1ccc8d2b4df990c
+        uses: kujolang/kujo/.github/actions/setup-kujo@82c79a67849d8b8c1ddf6998df3a64dea2c7aadc
         with:
-          version: v1.6.0
+          version: v1.11.0
       - name: Pull pinned Node image
         run: docker pull node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255
       - name: Run and verify contained release proof
