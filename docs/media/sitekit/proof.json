@@ -1,0 +1,30 @@
+{
+  "renames": {
+    "/start": "/intro",
+    "/setup": "/install"
+  },
+  "links": [
+    [
+      "/home",
+      "/start"
+    ],
+    [
+      "/docs",
+      "/start"
+    ],
+    [
+      "/guide",
+      "/setup"
+    ]
+  ],
+  "emptyCalls": 0,
+  "calls": [
+    {
+      "decision": "reject",
+      "reason": "Update all three links first."
+    }
+  ],
+  "inFlight": 2,
+  "state": "rejected",
+  "disabled": 2
+}
