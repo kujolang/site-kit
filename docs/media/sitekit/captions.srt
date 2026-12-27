@@ -1,0 +1,35 @@
+1
+00:00:00,070 --> 00:00:03,095
+See what could break before
+your agent changes a site.
+
+2
+00:00:04,540 --> 00:00:08,383
+SiteKit’s approval panel puts the
+evidence right beside the decision.
+
+3
+00:00:08,620 --> 00:00:14,003
+In this demo, two pages get new names.
+Three links still point to the old ones.
+
+4
+00:00:14,360 --> 00:00:18,196
+Open the evidence.
+See exactly which links need updating.
+
+5
+00:00:18,800 --> 00:00:21,589
+Give a reason. Reject the change.
+
+6
+00:00:22,770 --> 00:00:24,685
+Your app confirms the decision.
+
+7
+00:00:26,190 --> 00:00:28,231
+The panel locks both buttons.
+
+8
+00:00:29,190 --> 00:00:31,513
+SiteKit. Built for Kujo.

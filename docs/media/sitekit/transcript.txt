@@ -1,0 +1,15 @@
+See what could break before your agent changes a site.
+
+SiteKit’s approval panel puts the evidence right beside the decision.
+
+In this demo, two pages get new names. Three links still point to the old ones.
+
+Open the evidence. See exactly which links need updating.
+
+Give a reason. Reject the change.
+
+Your app confirms the decision.
+
+The panel locks both buttons.
+
+SiteKit. Built for Kujo.

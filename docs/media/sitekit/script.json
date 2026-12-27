@@ -1,0 +1,53 @@
+{
+  "model_id": "eleven_v4",
+  "voice_id": "eXpIbVcVbLo8ZJQDlDnl",
+  "settings": {
+    "stability": 0.5
+  },
+  "bed_db": 0,
+  "duck_db": 7,
+  "attack_ms": 180,
+  "release_ms": 350,
+  "cues": [
+    {
+      "start": 0.07,
+      "end": 4.38,
+      "text": "See what could break before your agent changes a site."
+    },
+    {
+      "start": 4.54,
+      "end": 8.43,
+      "text": "SiteKit’s approval panel puts the evidence right beside the decision."
+    },
+    {
+      "start": 8.62,
+      "end": 14.18,
+      "text": "In this demo, two pages get new names. Three links still point to the old ones."
+    },
+    {
+      "start": 14.36,
+      "end": 18.64,
+      "text": "Open the evidence. See exactly which links need updating."
+    },
+    {
+      "start": 18.8,
+      "end": 22.56,
+      "text": "Give a reason. Reject the change."
+    },
+    {
+      "start": 22.77,
+      "end": 26.07,
+      "text": "Your app confirms the decision."
+    },
+    {
+      "start": 26.19,
+      "end": 29.03,
+      "text": "The panel locks both buttons."
+    },
+    {
+      "start": 29.19,
+      "end": 31.94,
+      "text": "SiteKit. Built for Kujo."
+    }
+  ]
+}
