@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "js-tiktoken": "1.0.21",
+    "wawoff2": "^2.0.1"
+  }
+}
