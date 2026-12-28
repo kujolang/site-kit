@@ -1,0 +1,53 @@
+{
+  "model_id": "eleven_v4",
+  "voice_id": "eXpIbVcVbLo8ZJQDlDnl",
+  "settings": {
+    "stability": 0.5
+  },
+  "bed_db": 0,
+  "duck_db": 7,
+  "attack_ms": 180,
+  "release_ms": 350,
+  "cues": [
+    {
+      "start": 0.07,
+      "end": 3.76,
+      "text": "Give your agent just the component it needs."
+    },
+    {
+      "start": 3.95,
+      "end": 7.75,
+      "text": "SiteKit has a hundred and eighty-six to choose from."
+    },
+    {
+      "start": 7.9,
+      "end": 11.98,
+      "text": "Try a calendar. Expand an accordion. Open a modal."
+    },
+    {
+      "start": 12.1,
+      "end": 15.18,
+      "text": "Need tabs? Find them in the agent index."
+    },
+    {
+      "start": 15.29,
+      "end": 19.22,
+      "text": "Load the Tabs contract. Get the markup and keyboard rules."
+    },
+    {
+      "start": 19.4,
+      "end": 24.85,
+      "text": "Together, those two files use ninety-nine percent fewer tokens than the full catalog."
+    },
+    {
+      "start": 25,
+      "end": 28.95,
+      "text": "Preview the result. Switch themes. Test it on mobile."
+    },
+    {
+      "start": 29.15,
+      "end": 31.94,
+      "text": "SiteKit. Built for Kujo."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+Give your agent just the component it needs.
+
+SiteKit has a hundred and eighty-six to choose from.
+
+Try a calendar. Expand an accordion. Open a modal.
+
+Need tabs? Find them in the agent index.
+
+Load the Tabs contract. Get the markup and keyboard rules.
+
+Together, those two files use ninety-nine percent fewer tokens than the full catalog.
+
+Preview the result. Switch themes. Test it on mobile.
+
+SiteKit. Built for Kujo.

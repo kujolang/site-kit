@@ -1,0 +1,37 @@
+1
+00:00:00,070 --> 00:00:02,844
+Give your agent just
+the component it needs.
+
+2
+00:00:03,950 --> 00:00:07,146
+SiteKit has a hundred and
+eighty-six to choose from.
+
+3
+00:00:07,900 --> 00:00:11,944
+Try a calendar.
+Expand an accordion. Open a modal.
+
+4
+00:00:12,100 --> 00:00:14,843
+Need tabs? Find them in the agent index.
+
+5
+00:00:15,290 --> 00:00:19,067
+Load the Tabs contract.
+Get the markup and keyboard rules.
+
+6
+00:00:19,400 --> 00:00:24,795
+Together, those two files use ninety-nine
+percent fewer tokens than the full catalog.
+
+7
+00:00:25,000 --> 00:00:28,934
+Preview the result.
+Switch themes. Test it on mobile.
+
+8
+00:00:29,150 --> 00:00:31,439
+SiteKit. Built for Kujo.
