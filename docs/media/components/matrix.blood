@@ -1,0 +1,64 @@
+/// 186 tiles narrow to one selected contract.
+namespace bloodshot.matrix
+
+priv const BG: ui.Color = ui.Color.srgb(255u8, 255u8, 255u8, 1.0)
+priv const PAPER: ui.Color = ui.Color.srgb(0u8, 0u8, 0u8, 1.0)
+priv const INK: ui.Color = ui.Color.srgb(0u8, 0u8, 0u8, 1.0)
+priv const GRAPHITE: ui.Color = ui.Color.srgb(78u8, 78u8, 78u8, 1.0)
+priv const DIM: ui.Color = ui.Color.srgb(236u8, 236u8, 236u8, 1.0)
+
+priv fn panel(mut v: ui.View<bloodshot.PreviewMsg>, key: str, x: f32, y: f32, w: f32, h: f32, ink: ui.Color) {
+    let _ = bloodshot.draw_panel_spec(mut v, key, ui.Rect.new(x, y, w, h), bloodshot.PanelSpec { fill: ink })
+}
+
+@derive(Copy)
+pub struct Index { pub left: f32 }
+
+impl bloodshot.Painter for Index {
+    fn draw(r: Index, sample: bloodshot.Sample, mut stage: bloodshot.Stage, mut v: ui.View<bloodshot.PreviewMsg>) {
+        let t = sample.t_ns
+        let root = v.style(ui.Style { bg: .Some(BG) })
+        v.stack("root", ui.Box { style: root, w: ui.Sizing.Fill, h: ui.Sizing.Fill }) { mut v =>
+            let sweep = bloodshot.ramp(t,bloodshot.ms(150),bloodshot.ms(1170))
+            let focus = bloodshot.ramp(t,bloodshot.ms(1530),bloodshot.ms(850))
+            let grow = bloodshot.ramp(t,bloodshot.ms(2340),bloodshot.ms(540))
+            for i in 0..31 {
+                for j in 0..6 {
+                    let x = 48.0 + 28.0*i.to_f32()
+                    let y = 187.0 + 28.0*j.to_f32()
+                    let phase = (i.to_f32()+j.to_f32())/36.0
+                    let color = if phase < sweep { INK } else { DIM }
+                    panel(mut v,"tile$i-$j",x,y,24.0,24.0,bloodshot.mix_color(color,BG,focus))
+                }
+            }
+            let w = 12.0+146.0*grow
+            let h = 12.0+40.0*grow
+            panel(mut v,"selection",r.left-w,283.0-h,2.0*w,2.0*h,INK)
+        }
+    }
+}
+priv fn index_scene() -> bloodshot.Scene<Index> needs { std.sys.Fs, bloodshot.TextHost } fails { bloodshot.Error } {
+    let seq = bloodshot.Seq.new()
+    let _ = seq.beat("Select")
+    let end = bloodshot.ms(4000)
+    seq.seek(end)
+    let track = audio.sfx.Track.new(end, 48000u32)
+    track.add_anticipation_riser(0.12, 1.1, -25.0)
+    track.add_harmonic_tick(1.35, 410.0, -0.2, -18.0)
+    track.add_harmonic_tick(2.86, 720.0, 0.2, -16.0)
+    let path = "target/matrix.wav"
+    bloodshot.write_wav_i16(path, track.master_clean(-21.5, -2.5))?
+    bloodshot.Scene<Index> {
+        title: "Matrix", duration_ns: end, tl: seq.compile_timeline()?
+        spec: bloodshot.CanvasSpec { fps: bloodshot.Fps(24u32), ..bloodshot.CanvasSpec.hd1080p60() }
+        rig: Index { left: 480.0 }
+        audio: [bloodshot.AudioClip.single(path)]
+    }
+}
+pub fn main() -> u8 {
+    provide { bloodshot.FilmHost } {
+        try { bloodshot.run_cli(index_scene()?) } catch {
+            e => { std.sys.Stdio.eprintln(e.detail); 1u8 }
+        }
+    }
+}
